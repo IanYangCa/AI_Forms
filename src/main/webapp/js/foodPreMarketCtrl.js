@@ -212,7 +212,8 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
         {"id": "531124", "name": "Novel Foods"},
         {"id": "665965", "name": "Supplemented Foods"},
         {"id": "550600", "name": "New Infant Formula Ingredient"},
-        {"id": "570851", "name": "Human Milk Fortifier"}
+        {"id": "570851", "name": "Human Milk Fortifier"},
+        {"id": "669961", "name": "Transparency Initiative"}
     ];
     
     $scope.lstFoodTypesF = [
@@ -221,7 +222,8 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
         {"id": "531124", "name": "Nouveaux aliments"},
         {"id": "665965", "name": "Aliments supplémentés"},
         {"id": "550600", "name": "Nouvel ingrédient d'aliment pour bébés"},
-        {"id": "570851", "name": "Fortifiant pour lait human"}
+        {"id": "570851", "name": "Fortifiant pour lait human"},
+        {"id": "669961", "name": "Initiative de transparence"}
     ];
     
     $scope.lstFdSubTypesAdditive = [
@@ -254,7 +256,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
         {"id": "531128", "name": "New Novel Food"},
         {"id": "531127", "name": "Novel Process"},
         {"id": "671953", "name": "GMO-Retransformant"},
-        {"id": "531126", "name": "GMO"}
+        {"id": "531126", "name": "Genetically Modified Organism (GMO)"}
     ]; 
 	                                           
     $scope.lstFdSubTypesNovelFdF = [
@@ -291,7 +293,13 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
         {"id": "691006", "name": "Changement majeur"},                
         {"id": "691007", "name": "Changement mineur"},                
         {"id": "690002", "name": "Nouvelle installation de fabrication"}
-	]
+	];
+    $scope.lstFdSubTypesTransparent = [
+        {"id": "669962", "name": "Gene-edited plant product"}
+		];
+    $scope.lstFdSubTypesTransparentF = [
+        {"id": "669962", "name": "Produit végétal issu de l’édition génique"}
+		];
     $scope.lstWhoAreYouFd= [                      
         {"id": "531063", "name": "Consultant"},        
         {"id": "531062", "name": "Petitioner"}

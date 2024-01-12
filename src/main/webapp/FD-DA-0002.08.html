@@ -88,6 +88,7 @@
 					<li>Aliment enrichis</li>
 					<li>Aliments à usage diététique spécial</li>
 					<li>Transition de la politique provisoire</li>
+					<li>Processus de l’initiative de transparence</li>
 				</ol>
 				
 				<li><a><br>Veuillez envoyer les soumissions ci-dessus à l'adresse courriel de l'UGDI à <a href="mailto:smiu-ugdi@hc-sc.gc.ca">smiu-ugdi@hc-sc.gc.ca.</a> </li>
@@ -138,14 +139,20 @@
                          </div>
                          <div ng-show="submission.lkpCaseTypeId==550600">
                             <select class="form-control" id="submission_lkpCaseSubtypeId" name="submission_lkpCaseSubtypeId" ng-model="submission.lkpCaseSubtypeId" required>
-                                <option value="">Select Food Sub-Type</option>
+                                <option value="">Sélectionnez un sous-type d'aliment</option>
                                 <option ng-repeat="obj in lstFdSubTypesNewFormulaF" value="{{obj.id}}">{{obj.name}}</option>
                             </select>
                          </div>
                          <div ng-show="submission.lkpCaseTypeId==570851">
                             <select class="form-control" id="submission_lkpCaseSubtypeId" name="submission_lkpCaseSubtypeId" ng-model="submission.lkpCaseSubtypeId" required>
-                                <option value="">Select Food Sub-Type</option>
+                                <option value="">Sélectionnez un sous-type d'aliment</option>
                                 <option ng-repeat="obj in lstFdSubTypesMilkF" value="{{obj.id}}">{{obj.name}}</option>
+                            </select>
+                         </div>
+                         <div ng-show="submission.lkpCaseTypeId==669961">
+                            <select class="form-control" id="submission_lkpCaseSubtypeId" name="submission_lkpCaseSubtypeId" ng-model="submission.lkpCaseSubtypeId" required>
+                                <option value="">Sélectionnez un sous-type d'aliment</option>
+                                <option ng-repeat="obj in lstFdSubTypesTransparentF" value="{{obj.id}}">{{obj.name}}</option>
                             </select>
                          </div>
                     </div>

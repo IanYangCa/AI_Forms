@@ -88,6 +88,7 @@
 					<li>Food Fortifications</li>
 					<li>Foods for Special Dietary Use</li>
 					<li>Interim Policy Transition</li>
+					<li>Transparency Initiative Process</li>
 				</ol>
 				
 				<li><a><br>Please send above submissions to the Submission Management Information Unit (SMIU) at <a href="mailto:smiu-ugdi@hc-sc.gc.ca">smiu-ugdi@hc-sc.gc.ca.</a> </li>
@@ -148,6 +149,12 @@
                             <select class="form-control" id="submission_lkpCaseSubtypeId" name="submission_lkpCaseSubtypeId" ng-model="submission.lkpCaseSubtypeId" required>
                                 <option value="">Select Food Sub-Type</option>
                                 <option ng-repeat="obj in lstFdSubTypesMilk" value="{{obj.id}}">{{obj.name}}</option>
+                            </select>
+                         </div>
+                         <div ng-show="submission.lkpCaseTypeId==669961">
+                            <select class="form-control" id="submission_lkpCaseSubtypeId" name="submission_lkpCaseSubtypeId" ng-model="submission.lkpCaseSubtypeId" required>
+                                <option value="">Select Food Sub-Type</option>
+                                <option ng-repeat="obj in lstFdSubTypesTransparent" value="{{obj.id}}">{{obj.name}}</option>
                             </select>
                          </div>
                     </div>
