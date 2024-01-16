@@ -956,7 +956,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 			//END OF CONFIRM BOX MESSAGES
 			
 			$scope.fileNameMsgLbl_cmn = $scope.language == 'fr' ? "Joindre un ou plusieurs documents courants":"Attach one or many common documents";
-			$scope.fileNameMsgLbl_claim = $scope.language == 'fr' ? "Joindre un ou plusieurs documents de réclamation":"Attach one or many claim documents";
+			$scope.fileNameMsgLbl_claim = $scope.language == 'fr' ? "Joindre un ou plusieurs documents spécifiques à la demande de dérogation":"Attach one or many claim documents";
 
 			//----------------------------START PRODUCT AREA OF APPLICATION, FORM OF PRODUCT, FUNCTION OF PRODUCT--------------------------
 
