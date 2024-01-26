@@ -1543,7 +1543,9 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 				{'section': 'documents.document', 'fields': [{'name': 'fileDataUrl'},{'name':'fileSize'}]},
 				{'section': 'claims.claim', 'fields': [{'name': 'documentError'}]},
 				{'section': 'claims.claim.product', 'fields':[{'name': 'upperConcentration_errorMessage'},{'name':'lowerConcentration_errorMessage'}]},
-				{'section': 'claims.claim.documents.document', 'fields': [{'name': 'fileDataUrl'},{'name':'fileSize'}]}];
+				{'section': 'claims.claim.documents.document', 'fields': [{'name': 'fileDataUrl'},{'name':'fileSize'}]},
+				{'section': 'claims.claim.contacts.contact', 'fields': [{'name': 'lstCountry'},{'name':'lstProvince'},{'name':'lstState'}]}
+				];
 
 
 			$scope.nameSpace="http://www.hc-sc.gc.ca/schema/HPP-PPD-0001.08";    
