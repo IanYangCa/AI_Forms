@@ -2659,6 +2659,9 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 				stripBlanks(formDataCopy);
 				var xmlDoc = x2js.json2xml_str(formDataCopy);
 				xmlDoc = "<?xml version=\"1.0\" encoding=\"UTF-8\"?><package xmlns=\"" + nameSpace + "\">" + xmlDoc + "</package>";
+				if(scope.form.formIdentifier.startsWith('HPP-PPD')){
+					xmlDoc = xmlDoc.replace(/>true</g,">1<").replace(/>false</g,">0<");
+				}
 
                 var serviceEndPoint = radar_submission_endpoint;
 
