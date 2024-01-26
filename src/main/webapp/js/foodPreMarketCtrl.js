@@ -68,6 +68,21 @@ formApp.directive('checkFoodType', function(){
 					  	scope.product.lkpProductTypeId=subjecttTypeSubstance;
 					  	scope.submission.subjectDefId=subjecttTypeSubstance;
 					}					
+					else if(foodType=='570851')
+					{
+					  	scope.product.lkpProductTypeId=subjectTypeProduct;
+					  	scope.submission.subjectDefId=subjectTypeProduct;
+					}					
+					else if(foodType=='550600')
+					{
+					  	scope.product.lkpProductTypeId=subjectTypeProduct;
+					  	scope.submission.subjectDefId=subjectTypeProduct;
+					}					
+					else if(foodType=='669961')
+					{
+					  	scope.product.lkpProductTypeId=subjectTypeProduct;
+					  	scope.submission.subjectDefId=subjectTypeProduct;
+					}					
 					else
 					{
 						scope.product.lkpProductTypeId="";
