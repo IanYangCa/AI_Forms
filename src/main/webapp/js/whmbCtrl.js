@@ -522,7 +522,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 		var temp = $scope.claims.claim[parentId].product.ingredients.ingredient[id].nominallimit; 
 		var tempUp = $scope.claims.claim[parentId].product.ingredients.ingredient[id].upperlimit;
 		if(concentration == 'lower' || concentration == 'upper'){
-		    if ( !isNaN(temp) && angular.isNumber(temp)) {
+		    if ( !isNaN(temp) && angular.isNumber(temp) && temp != 0) {
 		    	$scope.claims.claim[parentId].product.ingredients.ingredient[id].lowerlimit = '';
 		    	$scope.claims.claim[parentId].product.ingredients.ingredient[id].upperlimit = '';
 		        return false;
