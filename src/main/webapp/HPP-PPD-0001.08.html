@@ -660,7 +660,7 @@
 												<strong class="required">(required)</strong></label>
 											<textarea class="form-control word-wrap hidden-print" data-msd-elastic
 												id="contact_businessName_{{$parent.$index}}_{{$index}}" name="contact_businessName_{{$parent.$index}}_{{$index}}"
-												data-ng-model="ontact.organizationName" required
+												data-ng-model="contact.organizationName" required
 												rows="1" cols="60" maxlength="512">
 											</textarea>
 										</div>
@@ -719,7 +719,7 @@
 				                                                   resetClaimContactCountryRelatedFields('otherCountry', 'lstProvince', 'lstState', 'region', 'provinceRegion', $index, $parent.$index)">
 												<!-- <option value="">Canada</option> -->
 												<option value="" selected>Select</option>
-												<option data-ng-repeat="obj in lstCountries" value="{{obj.id}}">{{obj.name}}</option>
+												<option data-ng-repeat="obj in lstCountries" value="{{obj.id}}" data-ng-selected="contact.lstCountry == obj.name">{{obj.name}}</option>
 											</select>
 										</div>
 									</div>
@@ -741,7 +741,7 @@
 												data-ng-model="contact.lstProvince" size="1" required
 												data-ng-change="populateObjectProperty('contact.lstProvince', 'contact.provinceRegion')">
 												<option value="">Select Province or Territory</option>
-												<option data-ng-repeat="obj in lstProvinces" value="{{obj.id}}" data-ng-selected="{{obj.id == contact.provinceRegion}}">{{obj.name}}</option>
+												<option data-ng-repeat="obj in lstProvinces" value="{{obj.id}}" data-ng-selected="{{obj.id == contact.lstProvince}}">{{obj.name}}</option>
 											</select>
 										</div>
 										<div data-ng-if="contact.lstCountry=='United States'" class="form-group">

@@ -662,7 +662,7 @@
 											</label>
 											<textarea class="form-control word-wrap hidden-print" data-msd-elastic
 												id="contact_businessName_{{$parent.$index}}_{{$index}}" name="contact_businessName_{{$parent.$index}}_{{$index}}"
-												data-ng-model="ontact.organizationName" required
+												data-ng-model="contact.organizationName" required
 												rows="1" cols="60" maxlength="512">
 											</textarea>
 										</div>
@@ -724,7 +724,7 @@
 				                                                   resetClaimContactCountryRelatedFields('otherCountry', 'lstProvince', 'lstState', 'region', 'provinceRegion', $index, $parent.$index)">
 												<!-- <option value="">Canada</option> -->
 												<option value="" selected>s&eacute;lectionner</option>
-												<option data-ng-repeat="obj in lstCountriesF" value="{{obj.id}}">{{obj.name}}</option>
+												<option data-ng-repeat="obj in lstCountriesF" value="{{obj.id}}" data-ng-selected="obj.name == contact.lstCountry">{{obj.name}}</option>
 											</select>
 										</div>
 									</div>
@@ -746,7 +746,7 @@
 												data-ng-model="contact.lstProvince" size="1" required
 												data-ng-change="populateObjectProperty('contact.lstProvince', 'contact.provinceRegion')">
 												<option value="">S&eacute;lectionnez une province ou un territoire</option>
-												<option data-ng-repeat="obj in lstProvincesF" value="{{obj.id}}" data-ng-selected="{{obj.id == contact.provinceRegion}}">{{obj.name}}</option>
+												<option data-ng-repeat="obj in lstProvincesF" value="{{obj.id}}" data-ng-selected="{{obj.id == contact.lstProvince}}">{{obj.name}}</option>
 											</select>
 										</div>
 										<div data-ng-if="contact.lstCountry=='United States'" class="form-group">
@@ -756,7 +756,7 @@
 												name="contact_lstState_{{$parent.$index}}_{{$index}}" data-ng-model="contact.lstState" required
 												data-ng-change="populateObjectProperty('contact.lstState', 'contact.provinceRegion')">
 												<option value="">S&eacute;lectionnez un &eacute;tat</option>
-												<option data-ng-repeat="obj in lstStatesF" value="{{obj.id}}" data-ng-selected="{{obj.id == contact.provinceRegion}}">{{obj.name}}</option>
+												<option data-ng-repeat="obj in lstStatesF" value="{{obj.id}}" data-ng-selected="{{obj.id == contact.lstProvince}}">{{obj.name}}</option>
 											</select>
 										</div>
 										<div data-ng-if="contact.lstCountry=='Autre'" class="form-group">
