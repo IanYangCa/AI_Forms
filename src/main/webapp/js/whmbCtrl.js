@@ -522,7 +522,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 		var temp = $scope.claims.claim[parentId].product.ingredients.ingredient[id].nominallimit; 
 		var tempUp = $scope.claims.claim[parentId].product.ingredients.ingredient[id].upperlimit;
 		if(concentration == 'lower' || concentration == 'upper'){
-		    if ( !isNaN(temp) && angular.isNumber(temp)) {
+		    if ( !isNaN(temp) && angular.isNumber(temp) && temp != 0) {
 		    	$scope.claims.claim[parentId].product.ingredients.ingredient[id].lowerlimit = '';
 		    	$scope.claims.claim[parentId].product.ingredients.ingredient[id].upperlimit = '';
 		        return false;
@@ -649,7 +649,6 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 					focusOnElement('claim_1');
 				} else if ('contact' == $scope.component){
 					$scope.deleteContact($scope.componentIdx);
-//					focusOnElement('claim_1');
 				}
 			}
 			$scope.deleteOtherProduct = function (index, parentIndex) {
@@ -668,8 +667,8 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 				}
 			};
 			$scope.deleteContact = function(index){
-				if($scope.contacts.contact[index]){
-					$scope.contacts.contact.splice(index,1);
+				if($scope.claims.claim[$scope.componentPIdx].contacts.contact[index]){
+					$scope.claims.claim[$scope.componentPIdx].contacts.contact.splice(index,1);
 				}
 			}
 
@@ -686,8 +685,8 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 			//----------------------------END OF PRODUCTS---------------------------------------------------------------------------
 
 			//----------------------------START CONTACTS---------------------------------------------------------------------------
-			$scope.contacts = {};
-			$scope.contacts.contact = [];
+//			$scope.contacts = {};
+//			$scope.contacts.contact = [];
 
 			$scope.$on('ngRepeatFinishedContacts', function(event, args) {
 				// Set focus on the first element of the newly added contact block.
@@ -957,7 +956,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 			//END OF CONFIRM BOX MESSAGES
 			
 			$scope.fileNameMsgLbl_cmn = $scope.language == 'fr' ? "Joindre un ou plusieurs documents courants":"Attach one or many common documents";
-			$scope.fileNameMsgLbl_claim = $scope.language == 'fr' ? "Joindre un ou plusieurs documents de réclamation":"Attach one or many claim documents";
+			$scope.fileNameMsgLbl_claim = $scope.language == 'fr' ? "Joindre un ou plusieurs documents spécifiques à la demande de dérogation":"Attach one or many claim documents";
 
 			//----------------------------START PRODUCT AREA OF APPLICATION, FORM OF PRODUCT, FUNCTION OF PRODUCT--------------------------
 
@@ -1065,12 +1064,27 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 			};    
 			$scope.populateObjectProperty= function (valueFrom, valueTo) {
 				commonCtrlMethods.populateObjectProperty(valueFrom, valueTo, $scope);
-			};    
+			};
+			$scope.populateClaimContactProperty= function (value, valueTo, index, parent_index) {
+				$scope.claims.claim[parent_index].contacts.contact[index][valueTo] = value;
+			};
 			$scope.populateCounty= function (lstCountry, otherCountry, hiddenCountry) {
 				commonCtrlMethods.populateCounty(lstCountry, otherCountry, hiddenCountry, $scope);
 			};    
+			$scope.populateClaimCounty= function (lstCountry, otherCountry, hiddenCountry, index, parent_index) {
+				$scope.claims.claim[parent_index].contacts.contact[index][lstCountry] = '';
+				$scope.claims.claim[parent_index].contacts.contact[index][otherCountry] = '';
+				$scope.claims.claim[parent_index].contacts.contact[index][hiddenCountry] = '';
+			};    
 			$scope.resetCountryRelatedFields= function (otherCountry, lstProvince, lstState, region, hiddenProvinceRegion) {
 				commonCtrlMethods.resetCountryRelatedFields(otherCountry, lstProvince, lstState, region, hiddenProvinceRegion, $scope);
+			};	
+			$scope.resetClaimContactCountryRelatedFields= function (otherCountry, lstProvince, lstState, region, hiddenProvinceRegion, index, parent_index) {
+				$scope.claims.claim[parent_index].contacts.contact[index][otherCountry] = '';
+				$scope.claims.claim[parent_index].contacts.contact[index][lstProvince] = '';
+				$scope.claims.claim[parent_index].contacts.contact[index][lstState] = '';
+				$scope.claims.claim[parent_index].contacts.contact[index][region] = '';
+				$scope.claims.claim[parent_index].contacts.contact[index][hiddenProvinceRegion] = '';
 			};	
 			$scope.resetCountryRelatedFieldsNgRepeatSection= function (sectionLst,index, fieldsToEmpty) {
 				var parentIndex=null;
@@ -1135,53 +1149,37 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 				];
 
 			$scope.lstClaimDocumentTypes= [
-//				{'id': '618900', 'name':'Authorization - Third Party'},
-//				{'id': '636911', 'name':'Cancellation Notice - Response'},
-//				{'id': '616901', 'name':'Complaint'},
 				{'id': '641901', 'name':'Component Safety Data Sheet Bilingual'},
 				{'id': '641902', 'name':'Component Safety Data Sheet English'},
 				{'id': '641903', 'name':'Component Safety Data Sheet French'},
 				{'id': '594902', 'name':'Confidential business information substantiation'},
-//				{'id': '636904', 'name':'Consultation - Response'},
 				{'id': '52030', 'name':'Evidence of Safety'},
 				{'id': '52060', 'name':'Label - Marketplace'},
 				{'id': '52061', 'name':'Label - Text'},
-//				{'id': '641904', 'name':'Order - Response'},
 				{'id': '52089', 'name':'Other Documents'},
 				{'id': '611852', 'name':'Physical Chemistry'},
 				{'id': '618916', 'name':'Product Safety Data Sheet Bilingual'},
 				{'id': '618917', 'name':'Product Safety Data Sheet English'},
 				{'id': '618918', 'name':'Product Safety Data Sheet French'},
 				{'id': '52069', 'name':'Product Specifications'},
-//				{'id': '636908', 'name':'Reinstatement  Notice - Response'},
-//				{'id': '636914', 'name':'Suspension Notice - Response'},
 				{'id': '594911', 'name':'Toxicological study'}
-//				{'id': '636907', 'name':'Withdrawal Request'}
 				];
 
 			$scope.lstClaimDocumentTypesF= [
-//				{'id': '618900', 'name':'Autorisation de tiers'},
-//				{'id': '636911', 'name':"L'avis d'annulation - Réponse"},
-//				{'id': '616901', 'name':'Plainte'},
 				{'id': '641901', 'name':'Fiche de données de sécurité du composant bilingue'},
 				{'id': '641902', 'name':'Fiche de données de sécurité du composant anglais'},
 				{'id': '641903', 'name':'Fiche de données de sécurité du composant français'},
 				{'id': '594902', 'name':'Justification des informations commerciales confidentielles'},
-//				{'id': '636904', 'name':'Consultation - réponse'},
 				{'id': '52030', 'name':"Preuve d'innocuité"},
 				{'id': '52060', 'name':'Étiquette - Marché'},
 				{'id': '52061', 'name':'Étiquette - Texte'},
-//				{'id': '641904', 'name':'Ordre - Réponse'},
 				{'id': '52089', 'name':'Autres documents'},
 				{'id': '611852', 'name':'Chimie physique'},
 				{'id': '618916', 'name':'Fiche de données de sécurité du produit bilingue'},
 				{'id': '618917', 'name':'Fiche de données de sécurité du produit anglais'},
 				{'id': '618918', 'name':'Fiche de données de sécurité du produit français'},
 				{'id': '52069', 'name':'Spécifications du produit'},
-//				{'id': '636908', 'name':"L'avis de rétablissement - Réponse"},
-//				{'id': '636914', 'name':"L'avis de suspension - Réponse"},
 				{'id': '594911', 'name':'Étude toxicologique'}
-//				{'id': '636907', 'name':'Demande de retrait'}
 				];
 
 			//WHMB form new IDs
@@ -1308,10 +1306,12 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 
 			$scope.agent = {};
 			$scope.claims = {};
-			$scope.addContact = function () {
-				$scope.contacts.contact.push ({
-					'lkpContactContextId':''
-				});
+			$scope.addContact = function (claimIdx) {
+				if(! $scope.claims.claim[claimIdx].contacts){
+					$scope.claims.claim[claimIdx].contacts = {};
+					$scope.claims.claim[claimIdx].contacts.contact = [];
+				}
+				$scope.claims.claim[claimIdx].contacts.contact.push({'address':'','city':'','email':'','organiztionName':'','lstCountry':'','personName':'','postalCode':'','telephoneNumber':''});
 			};
 			$scope.claims['claim'] = [{'lkpReportTypeId':'', 
 										'subjectClaimExemptions':{
@@ -1408,30 +1408,31 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 					}
 					var scale = 1;
 					var level = 0;
-					if($scope.submission.totalOriginal > 0 && $scope.submission.totalOriginal < 16){
-						scale = $scope.submission.isSmallBusiness == 1501 ? 4 : 2;
-					} else if($scope.submission.totalOriginal > 15 && $scope.submission.totalOriginal < 26){
-						scale = $scope.submission.isSmallBusiness == 1501 ? 4 : 2;
-						level = 1;
-					} else if($scope.submission.totalOriginal > 25){
-						scale = $scope.submission.isSmallBusiness == 1501 ? 4 : 2;
-						level = 2;
+					scale = $scope.submission.isSmallBusiness == 1501 ? 4 : 2;
+					if($scope.submission.totalOriginal > 15 ){
+						$scope.submission.totalFee = $scope.feeTable[0].value[0][scale] * 15;
+						if($scope.submission.totalOriginal > 25 ){
+							$scope.submission.totalFee += $scope.feeTable[0].value[1][scale] * 10;
+							$scope.submission.totalFee += $scope.feeTable[0].value[2][scale] * ($scope.submission.totalOriginal - 25);
+						} else {
+							$scope.submission.totalFee += $scope.feeTable[0].value[1][scale] * ($scope.submission.totalOriginal - 15);
+						}
+					} else {
+						$scope.submission.totalFee = $scope.feeTable[0].value[0][scale] * $scope.submission.totalOriginal;
 					}
-					$scope.submission.totalFee = $scope.feeTable[0].value[level][scale] * $scope.submission.totalOriginal;
-					if($scope.submission.totalRefile > 0 && $scope.submission.totalRefile < 16){
-						scale = $scope.submission.isSmallBusiness == 1501 ? 4 : 2;
-						level = 0;
-					} else if($scope.submission.totalRefile > 15 && $scope.submission.totalRefile < 26){
-						scale = $scope.submission.isSmallBusiness == 1501 ? 4 : 2;
-						level = 1;
-					} else if($scope.submission.totalRefile > 25){
-						scale = $scope.submission.isSmallBusiness == 1501 ? 4 : 2;
-						level = 2;
+					if($scope.submission.totalRefile > 15){
+						$scope.submission.totalFee += $scope.feeTable[1].value[0][scale] * 15;
+						if($scope.submission.totalRefile > 25){
+							$scope.submission.totalFee += $scope.feeTable[1].value[1][scale] * 10;
+							$scope.submission.totalFee += $scope.feeTable[1].value[2][scale] * ($scope.submission.totalRefile - 25);
+						} else {
+							$scope.submission.totalFee += $scope.feeTable[1].value[0][scale] * ($scope.submission.totalRefile - 15);
+						}
+					} else {
+						$scope.submission.totalFee += $scope.feeTable[1].value[0][scale] * $scope.submission.totalRefile
 					}
-					$scope.submission.totalFee += $scope.feeTable[1].value[level][scale] * $scope.submission.totalRefile;
 					regErrorMsg = $scope.language == 'fr' ? 'Format non valide (ex, 00026547)' : 'Invalid Format(ex.00026547)';
 					validateRegNum('validate-registry-number', regErrorMsg);
-
 				}
 				$scope.checkPoint = function(ele, value){
 					console.log("check me");
@@ -1504,6 +1505,17 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 		        		}
 		        	}
 		        };
+		        $scope.checkLowUpperConcentration = function(pIdx, idx){
+					var lower = $scope.claims.claim[pIdx].product.ingredients.ingredient[idx].lowerlimit;
+					var upper = $scope.claims.claim[pIdx].product.ingredients.ingredient[idx].upperlimit;
+					var result = false;
+					$scope.lstRange.forEach(function(item){
+						if(item['lower'] == lower && item['upper'] == upper){
+							result = true;
+						}
+					})
+					return result;
+				}
 		        $scope.formatRegNum = function (event, index, value){
 		        	if(!isNaN(value)){
 			        	var temp = 100000000 + value;
@@ -1531,7 +1543,9 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 				{'section': 'documents.document', 'fields': [{'name': 'fileDataUrl'},{'name':'fileSize'}]},
 				{'section': 'claims.claim', 'fields': [{'name': 'documentError'}]},
 				{'section': 'claims.claim.product', 'fields':[{'name': 'upperConcentration_errorMessage'},{'name':'lowerConcentration_errorMessage'}]},
-				{'section': 'claims.claim.documents.document', 'fields': [{'name': 'fileDataUrl'},{'name':'fileSize'}]}];
+				{'section': 'claims.claim.documents.document', 'fields': [{'name': 'fileDataUrl'},{'name':'fileSize'}]},
+				{'section': 'claims.claim.contacts.contact', 'fields': [{'name': 'lstCountry'},{'name':'lstProvince'},{'name':'lstState'}]}
+				];
 
 
 			$scope.nameSpace="http://www.hc-sc.gc.ca/schema/HPP-PPD-0001.08";    
@@ -1619,26 +1633,30 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 				if($scope.skipTo != 0){
 					focusOnElement('loadfile');
 					angular.forEach($scope.claims.claim,function(claim, key){
-						var functions = claim.product.prdctFunctions.lkpProductCategoryId;
-						var filteredFunctions = [];
-						for(var j=0; j<functions.length; j++){
-							for(var i = 0; i<$scope.functionProducts.length; i++){
-								if($scope.functionProducts[i].id == functions[j]){
-									filteredFunctions.push(functions[j]);
+						if(claim.product.prdctFunctions){
+							var functions = claim.product.prdctFunctions.lkpProductCategoryId;
+							var filteredFunctions = [];
+							for(var j=0; j<functions.length; j++){
+								for(var i = 0; i<$scope.functionProducts.length; i++){
+									if($scope.functionProducts[i].id == functions[j]){
+										filteredFunctions.push(functions[j]);
+									}
 								}
-							}
-						};
-						claim.product.prdctFunctions.lkpProductCategoryId = filteredFunctions;
-						var forms = claim.product.prdctForms.lkpProductCategoryId;
-						var filteredForms = [];
-						for(var j=0; j<forms.length; j++){
-							for(var i = 0; i<$scope.formProducts.length; i++){
-								if($scope.formProducts[i].id == forms[j]){
-									filteredForms.push(forms[j]);
+							};
+							claim.product.prdctFunctions.lkpProductCategoryId = filteredFunctions;
+						}
+						if(claim.product.prdctForms){
+							var forms = claim.product.prdctForms.lkpProductCategoryId;
+							var filteredForms = [];
+							for(var j=0; j<forms.length; j++){
+								for(var i = 0; i<$scope.formProducts.length; i++){
+									if($scope.formProducts[i].id == forms[j]){
+										filteredForms.push(forms[j]);
+									}
 								}
-							}
-						};
-						claim.product.prdctForms.lkpProductCategoryId = filteredForms;
+							};
+							claim.product.prdctForms.lkpProductCategoryId = filteredForms;
+						}
 					});
 				} else {
 					focusOnElement('submitterType');
@@ -1676,7 +1694,6 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 			};
 
 		    $scope.submitForm = function($event) {
-				//$scope.validateClaimDocs();
 		   	 	$("#hcform").data("validator").settings.submitHandler = function () {
 		   	 		$scope.exportModel();
 		   	 	};

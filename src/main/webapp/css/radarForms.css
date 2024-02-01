@@ -487,3 +487,12 @@ html {
     inline-size: 100%;
     overflow-wrap: break-word;
 }
+.radar-alert-info {
+	background: #d7faff;
+	border-color: #269abc;
+	color: #000;
+}
+.radar-alert-info>:first-child:before {
+    color: #269abc;
+    content: "";
+}

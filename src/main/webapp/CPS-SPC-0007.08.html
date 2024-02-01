@@ -86,7 +86,9 @@
  <div class="wb-frmvld" common-message-display set-text-cos>
   	<form role="form" name="hcform" action="#" method="post" id="hcform" ng-controller="hcFormCtrl" enctype="multipart/form-data" accept-charset="UTF-8" autocomplete="off"
   		  novalidate ng-submit="submitForm($event)">
-   	<p><small>Protected when completed and received by Health Canada. Treasury Board Secretariat Government Security Policy.</small></p>   	  
+   	<p><small>Protected when completed and received by Health Canada. Treasury Board Secretariat Government Security Policy.</small></p>
+	<p><b>The <i>Food and Drugs Act</i> was amended on December 22, 2023 to include sections 16.1, 16.2 and 16.3 which ban cosmetic testing on animals. For more information on these new requirements, please refer to the Guidance Document: <a href="https://www.canada.ca/en/health-canada/services/cosmetics/animal-testing-ban/guidance-document.html" target="_blank">Banning of cosmetic testing on animals.</a></b></p>
+
    	<div class="report">   	 	
    	 		<h2>Notification Type - Section 1</h2>
    	  		<div class="row">
@@ -136,7 +138,8 @@
 		    	</div>
 		    </div>
 		    
-<!--		    This feature don't required for v8.7
+<!--		    This feature don't required for v8.7.1 -->		
+
 		    <br>
 		    <div class="row">
                   	<div class="form-group col-md-12">
@@ -148,16 +151,6 @@
  					</div>  
    
 			</div>
-		    
-			<br>
-			
-			<div class="row">
-				  	<div class="form-group col-md-12">
-						<input type="checkbox" name="report_lkpGovernanceId" ng-model="report.lkpGovernanceId" id="report_lkpGovernanceId" title="Product not tested on animals" ng-true-value="'679952'" ng-false-value="undefined"/>
-						<label  class="alignCheckboxLabel" for="report_lkpGovernanceId" > &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; I hereby attest that, in compliance with s. 16.1 of the Food and Drug Act, the safety of the product identified in this cosmetic notification can be established without reliance on data derived from animal testing, or with reliance on data derived from animal testing that meets the criteria set out in s. 16.1(2).</label>
-				  	</div>
-			</div>
--->		
  			
 		    		    
 			<h3>Other Product Names</h3>
@@ -738,7 +731,7 @@
             	 	<div class="row">
 				    	<div class="col-md-6 pull-left">
 								<div class="form-group"><label for="ingredient_mayContain_{{$index}}"><span class="field-name">May Contain</span></label>
-										<input type="checkbox" id="ingredient_mayContain_{{$index}}" upper-limit name="ingredient_mayContain_{{$index}}" 
+										<input type="checkbox" id="ingredient_mayContain_{{$index}}" upper-limit class="may_contain" name="ingredient_mayContain_{{$index}}" 
 										ng-model="ingredient.mayContain" ng-true-value="'1'" ng-false-value="'0'" 
 										title="May Contain: Ingredient is variable"/>
 								</div>								  		
@@ -825,7 +818,7 @@
 				var defPreFooter = document.getElementById("def-preFooter");
 				defPreFooter.outerHTML = wet.builder.preFooter({
 					cdnEnv: "prod",
-					dateModified: "2021-07-19"
+					dateModified: "2023-12-21"
 				});
 			</script>
 		</main>

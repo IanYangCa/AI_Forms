@@ -100,6 +100,13 @@
 	</script>
 
 	<!-- Main page content -->
+<div id="version">
+	 <div class="row">
+	   		<div class="pull-right">
+	   			<input type="text" id="form_environnement" value="{{formEnvironment}}" size="10" ng-readonly="true" style="{{formEnvironmentstyleColor}}"><br>
+	   		</div>
+	 </div>
+</div>	
 	<main role="main" property="mainContentOfPage" class="container">
 	<h1 property="name" id="wb-cont">Claim for Exemption under the
 		Hazardous Materials Information Review Act - Application Form</h1>
@@ -108,16 +115,16 @@
 			enctype="multipart/form-data" accept-charset="UTF-8"
 			autocomplete="off" data-ng-submit="submitForm($event)">
 			<p>
-				<small><i>Pursuant to section 9 of the Hazardous Materials Information Review Act (HMIRA). Protected when completed and received by Health Canada. Treasury Board Secretariat Government Security Policy.</i></small>
+				<i>Pursuant to section 9 of the Hazardous Materials Information Review Act (HMIRA). Protected when completed and received by Health Canada. Treasury Board Secretariat Government Security Policy.</i>
 			</p>
 			<h2>Privacy Notice</h2>
 			<p>
 				
-				<p><small>A supplier or employer wishing to benefit from an exemption from disclosure of confidential business information (CBI) in accordance with the HMIRA must provide the information as required by the form listed below. The information is being collected for the purpose of assessing and mitigating risks to human health or safety from hazardous products. Non-compliance with the provisions of the HMIRA may result in enforcement action.</small>
+				<p>A supplier or employer wishing to benefit from an exemption from disclosure of confidential business information (CBI) in accordance with the <i>Hazardous Materials Information Review Act</i> (HMIRA) must provide the information as required by the form listed below. The information is being collected for the purpose of assessing and mitigating risks to human health or safety from hazardous products. Non-compliance with the provisions of the HMIRA may result in enforcement action.
 				</p>
-				<p> <small>Some of the information required may be personal information as that term is defined under the <i>Privacy Act</i>. The personal information requested in this submission is collected under the authority of the <i>Department of Health Act</i> for the purpose of informing a broad range of Health Canada's activities in relation to promotion and preservation of health, including monitoring trends.</small>
+				<p> Some of the information required may be personal information as that term is defined under the <i>Privacy Act</i>. The personal information requested in this submission is collected under the authority of the <i>Department of Health Act</i> for the purpose of informing a broad range of Health Canada's activities in relation to promotion and preservation of health, including monitoring trends.
 				</p>
-				<p><small>Personal information that you provide is protected under the provisions of the <i>Privacy Act</i> which also authorizes the disclosure of personal information in certain circumstances. The <i>Privacy Act</i> gives you the right to access and/or to correct your personal information.</small>
+				<p>Personal information that you provide is protected under the provisions of the <i>Privacy Act</i> which also authorizes the disclosure of personal information in certain circumstances. The <i>Privacy Act</i> gives you the right to access and/or to correct your personal information.
 				</p>
 				
 			</p>
@@ -133,7 +140,7 @@
 				</li>
 				<li>Use the <a href="https://healthycanadians.gc.ca/apps/radar/HCT-TSC-0001.08.html" target="_blank">Transport Form</a> to submit additional documents relating to previously filed claims that have an active Case Number.
 				</li>
-				<li>For each product you are submitting, you will be asked to indicate which version of the <i>Hazardous Products Regulations</i> (HPR) the SDS and/or label aligns with. If you transition to using an SDS and/or label that aligns with the <a href="https://laws-lois.justice.gc.ca/eng/regulations/SOR-2015-17/">amended HPR</a> after you have submitted your application, please notify Health Canada and provide us with a copy of your updated SDS and/or label. Please consult our <a href="https://www.canada.ca/en/health-canada/services/environmental-workplace-health/occupational-health-safety/workplace-hazardous-materials-information-system/amendments-hazardous-products-regulations.html" target="_blank">WHMIS webpage on the HPR amendments and transition period.</a>
+				<li>For each product you are submitting, you will be asked to indicate which version of the <i>Hazardous Products Regulations</i> (HPR) the SDS and/or label aligns with. If you transition to using an SDS and/or label that aligns with the <a href="https://laws-lois.justice.gc.ca/eng/regulations/SOR-2015-17/" target="_blank">amended HPR</a> after you have submitted your application, please notify Health Canada and provide us with a copy of your updated SDS and/or label. Please consult our <a href="https://www.canada.ca/en/health-canada/services/environmental-workplace-health/occupational-health-safety/workplace-hazardous-materials-information-system/amendments-hazardous-products-regulations.html" target="_blank">WHMIS webpage on the HPR amendments and transition period.</a>
 				</li>
 			</ol>
 			</div>
@@ -319,209 +326,7 @@
 						</div>
 					</div>
 				</div>
-				<!-- Added Contacts -->
-				<div data-ng-if="contacts.contact.length > 0 " >
-					<div data-ng-repeat="contact in contacts.contact" data-ng-class="{'lightgrey': $index % 2 == 0}" data-on-finish-render-contacts>
-						<div id="contacts_{{$index}}">
-							<hr/>
-							<h3>Contact {{$index +2}}</h3>
-							<hr/>
-							<div class="row">
-								<div class="col-md-6 pull-left">
-									<div class="form-group">
-										<label for="contactType_{{$index}}" class="required"><span
-											class="field-name">Claimant Type</span> <strong class="required">(required)</strong></label>
-										<select class="form-control" id="contactType_{{$index}}" data-ng-change="claimantTypeChange()" size="1"
-											required name="contactType_{{$index}}" data-ng-model="contact.lkpContactContextId">
-											<option value="">Select Claimant Type</option>
-											<option data-ng-repeat="obj in lstSubmitterType" value="{{obj.id}}">{{obj.name}}</option>
-										</select>
-									</div>
-								</div>
-							</div>
-							<div class="row">
-								<div class="col-md-6">
-									<div class="form-group">
-										<label for="contact_businessName_{{$index}}" class="required"><span
-											class="field-name">Business Name</span> (full legal name)
-											<strong class="required">(required)</strong></label>
-										<textarea class="form-control word-wrap hidden-print" data-msd-elastic
-											id="contact_businessName_{{$index}}" name="contact_businessName_{{$index}}"
-											data-ng-model="contact.organizationName" required
-											rows="1" cols="60" maxlength="512">
-										</textarea>
-									</div>
-								</div>
-								<div class="col-md-6">
-									<div class="form-group">
-										<label for="contact_businessNumber_{{$index}}"><span
-											class="field-name">Business Number</span></label>
-										<input type="text" class="form-control"
-											id="contact_businessNumber_{{$index}}" name="contact_businessNumber_{{$index}}"
-											data-ng-model="contact.organizationIdentifier"
-											maxlength="60"/>
-									</div>
-								</div>
-								<div class="col-md-6">
-									<div class="form-group">
-										<label for="contact_address_{{$index}}" class="required"><span class="field-name">Address
-												(number and street)</span> <strong class="required">(required)</strong></label>
-										<textarea class="form-control word-wrap" data-msd-elastic
-											id="contact_address_{{$index}}" name="contact_address_{{$index}}"
-											data-ng-model="contact.address" rows="1" required
-											cols="60" maxlength="100">
-			                      		</textarea>
-									</div>
-								</div>
-								<div class="col-md-6">
-									<div class="form-group">
-										<label for="contact_city_{{$index}}" class="required"><span class="field-name">City</span> <strong class="required">(required)</strong></label>
-										<textarea class="form-control word-wrap"
-											id="contact_city_{{$index}}" name="contact_city_{{$index}}" required
-											data-ng-model="contact.city" rows="1" cols="60"
-											maxlength="60">
-			                     		</textarea>
-									</div>
-								</div>
-								<div class="col-md-6">
-									<div class="form-group" >
-										<label for="contact_postalCode_{{$index}}" class="required"><span
-											class="field-name">Postal Code</span> <strong class="required">(required)</strong>
-										</label> 
-										<input
-											class="form-control" type="text" id="contact_postalCode_{{$index}}"
-											name="contact_postalCode_{{$index}}" data-ng-model="contact.postalCode"
-											maxlength="10" required size="60"
-											onkeypress="return noEnter(event)" >
-									</div>
-								</div>
-								<div class="col-md-6">
-									<div class="form-group">
-										<label for="contact_lstCountry_{{$index}}" class="required"><span
-											class="field-name">Country</span> <strong class="required">(required)</strong></label>
-										 <select class="form-control"
-											id="contact_lstCountry_{{$index}}" name="contact_lstCountry_{{$index}}" size="1"
-											data-ng-model="contact.lstCountry" required
-											data-ng-change="populateObjectProperty('contact.lstCountry', 'contact.country');
-			                                                   resetCountryRelatedFields('contact.otherCountry', 'contact.lstProvince', 'contact.lstState', 'contact.region', 'contact.provinceRegion')">
-											<!-- <option value="">Canada</option> -->
-											<option value="" selected>Select</option>
-											<option data-ng-repeat="obj in lstCountries" value="{{obj.id}}">{{obj.name}}</option>
-										</select>
-									</div>
-								</div>
-								<div class="col-md-6">
-									<div class="form-group">
-										<div data-ng-if="contact.lstCountry=='Other'">
-											<label for="contact_otherCountry_{{$index}}" class="required"><span
-												class="field-name">Other Country</span> <strong class="required">(required)</strong></label>
-											<textarea class="form-control word-wrap" id="contact_otherCountry_{{$index}}"
-												name="contact_otherCountry_{{$index}}" data-ng-model="contact.otherCountry" required
-												data-ng-change="populateCounty('contact.lstCountry', 'contact.otherCountry', 'contact.country');"
-												rows="1" cols="60" maxlength="50">
-					                        </textarea>
-										</div>
-									</div>
-								</div>
-								<div class="col-md-6">
-									<div data-ng-if="contact.lstCountry=='Canada'">
-										<label for="contact_lstProvince_{{$index}}" class="required"><span class="field-name">Province</span> <strong class="required">(required)</strong></label>
-										<select class="form-control" id="contact_lstProvince_{{$index}}" name="contact_lstProvince_{{$index}}"
-											data-ng-model="contact.lstProvince" size="1" required
-											data-ng-change="populateObjectProperty('contact.lstProvince', 'contact.provinceRegion')">
-											<option value="">Select Province or Territory</option>
-											<option data-ng-repeat="obj in lstProvinces" value="{{obj.id}}" data-ng-selected="{{obj.id == contact.provinceRegion}}">{{obj.name}}</option>
-										</select>
-									</div>
-									<div data-ng-if="contact.lstCountry=='United States'">
-										<label for="contact_lstState_{{$index}}" class="required"><span class="field-name">State</span> <strong class="required">(required)</strong></label>
-										<select class="form-control" id="contact_lstState_{{$index}}" size="1"
-											name="contact_lstState_{{$index}}" data-ng-model="contact.lstState" required
-											data-ng-change="populateObjectProperty('contact.lstState', 'contact.provinceRegion')">
-											<option value="">Select State</option>
-											<option data-ng-repeat="obj in lstStates" value="{{obj.id}}" data-ng-selected="{{obj.id == contact.provinceRegion}}">{{obj.name}}</option>
-										</select>
-									</div>
-									<div data-ng-if="contact.lstCountry=='Other'">
-										<label for="contact_region_{{$index}}" class="required"><span class="field-name">Region</span> <strong class="required">(required)</strong></label>
-										<textarea class="form-control word-wrap"
-											id="contact_region_{{$index}}" name="contact_region_{{$index}}"
-											data-ng-model="contact.region" required
-											data-ng-change="populateObjectProperty('contact.region', 'contact.provinceRegion');"
-											rows="1" cols="60" maxlength="50">
-				                        </textarea>
-									</div>
-								</div>
-							</div>
-					        <div class="row">
-								<div class="col-md-6 pull-left">
-									<div class="form-group">
-										<label for="contact_personName_{{$index}}" class="required"> 
-											<span class="field-name">Contact Person</span> (first name and last name) <strong class="required">(required)</strong>
-										</label>
-										<input type="text" class="form-control"
-											id="contact_personName_{{$index}}" name="contact_personName_{{$index}}"
-											data-ng-model="contact.personName" required
-											size="60" maxlength="50">
-									</div>
-								</div>
-					            <div class="col-md-6 pull-right">
-					                <div class="form-group"><label for="contact_titleWithinOrganization_{{$index}}"><span class="field-name">Title</span></label>
-					                      <textarea class="form-control word-wrap hidden-print" msd-elastic id="contact_titleWithinOrganization_{{$index}}" name="contact_titleWithinOrganization_{{$index}}" data-ng-model="contact.titleWithinOrganization" 
-					                                placeholder="Title" rows="1" cols="60" maxlength="50" data-ng-change="copyText(contact.titleWithinOrganization, 'contact_titleWithinOrganization')">
-					                      </textarea>
-					                </div>
-					            </div>
-					        </div>
-							<div class="row">
-								<div class="col-md-6 pull-left">
-									<div class="form-group">
-										<label for="contact_email_{{$index}}" class="required"><span
-											class="field-name">Email</span> (e.g. email@example.com) <strong class="required">(required)</strong></label>
-										<input type="text" class="form-control emailValidationRequired" 
-											id="contact_email_{{$index}}" name="contact_email_{{$index}}"
-											data-ng-model="contact.email"
-											size="60" maxlength="50">
-									</div>
-								</div>
-								<div class="col-md-6 pull-right">
-									<div class="form-group">
-										<label for="contact_telephoneNumber_{{$index}}" class="required"><span
-											class="field-name">Telephone</span> (including area code) (e.g. 999-999-9999) <strong
-											class="required">(required)</strong></label> 
-										<input class="form-control phoneValidationRequired" type="tel" required
-											id="contact_telephoneNumber_{{$index}}" name="contact_telephoneNumber_{{$index}}"
-											data-ng-model="contact.telephoneNumber"
-											maxlength="50" size="70" onkeypress="return noEnter(event)" />
-									</div>
-								</div>
-							</div>
-							<button data-ng-click="deleteComponent('contact', $index, 0);"
-								onclick="return false;" 
-								data-ng-disabled="isAutoFill"
-								aria-controls="mid-screen" class="btn btn-sm btn-danger overlay-lnk" role="button">
-									Remove Contact # {{$index + 1}}
-							</button>
-						</div>
-					</div>
-				</div>
-				<div class="row">
-					<div class="col-md-12">
-						<p>If not the same as the claimant information above, please provide all relevant Canadian supplier/employer information in the fields below (including Canadian importers of this product).</p>
-					</div>
-				</div>
-				<div class="row">
-					<div class="col-md-12">
-					<button data-ng-click="addContact();"
-						onclick="return false;" 
-						data-ng-disabled="isAutoFill"
-						aria-controls="mid-screen" class="btn btn-lg btn-primary pull-left" role="button">
-							Add Another Supplier/Employer 
-					</button>
-					<br/><br/><br/>
-					</div>
-				</div>
-				<div class="row alert radar-alert-info">
+				<div class="row alert alert-info">
 						<h3>Small Business:</h3> 
 						<div class="col-md-12">
 						<p>The fee required
@@ -574,7 +379,7 @@
 				*********************
 			 -->
 				<div data-ng-show="submission.isThirdParty=='1501'">
-					<h3>Provide the third-party agent contact information</h3>
+					<h3>Provide the third-party agent contact information.</h3>
 					<input type="hidden" data-ng-model="agent.lkpContactContextId" value="51764" />
 					<div class="row">
 						<div class="col-md-6">
@@ -840,6 +645,196 @@
 						<details open="open">
 						<summary id="claim_{{$index+1}}">Claim {{$index + 1}}</summary>
 					<div class="panel panel-body">
+						<!-- Added Contacts -->
+						<div data-ng-if="claim.contacts.contact.length > 0 " >
+							<div data-ng-repeat="contact in claim.contacts.contact" data-ng-class="{'lightgrey': $cntctIdx % 2 == 0}" data-on-finish-render-contacts>
+								<div id="contacts_{{$cntctIdx}}">
+								<hr/>
+								<h3>Contact {{$index +1}}</h3>
+								<hr/>
+								<div class="row">
+									<div class="col-md-6">
+										<div class="form-group">
+											<label for="contact_businessName_{{$parent.$index}}_{{$index}}" class="required"><span
+												class="field-name">Business Name</span> (full legal name)
+												<strong class="required">(required)</strong></label>
+											<textarea class="form-control word-wrap hidden-print" data-msd-elastic
+												id="contact_businessName_{{$parent.$index}}_{{$index}}" name="contact_businessName_{{$parent.$index}}_{{$index}}"
+												data-ng-model="contact.organizationName" required
+												rows="1" cols="60" maxlength="512">
+											</textarea>
+										</div>
+									</div>
+									<div class="col-md-6">
+										<div class="form-group">
+											<label for="contact_businessNumber_{{$parent.$index}}_{{$index}}"><span
+												class="field-name">Business Number</span></label>
+											<input type="text" class="form-control"
+												id="contact_businessNumber_{{$parent.$index}}_{{$index}}" name="contact_businessNumber_{{$parent.$index}}_{{$index}}"
+												data-ng-model="contact.organizationIdentifier"
+												maxlength="60"/>
+										</div>
+									</div>
+									<div class="col-md-6">
+										<div class="form-group">
+											<label for="contact_address_{{$parent.$index}}_{{$index}}" class="required"><span class="field-name">Address
+													(number and street)</span> <strong class="required">(required)</strong></label>
+											<textarea class="form-control word-wrap" data-msd-elastic
+												id="contact_address_{{$parent.$index}}_{{$index}}" name="contact_address_{{$parent.$index}}_{{$index}}"
+												data-ng-model="contact.address" rows="1" required
+												cols="60" maxlength="100">
+				                      		</textarea>
+										</div>
+									</div>
+									<div class="col-md-6">
+										<div class="form-group">
+											<label for="contact_city_{{$parent.$index}}_{{$index}}" class="required"><span class="field-name">City</span> <strong class="required">(required)</strong></label>
+											<textarea class="form-control word-wrap"
+												id="contact_city_{{$parent.$index}}_{{$index}}" name="contact_city_{{$parent.$index}}_{{$cntctIdx}}" required
+												data-ng-model="contact.city" rows="1" cols="60"
+												maxlength="60">
+				                     		</textarea>
+										</div>
+									</div>
+									<div class="col-md-6">
+										<div class="form-group" >
+											<label for="contact_postalCode_{{$parent.$index}}_{{$index}}" class="required"><span
+												class="field-name">Postal Code</span> <strong class="required">(required)</strong>
+											</label> 
+											<input
+												class="form-control" type="text" id="contact_postalCode_{{$parent.$index}}_{{$index}}"
+												name="contact_postalCode_{{$parent.$index}}_{{$index}}" data-ng-model="contact.postalCode"
+												maxlength="10" required size="60"
+												onkeypress="return noEnter(event)" >
+										</div>
+									</div>
+									<div class="col-md-6">
+										<div class="form-group">
+											<label for="contact_lstCountry_{{$index}}_{{$index}}" class="required"><span
+												class="field-name">Country</span> <strong class="required">(required)</strong></label>
+											 <select class="form-control"
+												id="contact_lstCountry_{{$parent.$index}}_{{$index}}" name="contact_lstCountry_{{$parent.$index}}_{{$index}}" size="1"
+												data-ng-model="claim.contacts.contact[$index].lstCountry" required
+												data-ng-change="populateClaimContactProperty(claim.contacts.contact[$index].lstCountry, 'country', $index, $parent.$index);
+				                                                   resetClaimContactCountryRelatedFields('otherCountry', 'lstProvince', 'lstState', 'region', 'provinceRegion', $index, $parent.$index)">
+												<!-- <option value="">Canada</option> -->
+												<option value="" selected>Select</option>
+												<option data-ng-repeat="obj in lstCountries" value="{{obj.id}}" data-ng-selected="contact.lstCountry == obj.name">{{obj.name}}</option>
+											</select>
+										</div>
+									</div>
+									<div class="col-md-6" data-ng-if="contact.lstCountry=='Other'">
+										<div class="form-group">
+											<label for="contact_otherCountry_{{$parent.$index}}_{{$index}}" class="required"><span
+												class="field-name">Other Country</span> <strong class="required">(required)</strong></label>
+											<textarea class="form-control word-wrap" id="contact_otherCountry_{{$parent.$index}}_{{$index}}"
+												name="contact_otherCountry_{{$parent.$index}}_{{$index}}" data-ng-model="claim.contacts.contact.otherCountry" required
+												data-ng-change="populateClaimContactCounty('contact.lstCountry', 'contact.otherCountry', 'contact.country', $index, $parent.$index);"
+												rows="1" cols="60" maxlength="50">
+					                        </textarea>
+										</div>
+									</div>
+									<div class="col-md-6">
+										<div data-ng-if="contact.lstCountry=='Canada'" class="form-group">
+											<label for="contact_lstProvince_{{$parent.$index}}_{{$index}}" class="required"><span class="field-name">Province</span> <strong class="required">(required)</strong></label>
+											<select class="form-control" id="contact_lstProvince_{{$parent.$index}}_{{$index}}" name="contact_lstProvince_{{$parent.$index}}_{{$index}}"
+												data-ng-model="contact.lstProvince" size="1" required
+												data-ng-change="populateObjectProperty('contact.lstProvince', 'contact.provinceRegion')">
+												<option value="">Select Province or Territory</option>
+												<option data-ng-repeat="obj in lstProvinces" value="{{obj.id}}" data-ng-selected="{{obj.id == contact.lstProvince}}">{{obj.name}}</option>
+											</select>
+										</div>
+										<div data-ng-if="contact.lstCountry=='United States'" class="form-group">
+											<label for="contact_lstState_{{$parent.$index}}_{{$index}}" class="required"><span class="field-name">State</span> <strong class="required">(required)</strong></label>
+											<select class="form-control" id="contact_lstState_{{$parent.$index}}_{{$index}}" size="1"
+												name="contact_lstState_{{$parent.$index}}_{{$index}}" data-ng-model="contact.lstState" required
+												data-ng-change="populateObjectProperty('contact.lstState', 'contact.provinceRegion')">
+												<option value="">Select State</option>
+												<option data-ng-repeat="obj in lstStates" value="{{obj.id}}" data-ng-selected="{{obj.id == contact.provinceRegion}}">{{obj.name}}</option>
+											</select>
+										</div>
+										<div data-ng-if="contact.lstCountry=='Other'" class="form-group">
+											<label for="contact_region_{{$parent.$index}}_{{$index}}" class="required"><span class="field-name">Region</span> <strong class="required">(required)</strong></label>
+											<textarea class="form-control word-wrap"
+												id="contact_region_{{$parent.$index}}_{{$index}}" name="contact_region_{{$parent.$index}}_{{$index}}"
+												data-ng-model="contact.region" required
+												data-ng-change="populateObjectProperty('contact.region', 'contact.provinceRegion');"
+												rows="1" cols="60" maxlength="50">
+					                        </textarea>
+										</div>
+									</div>
+								</div>
+						        <div class="row">
+									<div class="col-md-6">
+										<div class="form-group">
+											<label for="contact_personName_{{$parent.$index}}_{{$index}}" class="required"> 
+												<span class="field-name">Contact Person</span> (first name and last name) <strong class="required">(required)</strong>
+											</label>
+											<input type="text" class="form-control"
+												id="contact_personName_{{$parent.$index}}_{{$index}}" name="contact_personName_{{$parent.$index}}_{{$index}}"
+												data-ng-model="contact.personName" required
+												size="60" maxlength="50">
+										</div>
+									</div>
+						            <div class="col-md-6">
+						                <div class="form-group">
+											<label for="contact_titleWithinOrganization_{{$parent.$index}}_{{$index}}"><span class="field-name">Title</span>
+											</label>
+						                      <textarea class="form-control word-wrap hidden-print" msd-elastic id="contact_titleWithinOrganization_{{$parent.$index}}_{{$index}}" 
+						                      		name="contact_titleWithinOrganization_{{$parent.$index}}_{{$index}}" data-ng-model="contact.titleWithinOrganization" 
+						                            placeholder="Title" rows="1" cols="60" maxlength="50" data-ng-change="copyText(contact.titleWithinOrganization, 'contact_titleWithinOrganization')">
+						                      </textarea>
+						                </div>
+						            </div>
+								</div>
+								<div class="row">
+									<div class="col-md-6 pull-left">
+										<div class="form-group">
+											<label for="contact_email_{{$parent.$index}}_{{$index}}" class="required"><span
+												class="field-name">Email</span> (e.g. email@example.com) <strong class="required">(required)</strong></label>
+											<input type="text" class="form-control emailValidationRequired" 
+												id="contact_email_{{$parent.$index}}_{{$index}}" name="contact_email_{{$parent.$index}}_{{$index}}"
+												data-ng-model="contact.email"
+												size="60" maxlength="50">
+										</div>
+									</div>
+									<div class="col-md-6 pull-right">
+										<div class="form-group">
+											<label for="contact_telephoneNumber_{{$parent.$index}}_{{$index}}" class="required"><span
+												class="field-name">Telephone</span> (including area code) (e.g. 999-999-9999) <strong
+												class="required">(required)</strong></label> 
+											<input class="form-control phoneValidationRequired" type="tel" required
+												id="contact_telephoneNumber_{{$parent.$index}}_{{$index}}" name="contact_telephoneNumber_{{$parent.$index}}_{{$index}}"
+												data-ng-model="contact.telephoneNumber"
+												maxlength="50" size="70" onkeypress="return noEnter(event)" />
+										</div>
+									</div>
+								</div>
+								<button data-ng-click="deleteComponent('contact', $index, $parent.$index);"
+									onclick="return false;" 
+									data-ng-disabled="isAutoFill"
+									aria-controls="mid-screen" class="btn btn-sm btn-danger overlay-lnk" role="button">
+										Remove Contact # {{$index + 1}}
+								</button>
+							</div>
+							</div>
+						</div>
+						<div class="row">
+							<div class="col-md-12">
+								<p>If not the same as the claimant information above, please provide all relevant Canadian supplier/employer information in the fields below (including Canadian importers of this product).</p>
+							</div>
+						</div>
+						<div class="row">
+							<div class="col-md-12">
+							<button data-ng-click="addContact($index);"
+								onclick="return false;" 
+								data-ng-disabled="isAutoFill"
+								aria-controls="mid-screen" class="btn btn-sm btn-primary pull-left" role="button">
+									Add Another Supplier/Employer 
+							</button>
+							<br><br><br>
+							</div>
+						</div>
 						<div class="row">
 							<div class="col-md-6 pull-left">
 								<div class="form-group">
@@ -1049,7 +1044,7 @@
 											<div class="row col-md-9" data-ng-if="claim.product.otherProducts.otherProduct.length < 150">
 												<button type="button" data-ng-disabled="isAutoFill"
 													id="otherProduct_addAnotherName_{{$index}}"
-													class="btn btn-lg btn-primary pull-left"
+													class="btn btn-sm btn-primary pull-left"
 													data-ng-click="addOtherProduct($index)">Add Another Identifier</button>
 											</div>
 										</div>
@@ -1058,9 +1053,10 @@
 									<div class="row">
 										<div class="col-sm-10">
 											<div class="form-group">
-												<label for="product_productDescription_{{$index}}"><span
-													class="field-name">Product Description (Maximum 1500 characters)</span> (for example:
-														colour, packaging, warnings on the label) </label><br>
+												<br>
+												<label for="product_productDescription_{{$index}}">
+													<span class="field-name">Product Description</span> <span class="fnt-nrml">(Maximum 1500 characters) (for example:
+														colour, packaging, warnings on the label)</span> </label><br>
 												<textarea class="form-control word-wrap hidden-print" id="product_productDescription_{{$index}}"
 													name="product_productDescription_{{$index}}" data-msd-elastic
 													data-ng-model="claim.product.productDescription" data-ng-trim="false"
@@ -1480,13 +1476,13 @@
 															</div>
 														</div>
 														<div class="row alert radar-alert-info">
-															<div class="col-md-9 pull-left" style="font-size:12px;line-height:18px;">
+															<div class="col-md-9 pull-left" style="font-size:14px;line-height:18px;">
 																<ol style="list-style-type: disc;">
 																	<li>Please enter concentration values according to <b>one</b> of the following options:
 																	</li>
 																	<ol style="list-style-type: circle;">
 																		<li>The exact concentration value, entered in the nominal concentration % field;</li>
-																		or
+																		<b>or</b>
 																		<li>The actual concentration range, entered in the lower concentration % field and the upper concentration % field.</li>
 																	</ol>
 																	
@@ -1494,32 +1490,6 @@
 																</ol>
 															</div>
 														</div>
-<!--									            	 	<div class="row">
-													   		<div class="col-md-9 pull-left">  
-																 <div class="form-group" on-Model-Update="ngModelUpdate"><label for="ingredient_range_{{$parent.$parent.$index}}_{{$index}}"><span class="field-name">Range Code</span></label>
-									    							  <select class="form-control" id="ingredient_range_{{$parent.$parent.$index}}_{{$index}}" name="ingredient_range_{{$parent.$parent.$index}}_{{$index}}"
-									    							          data-ng-model="ingredient.range"
-									    							          data-ng-change="rangeChange(ingredient,ingredient.range);updateLowerUpperConcentration($parent.$index)"
-									    							          data-ng-options="obj.id as obj.name for obj in lstRange"
-									    							          title="Range Code: If you select a range code from the list, the lower and upper limits will be automatically populated">
-									    							  	<option value="">Select Range Code</option>
-																	  </select>
-																</div>
-														 	</div>
-														</div>
--->
-														<div class="row" data-ng-if='ingredient.range'>
-															<div class="col-md-12">
-																<input type="checkbox"
-																	name="ingredient_range_confirm_{{$parent.$parent.$index}}_{{$index}}"
-																	data-ng-model="ingredient.rangeConfirm"
-																	id="ingredient_range_confirm_{{$parent.$parent.$index}}_{{$index}}"
-																	data-ng-checked="ingredient.rangeConfirm"
-																	> 
-																<label for="ingredient_range_confirm_{{$parent.$parent.$index}}_{{$index}}"
-																	class="alignCheckboxLabel">Are you sure the concentration range entered in the form is the actual range for the product ? </label>																
-															</div>
-														</div>				
 														<div class="row">
 															<div class="col-md-9 pull-left">
 																<div class="form-group">
@@ -1565,10 +1535,10 @@
 														<div class="row">
 															<div class="col-md-9 pull-left">
 																<div class="form-group">
-																	<label for="ingredient_upperlimit_{{$parent.$parent.$index}}_{{$index}}" data-ng-show="! showHideLabel('upper', $parent.$index, $index)">
+																	<label for="ingredient_upperlimit_{{$parent.$index}}_{{$index}}" data-ng-show="! showHideLabel('upper', $parent.$index, $index)">
 																		<span class="field-name">Actual Upper Concentration</span> % (number between 0 and 100)
 																	</label>
-																	<label for="ingredient_upperlimit_{{$parent.$parent.$index}}_{{$index}}" class="required" data-ng-show="showHideLabel('upper', $parent.$index, $index)">
+																	<label for="ingredient_upperlimit_{{$parent.$index}}_{{$index}}" class="required" data-ng-show="showHideLabel('upper', $parent.$index, $index)">
 																		<span class="field-name">Actual Upper Concentration</span> % (number between 0 and 100)
 																		<strong class="required">(required)</strong>
 																	</label>
@@ -1582,6 +1552,21 @@
 																		onkeypress="return noEnter(event)" >
 																</div>
 															</div>
+														</div>
+														<div class="row" data-ng-if='checkLowUpperConcentration($parent.$index, $index)'>
+															<fieldset class="col-md-12 checkboxFieldset">
+																<legend class="required"><span class="field-name">Lower and upper concentration values provided correspond to the actual concentration range of the ingredient </span><strong class="required">(required)</strong></legend>
+																<div class="col-md-12">
+																	<input type="checkbox"
+																		name="ingredients_ingredient_mayContain_{{$parent.$index}}_{{$index}}"
+																		data-ng-model="ingredient.mayContain"
+																		id="ingredients_ingredient_mayContain_{{$parent.$index}}_{{$index}}" 
+																		required
+																		>
+																	<label for="ingredients_ingredient_mayContain_{{$parent.$index}}_{{$index}}"
+																		class="alignCheckboxLabel"> Click the checkbox to confirm.</label>
+																</div>
+															</fieldset>
 														</div>
 														<!-- Remove Ingredients Button -->
 														<div data-ng-if="$index > 0">
@@ -1976,7 +1961,7 @@
 		var defPreFooter = document.getElementById("def-preFooter");
 		defPreFooter.outerHTML = wet.builder.preFooter({
 			cdnEnv : "prod",
-			dateModified : "2023-01-25"
+			dateModified : "2024-01-16"
 		});
 	</script> 
 
@@ -2040,8 +2025,8 @@
 						function(event) {
 							var language = $("html").attr("lang");
 							validateGroup('required_group', 'An email or telephone number is required.');
-							//validateGroup('required_lower', 'This field is required');
-							//validateGroup('required_upper', 'This field is required');
+							validateGroup('required_lower', 'This field is required');
+							validateGroup('required_upper', 'This field is required');
 							
 							validateEmail('emailValidationRequired', language);
 							validatePhone('phoneValidationRequired', language);
