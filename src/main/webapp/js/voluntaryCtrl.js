@@ -126,7 +126,7 @@ formApp.directive('checkReporterType', function() {
         			{
         				if(scope.submission.lkpCaseTypeId=="543759")
         				{
-        					scope.submission.lkpCaseSubtypeId="543759";
+        					scope.submission.lkpCaseSubtypeId="575851";
         				}    				
         				else if(scope.submission.lkpCaseTypeId=="543760")
         				{
