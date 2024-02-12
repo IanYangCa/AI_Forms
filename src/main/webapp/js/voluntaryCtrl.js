@@ -83,44 +83,83 @@ formApp.directive('checkReporterType', function() {
 	    					scope.submission.lkpCaseSubtypeId="548763";
 	        			}    			
 	    			}
-	        		if(scope.submitter.lkpContactContextId!="538270")
-	        			{
-	        				if(scope.submission.lkpCaseTypeId=="543759")
-	        				{
-	        					scope.submission.lkpCaseSubtypeId="543763";
-	        				}    				
-	        				else if(scope.submission.lkpCaseTypeId=="543760")
-	        				{
-	        					scope.submission.lkpCaseSubtypeId="543786";
-	        				}     				
-	        				else if(scope.submission.lkpCaseTypeId=="541051")
-	        				{
-	        					scope.submission.lkpCaseSubtypeId="543750";
-	        				}
-	        				else if(scope.submission.lkpCaseTypeId=="543761")
-	        				{    				
-	        					scope.submission.lkpCaseSubtypeId="543789" ;
-	        				}
-	        				else if(scope.submission.lkpCaseTypeId=="536068")
-	        				{    					
-	        					scope.submission.lkpCaseSubtypeId="542203";
-	        				}
-	        				else if(scope.submission.lkpCaseTypeId=="536066")
-	            			{    					
-	        					scope.submission.lkpCaseSubtypeId="542227";
-	            			}
-	        				else if(scope.submission.lkpCaseTypeId=="545590")
-	            			{
-	        					scope.submission.lkpCaseSubtypeId="545594" ;
-	            			}
-	        				else if(scope.submission.lkpCaseTypeId=="536067")
-	            			{
-	        					scope.submission.lkpCaseSubtypeId="542217";
-	            			}
-	        				else if(scope.submission.lkpCaseTypeId=="548762")
-	            			{
-	        					scope.submission.lkpCaseSubtypeId="548764";
-	            			}
+	        		else if(scope.submitter.lkpContactContextId=="538271") // trade
+        			{
+        				if(scope.submission.lkpCaseTypeId=="543759")
+        				{
+        					scope.submission.lkpCaseSubtypeId="543763";
+        				}    				
+        				else if(scope.submission.lkpCaseTypeId=="543760")
+        				{
+        					scope.submission.lkpCaseSubtypeId="543786";
+        				}     				
+        				else if(scope.submission.lkpCaseTypeId=="541051")
+        				{
+        					scope.submission.lkpCaseSubtypeId="543750";
+        				}
+        				else if(scope.submission.lkpCaseTypeId=="543761")
+        				{    				
+        					scope.submission.lkpCaseSubtypeId="543789" ;
+        				}
+        				else if(scope.submission.lkpCaseTypeId=="536068")
+        				{    					
+        					scope.submission.lkpCaseSubtypeId="542203";
+        				}
+        				else if(scope.submission.lkpCaseTypeId=="536066")
+            			{    					
+        					scope.submission.lkpCaseSubtypeId="542227";
+            			}
+        				else if(scope.submission.lkpCaseTypeId=="545590")
+            			{
+        					scope.submission.lkpCaseSubtypeId="545594" ;
+            			}
+        				else if(scope.submission.lkpCaseTypeId=="536067")
+            			{
+        					scope.submission.lkpCaseSubtypeId="542217";
+            			}
+        				else if(scope.submission.lkpCaseTypeId=="548762")
+            			{
+        					scope.submission.lkpCaseSubtypeId="548764";
+            			}
+	    			}
+	        		else // health care provider
+        			{
+        				if(scope.submission.lkpCaseTypeId=="543759")
+        				{
+        					scope.submission.lkpCaseSubtypeId="543759";
+        				}    				
+        				else if(scope.submission.lkpCaseTypeId=="543760")
+        				{
+        					scope.submission.lkpCaseSubtypeId="575852";
+        				}     				
+        				else if(scope.submission.lkpCaseTypeId=="541051")
+        				{
+        					scope.submission.lkpCaseSubtypeId="575855";
+        				}
+        				else if(scope.submission.lkpCaseTypeId=="543761")
+        				{    				
+        					scope.submission.lkpCaseSubtypeId="575853" ;
+        				}
+        				else if(scope.submission.lkpCaseTypeId=="536068")
+        				{    					
+        					scope.submission.lkpCaseSubtypeId="575857";
+        				}
+        				else if(scope.submission.lkpCaseTypeId=="536066")
+            			{    					
+        					scope.submission.lkpCaseSubtypeId="575854";
+            			}
+        				else if(scope.submission.lkpCaseTypeId=="545590")
+            			{
+        					scope.submission.lkpCaseSubtypeId="" ;// we Do not use
+            			}
+        				else if(scope.submission.lkpCaseTypeId=="536067")
+            			{
+        					scope.submission.lkpCaseSubtypeId="575856";
+            			}
+        				else if(scope.submission.lkpCaseTypeId=="548762")
+            			{
+        					scope.submission.lkpCaseSubtypeId="682530";
+            			}
 	    			}
 	    		}
 
