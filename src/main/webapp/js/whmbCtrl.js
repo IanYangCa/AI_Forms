@@ -252,6 +252,9 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 					$('label[for="claim_ecoLossYears_' + index + '"]').removeClass('required');
 					$('label[for="claim_ecoLossYears_' + index + '"]').find('strong').remove();
 				}
+				if(item.product.isGreaterLoss && item.product.isGreaterLoss == 0){
+					item.product.isGreaterLoss = null;
+				}
 			});
 		});
 
@@ -600,7 +603,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 				wb.doc.trigger( "open.wb-lbx", [ [ { src: "#mid-screen", type: "inline"} ],true ]);
 			}
 			$scope.confirmDelComponent = function(){
-				console.log("confirmed delete:" + $scope.component + " index:" + $scope.componentIdx + " parent index:" + $scope.componentPIdx);
+//				console.log("confirmed delete:" + $scope.component + " index:" + $scope.componentIdx + " parent index:" + $scope.componentPIdx);
 				if('otherProduct' == $scope.component ){
 					$scope.deleteOtherProduct($scope.componentIdx, $scope.componentPIdx);
 					if($scope.componentIdx === $scope.claims.claim[$scope.componentPIdx].product.otherProducts.otherProduct.length){
@@ -1621,6 +1624,23 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 				$scope.submission.lkpSubmissionTypeId=639904;
 				$scope.submission.lkpCaseTypeId=594895;
 				$scope.report.lkpPurposeId=545629;
+				//Fix for isGreaterLoss is zero cause the problem
+				angular.forEach($scope.claims.claim, function(claim, key){
+					if( claim.product.isGreaterLoss == 0){
+						claim.product.isGreaterLoss = null;
+					}
+				});
+				//Fix lpkContactContextId
+				if($scope.submitter.lkpContactContextId){
+					var find = false;
+					angular.forEach($scope.lstReporterType, function(item){
+						find = $scope.submitter.lkpContactContextId == item.id;
+						if(find) return;
+					});
+					if(!find){
+						$scope.submitter.lkpContactContextId = null;
+					}
+				}
 			}
 
 			$scope.importFormData = function() {

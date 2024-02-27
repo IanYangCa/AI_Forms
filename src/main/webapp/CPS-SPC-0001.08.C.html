@@ -1650,7 +1650,7 @@
 		var defPreFooter = document.getElementById("def-preFooter");
 		defPreFooter.outerHTML = wet.builder.preFooter({
 			cdnEnv : "prod",
-			dateModified : "2021-12-08"
+			dateModified : new Date(document.lastModified).toISOString().substring(0,10)
 		});
 	</script> 
 	
