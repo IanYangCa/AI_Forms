@@ -45,7 +45,9 @@
 
 function setFileName(fullFilename){
     var filenamelist = fullFilename.split("\\");
-    document.getElementById("fileText").innerHTML = filenamelist.reverse()[0]; 
+    if(document.getElementById("fileText") != undefined){
+    	document.getElementById("fileText").innerHTML = filenamelist.reverse()[0];
+    } 
 }
 
 </script>
