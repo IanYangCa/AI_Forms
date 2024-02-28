@@ -1641,6 +1641,16 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 						$scope.submitter.lkpContactContextId = null;
 					}
 				}
+				if($scope.agent && $scope.agent.lkpContactContextId){
+					var find = false;
+					angular.forEach($scope.lstReporterType, function(item){
+						find = $scope.agent.lkpContactContextId == item.id;
+						if(find) return;
+					});
+					if(!find){
+						$scope.agent.lkpContactContextId = null;
+					}
+				}
 			}
 
 			$scope.importFormData = function() {
