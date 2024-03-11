@@ -80,7 +80,7 @@ Produits de santé naturels; Sang; Produits sanguins; Semence; Tissus; Organes; 
 						Politique sur la sécurité, du Secrétariat du Conseil du Trésor.</small>
 				</p>
 				<p>
-					<small>Avant de soumettre ce formulaire de plainte à la
+					<span style="color:#d3080c;font-weight:700">Attention: </span><small>Avant de soumettre ce formulaire de plainte à la
 						Direction Générale des Opérations Réglementaires et de
 						l’Application de la Loi de Santé Canada, veuillez visiter <a
 						target="_blank"
@@ -296,21 +296,29 @@ Produits de santé naturels; Sang; Produits sanguins; Semence; Tissus; Organes; 
 						</div>
 					</div>
          <div><h3>Énoncé de confidentialité</h3></div>        
-          <div class="form-group"><label for="submitter_lkpPersonalInfoReleaseId" class="required"><span class="field-name">J'autorise Santé Canada à fournir le contenu du formulaire, notamment mes coordonnées personnelles, au fabricant, à l'importateur, au distributeur ou au fournisseur, si nécessaire, 
-                  pour faciliter le suivi de ma plainte par Santé Canada ou le fabricant, l'importateur, le distributeur ou le fournisseur</span> <strong class="required">(obligatoire)</strong></label>
+          <div class="form-group"><label for="submitter_lkpPersonalInfoReleaseId" class="required">
+          <span class="field-name">J'autorise Santé Canada à fournir mes coordonnées personnelles 
+          contenu sur ce formulaire au fabricant, à l'importateur, au distributeur ou au fournisseur, 
+          si nécessaire, pour faciliter le suivi de ma plainte.</span> <strong class="required">(obligatoire)</strong></label>
                         <select class="form-control" id="submitter_lkpPersonalInfoReleaseId" name="submitter_lkpPersonalInfoReleaseId" data-ng-model="submitter.lkpPersonalInfoReleaseId" required>
                                 <option value="">Sélectionnez oui ou non</option>
                                 <option data-ng-repeat="obj in lstReleaseInfoF" value="{{obj.id}}">{{obj.name}}</option>
                         </select>
          </div>
-         <div class="form-group"><label for="submitter_lkpPrivacyNoticeCbiId" class="required"><span class="field-name">J'autorise Santé Canada à divulguer le contenu du formulaire, notamment mes coordonnées personnelles, à un organisme externe, comme à une association ou à un organisme de réglementation provincial, 
-                  territorial ou fédéral, si nécessaire, pour faciliter le suivi de ma plainte par Santé Canada ou l'autre organisme</span> <strong class="required">(obligatoire)</strong></label>
+         <div class="form-group"><label for="submitter_lkpPrivacyNoticeCbiId" class="required">
+         <span class="field-name">J'autorise Santé Canada à fournir mes coordonnées personnelles 
+         contenu sur ce formulaire à une autre organisation à l’extérieur de Santé Canada, 
+         comme les organismes de réglementation ou ministères provinciaux, territoriaux ou fédéraux, 
+         au besoin, pour faciliter le suivi de ma plainte.</span> <strong class="required">(obligatoire)</strong></label>
                    <select class="form-control" id="submitter_lkpPrivacyNoticeCbiId" name="submitter_lkpPrivacyNoticeCbiId" data-ng-model="submitter.lkpPrivacyNoticeCbiId" required>
                                 <option value="">Sélectionnez oui ou non</option>
                                 <option data-ng-repeat="obj in lstReleaseInfoF" value="{{obj.id}}">{{obj.name}}</option>
                   </select>
          </div>
-         <div class="form-group">
+		<details class="form-group">
+			<summary>
+         		<h3>Noncé de confidentialité</h3>
+         	</summary>
                <p><small>Les renseignements personnels que vous communiquez à Santé Canada sont régis conformément à la <em>Loi sur la protection des renseignements personnels</em>. Nous recueillons seulement les renseignements dont nous avons besoin pour réaliser des activités 
                de conformité et d’application de la loi à l’échelle nationale concernant des produits de santé en vertu de la <em>Loi sur les aliments et drogues</em>.
                </small></p>
@@ -331,7 +339,7 @@ Produits de santé naturels; Sang; Produits sanguins; Semence; Tissus; Organes; 
                communiquer avec le coordonnateur de la protection des renseignements personnels de Santé Canada au 613-948-1219 ou à l’adresse privacy-vie.privee@hc-sc.gc.ca. Vous avez aussi le droit de porter plainte auprès du Commissaire à la protection 
                de la vie privée si vous croyez que vos renseignements personnels n’ont pas été traités de façon adéquate.
                </small></p>               				
-         </div>     
+         </details>    
     </div>    
     <div id="incident">
      	<h2>Incident / Plainte</h2>     	
@@ -351,16 +359,77 @@ Produits de santé naturels; Sang; Produits sanguins; Semence; Tissus; Organes; 
 						<div class="col-md-6 pull-left">
 							<div class="form-group">
 								<label for="incident_lktProductQualityTypeId"><span
-									class="field-name">Qualité du produit type</span></label> <select
-									class="form-control" id="incident_lktProductQualityTypeId"
-									name="incident_lktProductQualityTypeId"
-									data-ng-model="incident.lktProductQualityTypeId" required>
-									<option value="">Qualité du produit type</option>
-									<option data-ng-repeat="obj in lstProductQualityTypeF"
-										value="{{obj.id}}"
-										data-ng-selected="obj.id == incident.lktProductQualityTypeId">{{obj.name}}</option>
-								</select>
+									class="field-name">Qualité du produit type</span></label> 
+									
+
+									<div ng-show="submission.lkpCaseTypeId==543759">
+										<select class="form-control" id="incident_lkpNatureOfComplaintId" name="incident_lkpNatureOfComplaintId" 
+											data-ng-model="incident.lkpNatureOfComplaintId" required>
+											<option value="">Select Nature of Complaint</option>
+											<option data-ng-repeat="obj in lstNatureOfComplaintF"
+												value="{{obj.id}}">{{obj.name}}</option>
+										</select>
+									</div>
+									
+									<div ng-show="submission.lkpCaseTypeId==536068 || submission.lkpCaseTypeId==536066">
+										<select class="form-control" id="incident_lkpNatureOfComplaintId" name="incident_lkpNatureOfComplaintId" 
+											data-ng-model="incident.lkpNatureOfComplaintId" required>
+											<option value="">Select Nature of Complaint</option>
+											<option data-ng-repeat="obj in lstNatureOfComplaintDrugUseF"
+												value="{{obj.id}}">{{obj.name}}</option>
+										</select>
+									</div>
+									
+									<div ng-show="submission.lkpCaseTypeId==536067">
+										<select class="form-control" id="incident_lkpNatureOfComplaintId" name="incident_lkpNatureOfComplaintId" 
+											data-ng-model="incident.lkpNatureOfComplaintId" required>
+											<option value="">Select Nature of Complaint</option>
+											<option data-ng-repeat="obj in lstNatureOfComplaintNaturalHealthProductsF"
+												value="{{obj.id}}">{{obj.name}}</option>
+										</select>
+									</div>
+									
+									<div ng-show="submission.lkpCaseTypeId==600852">
+										<select class="form-control" id="incident_lkpNatureOfComplaintId" name="incident_lkpNatureOfComplaintId" 
+											data-ng-model="incident.lkpNatureOfComplaintId" required>
+											<option value="">Select Nature of Complaint</option>
+											<option data-ng-repeat="obj in lstNatureOfComplaintVeterinaryHealthProductsF"
+												value="{{obj.id}}">{{obj.name}}</option>
+										</select>
+									</div>
+									
+									<div ng-show="submission.lkpCaseTypeId==543760">
+										<select class="form-control" id="incident_lkpNatureOfComplaintId" name="incident_lkpNatureOfComplaintId" 
+											data-ng-model="incident.lkpNatureOfComplaintId" required>
+											<option value="">Select Nature of Complaint</option>
+											<option data-ng-repeat="obj in lstNatureOfComplaintCellsTissuesOrgansF"
+												value="{{obj.id}}">{{obj.name}}</option>
+										</select>
+									</div>
+									
+									<div ng-show="submission.lkpCaseTypeId==541051">
+										<select class="form-control" id="incident_lkpNatureOfComplaintId" name="incident_lkpNatureOfComplaintId" 
+											data-ng-model="incident.lkpNatureOfComplaintId" required>
+											<option value="">Select Nature of Complaint</option>
+											<option data-ng-repeat="obj in lstNatureOfComplaintClinicalTrialHealthProductF"
+												value="{{obj.id}}">{{obj.name}}</option>
+										</select>
+									</div>
 							</div>
+						</div>
+					</div>
+					<div class="row">
+						<div class="col-md-12 pull-left">
+							<label for="product_description"><span class="field-name">
+							Vous avez sélectionné "Autre" dans le champ "Nature de la plainte", veuillez fournir une description détaillée du problème dans le champ "Description" afin de faciliter un suivi approprié.
+							</span></label>
+							<textarea class="form-control word-wrap hidden-print"
+									data-msd-elastic id="product_productDescription"
+									name="product_productDescription"
+									data-ng-model="product.productDescription" placeholder="Description"
+									rows="1" cols="60" maxlength="50"
+									data-ng-change="copyText(product.productDescription, 'product_description')">
+							</textarea>
 						</div>
 					</div>
 					<div class="row">
@@ -384,8 +453,9 @@ Produits de santé naturels; Sang; Produits sanguins; Semence; Tissus; Organes; 
 							<div class="form-group">
 								<label for="incident_lkpReportedInjuryDeathFlgId"><span
 									class="field-name">L'effet secondaire indésirable, la
-										blessure ou le décès ont-ils été signalés au programme Canada
-										Vigilance ou au Bureau des essais cliniques?</span></label> <select class="form-control"
+										<a href="https://hpr-rps.hres.ca/side-effects-reporting-form.php?form=voluntary&lang=fr">blessure ou le décès ont-ils été signalés au programme Canada Vigilance</a> 
+										ou au <a href="https://www.canada.ca/fr/sante-canada/services/medicaments-produits-sante/medicaments/demandes-presentations/lignes-directrices/essais-cliniques/coordonnees.html">
+										Bureau des essais cliniques</a>?</span></label> <select class="form-control"
 									id="incident_lkpReportedInjuryDeathFlgId"
 									name="incident_lkpReportedInjuryDeathFlgId"
 									data-ng-model="incident.lkpReportedInjuryDeathFlgId">
@@ -465,17 +535,13 @@ Produits de santé naturels; Sang; Produits sanguins; Semence; Tissus; Organes; 
 	                  <div class="col-md-6 pull-left">
 									<div class="form-group">
 										<label for="device_isProductAuthorized_{{$index}}"><span
-											class="field-name">S'agit-il d'un produit
-												commercialisé ou autorisé pour des essais cliniques par
-												Santé Canada? Vérifiez l'étiquette/l'emballage pour
-												connaître le numéro de licence (<a
-												href="https://health-products.canada.ca/dpd-bdpp/?lang=fre">DIN</a>,
-												<a
-												href="https://health-products.canada.ca/lnhpd-bdpsnh/?lang=fre">NPN</a>
-												ou <a
-												href="https://health-products.canada.ca/dpd-bdpp/?lang=fre">DIN-HM</a>)
-												ou la <a
-												href="https://www.canada.ca/fr/sante-canada/services/medicaments-produits-sante/medicaments/base-donnees-essais-cliniques-sante-canada.html">base
+											class="field-name">La vente de ce produit est-elle autorisée par Santé Canada? 
+												Vérifier l'étiquette/l'emballage pour le numéro de licence  
+												(<a href="https://health-products.canada.ca/dpd-bdpp/?lang=fre">DIN</a>,
+												<a href="https://health-products.canada.ca/lnhpd-bdpsnh/?lang=fre">NPN</a>,
+												<a href="https://health-products.canada.ca/dpd-bdpp/?lang=fre">DIN-HM</a>
+												ou numéro de notification de PSA)
+												ou la <a href="https://www.canada.ca/fr/sante-canada/services/medicaments-produits-sante/medicaments/base-donnees-essais-cliniques-sante-canada.html">base
 													de données des essais cliniques</a>
 										</span></label> <select class="form-control"
 											id="device_isProductAuthorized_{{$index}}"

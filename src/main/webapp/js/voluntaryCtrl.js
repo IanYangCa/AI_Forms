@@ -335,6 +335,184 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
         {"id": "545684", "name": "Inconnu"}
      ];
 
+
+	/* Drugs animal use or Drugs human use : 536068 or 536066*/
+
+	$scope.lstNatureOfComplaintDrugUse= [
+		{"id": "1", "name": "Manufacturing practice/process issue"},
+		{"id": "1", "name": "Establishment license issue (Drug)"},
+		{"id": "1", "name": "No establishment license (Drug)"},
+		{"id": "1", "name": "Product quality issue"},
+		{"id": "1", "name": "Sale/Distribution issue"},
+		{"id": "1", "name": "Tampering issue"},
+		{"id": "1", "name": "Market Authorization/Notification issue"},
+		{"id": "1", "name": "Packaging issue"},
+		{"id": "1", "name": "Labelling issue"},
+		{"id": "1", "name": "Advertising issue"},
+		{"id": "1", "name": "Other"},
+		{"id": "1", "name": "Drug Shortage Issue"},
+	];
+
+	$scope.lstNatureOfComplaintDrugUseF= [
+		{"id": "1", "name": "Problème de pratique/processus de fabrication"},
+		{"id": "1", "name": "Problème de Licence d'établissement"},
+		{"id": "1", "name": "Aucune Licence d'établissement "},
+		{"id": "1", "name": "Problème de qualité du produit"},
+		{"id": "1", "name": "Problème de vente/distribution"},
+		{"id": "1", "name": "Problème d'adultération"},
+		{"id": "1", "name": "Problème d'autorisation de mise sur le marché/de notification"},
+		{"id": "1", "name": "Problème d'emballage"},
+		{"id": "1", "name": "Problème d'étiquetage, Problème d'étiquetage"},
+		{"id": "1", "name": "Problème de publicité"},
+		{"id": "1", "name": "Autre"},
+		{"id": "1", "name": "Problème de pénurie de médicaments"},
+	];
+
+
+	/* Natural Health Products : 536067 */
+
+	$scope.lstNatureOfComplaintNaturalHealthProducts= [
+		{"id": "1", "name": "Manufacturing practice/process issue"},
+		{"id": "1", "name": "Site licence issue"},
+		{"id": "1", "name": "No site licence"},
+		{"id": "1", "name": "Product quality issue"},
+		{"id": "1", "name": "Sale/Distribution issue"},
+		{"id": "1", "name": "Tampering issue"},
+		{"id": "1", "name": "Market Authorization/Notification issue"},
+		{"id": "1", "name": "Packaging issue"},
+		{"id": "1", "name": "Labelling issue"},
+		{"id": "1", "name": "Advertising issue"},
+		{"id": "1", "name": "Other"},
+	];
+
+	$scope.lstNatureOfComplaintNaturalHealthProductsF= [
+		{"id": "1", "name": "Problème de pratique/processus de fabrication"},
+		{"id": "1", "name": "FR Problème de Licence d'exploitation"},
+		{"id": "1", "name": "Aucune Licence d'exploitation"},
+		{"id": "1", "name": "Problème de qualité du produit"},
+		{"id": "1", "name": "Problème de vente/distribution"},
+		{"id": "1", "name": "Problème d'adultération"},
+		{"id": "1", "name": "Problème d'autorisation de mise sur le marché/de notification"},
+		{"id": "1", "name": "Problème d'emballage"},
+		{"id": "1", "name": "Problème d'étiquetage"},
+		{"id": "1", "name": "Problème de publicité"},
+		{"id": "1", "name": "Autre"},
+	];
+
+
+	/* Veterinary Health Products : 600852 */
+
+	$scope.lstNatureOfComplaintVeterinaryHealthProducts= [
+		{"id": "1", "name": "Manufacturing practice/process issue"},
+		{"id": "1", "name": "Market Authorization/Notification issue"},
+		{"id": "1", "name": "Product quality issue"},
+		{"id": "1", "name": "Sale/Distribution issue"},
+		{"id": "1", "name": "Tampering issue"},
+		{"id": "1", "name": "Market Authorization/Notification issue"},
+		{"id": "1", "name": "Packaging issue"},
+		{"id": "1", "name": "Labelling issue"},
+		{"id": "1", "name": "Advertising issue"},
+		{"id": "1", "name": "Other"},
+	];
+
+	$scope.lstNatureOfComplaintVeterinaryHealthProductsF= [
+		{"id": "1", "name": "Problème de pratique/processus de fabrication"},
+		{"id": "1", "name": "Problème d'autorisation de mise sur le marché/de notification"},
+		{"id": "1", "name": "Problème de qualité du produit"},
+		{"id": "1", "name": "Problème de vente/distribution"},
+		{"id": "1", "name": "Problème d'adultération"},
+		{"id": "1", "name": "Problème d'autorisation de mise sur le marché/de notification"},
+		{"id": "1", "name": "Problème d'emballage"},
+		{"id": "1", "name": "Problème d'étiquetage"},
+		{"id": "1", "name": "Problème de publicité"},
+		{"id": "1", "name": "Autre"},
+	];
+
+
+	/* cells tissues and organs : 543760 */
+
+	$scope.lstNatureOfComplaintCellsTissuesOrgans= [
+		{"id": "1", "name": "Donor deferral issue"},
+		{"id": "1", "name": "Unsanitary conditions"},
+		{"id": "1", "name": "Establishment/Staff not following procedures"},
+		{"id": "1", "name": "Establishment does not have valid registration"},
+		{"id": "1", "name": "Use Of Health Canada/Government logos and branding/graphics"},
+		{"id": "1", "name": "Advertising suggests unapproved recommended use"},
+		{"id": "1", "name": "False advertising, Fausse publicité"},
+		{"id": "1", "name": "Manufacturing practice/process issue"},
+		{"id": "1", "name": "Market Authorization/Notification issue"},
+		{"id": "1", "name": "Product quality issue"},
+		{"id": "1", "name": "Sale/Distribution issue"},
+		{"id": "1", "name": "Tampering issue"},
+		{"id": "1", "name": "Market Authorization/Notification issue"},
+		{"id": "1", "name": "Packaging issue"},
+		{"id": "1", "name": "Labelling issue"},
+		{"id": "1", "name": "Advertising issue"},
+		{"id": "1", "name": "Other"},
+	];
+
+	$scope.lstNatureOfComplaintCellsTissuesOrgansF= [
+		{"id": "1", "name": "Problème d'exclusion de donneurs"},
+		{"id": "1", "name": "Conditions non hygiéniques"},
+		{"id": "1", "name": "Établissement/personnel ne suivent pas les procédures"},
+		{"id": "1", "name": "Établissement/personnel ne suivent pas les procédures"},
+		{"id": "1", "name": "Utilisation des logos ou de l'image de marque/des graphiques de Santé Canada/du gouvernement"},
+		{"id": "1", "name": "La publicité suggère une utilisation recommandée non approuvée"},
+		{"id": "1", "name": "Problème de pratique/processus de fabrication"},
+		{"id": "1", "name": "Problème d'autorisation de mise sur le marché/de notification"},
+		{"id": "1", "name": "Problème de qualité du produit"},
+		{"id": "1", "name": "Problème de vente/distribution"},
+		{"id": "1", "name": "Problème d'adultération"},
+		{"id": "1", "name": "Problème d'autorisation de mise sur le marché/de notification"},
+		{"id": "1", "name": "Problème d'emballage"},
+		{"id": "1", "name": "Problème d'étiquetage"},
+		{"id": "1", "name": "Problème de publicité"},
+		{"id": "1", "name": "Autre"},
+	];
+
+
+	/* clinical trial health product : 541051 */
+
+	$scope.lstNatureOfComplaintClinicalTrialHealthProduct= [
+		{"id": "1", "name": "Fraud"},
+		{"id": "1", "name": "Study personnel misconduct"},
+		{"id": "1", "name": "Critical protocol violations"},
+		{"id": "1", "name": "Safety underreporting"},
+		{"id": "1", "name": "Ethical issues"},
+		{"id": "1", "name": "Manufacturing practice/process issue"},
+		{"id": "1", "name": "Market Authorization/Notification issue"},
+		{"id": "1", "name": "Product quality issue"},
+		{"id": "1", "name": "Sale/Distribution issue"},
+		{"id": "1", "name": "Tampering issue"},
+		{"id": "1", "name": "Market Authorization/Notification issue"},
+		{"id": "1", "name": "Packaging issue"},
+		{"id": "1", "name": "Labelling issue"},
+		{"id": "1", "name": "Advertising issue"},
+		{"id": "1", "name": "Other"},
+	];
+
+	$scope.lstNatureOfComplaintClinicalTrialHealthProductF= [
+		{"id": "1", "name": "Fraude"},
+		{"id": "1", "name": "Inconduite du personnel de l'étude"},
+		{"id": "1", "name": "Infractions critiques du protocole"},
+		{"id": "1", "name": "Sous-déclaration de sécurité"},
+		{"id": "1", "name": "Enjeux d'éthiques"},
+		{"id": "1", "name": "Problème de pratique/processus de fabrication"},
+		{"id": "1", "name": "Problème d'autorisation de mise sur le marché/de notification"},
+		{"id": "1", "name": "Problème de qualité du produit"},
+		{"id": "1", "name": "Problème de vente/distribution"},
+		{"id": "1", "name": "Problème d'adultération"},
+		{"id": "1", "name": "Problème d'autorisation de mise sur le marché/de notification"},
+		{"id": "1", "name": "Problème d'emballage"},
+		{"id": "1", "name": "Problème d'étiquetage"},
+		{"id": "1", "name": "Problème de publicité"},
+		{"id": "1", "name": "Autre"},
+	];
+
+
+
+
+
 	$scope.lstProductQualityType= [
         {"id": "542409", "name": "Adulterated"},        
         {"id": "542412", "name": "Contaminated"},
@@ -357,24 +535,24 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
     
      $scope.lstProductType= [     
         {"id": "543759", "name": "Blood and Blood Components"},  
-        {"id": "543760", "name": "Cells, tissues and Organs"},
+        {"id": "543760", "name": "Cells, Tissues and Organs"},
         {"id": "541051", "name": "Clinical Trial Health Product"},
         {"id": "536068", "name": "Drugs (Animal use)"},
         {"id": "536066", "name": "Drugs (Human use including biologics and radiopharmaceuticals)"},        
         {"id": "536067", "name": "Natural Health Products"},
-        {"id": "548762", "name": "Unknown"},
         {"id": "600852", "name": "Veterinary Health Product"},
+        {"id": "548762", "name": "Unknown"}
      ];
                                                                           
      $scope.lstProductTypeF= [
-        {"id": "543759", "name": "Sang et les composantes du sang"},     
+        {"id": "543759", "name": "Sang et les composants sanguins"},     
 	    {"id": "543760", "name": "Cellules, tissus et organes"},
 	    {"id": "541051", "name": "Étude d'essais cliniques pour les produits de santé"},	     
         {"id": "536068", "name": "Médicaments (à usage animal)"},
         {"id": "536066", "name": "Médicaments (à usage humain incluant les produits biologiques et radiopharmaceutiques)"},
         {"id": "536067", "name": "Produits de santé naturels"},
-        {"id": "548762", "name": "Inconnu"},
 		{"id": "600852", "name": "Produit de Santé animale"},
+        {"id": "548762", "name": "Inconnu"}
      ];  
      
      $scope.lstLevelHarm= [
