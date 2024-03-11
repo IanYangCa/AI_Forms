@@ -476,20 +476,6 @@ Natural health products; Blood; Blood products; Semen; Tissue; Organs; Veterinar
 							</div>
 						</div>
 					</div>
-					<div class="row">
-						<div class="col-md-12 pull-left">
-							<label for="product_description"><span class="field-name">
-							You have selected 'Other' in the nature of complaint field, please provide detailed description of the issue in the 'Description' field to facilitate appropriate follow-up
-							</span></label>
-							<textarea class="form-control word-wrap hidden-print"
-									data-msd-elastic id="product_productDescription"
-									name="product_productDescription"
-									data-ng-model="product.productDescription" placeholder="Description"
-									rows="1" cols="60" maxlength="50"
-									data-ng-change="copyText(product.productDescription, 'product_description')">
-							</textarea>
-						</div>
-					</div>
 					<div class="row"
 						data-ng-show="incident.lkpNatureOfComplaintId == 542395">
 						<div class="col-md-6 pull-left">
@@ -566,6 +552,10 @@ Natural health products; Blood; Blood products; Semen; Tissue; Organs; Veterinar
 										(include establishment, supplier, importer and/or distributor
 										contact information, and clinical trial protocol number and
 										title, if available)</span> <strong class="required">(required)</strong></label><br>
+								<small ><!--  TODO: ng-show="incident.lkpNatureOfComplaintId=='Other'" -->
+									You have selected 'Other' in the nature of complaint field, please provide detailed description of the issue in the 'Description' field to facilitate appropriate follow-up
+								</small>
+
 								<div id="characterRemaining">
 									<small>Characters remaining: <span>{{2000-incident.incidentDescription.length}}</span></small>
 								</div>
@@ -637,15 +627,12 @@ Natural health products; Blood; Blood products; Semen; Tissue; Organs; Veterinar
 								<div class="col-md-6 pull-left">
 									<div class="form-group">
 										<label for="device_isProductAuthorized_{{$index}}"><span
-											class="field-name">Is this product authorized for sale by Health Canada?
-												Check label/package for licence number (<a
-												href="https://health-products.canada.ca/dpd-bdpp/">DIN</a>,
-												<a
-												href="https://health-products.canada.ca/lnhpd-bdpsnh/?lang=eng">NPN</a>,
-												or <a href="https://health-products.canada.ca/dpd-bdpp/">DIN-HM</a>)
-												or <a
-												href="https://www.canada.ca/en/health-canada/services/drugs-health-products/drug-products/health-canada-clinical-trials-database.html">Clinical
-													Trial Database</a>
+											class="field-name">Is this product authorized for sale by Health Canada? Check label/package for licence number 
+												(<a href="https://health-products.canada.ca/dpd-bdpp/">DIN</a>,
+												<a href="https://health-products.canada.ca/lnhpd-bdpsnh/?lang=eng">NPN</a>,
+												<a href="https://health-products.canada.ca/dpd-bdpp/">DIN-HM</a>,
+												or VHP Notification Number)
+												or <a href="https://www.canada.ca/en/health-canada/services/drugs-health-products/drug-products/health-canada-clinical-trials-database.html">Clinical Trial Database</a>
 										</span></label> <select class="form-control"
 											id="device_isProductAuthorized_{{$index}}"
 											name="device_isProductAuthorized_{{$index}}"
@@ -661,9 +648,13 @@ Natural health products; Blood; Blood products; Semen; Tissue; Organs; Veterinar
 									data-ng-show="device.isProductAuthorized == 1501">
 									<div class="form-group">
 										<label for="device_productLicenseNumber_{{$index}}"><span
-											class="field-name">Product License Number (DIN, NPN,
-												DIN-HM or VHP Notification Number) or Clinical Trial
-												Application (CTA) Control Number</span></label> <input class="form-control"
+											class="field-name">Product License Number 
+											(<a href="https://health-products.canada.ca/dpd-bdpp/">DIN</a>,
+											<a href="https://health-products.canada.ca/lnhpd-bdpsnh/?lang=eng">NPN</a>,
+											<a href="https://health-products.canada.ca/dpd-bdpp/">DIN-HM</a>,
+											or VHP Notification Number)
+											or <a href="https://www.canada.ca/en/health-canada/services/drugs-health-products/drug-products/health-canada-clinical-trials-database.html">Clinical Trial Application (CTA)</a> Control Number
+										</span></label> <input class="form-control"
 											type="text" id="device_productLicenseNumber_{{$index}}"
 											name="device_productLicenseNumber_{{$index}}"
 											data-ng-model="device.productLicenseNumber"

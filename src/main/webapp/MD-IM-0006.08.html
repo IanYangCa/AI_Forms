@@ -484,6 +484,10 @@ Produits de santé naturels; Sang; Produits sanguins; Semence; Tissus; Organes; 
 										fournisseur, de l'importateur et/ou du distributeur, ainsi que
 										le numéro et le titre du protocole de l'essai clinique, si
 										disponible)</span> <strong class="required">(obligatoire)</strong></label><br>
+								<small ng-show="incident.lkpNatureOfComplaintId=='Autre'">
+									Vous avez sélectionné "Autre" dans le champ "Nature de la plainte", veuillez fournir une description détaillée du problème dans le champ "Description" afin de faciliter un suivi approprié.
+								</small>
+
 								<div id="characterRemaining">
 									<small>Caractères restants : <span>{{2000-incident.incidentDescription.length}}</span></small>
 								</div>
@@ -541,8 +545,7 @@ Produits de santé naturels; Sang; Produits sanguins; Semence; Tissus; Organes; 
 												<a href="https://health-products.canada.ca/lnhpd-bdpsnh/?lang=fre">NPN</a>,
 												<a href="https://health-products.canada.ca/dpd-bdpp/?lang=fre">DIN-HM</a>
 												ou numéro de notification de PSA)
-												ou la <a href="https://www.canada.ca/fr/sante-canada/services/medicaments-produits-sante/medicaments/base-donnees-essais-cliniques-sante-canada.html">base
-													de données des essais cliniques</a>
+												ou la <a href="https://www.canada.ca/fr/sante-canada/services/medicaments-produits-sante/medicaments/base-donnees-essais-cliniques-sante-canada.html">base de données des essais cliniques</a>
 										</span></label> <select class="form-control"
 											id="device_isProductAuthorized_{{$index}}"
 											name="device_isProductAuthorized_{{$index}}"
@@ -558,9 +561,13 @@ Produits de santé naturels; Sang; Produits sanguins; Semence; Tissus; Organes; 
 									 data-ng-show="device.isProductAuthorized == 1501">
 									<div class="form-group">
 										<label for="device_productLicenseNumber_{{$index}}"><span
-											class="field-name">Numéro d’autorisation du produit
-												(DIN, NPN, DIN-HM ou numéro de notification du PSA) ou
-												numéro de contrôle de la demande d'essai clinique (DEC)</span></label> <input
+											class="field-name">Numéro de licence du produit 
+												(<a href="https://health-products.canada.ca/dpd-bdpp/?lang=fre">DIN</a>,
+												<a href="https://health-products.canada.ca/lnhpd-bdpsnh/?lang=fre">NPN</a>,
+												<a href="https://health-products.canada.ca/dpd-bdpp/?lang=fre">DIN-HM</a>
+												ou PSA numéro de notification)
+												ou numéro de<a href="https://www.canada.ca/fr/sante-canada/services/medicaments-produits-sante/medicaments/base-donnees-essais-cliniques-sante-canada.html">contrôle de la demande d'essai clinique (DEC)</a>
+												</span></label> <input
 											class="form-control" type="text"
 											id="device_productLicenseNumber_{{$index}}"
 											name="device_productLicenseNumber_{{$index}}"
