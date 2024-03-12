@@ -420,7 +420,7 @@ Natural health products; Blood; Blood products; Semen; Tissue; Organs; Veterinar
 									class="field-name">Nature of Complaint</span> <strong
 									class="required">(required)</strong></label> 
 									
-									<div ng-show="submission.lkpCaseTypeId==543759">
+									<div data-ng-show="submission.lkpCaseTypeId==543759">
 										<select class="form-control" id="incident_lkpNatureOfComplaintId" name="incident_lkpNatureOfComplaintId" 
 											data-ng-model="incident.lkpNatureOfComplaintId" required>
 											<option value="">Select Nature of Complaint</option>
@@ -429,16 +429,25 @@ Natural health products; Blood; Blood products; Semen; Tissue; Organs; Veterinar
 										</select>
 									</div>
 									
-									<div ng-show="submission.lkpCaseTypeId==536068 || submission.lkpCaseTypeId==536066">
+									<div data-ng-show="submission.lkpCaseTypeId==536066">
 										<select class="form-control" id="incident_lkpNatureOfComplaintId" name="incident_lkpNatureOfComplaintId" 
 											data-ng-model="incident.lkpNatureOfComplaintId" required>
 											<option value="">Select Nature of Complaint</option>
-											<option data-ng-repeat="obj in lstNatureOfComplaintDrugUse"
+											<option data-ng-repeat="obj in lstNatureOfComplaintDrugUse66"
+												value="{{obj.id}}">{{obj.name}}</option>
+										</select>
+									</div>
+
+									<div data-ng-show="submission.lkpCaseTypeId==536068">
+										<select class="form-control" id="incident_lkpNatureOfComplaintId" name="incident_lkpNatureOfComplaintId" 
+											data-ng-model="incident.lkpNatureOfComplaintId" required>
+											<option value="">Select Nature of Complaint</option>
+											<option data-ng-repeat="obj in lstNatureOfComplaintDrugUse68"
 												value="{{obj.id}}">{{obj.name}}</option>
 										</select>
 									</div>
 									
-									<div ng-show="submission.lkpCaseTypeId==536067">
+									<div data-ng-show="submission.lkpCaseTypeId==536067">
 										<select class="form-control" id="incident_lkpNatureOfComplaintId" name="incident_lkpNatureOfComplaintId" 
 											data-ng-model="incident.lkpNatureOfComplaintId" required>
 											<option value="">Select Nature of Complaint</option>
@@ -447,7 +456,7 @@ Natural health products; Blood; Blood products; Semen; Tissue; Organs; Veterinar
 										</select>
 									</div>
 									
-									<div ng-show="submission.lkpCaseTypeId==600852">
+									<div data-ng-show="submission.lkpCaseTypeId==600852">
 										<select class="form-control" id="incident_lkpNatureOfComplaintId" name="incident_lkpNatureOfComplaintId" 
 											data-ng-model="incident.lkpNatureOfComplaintId" required>
 											<option value="">Select Nature of Complaint</option>
@@ -456,7 +465,7 @@ Natural health products; Blood; Blood products; Semen; Tissue; Organs; Veterinar
 										</select>
 									</div>
 									
-									<div ng-show="submission.lkpCaseTypeId==543760">
+									<div data-ng-show="submission.lkpCaseTypeId==543760">
 										<select class="form-control" id="incident_lkpNatureOfComplaintId" name="incident_lkpNatureOfComplaintId" 
 											data-ng-model="incident.lkpNatureOfComplaintId" required>
 											<option value="">Select Nature of Complaint</option>
@@ -465,7 +474,7 @@ Natural health products; Blood; Blood products; Semen; Tissue; Organs; Veterinar
 										</select>
 									</div>
 									
-									<div ng-show="submission.lkpCaseTypeId==541051">
+									<div data-ng-show="submission.lkpCaseTypeId==541051">
 										<select class="form-control" id="incident_lkpNatureOfComplaintId" name="incident_lkpNatureOfComplaintId" 
 											data-ng-model="incident.lkpNatureOfComplaintId" required>
 											<option value="">Select Nature of Complaint</option>
@@ -552,7 +561,7 @@ Natural health products; Blood; Blood products; Semen; Tissue; Organs; Veterinar
 										(include establishment, supplier, importer and/or distributor
 										contact information, and clinical trial protocol number and
 										title, if available)</span> <strong class="required">(required)</strong></label><br>
-								<small ><!--  TODO: ng-show="incident.lkpNatureOfComplaintId=='Other'" -->
+								<small ><!--  TODO: data-ng-show="incident.lkpNatureOfComplaintId=='Other'" -->
 									You have selected 'Other' in the nature of complaint field, please provide detailed description of the issue in the 'Description' field to facilitate appropriate follow-up
 								</small>
 

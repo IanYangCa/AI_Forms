@@ -306,7 +306,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 	    {"id": "548667", "name": "Health Care Provider"},
 	    {"id": "538271", "name": "Trade"},
 	    {"id": "538272", "name": "Government Organization - Health Canada"},
-	    {"id": "667951", "name": "Government Organization - Other"},
+	    {"id": "667951", "name": "Government Organization - Other"}
 	 ];
 		                                               
 	 $scope.lstReporterTypesF= [        
@@ -314,7 +314,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 	    {"id": "548667", "name": "Fournisseur de soins de santé"},
 		{"id": "538271", "name": "Industrie"},
    		{"id": "538272", "name": "Organisation Gouvernementale - Santé Canada"},
-	    {"id": "667951", "name": "Organisation Gouvernementale - Autre"},
+	    {"id": "667951", "name": "Organisation Gouvernementale - Autre"}
 	 ]; 
 	 
 	 $scope.lstNatureOfComplaint= [
@@ -336,177 +336,205 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
      ];
 
 
-	/* Drugs animal use or Drugs human use : 536068 or 536066*/
+	/* Drugs animal use or Drugs human use : 536066*/
 
-	$scope.lstNatureOfComplaintDrugUse= [
-		{"id": "1", "name": "Manufacturing practice/process issue"},
-		{"id": "1", "name": "Establishment license issue (Drug)"},
-		{"id": "1", "name": "No establishment license (Drug)"},
-		{"id": "1", "name": "Product quality issue"},
-		{"id": "1", "name": "Sale/Distribution issue"},
-		{"id": "1", "name": "Tampering issue"},
-		{"id": "1", "name": "Market Authorization/Notification issue"},
-		{"id": "1", "name": "Packaging issue"},
-		{"id": "1", "name": "Labelling issue"},
-		{"id": "1", "name": "Advertising issue"},
-		{"id": "1", "name": "Other"},
-		{"id": "1", "name": "Drug Shortage Issue"},
+	$scope.lstNatureOfComplaintDrugUse66= [
+		{"id": "697006", "name": "Manufacturing practice/process issue"},
+		{"id": "697007", "name": "Establishment license issue (Drug)"},
+		{"id": "697008", "name": "No establishment license (Drug)"},
+		{"id": "697009", "name": "Product quality issue"},
+		{"id": "697010", "name": "Sale/Distribution issue"},
+		{"id": "697011", "name": "Tampering issue"},
+		{"id": "697012", "name": "Market Authorization/Notification issue"},
+		{"id": "697013", "name": "Packaging issue"},
+		{"id": "697014", "name": "Labelling issue"},
+		{"id": "697015", "name": "Advertising issue"},
+		{"id": "536087", "name": "Other"},
+		{"id": "697016", "name": "Drug Shortage Issue"}
 	];
 
-	$scope.lstNatureOfComplaintDrugUseF= [
-		{"id": "1", "name": "Problème de pratique/processus de fabrication"},
-		{"id": "1", "name": "Problème de Licence d'établissement"},
-		{"id": "1", "name": "Aucune Licence d'établissement "},
-		{"id": "1", "name": "Problème de qualité du produit"},
-		{"id": "1", "name": "Problème de vente/distribution"},
-		{"id": "1", "name": "Problème d'adultération"},
-		{"id": "1", "name": "Problème d'autorisation de mise sur le marché/de notification"},
-		{"id": "1", "name": "Problème d'emballage"},
-		{"id": "1", "name": "Problème d'étiquetage, Problème d'étiquetage"},
-		{"id": "1", "name": "Problème de publicité"},
-		{"id": "1", "name": "Autre"},
-		{"id": "1", "name": "Problème de pénurie de médicaments"},
+	$scope.lstNatureOfComplaintDrugUse66F= [
+		{"id": "697006", "name": "Problème de pratique/processus de fabrication"},
+		{"id": "697007", "name": "Problème de Licence d'établissement"},
+		{"id": "697008", "name": "Aucune Licence d'établissement "},
+		{"id": "697009", "name": "Problème de qualité du produit"},
+		{"id": "697010", "name": "Problème de vente/distribution"},
+		{"id": "697011", "name": "Problème d'adultération"},
+		{"id": "697012", "name": "Problème d'autorisation de mise sur le marché/de notification"},
+		{"id": "697013", "name": "Problème d'emballage"},
+		{"id": "697014", "name": "Problème d'étiquetage, Problème d'étiquetage"},
+		{"id": "697015", "name": "Problème de publicité"},
+		{"id": "536087", "name": "Autre"},
+		{"id": "697016", "name": "Problème de pénurie de médicaments"}
 	];
 
+	/* Drugs animal use or Drugs human use : 536068 */
+
+	$scope.lstNatureOfComplaintDrugUse68= [
+		{"id": "697017", "name": "Manufacturing practice/process issue"},
+		{"id": "697018", "name": "Establishment license issue (Drug)"},
+		{"id": "697019", "name": "No establishment license (Drug)"},
+		{"id": "697020", "name": "Product quality issue"},
+		{"id": "697021", "name": "Sale/Distribution issue"},
+		{"id": "697022", "name": "Tampering issue"},
+		{"id": "697023", "name": "Market Authorization/Notification issue"},
+		{"id": "697024", "name": "Packaging issue"},
+		{"id": "697025", "name": "Labelling issue"},
+		{"id": "697026", "name": "Advertising issue"},
+		{"id": "536077", "name": "Other"},
+		{"id": "697027", "name": "Drug Shortage Issue"}
+	];
+
+	$scope.lstNatureOfComplaintDrugUse68F= [
+		{"id": "697017", "name": "Problème de pratique/processus de fabrication"},
+		{"id": "697018", "name": "Problème de Licence d'établissement"},
+		{"id": "697019", "name": "Aucune Licence d'établissement "},
+		{"id": "697020", "name": "Problème de qualité du produit"},
+		{"id": "697021", "name": "Problème de vente/distribution"},
+		{"id": "697022", "name": "Problème d'adultération"},
+		{"id": "697023", "name": "Problème d'autorisation de mise sur le marché/de notification"},
+		{"id": "697024", "name": "Problème d'emballage"},
+		{"id": "697025", "name": "Problème d'étiquetage, Problème d'étiquetage"},
+		{"id": "697026", "name": "Problème de publicité"},
+		{"id": "536077", "name": "Autre"},
+		{"id": "697027", "name": "Problème de pénurie de médicaments"}
+	];
 
 	/* Natural Health Products : 536067 */
 
 	$scope.lstNatureOfComplaintNaturalHealthProducts= [
-		{"id": "1", "name": "Manufacturing practice/process issue"},
-		{"id": "1", "name": "Site licence issue"},
-		{"id": "1", "name": "No site licence"},
-		{"id": "1", "name": "Product quality issue"},
-		{"id": "1", "name": "Sale/Distribution issue"},
-		{"id": "1", "name": "Tampering issue"},
-		{"id": "1", "name": "Market Authorization/Notification issue"},
-		{"id": "1", "name": "Packaging issue"},
-		{"id": "1", "name": "Labelling issue"},
-		{"id": "1", "name": "Advertising issue"},
-		{"id": "1", "name": "Other"},
+		{"id": "697028", "name": "Manufacturing practice/process issue"},
+		{"id": "697029", "name": "Site licence issue"},
+		{"id": "697030", "name": "No site licence"},
+		{"id": "697031", "name": "Product quality issue"},
+		{"id": "697032", "name": "Sale/Distribution issue"},
+		{"id": "697033", "name": "Tampering issue"},
+		{"id": "697034", "name": "Market Authorization/Notification issue"},
+		{"id": "697035", "name": "Packaging issue"},
+		{"id": "697036", "name": "Labelling issue"},
+		{"id": "697037", "name": "Advertising issue"},
+		{"id": "536082", "name": "Other"}
 	];
 
 	$scope.lstNatureOfComplaintNaturalHealthProductsF= [
-		{"id": "1", "name": "Problème de pratique/processus de fabrication"},
-		{"id": "1", "name": "FR Problème de Licence d'exploitation"},
-		{"id": "1", "name": "Aucune Licence d'exploitation"},
-		{"id": "1", "name": "Problème de qualité du produit"},
-		{"id": "1", "name": "Problème de vente/distribution"},
-		{"id": "1", "name": "Problème d'adultération"},
-		{"id": "1", "name": "Problème d'autorisation de mise sur le marché/de notification"},
-		{"id": "1", "name": "Problème d'emballage"},
-		{"id": "1", "name": "Problème d'étiquetage"},
-		{"id": "1", "name": "Problème de publicité"},
-		{"id": "1", "name": "Autre"},
+		{"id": "697028", "name": "Problème de pratique/processus de fabrication"},
+		{"id": "697029", "name": "FR Problème de Licence d'exploitation"},
+		{"id": "697030", "name": "Aucune Licence d'exploitation"},
+		{"id": "697031", "name": "Problème de qualité du produit"},
+		{"id": "697032", "name": "Problème de vente/distribution"},
+		{"id": "697033", "name": "Problème d'adultération"},
+		{"id": "697034", "name": "Problème d'autorisation de mise sur le marché/de notification"},
+		{"id": "697035", "name": "Problème d'emballage"},
+		{"id": "697036", "name": "Problème d'étiquetage"},
+		{"id": "697037", "name": "Problème de publicité"},
+		{"id": "536082", "name": "Autre"}
 	];
 
 
 	/* Veterinary Health Products : 600852 */
 
 	$scope.lstNatureOfComplaintVeterinaryHealthProducts= [
-		{"id": "1", "name": "Manufacturing practice/process issue"},
-		{"id": "1", "name": "Market Authorization/Notification issue"},
-		{"id": "1", "name": "Product quality issue"},
-		{"id": "1", "name": "Sale/Distribution issue"},
-		{"id": "1", "name": "Tampering issue"},
-		{"id": "1", "name": "Market Authorization/Notification issue"},
-		{"id": "1", "name": "Packaging issue"},
-		{"id": "1", "name": "Labelling issue"},
-		{"id": "1", "name": "Advertising issue"},
-		{"id": "1", "name": "Other"},
+		{"id": "697038", "name": "Manufacturing practice/process issue"},
+		{"id": "697039", "name": "Market Authorization/Notification issue"},
+		{"id": "697040", "name": "Product quality issue"},
+		{"id": "697041", "name": "Sale/Distribution issue"},
+		{"id": "697042", "name": "Tampering issue"},
+		{"id": "697043", "name": "Packaging issue"},
+		{"id": "697044", "name": "Labelling issue"},
+		{"id": "697045", "name": "Advertising issue"},
+		{"id": "697046", "name": "Other"}
 	];
 
 	$scope.lstNatureOfComplaintVeterinaryHealthProductsF= [
-		{"id": "1", "name": "Problème de pratique/processus de fabrication"},
-		{"id": "1", "name": "Problème d'autorisation de mise sur le marché/de notification"},
-		{"id": "1", "name": "Problème de qualité du produit"},
-		{"id": "1", "name": "Problème de vente/distribution"},
-		{"id": "1", "name": "Problème d'adultération"},
-		{"id": "1", "name": "Problème d'autorisation de mise sur le marché/de notification"},
-		{"id": "1", "name": "Problème d'emballage"},
-		{"id": "1", "name": "Problème d'étiquetage"},
-		{"id": "1", "name": "Problème de publicité"},
-		{"id": "1", "name": "Autre"},
+		{"id": "697038", "name": "Problème de pratique/processus de fabrication"},
+		{"id": "697039", "name": "Problème d'autorisation de mise sur le marché/de notification"},
+		{"id": "697040", "name": "Problème de qualité du produit"},
+		{"id": "697041", "name": "Problème de vente/distribution"},
+		{"id": "697042", "name": "Problème d'adultération"},
+		{"id": "697043", "name": "Problème d'emballage"},
+		{"id": "697044", "name": "Problème d'étique543759tage"},
+		{"id": "697045", "name": "Problème de publicité"},
+		{"id": "697046", "name": "Autre"}
 	];
 
 
 	/* cells tissues and organs : 543760 */
 
 	$scope.lstNatureOfComplaintCellsTissuesOrgans= [
-		{"id": "1", "name": "Donor deferral issue"},
-		{"id": "1", "name": "Unsanitary conditions"},
-		{"id": "1", "name": "Establishment/Staff not following procedures"},
-		{"id": "1", "name": "Establishment does not have valid registration"},
-		{"id": "1", "name": "Use Of Health Canada/Government logos and branding/graphics"},
-		{"id": "1", "name": "Advertising suggests unapproved recommended use"},
-		{"id": "1", "name": "False advertising, Fausse publicité"},
-		{"id": "1", "name": "Manufacturing practice/process issue"},
-		{"id": "1", "name": "Market Authorization/Notification issue"},
-		{"id": "1", "name": "Product quality issue"},
-		{"id": "1", "name": "Sale/Distribution issue"},
-		{"id": "1", "name": "Tampering issue"},
-		{"id": "1", "name": "Market Authorization/Notification issue"},
-		{"id": "1", "name": "Packaging issue"},
-		{"id": "1", "name": "Labelling issue"},
-		{"id": "1", "name": "Advertising issue"},
-		{"id": "1", "name": "Other"},
+		{"id": "697047", "name": "Donor deferral issue"},
+		{"id": "697048", "name": "Unsanitary conditions"},
+		{"id": "697049", "name": "Establishment/Staff not following procedures"},
+		{"id": "0", "name": "Establishment does not have valid registration"},
+		{"id": "698000", "name": "Use Of Health Canada/Government logos and branding/graphics"},
+		{"id": "698001", "name": "Advertising suggests unapproved recommended use"},
+		{"id": "698002", "name": "False advertising, Fausse publicité"},
+		{"id": "698003", "name": "Manufacturing practice/process issue"},
+		{"id": "698004", "name": "Market Authorization/Notification issue"},
+		{"id": "698005", "name": "Product quality issue"},
+		{"id": "698006", "name": "Sale/Distribution issue"},
+		{"id": "698007", "name": "Tampering issue"},
+		{"id": "0", "name": "Market Authorization/Notification issue"},
+		{"id": "698008", "name": "Packaging issue"},
+		{"id": "698009", "name": "Labelling issue"},
+		{"id": "698010", "name": "Advertising issue"},
+		{"id": "698011", "name": "Other"}
 	];
 
 	$scope.lstNatureOfComplaintCellsTissuesOrgansF= [
-		{"id": "1", "name": "Problème d'exclusion de donneurs"},
-		{"id": "1", "name": "Conditions non hygiéniques"},
-		{"id": "1", "name": "Établissement/personnel ne suivent pas les procédures"},
-		{"id": "1", "name": "Établissement/personnel ne suivent pas les procédures"},
-		{"id": "1", "name": "Utilisation des logos ou de l'image de marque/des graphiques de Santé Canada/du gouvernement"},
-		{"id": "1", "name": "La publicité suggère une utilisation recommandée non approuvée"},
-		{"id": "1", "name": "Problème de pratique/processus de fabrication"},
-		{"id": "1", "name": "Problème d'autorisation de mise sur le marché/de notification"},
-		{"id": "1", "name": "Problème de qualité du produit"},
-		{"id": "1", "name": "Problème de vente/distribution"},
-		{"id": "1", "name": "Problème d'adultération"},
-		{"id": "1", "name": "Problème d'autorisation de mise sur le marché/de notification"},
-		{"id": "1", "name": "Problème d'emballage"},
-		{"id": "1", "name": "Problème d'étiquetage"},
-		{"id": "1", "name": "Problème de publicité"},
-		{"id": "1", "name": "Autre"},
+		{"id": "697047", "name": "Problème d'exclusion de donneurs"},
+		{"id": "697048", "name": "Conditions non hygiéniques"},
+		{"id": "697049", "name": "Établissement/personnel ne suivent pas les procédures"},
+		{"id": "0", "name": "Établissement/personnel ne suivent pas les procédures"},
+		{"id": "698000", "name": "Utilisation des logos ou de l'image de marque/des graphiques de Santé Canada/du gouvernement"},
+		{"id": "698001", "name": "La publicité suggère une utilisation recommandée non approuvée"},
+		{"id": "698002", "name": "Fausse publicité"},
+		{"id": "698003", "name": "Problème de pratique/processus de fabrication"},
+		{"id": "698004", "name": "Problème d'autorisation de mise sur le marché/de notification"},
+		{"id": "698005", "name": "Problème de qualité du produit"},
+		{"id": "698006", "name": "Problème de vente/distribution"},
+		{"id": "698007", "name": "Problème d'adultération"},
+		{"id": "0", "name": "Problème d'autorisation de mise sur le marché/de notification"},
+		{"id": "698008", "name": "Problème d'emballage"},
+		{"id": "698009", "name": "Problème d'étiquetage"},
+		{"id": "698010", "name": "Problème de publicité"},
+		{"id": "698011", "name": "Autre"}
 	];
 
 
 	/* clinical trial health product : 541051 */
 
 	$scope.lstNatureOfComplaintClinicalTrialHealthProduct= [
-		{"id": "1", "name": "Fraud"},
-		{"id": "1", "name": "Study personnel misconduct"},
-		{"id": "1", "name": "Critical protocol violations"},
-		{"id": "1", "name": "Safety underreporting"},
-		{"id": "1", "name": "Ethical issues"},
-		{"id": "1", "name": "Manufacturing practice/process issue"},
-		{"id": "1", "name": "Market Authorization/Notification issue"},
-		{"id": "1", "name": "Product quality issue"},
-		{"id": "1", "name": "Sale/Distribution issue"},
-		{"id": "1", "name": "Tampering issue"},
-		{"id": "1", "name": "Market Authorization/Notification issue"},
-		{"id": "1", "name": "Packaging issue"},
-		{"id": "1", "name": "Labelling issue"},
-		{"id": "1", "name": "Advertising issue"},
-		{"id": "1", "name": "Other"},
+		{"id": "698012", "name": "Fraud"},
+		{"id": "698013", "name": "Study personnel misconduct"},
+		{"id": "698014", "name": "Critical protocol violations"},
+		{"id": "698015", "name": "Safety underreporting"},
+		{"id": "698016", "name": "Ethical issues"},
+		{"id": "698017", "name": "Manufacturing practice/process issue"},
+		{"id": "698018", "name": "Market Authorization/Notification issue"},
+		{"id": "698019", "name": "Product quality issue"},
+		{"id": "698020", "name": "Sale/Distribution issue"},
+		{"id": "698021", "name": "Tampering issue"},
+		{"id": "698022", "name": "Packaging issue"},
+		{"id": "698023", "name": "Labelling issue"},
+		{"id": "698024", "name": "Advertising issue"},
+		{"id": "698025", "name": "Other"},
 	];
 
 	$scope.lstNatureOfComplaintClinicalTrialHealthProductF= [
-		{"id": "1", "name": "Fraude"},
-		{"id": "1", "name": "Inconduite du personnel de l'étude"},
-		{"id": "1", "name": "Infractions critiques du protocole"},
-		{"id": "1", "name": "Sous-déclaration de sécurité"},
-		{"id": "1", "name": "Enjeux d'éthiques"},
-		{"id": "1", "name": "Problème de pratique/processus de fabrication"},
-		{"id": "1", "name": "Problème d'autorisation de mise sur le marché/de notification"},
-		{"id": "1", "name": "Problème de qualité du produit"},
-		{"id": "1", "name": "Problème de vente/distribution"},
-		{"id": "1", "name": "Problème d'adultération"},
-		{"id": "1", "name": "Problème d'autorisation de mise sur le marché/de notification"},
-		{"id": "1", "name": "Problème d'emballage"},
-		{"id": "1", "name": "Problème d'étiquetage"},
-		{"id": "1", "name": "Problème de publicité"},
-		{"id": "1", "name": "Autre"},
+		{"id": "698012", "name": "Fraude"},
+		{"id": "698013", "name": "Inconduite du personnel de l'étude"},
+		{"id": "698014", "name": "Infractions critiques du protocole"},
+		{"id": "698015", "name": "Sous-déclaration de sécurité"},
+		{"id": "698016", "name": "Enjeux d'éthiques"},
+		{"id": "698017", "name": "Problème de pratique/processus de fabrication"},
+		{"id": "698018", "name": "Problème d'autorisation de mise sur le marché/de notification"},
+		{"id": "698019", "name": "Problème de qualité du produit"},
+		{"id": "698020", "name": "Problème de vente/distribution"},
+		{"id": "698021", "name": "Problème d'adultération"},
+		{"id": "698022", "name": "Problème d'emballage"},
+		{"id": "698023", "name": "Problème d'étiquetage"},
+		{"id": "698024", "name": "Problème de publicité"},
+		{"id": "698025", "name": "Autre"},
 	];
 
 
