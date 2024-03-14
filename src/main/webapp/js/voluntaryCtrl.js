@@ -464,19 +464,11 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 		{"id": "697047", "name": "Donor deferral issue"},
 		{"id": "697048", "name": "Unsanitary conditions"},
 		{"id": "697049", "name": "Establishment/Staff not following procedures"},
-		{"id": "0", "name": "Establishment does not have valid registration"},
 		{"id": "698000", "name": "Use Of Health Canada/Government logos and branding/graphics"},
 		{"id": "698001", "name": "Advertising suggests unapproved recommended use"},
 		{"id": "698002", "name": "False advertising, Fausse publicité"},
-		{"id": "698003", "name": "Manufacturing practice/process issue"},
-		{"id": "698004", "name": "Market Authorization/Notification issue"},
-		{"id": "698005", "name": "Product quality issue"},
-		{"id": "698006", "name": "Sale/Distribution issue"},
-		{"id": "698007", "name": "Tampering issue"},
-		{"id": "0", "name": "Market Authorization/Notification issue"},
 		{"id": "698008", "name": "Packaging issue"},
 		{"id": "698009", "name": "Labelling issue"},
-		{"id": "698010", "name": "Advertising issue"},
 		{"id": "698011", "name": "Other"}
 	];
 
@@ -484,19 +476,11 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 		{"id": "697047", "name": "Problème d'exclusion de donneurs"},
 		{"id": "697048", "name": "Conditions non hygiéniques"},
 		{"id": "697049", "name": "Établissement/personnel ne suivent pas les procédures"},
-		{"id": "0", "name": "Établissement/personnel ne suivent pas les procédures"},
 		{"id": "698000", "name": "Utilisation des logos ou de l'image de marque/des graphiques de Santé Canada/du gouvernement"},
 		{"id": "698001", "name": "La publicité suggère une utilisation recommandée non approuvée"},
 		{"id": "698002", "name": "Fausse publicité"},
-		{"id": "698003", "name": "Problème de pratique/processus de fabrication"},
-		{"id": "698004", "name": "Problème d'autorisation de mise sur le marché/de notification"},
-		{"id": "698005", "name": "Problème de qualité du produit"},
-		{"id": "698006", "name": "Problème de vente/distribution"},
-		{"id": "698007", "name": "Problème d'adultération"},
-		{"id": "0", "name": "Problème d'autorisation de mise sur le marché/de notification"},
 		{"id": "698008", "name": "Problème d'emballage"},
 		{"id": "698009", "name": "Problème d'étiquetage"},
-		{"id": "698010", "name": "Problème de publicité"},
 		{"id": "698011", "name": "Autre"}
 	];
 
