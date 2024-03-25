@@ -3506,6 +3506,8 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 										scope.incident.affectedPersons.affectedPerson[i].ageRange == null ?
 												0 : parseInt(scope.incident.affectedPersons.affectedPerson[i].ageRange);
 								}
+							} else if(scope.formIdentifierVal.indexOf("HPP-PPD-")!= -1){
+								scope.updateSubmissionValues();
 							}
 						});
 
