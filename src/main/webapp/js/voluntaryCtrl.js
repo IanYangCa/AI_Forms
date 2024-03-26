@@ -321,7 +321,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
         {"id": "542393", "name": "Advertising"},        
         {"id": "542394", "name": "Labelling or Packaging"},
         {"id": "548754", "name": "Product Licence or Marketing Authorisation issue"},
-        {"id": "542395", "name": "Product Quality"},
+        {"id": "542395", "name": "Product Quality Issue"},
         {"id": "542187", "name": "Site Licence or Establishment License Issue"},
         {"id": "545684", "name": "Unknown"}
      ];
@@ -329,7 +329,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
      $scope.lstNatureOfComplaintF= [
         {"id": "542394", "name": "Étiquetage ou emballage"},
         {"id": "542393", "name": "Publicité"},        
-        {"id": "542395", "name": "Qualité du produit"},
+        {"id": "542395", "name": "Problème de qualité du produit"},
         {"id": "542187", "name": "Question de licenses d'exploitation ou d'établissement"},
         {"id": "548754", "name": "Question de licences ou autorisations de mise en marché"},
         {"id": "545684", "name": "Inconnu"}
@@ -544,6 +544,101 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
         {"id": "682484", "name": "Contrefaire"},
 		{"id": "682513", "name": "Trafiqué"},
      ];
+
+
+	$scope.lstProductQualityTypeReferral = [
+		{"id": "682457", "name": "Undeclared active (drug/NHP) ingredient"},
+		{"id": "682458", "name": "Lack of sterility (related to product quality)"},
+		{"id": "542412", "name": "Contaminated"},
+		{"id": "682460", "name": "Particulate matter in a solution"},
+		{"id": "682461", "name": "Undeclared priority allergen"},
+		{"id": "682465", "name": "Out of spec (OOS)"},
+		{"id": "682469", "name": "Other product quality"},
+		{"id": "682471", "name": "HC Lab referral (issue with method/validation procedures)"},
+		{"id": "682473", "name": "Lacking/Incomplete product specifications/testing"},
+		{"id": "682474", "name": "Temperature excursion"},
+		{"id": "682475", "name": "Altered product aspect (odour, taste, size, colour etc.)"},
+		{"id": "542415", "name": "Excipient not declared"},
+		{"id": "682476", "name": "Lack of efficacy"},
+		{"id": "682477", "name": "Too effective"},
+		{"id": "682478", "name": "Chipped/broken/missing Pr drug in original package"},
+		{"id": "682479", "name": "Chipped/broken/missing time-release non-Pr drug in original package"},
+		{"id": "682480", "name": "Chipped/broken/missing non-Pr drug/NHP/VHP not in original package and/or not time-release"},
+		{"id": "682481", "name": "Device malfunction in Pr drug"},
+		{"id": "682482", "name": "Device malfunction in non-Pr drug, NHP or VHP"},
+		{"id": "682483", "name": "DQSP Lab referral (Sampling non-responder)"}
+	];
+
+		
+	$scope.lstProductQualityTypeComplaint = [		
+		{"id": "682457", "name": "Undeclared active (drug/NHP) ingredient"},
+		{"id": "682458", "name": "Lack of sterility (related to product quality)"},
+		{"id": "542412", "name": "Contaminated"},
+		{"id": "682460", "name": "Particulate matter in a solution"},
+		{"id": "682461", "name": "Undeclared priority allergen"},
+		{"id": "682465", "name": "Out of spec (OOS)"},
+		{"id": "682469", "name": "Other product quality"},
+		{"id": "682470", "name": "Deficiency in test method validation/procedure *(non-HC Lab)"},
+		{"id": "682473", "name": "Lacking/Incomplete product specifications/testing"},
+		{"id": "682474", "name": "Temperature excursion"},
+		{"id": "682475", "name": "Altered product aspect (odour, taste, size, colour etc.)"},
+		{"id": "542415", "name": "Excipient not declared"},
+		{"id": "682477", "name": "Too effective"},
+		{"id": "682478", "name": "Chipped/broken/missing Pr drug in original package"},
+		{"id": "682479", "name": "Chipped/broken/missing time-release non-Pr drug in original package"},
+		{"id": "682480", "name": "Chipped/broken/missing non-Pr drug/NHP/VHP not in original package and/or not time-release"},
+		{"id": "682481", "name": "Device malfunction in Pr drug"},
+		{"id": "682482", "name": "Device malfunction in non-Pr drug, NHP or VHP"}
+	];
+		
+	$scope.lstProductQualityTypeReferralF = [
+		{"id": "682457", "name": "Ingrédient actif non déclaré (médicament/PSN)"},
+		{"id": "682458", "name": "Défaut de stérilité (lié à la qualité du produit)"},
+		{"id": "542412", "name": "Contaminé"},
+		{"id": "682460", "name": "Particules fines dans une solution"},
+		{"id": "682461", "name": "Allergène prioritaire non déclaré"},
+		{"id": "682465", "name": "Non conforme aux spécifications (NCS)"},
+		{"id": "682469", "name": "Autre qualité du produit"},
+		{"id": "682471", "name": "HC Lab referral (issue with method/validation procedures)"},
+		{"id": "682473", "name": "Les spécifications ou essais sur les produits sont manquants ou incomplets"},
+		{"id": "682474", "name": "Écart de température"},
+		{"id": "682475", "name": "Aspect modifié du produit (odeur, goût, taille, couleur, etc.)"},
+		{"id": "542415", "name": "Excipient non déclaré"},
+		{"id": "682476", "name": "Manque d’efficacité"},
+		{"id": "682477", "name": "Trop efficace"},
+		{"id": "682478", "name": "Médicament Rx écaillé/brisé/manquant dans l’emballage d’origine"},
+		{"id": "682479", "name": "Médicament en VL à action prolongée écaillé/brisé/manquant dans l’emballage d’origine"},
+		{"id": "682480", "name": "Médicament en VL/PSN/PSA écaillé/brisé/manquant qui n’est pas dans l’emballage d’origine ou qui n’est pas à action prolongée"},
+		{"id": "682481", "name": "Dispositif défectueux dans un médicament Rx"},
+		{"id": "682482", "name": "Dispositif défectueux dans un médicament en VL, un PSN ou un PSA"},
+		{"id": "682483", "name": "Aiguillage vers un laboratoire du PSQM (échantillonnage des non-répondants)"}
+	];
+		
+
+	$scope.lstProductQualityTypeComplaintF = [		
+		{"id": "682457", "name": "Ingrédient actif non déclaré (médicament/PSN)"},
+		{"id": "682458", "name": "Défaut de stérilité (lié à la qualité du produit)"},
+		{"id": "542412", "name": "Contaminé"},
+		{"id": "682460", "name": "Particules fines dans une solution"},
+		{"id": "682461", "name": "Allergène prioritaire non déclaré"},
+		{"id": "682465", "name": "Non conforme aux spécifications (NCS)"},
+		{"id": "682469", "name": "Autre qualité du produit"},
+		{"id": "682470", "name": "Déficience dans la validation/la procédure de la méthode d’essai *(autre que dans un laboratoire de Santé Canada)"},
+		{"id": "682473", "name": "Les spécifications ou essais sur les produits sont manquants ou incomplets"},
+		{"id": "682474", "name": "Écart de température"},
+		{"id": "682475", "name": "Aspect modifié du produit (odeur, goût, taille, couleur, etc.)"},
+		{"id": "542415", "name": "Excipient non déclaré"},
+		{"id": "682477", "name": "Trop efficace"},
+		{"id": "682478", "name": "Médicament Rx écaillé/brisé/manquant dans l’emballage d’origine"},
+		{"id": "682479", "name": "Médicament en VL à action prolongée écaillé/brisé/manquant dans l’emballage d’origine"},
+		{"id": "682480", "name": "Médicament en VL/PSN/PSA écaillé/brisé/manquant qui n’est pas dans l’emballage d’origine ou qui n’est pas à action prolongée"},
+		{"id": "682481", "name": "Dispositif défectueux dans un médicament Rx"},
+		{"id": "682482", "name": "Dispositif défectueux dans un médicament en VL, un PSN ou un PSA"}
+	];
+
+
+
+
     
      $scope.lstProductType= [     
         {"id": "543759", "name": "Blood and Blood Components"},  

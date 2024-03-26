@@ -486,20 +486,35 @@ Natural health products; Blood; Blood products; Semen; Tissue; Organs; Veterinar
 						</div>
 					</div>
 					<div class="row"
-						data-ng-show="incident.lkpNatureOfComplaintId == 542395">
+						data-ng-show="incident.lkpNatureOfComplaintId == 542395 || incident.lkpNatureOfComplaintId == 697009 || incident.lkpNatureOfComplaintId == 697020 || incident.lkpNatureOfComplaintId == 697031 || incident.lkpNatureOfComplaintId == 697040 || incident.lkpNatureOfComplaintId == 698019">
 						<div class="col-md-6 pull-left">
-							<div class="form-group">
-								<label for="incident_lktProductQualityTypeId"><span
-									class="field-name">Product Quality Type</span></label> <select
-									class="form-control" id="incident_lktProductQualityTypeId"
-									name="incident_lktProductQualityTypeId"
-									data-ng-model="incident.lktProductQualityTypeId" required>
+							<div class="form-group" data-ng-show="submitter.lkpContactContextId == 538270">
+								<label for="incident_lktProductQualityTypeId" class="required">
+									<span class="field-name">Product Quality Issue Type</span> 
+									<strong class="required">(required)</strong></label> 
+									
+								<select class="form-control" id="incident_lktProductQualityTypeId"
+									name="incident_lktProductQualityTypeId" data-ng-model="incident.lktProductQualityTypeId">
 									<option value="">Select Product Quality Type</option>
-									<option data-ng-repeat="obj in lstProductQualityType"
+									<option data-ng-repeat="obj in lstProductQualityTypeComplaint"
 										value="{{obj.id}}"
 										data-ng-selected="obj.id == incident.lktProductQualityTypeId">{{obj.name}}</option>
 								</select>
 							</div>
+							<div class="form-group" data-ng-show="submitter.lkpContactContextId != 538270">
+								<label for="incident_lktProductQualityTypeId" class="required">
+									<span class="field-name">Product Quality Issue Type</span> 
+									<strong class="required">(required)</strong></label> 
+									
+								<select class="form-control" id="incident_lktProductQualityTypeId"
+									name="incident_lktProductQualityTypeId" data-ng-model="incident.lktProductQualityTypeId">
+									<option value="">Select Product Quality Type</option>
+									<option data-ng-repeat="obj in lstProductQualityTypeReferral"
+										value="{{obj.id}}"
+										data-ng-selected="obj.id == incident.lktProductQualityTypeId">{{obj.name}}</option>
+								</select>
+							</div>
+
 						</div>
 					</div>
 					<div class="row">
