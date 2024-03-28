@@ -137,6 +137,42 @@ Natural health products; Blood; Blood products; Semen; Tissue; Organs; Veterinar
 								</select>
 							</div>
 						</div>
+						<div class="col-md-6 pull-right">
+							<div class="form-group">
+								<label for="submitter_personName"><span
+									class="field-name">Name (first name and last name)</span></label>
+								<textarea class="form-control word-wrap hidden-print"
+									data-msd-elastic id="submitter_personName"
+									name="submitter_personName"
+									data-ng-model="submitter.personName" placeholder="Name"
+									rows="1" cols="60" maxlength="50"
+									data-ng-change="copyText(submitter.personName, 'submitter_personName')">
+                        		</textarea>
+								<div class="panel panel-default visible-print">
+									<div class="panel-body">
+										<p id="submitter_personName_txt" class="visible-print">{{submitter.personName}}</p>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+					<div class="row">
+						<div class="col-md-6 pull-left">
+							<div class="form-group">
+								<label for="submitter_city"><span class="field-name">City</span></label>
+								<textarea class="form-control word-wrap hidden-print"
+									data-msd-elastic id="submitter_city" name="submitter_city"
+									data-ng-model="submitter.city" placeholder="City" rows="1"
+									cols="60" maxlength="50"
+									data-ng-change="copyText(submitter.city, 'submitter_city')">
+                        </textarea>
+								<div class="panel panel-default visible-print">
+									<div class="panel-body">
+										<p id="submitter_city_txt" class="visible-print">{{submitter.city}}</p>
+									</div>
+								</div>
+							</div>
+						</div>
 						<div class="col-md-6 pull-right"
 							data-ng-show="submitter.lkpContactContextId != 538270">
 							<div class="form-group">
@@ -149,46 +185,10 @@ Natural health products; Blood; Blood products; Semen; Tissue; Organs; Veterinar
 									data-ng-model="submitter.organizationName"
 									placeholder="Business Name" rows="1" cols="60" maxlength="60"
 									data-ng-change="copyText(submitter.organizationName, 'submitter_organizationName')">
-                        </textarea>
+                        		</textarea>
 								<div class="panel panel-default visible-print">
 									<div class="panel-body">
 										<p id="submitter_organizationName_txt" class="visible-print">{{submitter.organizationName}}</p>
-									</div>
-								</div>
-							</div>
-						</div>
-					</div>
-					<div class="row">
-						<div class="col-md-6 pull-left">
-							<div class="form-group">
-								<label for="submitter_personName"><span
-									class="field-name">Name (first name and last name)</span></label>
-								<textarea class="form-control word-wrap hidden-print"
-									data-msd-elastic id="submitter_personName"
-									name="submitter_personName"
-									data-ng-model="submitter.personName" placeholder="Name"
-									rows="1" cols="60" maxlength="50"
-									data-ng-change="copyText(submitter.personName, 'submitter_personName')">
-                        </textarea>
-								<div class="panel panel-default visible-print">
-									<div class="panel-body">
-										<p id="submitter_personName_txt" class="visible-print">{{submitter.personName}}</p>
-									</div>
-								</div>
-							</div>
-						</div>
-						<div class="col-md-6 pull-right">
-							<div class="form-group">
-								<label for="submitter_city"><span class="field-name">City</span></label>
-								<textarea class="form-control word-wrap hidden-print"
-									data-msd-elastic id="submitter_city" name="submitter_city"
-									data-ng-model="submitter.city" placeholder="City" rows="1"
-									cols="60" maxlength="50"
-									data-ng-change="copyText(submitter.city, 'submitter_city')">
-                        </textarea>
-								<div class="panel panel-default visible-print">
-									<div class="panel-body">
-										<p id="submitter_city_txt" class="visible-print">{{submitter.city}}</p>
 									</div>
 								</div>
 							</div>
