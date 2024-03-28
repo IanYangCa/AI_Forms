@@ -420,6 +420,14 @@ Natural health products; Blood; Blood products; Semen; Tissue; Organs; Veterinar
 									class="field-name">Nature of Complaint</span> <strong
 									class="required">(required)</strong></label> 
 									
+									<div data-ng-show="submission.lkpCaseTypeId == null">
+										<select class="form-control" id="incident_lkpNatureOfComplaintId" name="incident_lkpNatureOfComplaintId" 
+											data-ng-model="incident.lkpNatureOfComplaintId" required>
+											<option value="">Select Product Type</option>
+										</select>
+									</div>									
+									
+									
 									<div data-ng-show="submission.lkpCaseTypeId==543759">
 										<select class="form-control" id="incident_lkpNatureOfComplaintId" name="incident_lkpNatureOfComplaintId" 
 											data-ng-model="incident.lkpNatureOfComplaintId" required>

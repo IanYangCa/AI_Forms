@@ -427,6 +427,14 @@ Produits de santé naturels; Sang; Produits sanguins; Semence; Tissus; Organes; 
 								<label for="incident_lkpNatureOfComplaintId" class="required"><span
 									class="field-name">Sélectionnez la qualité du produit
 										type</span></label>
+										
+								<div data-ng-show="submission.lkpCaseTypeId == null">
+									<select class="form-control" id="incident_lkpNatureOfComplaintId" name="incident_lkpNatureOfComplaintId" 
+										data-ng-model="incident.lkpNatureOfComplaintId" required>
+										<option value="">Sélectionnez un type de produit</option>
+									</select>
+								</div>									
+
 								<div data-ng-show="submission.lkpCaseTypeId==543759">
 									<select class="form-control"
 										id="incident_lkpNatureOfComplaintId"
