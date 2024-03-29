@@ -29,16 +29,32 @@
 	                                 </select>
                                  </div>
                                   <div ng-show="submission.prgrmId==3">
-	                                 <select class="form-control" id="document_documentType_{{$index}}" name="document_documentType_{{$index}}" ng-model="document.lkpInfoResourceTypeId" required ng-change="processDocumentType($index)"
+	                                 <select class="form-control" id="document_documentType_{{$index}}" name="document_documentType_primary_{{$index}}" ng-model="document.lkpInfoResourceTypeId" required ng-change="processDocumentType($index)"
 											 ng-options="obj.id as obj.name for obj in lstDocumentTypesHP">
 	                                        <option value="">{{selectDocumentType}}</option>
 	                                 </select>
                                  </div>
-                                 <div ng-show="submission.prgrmId==6">
-	                                 <select class="form-control" id="document_documentType_{{$index}}" name="document_documentType_{{$index}}" ng-model="document.lkpInfoResourceTypeId" required ng-change="processDocumentType($index)"
-											 ng-options="obj.id as obj.name for obj in lstDocumentTypesWHMP">
-	                                        <option value="">{{selectDocumentType}}</option>
-	                                 </select>
+                                 <div class="row" ng-show="submission.prgrmId==6">
+									<div class="col-md-3 pull-left">
+		                                 <select class="form-control" id="document_documentType_primary_{{$index}}" name="document_documentType_{{$index}}" ng-model="document.lkpInfoResourcePrimaryTypeId" required
+												 ng-options="obj.id as obj.name for obj in lstDocumentTypesWHMPPrimary">
+		                                        <option value="">{{selectDocumentType}}</option>
+		                                 </select>
+	                                </div>
+									<div class="col-md-6 right">
+		                                 <select class="form-control" id="document_documentType_{{$index}}" name="document_documentType_{{$index}}" ng-model="document.lkpInfoResourceTypeId" required ng-change="processDocumentType($index)"
+												 ng-show="document.lkpInfoResourcePrimaryTypeId == null" ng-options="obj.id as obj.name for obj in lstDocumentTypesWHMP">
+		                                        <option value="">{{selectDocumentType}}</option>
+		                                 </select>
+		                                 <select class="form-control" id="document_documentType_{{$index}}" name="document_documentType_{{$index}}" ng-model="document.lkpInfoResourceTypeId" required ng-change="processDocumentType($index)"
+												 ng-show="document.lkpInfoResourcePrimaryTypeId == 1" ng-options="obj.id as obj.name for obj in lstDocumentTypesWHMPSecondaryClaim">
+		                                        <option value="">{{selectDocumentType}}</option>
+		                                 </select>
+		                                 <select class="form-control" id="document_documentType_{{$index}}" name="document_documentType_{{$index}}" ng-model="document.lkpInfoResourceTypeId" required ng-change="processDocumentType($index)"
+												 ng-show="document.lkpInfoResourcePrimaryTypeId == 2"ng-options="obj.id as obj.name for obj in lstDocumentTypesWHMPSecondaryInspection">
+		                                        <option value="">{{selectDocumentType}}</option>
+		                                 </select>
+									</div>
                                  </div>
                             </div>
                             <div class="row">

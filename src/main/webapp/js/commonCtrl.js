@@ -366,7 +366,9 @@ return {
 			$scope.lstDocumentTypesP=$scope.lstDocumentTypesProductSafety;
 			$scope.lstDocumentTypesF=$scope.lstDocumentTypesFood;
 			$scope.lstDocumentTypesHP=$scope.lstDocumentTypesHealthProducts;
-			$scope.lstDocumentTypesWHMP=$scope.lstDocumentTypesHazardousProducts;
+			$scope.lstDocumentTypesWHMPPrimary=$scope.lstDocumentTypesHazardousProductsPrimary;
+			$scope.lstDocumentTypesWHMPSecondaryClaim=$scope.lstDocumentTypesWHMBClaim;
+			$scope.lstDocumentTypesWHMPSecondaryInspection=$scope.lstDocumentTypesWHMBInspection;
 			$scope.documentTypeAssistText="To display the Document Type list ensure a Programme is selected first.";
 			$scope.DocumentsTitle="Documents - Section 3";
 			$scope.DocumentsSubText="Add required documents. At least one document is required. Consult the guide for the document title naming conventions.";
@@ -403,7 +405,9 @@ return {
 			$scope.lstDocumentTypesP=$scope.lstDocumentTypesProductSafetyF;
 			$scope.lstDocumentTypesF=$scope.lstDocumentTypesFoodF;
 			$scope.lstDocumentTypesHP=$scope.lstDocumentTypesHealthProductsF;
-			$scope.lstDocumentTypesWHMP=$scope.lstDocumentTypesHazardousProductsF;
+			$scope.lstDocumentTypesWHMPPrimary=$scope.lstDocumentTypesHazardousProductsPrimaryF;
+			$scope.lstDocumentTypesWHMPSecondaryClaim=$scope.lstDocumentTypesWHMBClaimF;
+			$scope.lstDocumentTypesWHMPSecondaryInspection=$scope.lstDocumentTypesWHMBInspectionF;
 			$scope.documentTypeAssistText="Pour afficher la liste Type de document assurez-vous d'avoir sélectionné un Programme.";
 			$scope.DocumentsTitle="Documents - Section 3";
 			$scope.DocumentsSubText="Ajoutez les documents requis. Au moins un document est exigé. Pour de plus amples renseignements, veuillez consulter le document d’orientation.";
