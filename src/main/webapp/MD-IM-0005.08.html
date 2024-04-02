@@ -769,7 +769,8 @@ Natural health products; Blood; Blood products; Semen; Tissue; Organs; Veterinar
 													class="form-control"
 													id="manufacturer_availableProductInfo_{{$index}}"
 													name="manufacturer_availableProductInfo_{{$index}}"
-													data-ng-model="device.availableProductInfo" required>
+													data-ng-model="device.availableProductInfo" required
+													data-ng-change="hasManufacturer(device.availableProductInfo, {{$index}})">
 													<option value="">Select Yes or No</option>
 													<option data-ng-repeat="obj in lstManufacturerProductInfo"
 														value="{{obj.id}}"

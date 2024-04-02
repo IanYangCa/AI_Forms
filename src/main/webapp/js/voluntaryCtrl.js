@@ -854,6 +854,12 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
     	$scope.devices.device.push({'manufacturer':{"lkpContactContextId":"51751"},'retailer':{"lkpContactContextId":"51747"}});
     };    
 
+	$scope.hasManufacturer = function(eleValue, index) {
+		if (eleValue != 1501){
+			$scope.devices.device[index].manufacturer = {};	
+		}
+	};
+
 	$scope.sameManufacturerQuestion = function(event, index){
 		if (event == 1501 && index > 0){
 			var previousManufacturer = $scope.devices.device[index - 1].manufacturer;
