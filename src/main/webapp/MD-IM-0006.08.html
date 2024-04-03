@@ -1132,7 +1132,8 @@ Produits de santé naturels; Sang; Produits sanguins; Semence; Tissus; Organes; 
 													class="form-control"
 													id="retailer_productAvailablePurchaseInfo_{{$index}}"
 													name="retailer_productAvailablePurchaseInfo_{{$index}}"
-													data-ng-model="device.productAvailablePurchaseInfo">
+													data-ng-model="device.productAvailablePurchaseInfo"
+													data-ng-change="hasProductAvailablePurchaseInfo(device.productAvailablePurchaseInfo, {{$index}})">
 													<option value="">Sélectionnez oui ou non</option>
 													<option data-ng-repeat="obj in lstManufacturerProductInfoF"
 														value="{{obj.id}}"

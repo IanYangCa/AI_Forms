@@ -1073,7 +1073,8 @@ Natural health products; Blood; Blood products; Semen; Tissue; Organs; Veterinar
 													class="form-control"
 													id="retailer_productAvailablePurchaseInfo_{{$index}}"
 													name="retailer_productAvailablePurchaseInfo_{{$index}}"
-													data-ng-model="device.productAvailablePurchaseInfo">
+													data-ng-model="device.productAvailablePurchaseInfo"
+													data-ng-change="hasProductAvailablePurchaseInfo(device.productAvailablePurchaseInfo, {{$index}})">
 													<option value="">Select Yes or No</option>
 													<option data-ng-repeat="obj in lstManufacturerProductInfo"
 														value="{{obj.id}}"
@@ -1091,9 +1092,8 @@ Natural health products; Blood; Blood products; Semen; Tissue; Organs; Veterinar
 												<label
 													for="retailer_productSameManufacturerPurchaseLocation_{{$index}}"><span
 													class="field-name">Is the purchase location
-														information the same as the manufacturer information? </span> </label> <select
-													class="form-control"
-													id="retailer_productSameManufacturerPurchaseLocation_{{$index}}"
+														information the same as the manufacturer information? </span> </label> 
+												<select class="form-control" id="retailer_productSameManufacturerPurchaseLocation_{{$index}}"
 													name="retailer_productSameManufacturerPurchaseLocation_{{$index}}"
 													data-ng-model="device.productSameManufacturerPurchaseLocation"
 													data-ng-change="samePurchaseLocationAsManufacturer(device.productSameManufacturerPurchaseLocation, {{$index}})">
