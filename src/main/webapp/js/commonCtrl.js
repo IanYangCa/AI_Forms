@@ -3512,6 +3512,8 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 								}
 							} else if(scope.formIdentifierVal.indexOf("HPP-PPD-")!= -1){
 								scope.updateSubmissionValues();
+							} else if(scope.formIdentifierVal.indexOf("HCT-TSC-")!= -1){
+								scope.programChange(false);
 							}
 						});
 

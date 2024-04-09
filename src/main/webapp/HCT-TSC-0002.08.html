@@ -104,7 +104,9 @@
 									<h5>{{showDocumentTypeMessageTitle}}</h5>
 										<p>{{showDocumentTypeMessageMessage}}</p>
 									</section>   
-    					<select class="form-control" id="submission_prgrmId" name="submission_prgrmId" ng-model="submission.prgrmId" required check-program> 
+    					<select class="form-control" id="submission_prgrmId" name="submission_prgrmId" ng-model="submission.prgrmId" required check-program
+    						data-ng-change="programChange(true)"
+    					> 
     						<option value="">Sélectionnez un programme</option>
   							<option ng-repeat="obj in lstProgramsF" value="{{obj.id}}">{{obj.name}}</option> 													
   						</select>
