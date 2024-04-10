@@ -979,6 +979,15 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
     $scope.copyText = function (val, nm) {
     	commonCtrlMethods.copyText(val, nm);    	
     };
+    $scope.isSaleInCanada = function(){
+		var result = false;
+		$scope.devices.device.forEach(function(device, index){
+			if(device.isProductAuthorized == '1501'){
+				result = true;
+			}
+		});
+		return result;
+	}
  	//----------------------------END OF CALLING COMMON FUNCTIONS---------------------------------------------------------------------------
     
        //----------------------------START OF IMPORT/EXPORT FUNCTIONS---------------------------------------------------------------------------

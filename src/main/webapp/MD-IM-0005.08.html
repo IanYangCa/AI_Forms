@@ -93,7 +93,7 @@ Natural health products; Blood; Blood products; Semen; Tissue; Organs; Veterinar
 						Canada. Treasury Board Secretariat Government Security Policy.</small>
 				</p>
 				<p>
-					<span style="color:#d3080c;font-weight:700">Important: </span><small>Before submitting a complaint to Health Canada's
+					<span style="color:#d3080c;font-weight:700">Important: </span><small>Before submitting a compliant to Health Canada's
 						Regulatory Operations and Enforcement Branch on this form, please
 						visit <a target="_blank"
 						href="https://www.canada.ca/en/health-canada/services/drugs-health-products/compliance-enforcement/problem-reporting/health-product-complaint-process-summary.html">
@@ -338,9 +338,8 @@ Natural health products; Blood; Blood products; Semen; Tissue; Organs; Veterinar
 					</div>
 					<div class="form-group">
 						<label for="submitter_lkpPersonalInfoReleaseId" class="required"><span
-							class="field-name">I authorize Health Canada to provide my personal information contained 
-							in this form, to the manufacturer, importer, distributor, or supplier, if necessary, 
-							to facilitate follow-up on my complaint.</span> <strong class="required">(required)</strong></label> <select
+							class="field-name">I authorize Health Canada to provide my personal information contained in this form, to the manufacturer, importer, distributor, or supplier, if necessary, to facilitate follow-up on my complaint </span> 
+							<strong class="required">(required)</strong></label> <select
 							class="form-control" id="submitter_lkpPersonalInfoReleaseId"
 							name="submitter_lkpPersonalInfoReleaseId"
 							data-ng-model="submitter.lkpPersonalInfoReleaseId" required>
@@ -350,10 +349,10 @@ Natural health products; Blood; Blood products; Semen; Tissue; Organs; Veterinar
 					</div>
 					<div class="form-group">
 						<label for="submitter_lkpPrivacyNoticeCbiId" class="required"><span
-							class="field-name">I authorize Health Canada to provide my personal information contained 
-							in this form, to another organization outside Health Canada such as provincial, territorial, 
-							or federal regulatory agencies or departments, if necessary, to facilitate follow-up on my complaint.</span> <strong class="required">
-								(required)</strong></label> <select class="form-control"
+							class="field-name">I authorize Health Canada to provide my personal information contained in this form, to another organization outside Health Canada such as provincial, territorial, or federal regulatory agencies or departments, if necessary, to facilitate follow-up on my complaint.</span> 
+							<strong class="required">
+								(required)</strong></label> 
+						<select class="form-control"
 							id="submitter_lkpPrivacyNoticeCbiId"
 							name="submitter_lkpPrivacyNoticeCbiId"
 							data-ng-model="submitter.lkpPrivacyNoticeCbiId" required>
@@ -530,7 +529,7 @@ Natural health products; Blood; Blood products; Semen; Tissue; Organs; Veterinar
 							<div class="form-group">
 								<label for="incident_lkpReactnInjuryDeathFlgId"><span
 									class="field-name">Is the complaint associated with a
-										side effect, injury or death</span></label> <select class="form-control"
+										side effect, injury or death ?</span></label> <select class="form-control"
 									id="incident_lkpReactnInjuryDeathFlgId"
 									name="incident_lkpReactnInjuryDeathFlgId"
 									data-ng-model="incident.lkpReactnInjuryDeathFlgId">
@@ -693,8 +692,9 @@ Natural health products; Blood; Blood products; Semen; Tissue; Organs; Veterinar
 							<div class="row">
 								<div class="col-md-6 pull-left">
 									<div class="form-group">
-										<label for="device_dateCode_{{$index}}"><span
-											class="field-name">Expiry Date</span></label>
+										<label for="device_dateCode_{{$index}}"  data-ng-class="{'fun':device.isProductAuthorized == 1501}">
+											<span class="field-name" >Expiry Date</span>
+										</label>
 										<textarea class="form-control word-wrap hidden-print"
 											data-msd-elastic id="device_dateCode_{{$index}}"
 											name="device_dateCode_{{$index}}"
@@ -711,9 +711,10 @@ Natural health products; Blood; Blood products; Semen; Tissue; Organs; Veterinar
 								</div>
 								<div class="col-md-6 pull-right">
 									<div class="form-group">
-										<label for="device_batchNumber_{{$index}}"><span
-											class="field-name">Lot/Batch Number</span></label> <input
-											class="form-control" type="text"
+										<label for="device_batchNumber_{{$index}}"  data-ng-class="{'fun':device.isProductAuthorized == 1501}">
+											<span class="field-name">Lot/Batch Number</span>
+										</label> 
+										<input class="form-control" type="text"
 											id="device_batchNumber_{{$index}}"
 											name="device_batchNumber_{{$index}}"
 											data-ng-model="device.batchNumber"
@@ -727,21 +728,16 @@ Natural health products; Blood; Blood products; Semen; Tissue; Organs; Veterinar
 								<div class="col-md-6 pull-left">
 									<div class="form-group">
 										<label for="device_availableForEvaluationFlg_{{$index}}"
-											class="required"><span class="field-name">Is
-												the Health Product or other physical component associated
-												with this complaint available for evaluation (by selecting
-												"Yes", I authorized Health Canada, upon submission of the
-												health product or other sample, to evaluate it and/or
-												release it to the manufacturer/importer for evaluation.
-												NOTE: Submission of sample(s) to Health Canada relinquishes
-												your ownership rights to the sample.) NOTE: Submission of
-												sample(s) to Health Canada relinquishes your ownership
-												rights to that sample.)</span> <strong class="required">(required)</strong>
-										</label> <select class="form-control"
+											class="required"><span class="field-name">Is the Health Product or other physical component associated with this complaint available for evaluation (by selecting "Yes", I authorize Health Canada, upon submission of the health product or other sample, to evaluate it and/or release it to the manufacturer/importer for evaluation)? NOTE: Submission of sample(s) to Health Canada relinquishes your ownership rights to the sample.</span> 
+											<strong class="required">(required)</strong>
+										</label>
+										<select class="form-control"
 											id="device_availableForEvaluationFlg_{{$index}}"
 											name="device_availableForEvaluationFlg_{{$index}}"
 											data-ng-model="device.availableForEvaluationFlg" required
-											data-ng-options="obj.id as obj.name for obj in lstAvailableEvaluation | filter: { name: '!Unknown'}">
+											data-ng-options="obj.id as obj.name for obj in lstAvailableEvaluation | filter: { name: '!Unknown'}"
+											title="by selecting &quot;Yes&quot;, I authorize Health Canada, upon submission of the health product or other sample, to evaluate it and/or release it to the manufacturer/importer for evaluation"
+											>
 											<option value="">Select Yes or No</option>
 										</select>
 									</div>
