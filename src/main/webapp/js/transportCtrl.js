@@ -371,8 +371,8 @@ commonCtrlMethods.retrieveDataAjaxXml($scope.uuidTemp,$scope.formIdTemp,$scope.t
 					break;
 				case "6":
 					$scope.lstDocumentTypes = $scope.lstDocumentTypesWHMBExemtionF;
-					$scope.lstDocumentTypes1 = $scope.lstDocumentTypesHazardousProductsPrimary;
-					$scope.lstDocumentTypes2 = $scope.lstDocumentTypesWHMBInspection;
+					$scope.lstDocumentTypes1 = $scope.lstDocumentTypesHazardousProductsPrimaryF;
+					$scope.lstDocumentTypes2 = $scope.lstDocumentTypesWHMBInspectionF;
 					break;
 				default:
 					$scope.lstDocumentTypes = {};
@@ -568,19 +568,19 @@ commonCtrlMethods.retrieveDataAjaxXml($scope.uuidTemp,$scope.formIdTemp,$scope.t
 
 	$scope.lstDocumentTypesWHMBExemtionF = [
 		{"id": "700003", "name": "Autorisation de tiers"},
-		{"id": "700004", "name": "FDS du composant (bilingue)"},
-		{"id": "700005", "name": "FDS du composant (anglais)"},
-		{"id": "700006", "name": "FDS du composant (français)"},
+		{"id": "700015", "name": "Autres documents"},
+		{"id": "700016", "name": "Composition du produit"},
 		{"id": "700007", "name": "Correspondance"},
-		{"id": "700008", "name": "Lettre de motivation"},
+		{"id": "700024", "name": "Demande de retrait"},
 		{"id": "700009", "name": "Étiquette - RPD modifié (bilingue)"},
 		{"id": "700010", "name": "Étiquette - RPD modifié (anglais)"},
 		{"id": "700011", "name": "Étiquette - RPD modifié (français)"},
 		{"id": "700012", "name": "Étiquette - Version antérieure du RPD (bilingue)"},
 		{"id": "700013", "name": "Étiquette - Version antérieure du RPD (anglais)"},
 		{"id": "700014", "name": "Étiquette - Version antérieure du RPD (français)"},
-		{"id": "700015", "name": "Autres documents"},
-		{"id": "700016", "name": "Composition du produit"},
+		{"id": "700004", "name": "FDS du composant (bilingue)"},
+		{"id": "700005", "name": "FDS du composant (anglais)"},
+		{"id": "700006", "name": "FDS du composant (français)"},
 		{"id": "700017", "name": "FDS du produit - RPD modifié (bilingue)"},
 		{"id": "700018", "name": "FDS du produit - RPD modifié (anglais)"},
 		{"id": "700019", "name": "FDS du produit - RPD modifié (français)"},
@@ -588,7 +588,7 @@ commonCtrlMethods.retrieveDataAjaxXml($scope.uuidTemp,$scope.formIdTemp,$scope.t
 		{"id": "700021", "name": "FDS du produit - Version antérieure du RPD (anglais)"}, 
 		{"id": "700022", "name": "FDS du produit - Version antérieure du RPD (français)"},
 		{"id": "700023", "name": "Information toxicologique"},
-		{"id": "700024", "name": "Demande de retrait"}
+		{"id": "700008", "name": "Lettre de motivation"}
 ];
 
 	$scope.lstDocumentTypesWHMBInspection = [
@@ -632,11 +632,24 @@ commonCtrlMethods.retrieveDataAjaxXml($scope.uuidTemp,$scope.formIdTemp,$scope.t
 	];
 
 	$scope.lstDocumentTypesWHMBInspectionF = [
-		{"id": "700025", "name": "Plainte"},
+		{"id": "701004", "name": "Autres documents"},
+		{"id": "701005", "name": "Composition du produit"},
+		{"id": "700029", "name": "Correspondance"},
+		{"id": "700046", "name": "Étiquette - RPD modifié (bilingue)"},
+		{"id": "700047", "name": "Étiquette - RPD modifié (anglais)"},
+		{"id": "700048", "name": "Étiquette - RPD modifié (français)"},
+		{"id": "700049", "name": "Étiquette - Version antérieure du RPD (bilingue)"},
+		{"id": "701000", "name": "Étiquette - Version antérieure du RPD (anglais)"},
+		{"id": "701001", "name": "Étiquette - Version antérieure du RPD (français)"},
 		{"id": "700026", "name": "FDS du composant (bilingue)"},
 		{"id": "700027", "name": "FDS du composant (anglais)"},
 		{"id": "700028", "name": "FDS du composant (français)"},
-		{"id": "700029", "name": "Correspondance"},
+		{"id": "701006", "name": "FDS du produit - RPD modifié (bilingue)"},
+		{"id": "701007", "name": "FDS du produit - RPD modifié (anglais)"},
+		{"id": "701008", "name": "FDS du produit - RPD modifié (français)"},
+		{"id": "701009", "name": "FDS du produit - Version antérieure du RPD (bilingue)"},
+		{"id": "701010", "name": "FDS du produit - Version antérieure du RPD (anglais)"},
+		{"id": "701011", "name": "FDS du produit - Version antérieure du RPD (français)"},
 		{"id": "700030", "name": "Formulaire LPD - 2.1.1 – Demande de vérification de la conformité"},
 		{"id": "700031", "name": "Formulaire LPD - 3.1.1 – Rapport d'inspection menée en vertu de la LPD interne"},
 		{"id": "700032", "name": "Formulaire LPD - 3.2.1 – Reçu d'échantillon"},
@@ -653,22 +666,9 @@ commonCtrlMethods.retrieveDataAjaxXml($scope.uuidTemp,$scope.formIdTemp,$scope.t
 		{"id": "700043", "name": "Formulaire LPD - 6.3.1 – Confiscation sur consentement"},
 		{"id": "700044", "name": "Formulaire LPD - 6.3.2 – Destruction d'une chose saisie"},
 		{"id": "700045", "name": "Formulaire LPD - 8.1.1 – Recommandation d'un ordre ministériel en vertu de la LPD"},
-		{"id": "700046", "name": "Étiquette - RPD modifié (bilingue)"},
-		{"id": "700047", "name": "Étiquette - RPD modifié (anglais)"},
-		{"id": "700048", "name": "Étiquette - RPD modifié (français)"},
-		{"id": "700049", "name": "Étiquette - Version antérieure du RPD (bilingue)"},
-		{"id": "701000", "name": "Étiquette - Version antérieure du RPD (anglais)"},
-		{"id": "701001", "name": "Étiquette - Version antérieure du RPD (français)"},
-		{"id": "701002", "name": "Lettre de l'examen de la classification selon le RPD"},
 		{"id": "701003", "name": "Lettre d’avertissement"},
-		{"id": "701004", "name": "Autres documents"},
-		{"id": "701005", "name": "Composition du produit"},
-		{"id": "701006", "name": "FDS du produit - RPD modifié (bilingue)"},
-		{"id": "701007", "name": "FDS du produit - RPD modifié (anglais)"},
-		{"id": "701008", "name": "FDS du produit - RPD modifié (français)"},
-		{"id": "701009", "name": "FDS du produit - Version antérieure du RPD (bilingue)"},
-		{"id": "701010", "name": "FDS du produit - Version antérieure du RPD (anglais)"},
-		{"id": "701011", "name": "FDS du produit - Version antérieure du RPD (français)"}
+		{"id": "701002", "name": "Lettre de l'examen de la classification selon le RPD"},
+		{"id": "700025", "name": "Plainte"}
 	];
     //----------------------------END OF LIST----------------------------------------------------------------------------------------
     
