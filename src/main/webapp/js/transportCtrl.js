@@ -537,8 +537,8 @@ commonCtrlMethods.retrieveDataAjaxXml($scope.uuidTemp,$scope.formIdTemp,$scope.t
 	];
 
 	$scope.lstDocumentTypesHazardousProductsPrimaryF = [
-         {"id": "1", "name": "Demande de dérogation"},
-         {"id": "2", "name": "Inspection"}
+         {"id": "700001", "name": "Demande de dérogation"},
+         {"id": "700001", "name": "Inspection"}
 	];
 
 	$scope.lstDocumentTypesWHMBExemtion = [
