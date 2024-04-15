@@ -375,7 +375,9 @@ commonCtrlMethods.retrieveDataAjaxXml($scope.uuidTemp,$scope.formIdTemp,$scope.t
 					$scope.lstDocumentTypes2 = $scope.lstDocumentTypesWHMBInspectionF;
 					break;
 				default:
-					$scope.lstDocumentTypes = {};
+					$scope.lstDocumentTypes = [];
+					$scope.lstDocumentTypes1 = [];
+					$scope.lstDocumentTypes2 = [];
 			}
 		} else  {
 			switch($scope.submission.prgrmId) {
@@ -538,7 +540,7 @@ commonCtrlMethods.retrieveDataAjaxXml($scope.uuidTemp,$scope.formIdTemp,$scope.t
 
 	$scope.lstDocumentTypesHazardousProductsPrimaryF = [
          {"id": "700001", "name": "Demande de dérogation"},
-         {"id": "700001", "name": "Inspection"}
+         {"id": "700002", "name": "Inspection"}
 	];
 
 	$scope.lstDocumentTypesWHMBExemtion = [
