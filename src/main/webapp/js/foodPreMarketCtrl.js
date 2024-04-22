@@ -236,7 +236,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
         {"id": "531125", "name": "Préparations pour nourrissons"},
         {"id": "531124", "name": "Nouveaux aliments"},
         {"id": "665965", "name": "Aliments supplémentés"},
-        {"id": "550600", "name": "Nouvel ingrédient d'aliment pour bébés"},
+        {"id": "550600", "name": "Ingrédient nouveau dans une préparation pour nourrisson"},
         {"id": "570851", "name": "Fortifiant pour lait human"},
         {"id": "669961", "name": "Initiative de transparence"}
     ];
