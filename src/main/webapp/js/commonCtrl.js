@@ -366,7 +366,7 @@ return {
 			$scope.lstDocumentTypesP=$scope.lstDocumentTypesProductSafety;
 			$scope.lstDocumentTypesF=$scope.lstDocumentTypesFood;
 			$scope.lstDocumentTypesHP=$scope.lstDocumentTypesHealthProducts;
-			$scope.lstDocumentTypesWHMPPrimary=$scope.lstDocumentTypesHazardousProductsPrimary;
+			$scope.lstDocumentTypesWHMPPrimary=$scope.lstDocumentTypesHazardousProductsPrimary; 
 			$scope.lstDocumentTypesWHMPSecondaryClaim=$scope.lstDocumentTypesWHMBClaim;
 			$scope.lstDocumentTypesWHMPSecondaryInspection=$scope.lstDocumentTypesWHMBInspection;
 			$scope.documentTypeAssistText="To display the Document Type list ensure a Programme is selected first.";
