@@ -295,7 +295,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
         {"id": "550601", "name": "New Infant Formula Ingredient"}
 	]
     $scope.lstFdSubTypesNewFormulaF = [
-        {"id": "550601", "name": "Nouvel ingrédient d'aliment pour bébés"}
+        {"id": "550601", "name": "Ingrédient nouveau dans une préparation pour nourrisson "}
 	]
     $scope.lstFdSubTypesMilk = [
         {"id": "691005", "name": "New Human Milk Formula"},                
