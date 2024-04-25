@@ -179,42 +179,41 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 	$scope.trackIdTemp=tempMap["trackId"];
 	
 //new
-if(angular.element('#uuid').length)
-	{
-
-commonCtrlMethods.retrieveDataAjaxXml($scope.uuidTemp,$scope.formIdTemp,$scope.trackIdTemp).then(function(data){
-	var newDate;
-     		var jsonDoc = JSON.parse(JSON.stringify(data), function(key, value) {
-    			 if(value!=null && key.indexOf("Date") != -1 && value!=null) {
-    				  newDate = new Date(value);
-	                    var convertedDate = new Date(newDate.getUTCFullYear(), newDate.getUTCMonth(), newDate.getUTCDate());
-                   	value=convertedDate;
-    			  }
-    			  else if(value!=null && key.indexOf("lkp")!=-1)
-			     {
-    				  if(value==0 || value=="0")
-	    				  {
-	    					  value=null;
-	    				  }
-	    				  else
-	    				  {
-	    					  value=value.toString();
-	    				  }
-			     }
-    			 return value;
-    		});//end of parse
-    		for (var name in jsonDoc) {
-    		     if(jsonDoc.hasOwnProperty(name)) {
-    		    	$scope[name] = jsonDoc[name];
-    		     }    		     
-    		}//end of for
-    		}).then(function(){ 		
-    			//new
-    			angular.element('#uuid').remove();
-    			  $scope.isAutoFill=false; 
-    			  $scope.isAutoFillForDocumentType=true;
-    			angular.element('#report_lkpReportTypeId').focus();
-    		});
+if(angular.element('#uuid').length) {
+	commonCtrlMethods.retrieveDataAjaxXml($scope.uuidTemp,$scope.formIdTemp,$scope.trackIdTemp).then(function(data){
+		var newDate;
+		var jsonDoc = JSON.parse(JSON.stringify(data), function(key, value) {
+			 if(value!=null && key.indexOf("Date") != -1 && value!=null) {
+				  newDate = new Date(value);
+	                var convertedDate = new Date(newDate.getUTCFullYear(), newDate.getUTCMonth(), newDate.getUTCDate());
+	           	value=convertedDate;
+			  }
+			  else if(value!=null && key.indexOf("lkp")!=-1)
+		     {
+				  if(value==0 || value=="0")
+					  {
+						  value=null;
+					  }
+					  else
+					  {
+						  value=value.toString();
+					  }
+		     }
+			 return value;
+		});//end of parse
+		for (var name in jsonDoc) {
+		     if(jsonDoc.hasOwnProperty(name)) {
+		    	$scope[name] = jsonDoc[name];
+		     }    		     
+		}//end of for
+		}).then(function(){ 		
+			//new
+			angular.element('#uuid').remove();
+			$scope.isAutoFill=false; 
+			$scope.isAutoFillForDocumentType=true;
+			angular.element('#report_lkpReportTypeId').focus();
+			$scope.programChange(false);
+		});
 	}
 	//----------------------------START OF DOCUMENTS---------------------------------------------------------------------------
 	//Note: the scope messages were passed in as parameters and not just commonCtrlMessages from commonCtrl.js because currently,
@@ -241,8 +240,8 @@ commonCtrlMethods.retrieveDataAjaxXml($scope.uuidTemp,$scope.formIdTemp,$scope.t
 																				$scope.fileCheckingError,$scope.filesRejected,$scope.fileSuccessMessage,
 																			    'form_formIdentifierDisplay');}
     $scope.$on('ngRepeatFinishedDocuments', function() {
-    	 var showDocumentTypeMessageObject="";
-   	  var language = $("html").attr("lang");
+    	var showDocumentTypeMessageObject="";
+   		var language = $("html").attr("lang");
    		if (language == "en") 
 			{
    			showDocumentTypeMessageObject = $scope.documentTypeMessagesArray;
@@ -359,10 +358,19 @@ commonCtrlMethods.retrieveDataAjaxXml($scope.uuidTemp,$scope.formIdTemp,$scope.t
 				case "1":
 					$scope.lstDocumentTypes = $scope.lstDocumentTypesProductSafetyF;
 					break;
+				case 1:
+					$scope.lstDocumentTypes = $scope.lstDocumentTypesProductSafetyF;
+					break;
 				case "2":
 					$scope.lstDocumentTypes = $scope.lstDocumentTypesFoodF;
 					break;
+				case 2:
+					$scope.lstDocumentTypes = $scope.lstDocumentTypesFoodF;
+					break;
 				case "3":
+					$scope.lstDocumentTypes = $scope.lstDocumentTypesHealthProductsF;
+					break;
+				case 3:
 					$scope.lstDocumentTypes = $scope.lstDocumentTypesHealthProductsF;
 					break;
 				case "4":
@@ -370,6 +378,11 @@ commonCtrlMethods.retrieveDataAjaxXml($scope.uuidTemp,$scope.formIdTemp,$scope.t
 				case "5":
 					break;
 				case "6":
+					$scope.lstDocumentTypes = $scope.lstDocumentTypesWHMBExemtionF;
+					$scope.lstDocumentTypes1 = $scope.lstDocumentTypesHazardousProductsPrimaryF;
+					$scope.lstDocumentTypes2 = $scope.lstDocumentTypesWHMBInspectionF;
+					break;
+				case 6:
 					$scope.lstDocumentTypes = $scope.lstDocumentTypesWHMBExemtionF;
 					$scope.lstDocumentTypes1 = $scope.lstDocumentTypesHazardousProductsPrimaryF;
 					$scope.lstDocumentTypes2 = $scope.lstDocumentTypesWHMBInspectionF;
@@ -384,10 +397,19 @@ commonCtrlMethods.retrieveDataAjaxXml($scope.uuidTemp,$scope.formIdTemp,$scope.t
 				case "1":
 					$scope.lstDocumentTypes = $scope.lstDocumentTypesProductSafety;
 					break;
+				case 1:
+					$scope.lstDocumentTypes = $scope.lstDocumentTypesProductSafety;
+					break;
 				case "2":
 					$scope.lstDocumentTypes = $scope.lstDocumentTypesFood;
 					break;
+				case 2:
+					$scope.lstDocumentTypes = $scope.lstDocumentTypesFood;
+					break;
 				case "3":
+					$scope.lstDocumentTypes = $scope.lstDocumentTypesHealthProducts;
+					break;
+				case 3:
 					$scope.lstDocumentTypes = $scope.lstDocumentTypesHealthProducts;
 					break;
 				case "4":
@@ -395,6 +417,11 @@ commonCtrlMethods.retrieveDataAjaxXml($scope.uuidTemp,$scope.formIdTemp,$scope.t
 				case "5":
 					break;
 				case "6":
+					$scope.lstDocumentTypes = $scope.lstDocumentTypesWHMBExemtion;
+					$scope.lstDocumentTypes1 = $scope.lstDocumentTypesHazardousProductsPrimary;
+					$scope.lstDocumentTypes2 = $scope.lstDocumentTypesWHMBInspection;
+					break;
+				case 6:
 					$scope.lstDocumentTypes = $scope.lstDocumentTypesWHMBExemtion;
 					$scope.lstDocumentTypes1 = $scope.lstDocumentTypesHazardousProductsPrimary;
 					$scope.lstDocumentTypes2 = $scope.lstDocumentTypesWHMBInspection;

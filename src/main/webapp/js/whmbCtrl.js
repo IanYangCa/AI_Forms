@@ -191,7 +191,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 							var convertedDate = value['year'] + '-' + (value['month']-1) + '-' + value['day'];
 							value = convertedDate;
 						} else {
-							var convertedDate = new Date(newDate.getUTCFullYear(), newDate.getUTCMonth(), newDate.getUTCDate());
+							var convertedDate = newDate.getUTCFullYear() + '-' + (newDate.getUTCMonth()+1) + '-' + newDate.getUTCDate();
 							value=convertedDate;
 						}
 					}
@@ -1151,7 +1151,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 				{'id': '52089', 'name':'Autres documents'}
 				];
 
-			$scope.lstClaimDocumentTypes= [
+/*			$scope.lstClaimDocumentTypes= [
 				{'id': '641901', 'name':'Component Safety Data Sheet Bilingual'},
 				{'id': '641902', 'name':'Component Safety Data Sheet English'},
 				{'id': '641903', 'name':'Component Safety Data Sheet French'},
@@ -1184,6 +1184,145 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 				{'id': '52069', 'name':'Spécifications du produit'},
 				{'id': '594911', 'name':'Étude toxicologique'}
 				];
+*/				
+			$scope.lstClaimDocumentTypes1 = [
+		         {"id": "700001", "name": "Claim for Exemption"},
+		         {"id": "700002", "name": "Inspection"}
+			];
+		
+			$scope.lstClaimDocumentTypes1F = [
+		         {"id": "700001", "name": "Demande de dérogation"},
+		         {"id": "700002", "name": "Inspection"}
+			];
+		
+			$scope.lstClaimDocumentTypes = [
+				{"id": "700003", "name": "Authorization – Third Party"},
+				{"id": "700004", "name": "Component SDS (Bilingual)"},
+				{"id": "700005", "name": "Component SDS (English)"},
+				{"id": "700006", "name": "Component SDS (French)"},
+				{"id": "700007", "name": "Correspondence"},
+				{"id": "700008", "name": "Cover Letter"},
+				{"id": "700009", "name": "Label - Amended HPR (Bilingual)"},
+				{"id": "700010", "name": "Label - Amended HPR (English)"},
+				{"id": "700011", "name": "Label - Amended HPR (French)"},
+				{"id": "700012", "name": "Label - Former HPR (Bilingual)"},
+				{"id": "700013", "name": "Label - Former HPR (English)"},
+				{"id": "700014", "name": "Label - Former HPR (French)"},
+				{"id": "700015", "name": "Other Documents"},
+				{"id": "700016", "name": "Product Composition"},
+				{"id": "700017", "name": "Product SDS - Amended HPR (Bilingual)"},
+				{"id": "700018", "name": "Product SDS - Amended HPR (English)"},
+				{"id": "700019", "name": "Product SDS - Amended HPR (French)"},
+				{"id": "700020", "name": "Product SDS - Former HPR (Bilingual)"},
+				{"id": "700021", "name": "Product SDS - Former HPR (English)"},
+				{"id": "700022", "name": "Product SDS - Former HPR (French)"},
+				{"id": "700023", "name": "Toxicological Information"},
+				{"id": "700024", "name": "Withdrawal Request"}
+			];
+		
+			$scope.lstClaimDocumentTypesF = [
+				{"id": "700003", "name": "Autorisation de tiers"},
+				{"id": "700015", "name": "Autres documents"},
+				{"id": "700016", "name": "Composition du produit"},
+				{"id": "700007", "name": "Correspondance"},
+				{"id": "700024", "name": "Demande de retrait"},
+				{"id": "700009", "name": "Étiquette - RPD modifié (bilingue)"},
+				{"id": "700010", "name": "Étiquette - RPD modifié (anglais)"},
+				{"id": "700011", "name": "Étiquette - RPD modifié (français)"},
+				{"id": "700012", "name": "Étiquette - Version antérieure du RPD (bilingue)"},
+				{"id": "700013", "name": "Étiquette - Version antérieure du RPD (anglais)"},
+				{"id": "700014", "name": "Étiquette - Version antérieure du RPD (français)"},
+				{"id": "700004", "name": "FDS du composant (bilingue)"},
+				{"id": "700005", "name": "FDS du composant (anglais)"},
+				{"id": "700006", "name": "FDS du composant (français)"},
+				{"id": "700017", "name": "FDS du produit - RPD modifié (bilingue)"},
+				{"id": "700018", "name": "FDS du produit - RPD modifié (anglais)"},
+				{"id": "700019", "name": "FDS du produit - RPD modifié (français)"},
+				{"id": "700020", "name": "FDS du produit - Version antérieure du RPD (bilingue)"},
+				{"id": "700021", "name": "FDS du produit - Version antérieure du RPD (anglais)"}, 
+				{"id": "700022", "name": "FDS du produit - Version antérieure du RPD (français)"},
+				{"id": "700023", "name": "Information toxicologique"},
+				{"id": "700008", "name": "Lettre de motivation"}
+			];
+			$scope.lstDocumentTypesWHMBInspection = [
+				{"id": "700025", "name": "Complaint"},
+				{"id": "700026", "name": "Component SDS (Bilingual)"},
+				{"id": "700027", "name": "Component SDS (English)"},
+				{"id": "700028", "name": "Component SDS (French)"},
+				{"id": "700029", "name": "Correspondence"},
+				{"id": "700030", "name": "HPA Form - 2.1.1 – Compliance Verification Referral"},
+				{"id": "700031", "name": "HPA Form - 3.1.1 – Internal HPA Inspection Report"},
+				{"id": "700032", "name": "HPA Form - 3.2.1 – Receipt for Samples"},
+				{"id": "700033", "name": "HPA Form - 3.3.1 – Notice of Inspection Letter"},
+				{"id": "700034", "name": "HPA Form - 5.1.1 – HPA Inspection Results Letter"},
+				{"id": "700035", "name": "HPA Form - 5.1.2 – Request for Information Related to an Inspection"},
+				{"id": "700036", "name": "HPA Form - 5.1.3 – Completion of a Satisfactory HPA Inspection Letter"},
+				{"id": "700037", "name": "HPA Form - 5.1.4 – Completion of an Unsatisfactory HPA Inspection Letter"},
+				{"id": "700038", "name": "HPA Form - 5.1.5 – HPA Inspection Closing Letter"},
+				{"id": "700039", "name": "HPA Form - 6.1.1 – Voluntary Consent for Destruction"},
+				{"id": "700040", "name": "HPA Form - 6.2.1 – Notice of Seizure"},
+				{"id": "700041", "name": "HPA Form - 6.2.2 – Under Seizure Tag"},
+				{"id": "700042", "name": "HPA Form - 6.2.3 – Notice of Release"},
+				{"id": "700043", "name": "HPA Form - 6.3.1 – Voluntary Forfeiture"},
+				{"id": "700044", "name": "HPA Form - 6.3.2 – Destruction of Thing Seized"},
+				{"id": "700045", "name": "HPA Form - 8.1.1 – Recommending a Ministerial Order under the HPA"},
+				{"id": "700046", "name": "Label - Amended HPR (Bilingual)"},
+				{"id": "700047", "name": "Label - Amended HPR (English)"},
+				{"id": "700048", "name": "Label - Amended HPR (French)"},
+				{"id": "700049", "name": "Label - Former HPR (Bilingual)"},
+				{"id": "700100", "name": "Label - Former HPR (English)"},
+				{"id": "700101", "name": "Label - Former HPR (French)"},
+				{"id": "700102", "name": "Letter - HPR Classification Review Letter"},
+				{"id": "700103", "name": "Letter – Warning Letter"},
+				{"id": "700104", "name": "Other Documents"},
+				{"id": "700105", "name": "Product Composition"},
+				{"id": "700106", "name": "Product SDS - Amended HPR (Bilingual)"},
+				{"id": "700107", "name": "Product SDS - Amended HPR (English)"},
+				{"id": "700108", "name": "Product SDS - Amended HPR (French)"},
+				{"id": "700109", "name": "Product SDS - Former HPR (Bilingual)"},
+				{"id": "700110", "name": "Product SDS - Former HPR (English)"},
+				{"id": "700111", "name": "Product SDS - Former HPR (French)"}
+			];
+		
+			$scope.lstDocumentTypesWHMBInspectionF = [
+				{"id": "701004", "name": "Autres documents"},
+				{"id": "701005", "name": "Composition du produit"},
+				{"id": "700029", "name": "Correspondance"},
+				{"id": "700046", "name": "Étiquette - RPD modifié (bilingue)"},
+				{"id": "700047", "name": "Étiquette - RPD modifié (anglais)"},
+				{"id": "700048", "name": "Étiquette - RPD modifié (français)"},
+				{"id": "700049", "name": "Étiquette - Version antérieure du RPD (bilingue)"},
+				{"id": "701000", "name": "Étiquette - Version antérieure du RPD (anglais)"},
+				{"id": "701001", "name": "Étiquette - Version antérieure du RPD (français)"},
+				{"id": "700026", "name": "FDS du composant (bilingue)"},
+				{"id": "700027", "name": "FDS du composant (anglais)"},
+				{"id": "700028", "name": "FDS du composant (français)"},
+				{"id": "701006", "name": "FDS du produit - RPD modifié (bilingue)"},
+				{"id": "701007", "name": "FDS du produit - RPD modifié (anglais)"},
+				{"id": "701008", "name": "FDS du produit - RPD modifié (français)"},
+				{"id": "701009", "name": "FDS du produit - Version antérieure du RPD (bilingue)"},
+				{"id": "701010", "name": "FDS du produit - Version antérieure du RPD (anglais)"},
+				{"id": "701011", "name": "FDS du produit - Version antérieure du RPD (français)"},
+				{"id": "700030", "name": "Formulaire LPD - 2.1.1 – Demande de vérification de la conformité"},
+				{"id": "700031", "name": "Formulaire LPD - 3.1.1 – Rapport d'inspection menée en vertu de la LPD interne"},
+				{"id": "700032", "name": "Formulaire LPD - 3.2.1 – Reçu d'échantillon"},
+				{"id": "700033", "name": "Formulaire LPD - 3.3.1 – Lettre d'avis d'inspection"},
+				{"id": "700034", "name": "Formulaire LPD - 5.1.1 – Lettre des résultats d'inspection menée en vertu de la LPD"},
+				{"id": "700035", "name": "Formulaire LPD - 5.1.2 – Demande de renseignements concernant une inspection"},
+				{"id": "700036", "name": "Formulaire LPD - 5.1.3 – Lettre de réalisation d'une inspection satisfaisante en menée vertu de la LPD"},
+				{"id": "700037", "name": "Formulaire LPD - 5.1.4 – Lettre de réalisation d'une inspection insatisfaisante menée en vertu de la LPD"},
+				{"id": "700038", "name": "Formulaire LPD - 5.1.5 – Lettre de clôture d'une inspection menée en vertu de la LPD"},
+				{"id": "700039", "name": "Formulaire LPD - 6.1.1 – Consentement volontaire à la destruction"},
+				{"id": "700040", "name": "Formulaire LPD - 6.2.1 – Avis de saisie"},
+				{"id": "700041", "name": "Formulaire LPD - 6.2.2 – Bordereau de saisie"},
+				{"id": "700042", "name": "Formulaire LPD - 6.2.3 – Avis de mainlevée de saisie"},
+				{"id": "700043", "name": "Formulaire LPD - 6.3.1 – Confiscation sur consentement"},
+				{"id": "700044", "name": "Formulaire LPD - 6.3.2 – Destruction d'une chose saisie"},
+				{"id": "700045", "name": "Formulaire LPD - 8.1.1 – Recommandation d'un ordre ministériel en vertu de la LPD"},
+				{"id": "701003", "name": "Lettre d’avertissement"},
+				{"id": "701002", "name": "Lettre de l'examen de la classification selon le RPD"},
+				{"id": "700025", "name": "Plainte"}
+			];
 
 			//WHMB form new IDs
 			$scope.lstSubmitterType=[
@@ -1377,6 +1516,15 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 							});
 						}
 					});
+				}
+				if($scope.language == 'fr'){
+					$scope.lstClaimDocumentTypes1 = $scope.lstClaimDocumentTypes1F;
+					$scope.lstClaimDocumentTypes = $scope.lstClaimDocumentTypesF;
+					$scope.lstClaimDocumentTypeInspections = $scope.lstDocumentTypesWHMBInspectionF;
+				} else {
+					$scope.lstClaimDocumentTypes1 = $scope.lstClaimDocumentTypes1;
+					$scope.lstClaimDocumentTypes = $scope.lstClaimDocumentTypes;
+					$scope.lstClaimDocumentTypeInspections = $scope.lstDocumentTypesWHMBInspection;
 				}
 			};
 			$scope.deleteClaim = function (index) {
