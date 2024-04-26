@@ -8,24 +8,10 @@
     </div>                                
 </div>
 <div class="form-group">
-	<label for="document_documentType1_{{$parent.$index}}_{{$index}}" class="required"><span class="field-name">{{documentType}}</span> <strong class="required">({{requiredMsg}})</strong></label>
-    <select class="form-control" id="document_documentType1_{{$parent.$index}}_{{$index}}" name="document_documentType1_{{$parent.$index}}_{{$index}}" 
-    	data-ng-model="document.lkpInfoResourceTypeId1" data-check-document-type required size="1"
-            data-ng-options="obj.id as obj.name for obj in lstClaimDocumentTypes1">
-           <option value="">{{selectDocumentType}}</option>
-    </select>
-</div>
-<div class="form-group" data-ng-if="document.lkpInfoResourceTypeId1 == '700001'">
+	<label for="document_documentType_{{$parent.$index}}_{{$index}}" class="required"><span class="field-name">{{documentType}}</span> <strong class="required">({{requiredMsg}})</strong></label>
     <select class="form-control" id="document_documentType_{{$parent.$index}}_{{$index}}" name="document_documentType_{{$parent.$index}}_{{$index}}" 
     	data-ng-model="document.lkpInfoResourceTypeId" data-check-document-type required size="1"
             data-ng-options="obj.id as obj.name for obj in lstClaimDocumentTypes">
-           <option value="">{{selectDocumentType}}</option>
-    </select>
-</div>
-<div class="form-group" data-ng-if="document.lkpInfoResourceTypeId1 == '700002'">
-    <select class="form-control" id="document_documentType_{{$parent.$index}}_{{$index}}" name="document_documentType_{{$parent.$index}}_{{$index}}" 
-    	data-ng-model="document.lkpInfoResourceTypeId" data-check-document-type required size="1"
-            data-ng-options="obj.id as obj.name for obj in lstClaimDocumentTypeInspections">
            <option value="">{{selectDocumentType}}</option>
     </select>
 </div>
