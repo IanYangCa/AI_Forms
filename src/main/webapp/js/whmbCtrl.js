@@ -1185,7 +1185,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 				{'id': '594911', 'name':'Étude toxicologique'}
 				];
 */				
-			$scope.lstClaimDocumentTypes1 = [
+/*			$scope.lstClaimDocumentTypes1 = [
 		         {"id": "700001", "name": "Claim for Exemption"},
 		         {"id": "700002", "name": "Inspection"}
 			];
@@ -1194,7 +1194,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 		         {"id": "700001", "name": "Demande de dérogation"},
 		         {"id": "700002", "name": "Inspection"}
 			];
-		
+*/		
 			$scope.lstClaimDocumentTypes = [
 				{"id": "700003", "name": "Authorization – Third Party"},
 				{"id": "700004", "name": "Component SDS (Bilingual)"},
@@ -1244,7 +1244,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 				{"id": "700023", "name": "Information toxicologique"},
 				{"id": "700008", "name": "Lettre de motivation"}
 			];
-			$scope.lstDocumentTypesWHMBInspection = [
+/*			$scope.lstDocumentTypesWHMBInspection = [
 				{"id": "700025", "name": "Complaint"},
 				{"id": "700026", "name": "Component SDS (Bilingual)"},
 				{"id": "700027", "name": "Component SDS (English)"},
@@ -1323,7 +1323,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 				{"id": "701002", "name": "Lettre de l'examen de la classification selon le RPD"},
 				{"id": "700025", "name": "Plainte"}
 			];
-
+*/
 			//WHMB form new IDs
 			$scope.lstSubmitterType=[
 				{"id": "574752", "name": "Employer"},
@@ -1516,15 +1516,6 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 							});
 						}
 					});
-				}
-				if($scope.language == 'fr'){
-					$scope.lstClaimDocumentTypes1 = $scope.lstClaimDocumentTypes1F;
-					$scope.lstClaimDocumentTypes = $scope.lstClaimDocumentTypesF;
-					$scope.lstClaimDocumentTypeInspections = $scope.lstDocumentTypesWHMBInspectionF;
-				} else {
-					$scope.lstClaimDocumentTypes1 = $scope.lstClaimDocumentTypes1;
-					$scope.lstClaimDocumentTypes = $scope.lstClaimDocumentTypes;
-					$scope.lstClaimDocumentTypeInspections = $scope.lstDocumentTypesWHMBInspection;
 				}
 			};
 			$scope.deleteClaim = function (index) {
