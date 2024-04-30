@@ -2054,29 +2054,33 @@ function validateClaimDocType(){
 		var check_doc_618917 = 0;
 		var check_doc_618918 = 0;
 		var doc_ele;
+		angular.forEach(msgLst, function(item){
+			item.val = 0;
+		});
 		while( i < 50 ){
 			check_doc = prefix_docId + i;
 			doc_ele = document.getElementById(check_doc);
 			if(doc_ele){
 				check_doc = doc_ele.value;
-				if(['2','7','10',"15",'18'].includes(check_doc)){
-					check_doc_618917++;
+				if(['2','7','10',"15",'18','3','8','11',"16",'19'].includes(check_doc)){
+					if(msgLst[msgLst[check_doc].rel].val >0){
+						msgLst[msgLst[check_doc].rel].val--;
+					} else {
+						msgLst[check_doc].val++;
+					}
 				}
-				if(['3','8','11',"16",'19'].includes(check_doc)){
-					check_doc_618918++;
-				}
+				
 			} else {
 				break;
 			}
 			i++;
 		}
-		if(check_doc_618917 > 0 && check_doc_618918 > 0 ){
-			if(check_doc_618917 == check_doc_618918){
-				return true;
+		angular.forEach(msgLst, function(item){
+			if(item.val > 0){
+				check_doc_618917++;
 			}
-		} else if(check_doc_618917 > 0){
-			return false;
-		} else if(check_doc_618918 > 0){
+		});
+		if(check_doc_618917 > 0){
 			return false;
 		} else {
 			return true;
