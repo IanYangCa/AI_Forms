@@ -2022,8 +2022,19 @@ function validateUpperLimitMin(){
 
 function validateClaimDocType(){
 	var language = $( "html" ).attr("lang");
-	var MsgEn="Missed Document Type: Product Safety Data Sheet English or French;";
-	var MsgFr="Fiche de données de sécurité du produit: Fiche de données de sécurité du produit français ou anglais;";
+	var MsgEn="Missed document type: An English and French Safety Data Sheet is required.";
+	var MsgFr="Fiche de données de sécurité du produit: Une fiche de données de sécurité en français et en anglais est requise.";
+	var msgLst = {'2':{'val':0,'rel':'3', 'msgEn':'Component SDS (French)', 'msgFr':'FDS du composant (français)'},
+		   '3':{'val':0,'rel':'2', 'msgEn':'Component SDS (English)', 'msgFr':'FDS du composant (anglais)'},
+		   '7':{'val':0,'rel':'8', 'msgEn':'Component SDS (French)', 'msgFr':'Étiquette - RPD modifié (français)'},
+		   '8':{'val':0,'rel':'7', 'msgEn':'Component SDS (English)', 'msgFr':'Étiquette - RPD modifié (anglais)'},
+		   '10':{'val':0,'rel':'11', 'msgEn':'Label - Amended HPR (French)', 'msgFr':'Étiquette - Version antérieure du RPD (français)'},
+		   '11':{'val':0,'rel':'10', 'msgEn':'Label - Amended HPR (English)', 'msgFr':'Étiquette - Version antérieure du RPD (anglais)'},
+		   '15':{'val':0,'rel':'16', 'msgEn':'Product SDS - Amended HPR (French)', 'msgFr':'FDS du produit - RPD modifié (français)'},
+		   '16':{'val':0,'rel':'15', 'msgEn':'Product SDS - Amended HPR (English)', 'msgFr':'FDS du produit - RPD modifié (anglais)'},
+		   '18':{'val':0,'rel':'19', 'msgEn':'Product SDS - Former HPR (French)', 'msgFr':'FDS du produit - Version antérieure du RPD (français)'},
+		   '19':{'val':0,'rel':'14', 'msgEn':'Product SDS - Former HPR (English)', 'msgFr':'FDS du produit - Version antérieure du RPD (anglais)'},
+			};
 	
 	var msg = "";
 
@@ -2043,22 +2054,32 @@ function validateClaimDocType(){
 		var check_doc_618917 = 0;
 		var check_doc_618918 = 0;
 		var doc_ele;
+		angular.forEach(msgLst, function(item){
+			item.val = 0;
+		});
 		while( i < 50 ){
 			check_doc = prefix_docId + i;
 			doc_ele = document.getElementById(check_doc);
 			if(doc_ele){
 				check_doc = doc_ele.value;
-				if("15" == check_doc){
+				if(['2','7','10',"15",'18'].includes(check_doc)){
 					check_doc_618917++;
 				}
-				if("16" == check_doc){
+				if(['3','8','11',"16",'19'].includes(check_doc)){
 					check_doc_618918++;
 				}
+				msgLst[check_doc].val++;
 			} else {
 				break;
 			}
 			i++;
 		}
+		angular.forEach(msgLst, function(item){
+			if(item.val != 0) {
+				console.log(item);
+				msg += language == 'fr'?item.msgFr : item.msgEn;
+			}
+		});
 		if(check_doc_618917 > 0 && check_doc_618918 > 0 ){
 			if(check_doc_618917 == check_doc_618918){
 				return true;
