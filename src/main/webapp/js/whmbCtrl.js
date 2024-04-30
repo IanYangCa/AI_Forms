@@ -2054,9 +2054,6 @@ function validateClaimDocType(){
 		var check_doc_618917 = 0;
 		var check_doc_618918 = 0;
 		var doc_ele;
-		angular.forEach(msgLst, function(item){
-			item.val = 0;
-		});
 		while( i < 50 ){
 			check_doc = prefix_docId + i;
 			doc_ele = document.getElementById(check_doc);
@@ -2068,18 +2065,11 @@ function validateClaimDocType(){
 				if(['3','8','11',"16",'19'].includes(check_doc)){
 					check_doc_618918++;
 				}
-				msgLst[check_doc].val++;
 			} else {
 				break;
 			}
 			i++;
 		}
-		angular.forEach(msgLst, function(item){
-			if(item.val != 0) {
-				console.log(item);
-				msg += language == 'fr'?item.msgFr : item.msgEn;
-			}
-		});
 		if(check_doc_618917 > 0 && check_doc_618918 > 0 ){
 			if(check_doc_618917 == check_doc_618918){
 				return true;
