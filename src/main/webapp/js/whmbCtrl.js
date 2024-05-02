@@ -37,7 +37,18 @@ formApp.directive('onFinishRenderClaim', function ($timeout) {
 		}
 	}
 });
-
+formApp.directive('onFinishRenderClaimDocuments', function ($timeout) {
+	return {
+		restrict: 'A',
+		link: function (scope, element, attr) {
+			if (scope.$last === true) {
+				$timeout(function () {
+					scope.$emit('ngRepeatFinishedClaimDocuments', [scope.$index]);
+				});
+			}
+		}
+	}
+});
 formApp.directive('onFinishRenderIngredients', function ($timeout) {
 	return {
 		restrict: 'A',
@@ -226,6 +237,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 				$scope['submitter'].region = $scope.submitter.provinceRegion;
 				$scope['agent'].region = $scope.agent.provinceRegion;
 			}
+			validateMaxDate('maxDate',$scope.language);
 		}).then(function(){
 			angular.element('#uuid').remove();
 			$scope.isAutoFill=false;
@@ -255,6 +267,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 				if(item.product.isGreaterLoss && item.product.isGreaterLoss == 0){
 					item.product.isGreaterLoss = null;
 				}
+				$scope.$apply();
 			});
 		});
 
@@ -459,9 +472,21 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 		}
 		return false;
 	}		
-	$scope.storeClaimDocument = function (files, index) {
+	$scope.storeClaimDocument = function (event) {
 		$scope.skipTo = '';
+		files = event.target.files;
+		var temp = event.currentTarget.id.split('_');
+		var index = temp[3];
 		$scope.claimIndex = index;
+		if(!$scope.claimFilesRejected[index]){
+			$scope.claimFilesRejected[index] = [{'filename':''}];
+		}
+		if(! $scope.claimFileSuccessMessage[index]){
+			$scope.claimFileSuccessMessage[index] = {'successMessage':''};
+		}
+		if(! $scope.claimFileCheckingError[index]){
+			$scope.claimFileCheckingError[index] = [{'errorMessage':''}];
+		}
 		commonCtrlMethods.storeDocument(files,$scope.claimFilesRejected[index],$scope.claimFileSuccessMessage[index],
 			$scope.claimFileCheckingError[index],$scope.claimDuplicationMsg,$scope.fileExtensionList,$scope.mimeTypeNotAcceptMsg,$scope.totalFileSize,
 			$scope.singleFileSizeMaxExceedMsg,$scope.totalFileSizeMaxExceedMsg,$scope.claimFileUploadSuccessMsg,$scope.fileNameLengthExceedMsg,
@@ -2022,8 +2047,8 @@ function validateUpperLimitMin(){
 
 function validateClaimDocType(){
 	var language = $( "html" ).attr("lang");
-	var MsgEn="Missed document type: An English and French Safety Data Sheet is required.";
-	var MsgFr="Fiche de données de sécurité du produit: Une fiche de données de sécurité en français et en anglais est requise.";
+	var MsgEn="The Safety Data Sheet and/or label in English and French – This field is required.";
+	var MsgFr="La fiche de données de sécurité et/ou l’étiquette en français et en anglais – Ce champ est obligatoire.";
 	var msgLst = {'2':{'val':0,'rel':'3', 'msgEn':'Component SDS (French)', 'msgFr':'FDS du composant (français)'},
 		   '3':{'val':0,'rel':'2', 'msgEn':'Component SDS (English)', 'msgFr':'FDS du composant (anglais)'},
 		   '7':{'val':0,'rel':'8', 'msgEn':'Component SDS (French)', 'msgFr':'Étiquette - RPD modifié (français)'},
@@ -2050,7 +2075,7 @@ function validateClaimDocType(){
 		var id = element.id;
 		var temps = id.split('_');
 		var i = 0;
-		var prefix_docId = 'document_documentType_' + temps[1] + '_';
+		var prefix_docId = 'document_documentType_' + temps[2] + '_';
 		var check_doc_618917 = 0;
 		var check_doc_618918 = 0;
 		var doc_ele;

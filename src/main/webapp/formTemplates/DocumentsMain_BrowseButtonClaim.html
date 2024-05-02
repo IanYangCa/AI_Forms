@@ -8,10 +8,10 @@
 	<span class="field-name">{{fileNameMsgLbl_claim}}</span>
 	<strong class="required"> ({{requiredMsg}})</strong>
 </label> <br>
-<input type="file" class="case_file" data-ng-disabled="isAutoFill || noDocs" id="document_fileName_claim_{{$index}}" 
+<input type="file" class="case_file missedDocType" data-ng-disabled="isAutoFill || noDocs" id="document_fileName_claim_{{$index}}" 
 	name="document_fileName_claim" data-ng-model="claim.document.fileName" data-ng-required="checkClaimDocumentFiles($index)"
-	data-ng-file-select="storeClaimDocument($files, $index)" 
-	data-ng-file-change="storeClaimDocument($files, $index)" multiple/>
+	data-ng-file-select="storeClaimDocument($event, $index)" 
+	data-ng-file-change="storeClaimDocument($event,$index)" multiple/>
 <br /><br />
 
 <span class="field-name"><strong>{{numFileUploadMsg}}</strong>{{claim.documents.document.length}}</span><br>
