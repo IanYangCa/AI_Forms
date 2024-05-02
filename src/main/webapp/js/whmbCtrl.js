@@ -2058,7 +2058,7 @@ function validateClaimDocType(){
 		   '15':{'val':0,'rel':'16', 'msgEn':'Product SDS - Amended HPR (French)', 'msgFr':'FDS du produit - RPD modifié (français)'},
 		   '16':{'val':0,'rel':'15', 'msgEn':'Product SDS - Amended HPR (English)', 'msgFr':'FDS du produit - RPD modifié (anglais)'},
 		   '18':{'val':0,'rel':'19', 'msgEn':'Product SDS - Former HPR (French)', 'msgFr':'FDS du produit - Version antérieure du RPD (français)'},
-		   '19':{'val':0,'rel':'14', 'msgEn':'Product SDS - Former HPR (English)', 'msgFr':'FDS du produit - Version antérieure du RPD (anglais)'},
+		   '19':{'val':0,'rel':'18', 'msgEn':'Product SDS - Former HPR (English)', 'msgFr':'FDS du produit - Version antérieure du RPD (anglais)'},
 			};
 	
 	var msg = "";
