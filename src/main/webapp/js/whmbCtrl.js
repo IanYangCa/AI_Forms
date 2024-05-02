@@ -2086,12 +2086,12 @@ function validateClaimDocType(){
 			check_doc = prefix_docId + i;
 			doc_ele = document.getElementById(check_doc);
 			if(doc_ele){
-				check_doc = doc_ele.value;
-				if(['2','7','10',"15",'18','3','8','11',"16",'19'].includes(check_doc)){
-					if(msgLst[msgLst[check_doc].rel].val >0){
-						msgLst[msgLst[check_doc].rel].val--;
+				check_val = doc_ele.value;
+				if(['2','7','10',"15",'18','3','8','11',"16",'19'].includes(check_val)){
+					if(msgLst[msgLst[check_val].rel].val >0){
+						msgLst[msgLst[check_val].rel].val--;
 					} else {
-						msgLst[check_doc].val++;
+						msgLst[check_val].val++;
 					}
 				}
 				
