@@ -1221,12 +1221,9 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 			];
 */		
 			$scope.lstClaimDocumentTypes = [
-				{"id": "700003", "name": "Authorization – Third Party"},
 				{"id": "700004", "name": "Component SDS (Bilingual)"},
 				{"id": "700005", "name": "Component SDS (English)"},
 				{"id": "700006", "name": "Component SDS (French)"},
-				{"id": "700007", "name": "Correspondence"},
-				{"id": "700008", "name": "Cover Letter"},
 				{"id": "700009", "name": "Label - Amended HPR (Bilingual)"},
 				{"id": "700010", "name": "Label - Amended HPR (English)"},
 				{"id": "700011", "name": "Label - Amended HPR (French)"},
@@ -1242,14 +1239,11 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 				{"id": "700021", "name": "Product SDS - Former HPR (English)"},
 				{"id": "700022", "name": "Product SDS - Former HPR (French)"},
 				{"id": "700023", "name": "Toxicological Information"},
-				{"id": "700024", "name": "Withdrawal Request"}
 			];
 		
 			$scope.lstClaimDocumentTypesF = [
-				{"id": "700003", "name": "Autorisation de tiers"},
 				{"id": "700015", "name": "Autres documents"},
 				{"id": "700016", "name": "Composition du produit"},
-				{"id": "700007", "name": "Correspondance"},
 				{"id": "700024", "name": "Demande de retrait"},
 				{"id": "700009", "name": "Étiquette - RPD modifié (bilingue)"},
 				{"id": "700010", "name": "Étiquette - RPD modifié (anglais)"},
@@ -1267,7 +1261,6 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 				{"id": "700021", "name": "FDS du produit - Version antérieure du RPD (anglais)"}, 
 				{"id": "700022", "name": "FDS du produit - Version antérieure du RPD (français)"},
 				{"id": "700023", "name": "Information toxicologique"},
-				{"id": "700008", "name": "Lettre de motivation"}
 			];
 /*			$scope.lstDocumentTypesWHMBInspection = [
 				{"id": "700025", "name": "Complaint"},
