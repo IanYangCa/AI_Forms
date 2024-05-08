@@ -178,7 +178,7 @@ Natural health products; Blood; Blood products; Semen; Tissue; Organs; Veterinar
 							<div class="form-group">
 								<label for="submitter_organizationName"><span
 									class="field-name">Your Business/Organization Name (full
-										legal name - no abbreviations), if applicable</span></label>
+										legal name), if applicable</span></label>
 								<textarea class="form-control word-wrap hidden-print"
 									data-msd-elastic id="submitter_organizationName"
 									name="submitter_organizationName"
@@ -565,7 +565,7 @@ Natural health products; Blood; Blood products; Semen; Tissue; Organs; Veterinar
 									class="field-name">Date of Incident </span><span
 									class="datepicker-format">(<abbr
 										title="Four digits year, dash, two digits month, dash, two digits day">YYYY-MM-DD</abbr>)
-								</span></label> <input class="form-control" id="incident_incidentOccuredDate"
+								</span></label> <input class="form-control maxDate" id="incident_incidentOccuredDate"
 									name="incident_incidentOccuredDate"
 									data-ng-model="incident.incidentOccuredDate"
 									data-hcform-datepicker type="date" data-rule-dateISO="true"
@@ -678,7 +678,7 @@ Natural health products; Blood; Blood products; Semen; Tissue; Organs; Veterinar
 											(<a href="https://health-products.canada.ca/dpd-bdpp/" target="_blank">DIN</a>,
 											<a href="https://health-products.canada.ca/lnhpd-bdpsnh/?lang=eng" target="_blank">NPN</a>,
 											<a href="https://health-products.canada.ca/dpd-bdpp/" target="_blank">DIN-HM</a>,
-											or VHP Notification Number)
+											or <a href="https://health-products.canada.ca/vhp-psa/en/product-list" target="_blank">VHP</a> Notification Number)
 											or <a href="https://www.canada.ca/en/health-canada/services/drugs-health-products/drug-products/health-canada-clinical-trials-database.html" target="_blank">Clinical Trial Application (CTA)</a> Control Number
 										</span></label> <input class="form-control"
 											type="text" id="device_productLicenseNumber_{{$index}}"
@@ -724,7 +724,7 @@ Natural health products; Blood; Blood products; Semen; Tissue; Organs; Veterinar
 								</div>
 							</div>
 							<div class="row"
-								data-ng-show="submission.lkpCaseTypeId == 541051">
+								data-ng-show="submission.lkpCaseTypeId != 541051">
 								<div class="col-md-6 pull-left">
 									<div class="form-group">
 										<label for="device_availableForEvaluationFlg_{{$index}}"
@@ -1471,6 +1471,7 @@ Natural health products; Blood; Blood products; Semen; Tissue; Organs; Veterinar
 							validateDeviceCaseNumber("0",
 									"Wrong format for this field. Use this format: ex. 2014-000001.");
 							validateEmail('emailValidation', language);
+					 		validateMaxDate('maxDate', 'This date cannot be in the future');
 						});
 	</script>
 	<!--<![endif]-->

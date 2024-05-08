@@ -611,7 +611,7 @@ Produits de santé naturels; Sang; Produits sanguins; Semence; Tissus; Organes; 
 									class="field-name">Date de l'incident </span><span
 									class="datepicker-format">(<abbr
 										title="Les quatres chiffres de l'année, tiret, les deux chiffres du mois, tiret, les deux chiffres du jour">AAAA-MM-JJ</abbr>)
-								</span></label> <input class="form-control" id="incident_incidentOccuredDate"
+								</span></label> <input class="form-control maxDate" id="incident_incidentOccuredDate"
 									name="incident_incidentOccuredDate"
 									data-ng-model="incident.incidentOccuredDate"
 									data-hcform-datepicker type="date" data-rule-dateISO="true"
@@ -734,7 +734,7 @@ Produits de santé naturels; Sang; Produits sanguins; Semence; Tissus; Organes; 
 												href="https://health-products.canada.ca/lnhpd-bdpsnh/?lang=fre" target="_blank">NPN</a>,
 												<a
 												href="https://health-products.canada.ca/dpd-bdpp/?lang=fre" target="_blank">DIN-HM</a>
-												ou PSA numéro de notification) ou numéro de<a
+												ou <a href="https://health-products.canada.ca/vhp-psa/fr/product-list" target="_blank">PSA</a> numéro de notification) ou numéro de<a
 												href="https://www.canada.ca/fr/sante-canada/services/medicaments-produits-sante/medicaments/base-donnees-essais-cliniques-sante-canada.html" target="_blank">contrôle
 													de la demande d'essai clinique (DEC)</a>
 										</span></label> <input class="form-control" type="text"
@@ -1529,6 +1529,7 @@ $(".wb-frmvld").on("wb-ready.wb-frmvld", function (event) {
 	  var language = $( "html" ).attr("lang");
 	validateDeviceCaseNumber("0", "Mauvais format pour ce champ. Utilisez ce format: ex. 2014-000001.");
 	validateEmail('emailValidation', language);
+	validateMaxDate('maxDate', "Cette date ne peut pas être dans l’avenir");
 });
 </script>
 <!--<![endif]-->
