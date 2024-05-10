@@ -937,7 +937,7 @@ return {
 			$scope.documentListExample5="Certificate of analysis and/or other testing results";
 			$scope.documentListExample6="Sales receipt/invoice etc.";
 			
-			$scope.documentImportantNotice="<b><u>IMPORTANT</u></b>: The photos or documents provided may be shared with the implicated individual(s) or other organizations in order to address this complaint. Please limit the information you submit to what is needed to support the complaint (e.g. do not include images of individual(s) or other identifying information in the backgrounds of photos).";
+			$scope.documentImportantNotice="<h4><u>IMPORTANT</u></h4>: The photos or documents provided may be shared with the implicated individual(s) or other organizations in order to address this complaint. Please limit the information you submit to what is needed to support the complaint (e.g. do not include images of individual(s) or other identifying information in the backgrounds of photos).";
 
 			$scope.caseAndSbmssnNoMsgMedicalForms="The Case Number(s) and Submission Number are assigned by Health Canada when you submit the form online. A Case Number will be assigned to each Product identified in this online form. The Case Number will be presented on the left of the Product Name.";
 		//	$scope.howToSaveFormMsg5="Save AFTER the Case Number(s) and Submission Number are provided.  Rename your file to include the Submission Number.";
@@ -978,7 +978,7 @@ return {
 			$scope.documentListExample5="Certificat d'analyse et/ou autres résultats de tests";
 			$scope.documentListExample6="Reçu de vente/facture, etc";
 			
-			$scope.documentImportantNotice="<b><u>IMPORTANT</u></b>: Les photos ou les documents fournis peuvent être partagés avec la ou les personnes concernées ou d’autres organisations afin de traiter cette plainte. Veuillez limiter les renseignements que vous soumettez à ce qui est nécessaire pour appuyer la plainte (p. ex., éviter d’inclure des images de personnes ou d’autres renseignements pouvant identifier des personnes dans les arrière-plans des photos).";
+			$scope.documentImportantNotice="<h4><u>IMPORTANT</u></h4>: Les photos ou les documents fournis peuvent être partagés avec la ou les personnes concernées ou d’autres organisations afin de traiter cette plainte. Veuillez limiter les renseignements que vous soumettez à ce qui est nécessaire pour appuyer la plainte (p. ex., éviter d’inclure des images de personnes ou d’autres renseignements pouvant identifier des personnes dans les arrière-plans des photos).";
 			
 			$scope.caseAndSbmssnNoMsgMedicalForms="Le(s) Numéro de cas et le Numéro de soumission sont attribués par Santé Canada quand vous soumettez le formulaire en ligne. Un Numéro de cas est attribué à chacun des produits identifiés dans ce formulaire en ligne. Le Numéro de cas sera affiché à gauche du nom du produit.";
 		//	$scope.howToSaveFormMsg5="Sauvegardez APRÈS avoir reçu le(s) Numéro de cas et le Numéro de soumission. Renommez votre fichier pour y inclure le Numéro de soumission.";
