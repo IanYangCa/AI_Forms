@@ -340,8 +340,8 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 
 	$scope.lstNatureOfComplaintDrugUse66= [
 		{"id": "697006", "name": "Manufacturing practice/process issue"},
-		{"id": "697007", "name": "Establishment license issue (Drug)"},
-		{"id": "697008", "name": "No establishment license (Drug)"},
+		{"id": "697007", "name": "Establishment licence issue (Drug)"},
+		{"id": "697008", "name": "No establishment licence (Drug)"},
 		{"id": "697009", "name": "Product quality issue"},
 		{"id": "697010", "name": "Sale/Distribution issue"},
 		{"id": "697011", "name": "Tampering issue"},
@@ -372,8 +372,8 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 
 	$scope.lstNatureOfComplaintDrugUse68= [
 		{"id": "697017", "name": "Manufacturing practice/process issue"},
-		{"id": "697018", "name": "Establishment license issue (Drug)"},
-		{"id": "697019", "name": "No establishment license (Drug)"},
+		{"id": "697018", "name": "Establishment licence issue (Drug)"},
+		{"id": "697019", "name": "No establishment licence (Drug)"},
 		{"id": "697020", "name": "Product quality issue"},
 		{"id": "697021", "name": "Sale/Distribution issue"},
 		{"id": "697022", "name": "Tampering issue"},

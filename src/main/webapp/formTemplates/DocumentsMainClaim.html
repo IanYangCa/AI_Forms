@@ -34,7 +34,7 @@
 	    <div class="form-group">
 	          <div data-common-documents-main-browse-button-claim></div>             
 	    </div>
-	    <div class="panel panel-primary" data-ng-repeat="document in claim.documents.document" data-ng-show="{{claim.documents.document.length > 0}}" data-on-finish-render-documents>
+	    <div class="panel panel-primary" data-ng-repeat="document in claim.documents.document" data-ng-show="{{claim.documents.document.length > 0}}" data-on-finish-render-claim-documents>
 	        <div class="panel-heading"><h4 class="panel-title">{{ClaimDocumentSubSectionsPanelTitle}} {{$parent.$index+1}} - {{DocumentSubSectionsPanelTitle}} {{$index+1}}</h4></div>
 	        <div class="panel-body">
 	        	<div data-common-documents-main-Body-panel-claim></div>

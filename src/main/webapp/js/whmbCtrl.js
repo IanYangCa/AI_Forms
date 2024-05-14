@@ -37,7 +37,18 @@ formApp.directive('onFinishRenderClaim', function ($timeout) {
 		}
 	}
 });
-
+formApp.directive('onFinishRenderClaimDocuments', function ($timeout) {
+	return {
+		restrict: 'A',
+		link: function (scope, element, attr) {
+			if (scope.$last === true) {
+				$timeout(function () {
+					scope.$emit('ngRepeatFinishedClaimDocuments', [scope.$index]);
+				});
+			}
+		}
+	}
+});
 formApp.directive('onFinishRenderIngredients', function ($timeout) {
 	return {
 		restrict: 'A',
@@ -226,6 +237,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 				$scope['submitter'].region = $scope.submitter.provinceRegion;
 				$scope['agent'].region = $scope.agent.provinceRegion;
 			}
+			validateMaxDate('maxDate',$scope.language);
 		}).then(function(){
 			angular.element('#uuid').remove();
 			$scope.isAutoFill=false;
@@ -255,6 +267,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 				if(item.product.isGreaterLoss && item.product.isGreaterLoss == 0){
 					item.product.isGreaterLoss = null;
 				}
+				$scope.$apply();
 			});
 		});
 
@@ -459,9 +472,21 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 		}
 		return false;
 	}		
-	$scope.storeClaimDocument = function (files, index) {
+	$scope.storeClaimDocument = function (event) {
 		$scope.skipTo = '';
+		files = event.target.files;
+		var temp = event.currentTarget.id.split('_');
+		var index = temp[3];
 		$scope.claimIndex = index;
+		if(!$scope.claimFilesRejected[index]){
+			$scope.claimFilesRejected[index] = [{'filename':''}];
+		}
+		if(! $scope.claimFileSuccessMessage[index]){
+			$scope.claimFileSuccessMessage[index] = {'successMessage':''};
+		}
+		if(! $scope.claimFileCheckingError[index]){
+			$scope.claimFileCheckingError[index] = [{'errorMessage':''}];
+		}
 		commonCtrlMethods.storeDocument(files,$scope.claimFilesRejected[index],$scope.claimFileSuccessMessage[index],
 			$scope.claimFileCheckingError[index],$scope.claimDuplicationMsg,$scope.fileExtensionList,$scope.mimeTypeNotAcceptMsg,$scope.totalFileSize,
 			$scope.singleFileSizeMaxExceedMsg,$scope.totalFileSizeMaxExceedMsg,$scope.claimFileUploadSuccessMsg,$scope.fileNameLengthExceedMsg,
@@ -1196,12 +1221,9 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 			];
 */		
 			$scope.lstClaimDocumentTypes = [
-				{"id": "700003", "name": "Authorization – Third Party"},
 				{"id": "700004", "name": "Component SDS (Bilingual)"},
 				{"id": "700005", "name": "Component SDS (English)"},
 				{"id": "700006", "name": "Component SDS (French)"},
-				{"id": "700007", "name": "Correspondence"},
-				{"id": "700008", "name": "Cover Letter"},
 				{"id": "700009", "name": "Label - Amended HPR (Bilingual)"},
 				{"id": "700010", "name": "Label - Amended HPR (English)"},
 				{"id": "700011", "name": "Label - Amended HPR (French)"},
@@ -1217,14 +1239,11 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 				{"id": "700021", "name": "Product SDS - Former HPR (English)"},
 				{"id": "700022", "name": "Product SDS - Former HPR (French)"},
 				{"id": "700023", "name": "Toxicological Information"},
-				{"id": "700024", "name": "Withdrawal Request"}
 			];
 		
 			$scope.lstClaimDocumentTypesF = [
-				{"id": "700003", "name": "Autorisation de tiers"},
 				{"id": "700015", "name": "Autres documents"},
 				{"id": "700016", "name": "Composition du produit"},
-				{"id": "700007", "name": "Correspondance"},
 				{"id": "700024", "name": "Demande de retrait"},
 				{"id": "700009", "name": "Étiquette - RPD modifié (bilingue)"},
 				{"id": "700010", "name": "Étiquette - RPD modifié (anglais)"},
@@ -1242,7 +1261,6 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 				{"id": "700021", "name": "FDS du produit - Version antérieure du RPD (anglais)"}, 
 				{"id": "700022", "name": "FDS du produit - Version antérieure du RPD (français)"},
 				{"id": "700023", "name": "Information toxicologique"},
-				{"id": "700008", "name": "Lettre de motivation"}
 			];
 /*			$scope.lstDocumentTypesWHMBInspection = [
 				{"id": "700025", "name": "Complaint"},
@@ -2022,8 +2040,25 @@ function validateUpperLimitMin(){
 
 function validateClaimDocType(){
 	var language = $( "html" ).attr("lang");
-	var MsgEn="Missed Document Type: Product Safety Data Sheet English or French;";
-	var MsgFr="Fiche de données de sécurité du produit: Fiche de données de sécurité du produit français ou anglais;";
+	var MsgEn="The Safety Data Sheet and/or label in English and French – This field is required.";
+	var MsgFr="La fiche de données de sécurité et/ou l’étiquette en français et en anglais – Ce champ est obligatoire.";
+	var msgLst = {
+			'1':{'val':0,'rel':'2,3', 'msgEn':'Component SDS (Bilingual)', 'msgFr':'FDS du composant (bilingue)'},
+			'2':{'val':0,'rel':'3', 'msgEn':'Component SDS (French)', 'msgFr':'FDS du composant (français)'},
+		   '3':{'val':0,'rel':'2', 'msgEn':'Component SDS (English)', 'msgFr':'FDS du composant (anglais)'},
+		   '6':{'val':0,'rel':'7,8', 'msgEn':'Component SDS (Bilingual)', 'msgFr':'Étiquette - RPD modifié (bilingue)'},
+		   '7':{'val':0,'rel':'8', 'msgEn':'Component SDS (French)', 'msgFr':'Étiquette - RPD modifié (français)'},
+		   '8':{'val':0,'rel':'7', 'msgEn':'Component SDS (English)', 'msgFr':'Étiquette - RPD modifié (anglais)'},
+		   '9':{'val':0,'rel':'10,11', 'msgEn':'Label - Amended HPR (Bilingual)', 'msgFr':'Étiquette - Version antérieure du RPD (bilingue)'},
+		   '10':{'val':0,'rel':'11', 'msgEn':'Label - Amended HPR (French)', 'msgFr':'Étiquette - Version antérieure du RPD (français)'},
+		   '11':{'val':0,'rel':'10', 'msgEn':'Label - Amended HPR (English)', 'msgFr':'Étiquette - Version antérieure du RPD (anglais)'},
+		   '14':{'val':0,'rel':'15,16', 'msgEn':'Product SDS - Amended HPR (Bilingual)', 'msgFr':'FDS du produit - RPD modifié (bilingue)'},
+		   '15':{'val':0,'rel':'16', 'msgEn':'Product SDS - Amended HPR (French)', 'msgFr':'FDS du produit - RPD modifié (français)'},
+		   '16':{'val':0,'rel':'15', 'msgEn':'Product SDS - Amended HPR (English)', 'msgFr':'FDS du produit - RPD modifié (anglais)'},
+		   '17':{'val':0,'rel':'18,19', 'msgEn':'Product SDS - Former HPR (Bilingual)', 'msgFr':'FDS du produit - Version antérieure du RPD (bilingue)'},
+		   '18':{'val':0,'rel':'19', 'msgEn':'Product SDS - Former HPR (French)', 'msgFr':'FDS du produit - Version antérieure du RPD (français)'},
+		   '19':{'val':0,'rel':'18', 'msgEn':'Product SDS - Former HPR (English)', 'msgFr':'FDS du produit - Version antérieure du RPD (anglais)'},
+			};
 	
 	var msg = "";
 
@@ -2039,33 +2074,45 @@ function validateClaimDocType(){
 		var id = element.id;
 		var temps = id.split('_');
 		var i = 0;
-		var prefix_docId = 'document_documentType_' + temps[1] + '_';
+		var prefix_docId = 'document_documentType_' + temps[2] + '_';
 		var check_doc_618917 = 0;
 		var check_doc_618918 = 0;
 		var doc_ele;
+		angular.forEach(msgLst, function(item){
+			item.val = 0;
+		});
 		while( i < 50 ){
 			check_doc = prefix_docId + i;
 			doc_ele = document.getElementById(check_doc);
 			if(doc_ele){
-				check_doc = doc_ele.value;
-				if("15" == check_doc){
-					check_doc_618917++;
+				check_val = doc_ele.value;
+				if(['2','7','10',"15",'18','3','8','11',"16",'19'].includes(check_val)){
+					if(msgLst[msgLst[check_val].rel].val >0){
+						msgLst[msgLst[check_val].rel].val--;
+					} else {
+						msgLst[check_val].val++;
+					}
+				} else if(['1','6','9',"14",'17'].includes(check_val)){
+					msgLst[check_val].val++;
 				}
-				if("16" == check_doc){
-					check_doc_618918++;
-				}
+				
 			} else {
 				break;
 			}
 			i++;
 		}
-		if(check_doc_618917 > 0 && check_doc_618918 > 0 ){
-			if(check_doc_618917 == check_doc_618918){
-				return true;
+		angular.forEach(msgLst, function(item){
+			if(item.val > 0){
+				var relatedDocs = item.rel.split(',');
+				if(relatedDocs.length > 1){
+					msgLst[relatedDocs[0]].val = 0;
+					msgLst[relatedDocs[1]].val = 0;
+				} else {
+					check_doc_618917++;
+				}
 			}
-		} else if(check_doc_618917 > 0){
-			return false;
-		} else if(check_doc_618918 > 0){
+		});
+		if(check_doc_618917 > 0){
 			return false;
 		} else {
 			return true;
