@@ -53,6 +53,6 @@
                         	<div data-common-documents-main-Body-panel></div>
                           </div>
                     </div>
-                    <div ng-show="totalFileSize.size > 0"><button type="button" data-ng-disabled="isAutoFill" id="remove_all_documents" class="btn btn-md btn-danger pull-right" data-confirm-click="deleteAllDocuments()" data-ng-confirm-box="{{deleteAllDocumentsMsg}}">{{removeAll}}</button></div>
+                    <div data-ng-show="totalFileSize.size > 0"><button type="button" data-ng-disabled="isAutoFill" id="remove_all_documents" class="btn btn-md btn-danger pull-right" data-ng-click="deleteAllDocuments()" data-ng-confirm-box="{{deleteAllDocumentsMsg}}">{{removeAll}}</button></div>
                 </div>
             </div>        
