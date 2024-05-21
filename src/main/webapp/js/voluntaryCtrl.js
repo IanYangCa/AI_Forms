@@ -499,9 +499,9 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 			{"id": "681983", "name": "Manufacturing practice/process issue"},
 			{"id": "681994", "name": "Market Authorization/Notification issue"},
 			{"id": "682497", "name": "No site licence"},
-			{"id": "682149", "name": "Packaging issue"},
-			{"id": "682457", "name": "Product quality issue"},
-			{"id": "682484", "name": "Sale/Distribution issue"},
+			{"id": "681995", "name": "Packaging issue"},
+			{"id": "542395", "name": "Product quality issue"},
+			{"id": "569852", "name": "Sale/Distribution issue"},
 			{"id": "681991", "name": "Site licence issue"},	
 			{"id": "681993", "name": "Tampering issue"}
 		];
@@ -527,9 +527,9 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 			{"id": "681983", "name": "Manufacturing practice/process issue"},
 			{"id": "681994", "name": "Market Authorization/Notification issue"},
 			{"id": "682497", "name": "No site licence"},
-			{"id": "682149", "name": "Packaging issue"},
-			{"id": "682457", "name": "Product quality issue"},
-			{"id": "682484", "name": "Sale/Distribution issue"},
+			{"id": "681995", "name": "Packaging issue"},
+			{"id": "542395", "name": "Product quality issue"},
+			{"id": "569852", "name": "Sale/Distribution issue"},
 			{"id": "681991", "name": "Site licence issue"},
 			{"id": "681993", "name": "Tampering issue"},
 			{"id": "-1", "name": "Other"}
@@ -559,9 +559,9 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 			{"id": "681996", "name": "Labelling issue"},
 			{"id": "681983", "name": "Manufacturing practice/process issue"},
 			{"id": "681994", "name": "Market Authorization/Notification issue"},
-			{"id": "682149", "name": "Packaging issue"},
-			{"id": "682457", "name": "Product quality issue"},
-			{"id": "682484", "name": "Sale/Distribution issue"},
+			{"id": "681995", "name": "Packaging issue"},
+			{"id": "542395", "name": "Product quality issue"},
+			{"id": "569852", "name": "Sale/Distribution issue"},
 			{"id": "681993", "name": "Tampering issue"}
 		];
 		
@@ -587,9 +587,9 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 			{"id": "681996", "name": "Labelling issue"},
 			{"id": "681983", "name": "Manufacturing practice/process issue"},
 			{"id": "681994", "name": "Market Authorization/Notification issue"},
-			{"id": "682149", "name": "Packaging issue"},
-			{"id": "682457", "name": "Product quality issue"},
-			{"id": "682484", "name": "Sale/Distribution issue"},
+			{"id": "681995", "name": "Packaging issue"},
+			{"id": "542395", "name": "Product quality issue"},
+			{"id": "569852", "name": "Sale/Distribution issue"},
 			{"id": "681993", "name": "Tampering issue"},
 			{"id": "-1", "name": "Other"},
 		];
