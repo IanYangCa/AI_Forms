@@ -1270,7 +1270,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 		];
 				
 
-		/* Drug Human / Drug Animal /Natural Health Product / Veterinary Health Products / Unknown - Referral / Complaint 682513 : Tampering issue */
+		/* Drug Human / Drug Animal /Natural Health Product / Veterinary Health Products / Unknown - Referral / Complaint 681993 : Tampering issue */
 			
 		$scope.lstNatureOfComplaint_HPC_681993= [
 			{"id": "682513", "name": "Product has been tampered with"}
@@ -1624,6 +1624,14 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
     $scope.copyText = function (val, nm) {
     	commonCtrlMethods.copyText(val, nm);    	
     };
+	$scope.resetAllNatureOfComplaint = function(){
+		$scope.incident.lkpNatureOfComplaintParentId = "";
+		$scope.incident.lkpNatureOfComplaintId = "";
+	};
+	$scope.resetNatureOfComplaintSecondDropdown = function(){
+		$scope.incident.lkpNatureOfComplaintId = "";
+	};
+
     $scope.isSaleInCanada = function(){
 		var result = false;
 		$scope.devices.device.forEach(function(device, index){
