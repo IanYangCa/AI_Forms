@@ -100,7 +100,7 @@ Produits de santé naturels; Sang; Produits sanguins; Semence; Tissus; Organes; 
 									class="field-name">Type de produit</span> <strong
 									class="required">(obligatoire)</strong></label> <select
 									class="form-control" id="submission_lkpCaseTypeId"
-									name="submission_lkpCaseTypeId"
+									name="submission_lkpCaseTypeId" data-ng-change="resetAllNatureOfComplaint();"
 									data-ng-model="submission.lkpCaseTypeId" data-check-reporter-type
 									required>
 									<option value="">Sélectionnez un type de produit</option>
@@ -121,14 +121,14 @@ Produits de santé naturels; Sang; Produits sanguins; Semence; Tissus; Organes; 
 									class="required">(obligatoire)</strong></label> 
 									<select class="form-control" id="submitter_lkpContactContextId"
 										name="submitter_lkpContactContextId" data-ng-show="submission.lkpCaseTypeId != 548762"
-										data-ng-model="submitter.lkpContactContextId"
+										data-ng-model="submitter.lkpContactContextId" data-ng-change="resetAllNatureOfComplaint();"
 										data-check-reporter-type required>
 										<option value="">test</option>
 										<option data-ng-repeat="reporterType in lstReporterTypesF" value="{{reporterType.id}}">{{reporterType.name}}</option>
 									</select>
 									<select class="form-control" id="submitter_lkpContactContextId"
 										name="submitter_lkpContactContextId" data-ng-show="submission.lkpCaseTypeId == 548762"
-										data-ng-model="submitter.lkpContactContextId"
+										data-ng-model="submitter.lkpContactContextId" data-ng-change="resetAllNatureOfComplaint();"
 										data-check-reporter-type required>
 										<option value="">test</option>
 										<option data-ng-repeat="reporterType in lstReporterUnknownTypesF" value="{{reporterType.id}}">{{reporterType.name}}</option>
@@ -478,6 +478,7 @@ Produits de santé naturels; Sang; Produits sanguins; Semence; Tissus; Organes; 
 									<div data-ng-show="(submission.lkpCaseTypeId==536068 || submission.lkpCaseTypeId==536066) 
 												&& (submitter.lkpContactContextId == 538272 || submitter.lkpContactContextId == 667951)">
 										<select class="form-control" id="incident_lkpNatureOfComplaintId" name="incident_lkpNatureOfComplaintParentId" 
+											data-ng-change="resetNatureOfComplaintSecondDropdown();"
 											data-ng-model="incident.lkpNatureOfComplaintParentId" required>
 											<option value="">Sélectionnez la nature de la plainte</option>
 											<option data-ng-repeat="obj in lstNatureOfComplaint_drug_referral_categoryF"
@@ -489,6 +490,7 @@ Produits de santé naturels; Sang; Produits sanguins; Semence; Tissus; Organes; 
 									<div data-ng-show="(submission.lkpCaseTypeId==536068 || submission.lkpCaseTypeId==536066) 
 												&& (submitter.lkpContactContextId == 538270 || submitter.lkpContactContextId == 548667 || submitter.lkpContactContextId == 538271)">
 										<select class="form-control" id="incident_lkpNatureOfComplaintParentId" name="incident_lkpNatureOfComplaintParentId" 
+											data-ng-change="resetNatureOfComplaintSecondDropdown();"
 											data-ng-model="incident.lkpNatureOfComplaintParentId" required>
 											<option value="">Sélectionnez la nature de la plainte</option>
 											<option data-ng-repeat="obj in lstNatureOfComplaint_drug_complaint_categoryF"
@@ -502,6 +504,7 @@ Produits de santé naturels; Sang; Produits sanguins; Semence; Tissus; Organes; 
 									<div data-ng-show="(submission.lkpCaseTypeId==536067) 
 												&& (submitter.lkpContactContextId == 538272 || submitter.lkpContactContextId == 667951)">
 										<select class="form-control" id="incident_lkpNatureOfComplaintParentId" name="incident_lkpNatureOfComplaintParentId" 
+											data-ng-change="resetNatureOfComplaintSecondDropdown();"
 											data-ng-model="incident.lkpNatureOfComplaintParentId" required>
 											<option value="">Sélectionnez la nature de la plainte</option>
 											<option data-ng-repeat="obj in lstNatureOfComplaint_Natural_referral_categoryF"
@@ -513,6 +516,7 @@ Produits de santé naturels; Sang; Produits sanguins; Semence; Tissus; Organes; 
 									<div data-ng-show="(submission.lkpCaseTypeId==536067) 
 												&& (submitter.lkpContactContextId == 538270 || submitter.lkpContactContextId == 548667 || submitter.lkpContactContextId == 538271)">
 										<select class="form-control" id="incident_lkpNatureOfComplaintParentId" name="incident_lkpNatureOfComplaintParentId" 
+											data-ng-change="resetNatureOfComplaintSecondDropdown();"
 											data-ng-model="incident.lkpNatureOfComplaintParentId" required>
 											<option value="">Sélectionnez la nature de la plainte</option>
 											<option data-ng-repeat="obj in lstNatureOfComplaint_Veterinary_Unknown_Complaint_categoryF"
@@ -525,6 +529,7 @@ Produits de santé naturels; Sang; Produits sanguins; Semence; Tissus; Organes; 
 									<div data-ng-show="(submission.lkpCaseTypeId==600852) 
 												&& (submitter.lkpContactContextId == 538272 || submitter.lkpContactContextId == 667951)">
 										<select class="form-control" id="incident_lkpNatureOfComplaintParentId" name="incident_lkpNatureOfComplaintParentId" 
+											data-ng-change="resetNatureOfComplaintSecondDropdown();"
 											data-ng-model="incident.lkpNatureOfComplaintParentId" required>
 											<option value="">Sélectionnez la nature de la plainte</option>
 											<option data-ng-repeat="obj in lstNatureOfComplaint_Veterinary_referral_categoryF"
@@ -536,6 +541,7 @@ Produits de santé naturels; Sang; Produits sanguins; Semence; Tissus; Organes; 
 									<div data-ng-show="(submission.lkpCaseTypeId==600852 || submission.lkpCaseTypeId==548762) 
 												&& (submitter.lkpContactContextId == 538270 || submitter.lkpContactContextId == 548667 || submitter.lkpContactContextId == 538271)">
 										<select class="form-control" id="incident_lkpNatureOfComplaintParentId" name="incident_lkpNatureOfComplaintParentId" 
+											data-ng-change="resetNatureOfComplaintSecondDropdown();"
 											data-ng-model="incident.lkpNatureOfComplaintParentId" required>
 											<option value="">Sélectionnez la nature de la plainte</option>
 											<option data-ng-repeat="obj in lstNatureOfComplaint_Veterinary_Unknown_Complaint_categoryF"
