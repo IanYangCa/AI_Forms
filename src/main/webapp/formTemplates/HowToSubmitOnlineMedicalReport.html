@@ -1,6 +1,6 @@
 
 <div><h2>{{submitTitleInsertVal}}</h2></div>
-<div common-submit-online-explanation></div>
+<div data-common-submit-online-explanation></div>
 
 <div class="row">
 	<p><br>{{caseAndSbmssnNoMsgMedicalForms}}</p>
@@ -9,8 +9,8 @@
 	   <div class="col-md-3 pull-left">
 	     <div class="form-group">
 	         <label for="form_submissionNo"><span class="field-name">{{submissionNumberTextBox}}</span></label>
-	          <input class="form-control" type="text" id="form_submissionNo" name="form_submissionNo" ng-model="form.submissionNo" value="" readonly="readonly">
-	    <input type="text" id="form_assignCaseNo" name="form_assignCaseNo" ng-model="form.assignCaseNo" value="" check-assign-case-no style="display: none;"> 
+	          <input class="form-control" type="text" id="form_submissionNo" name="form_submissionNo" data-ng-model="form.submissionNo" value="" readonly="readonly">
+	    <input type="text" id="form_assignCaseNo" name="form_assignCaseNo" data-ng-model="form.assignCaseNo" value="" data-check-assign-case-no style="display: none;"> 
 	     </div>
 	  </div>
 </div>
