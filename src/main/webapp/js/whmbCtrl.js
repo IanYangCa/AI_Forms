@@ -1238,7 +1238,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 				{"id": "700020", "name": "Product SDS - Former HPR (Bilingual)"},
 				{"id": "700021", "name": "Product SDS - Former HPR (English)"},
 				{"id": "700022", "name": "Product SDS - Former HPR (French)"},
-				{"id": "700023", "name": "Toxicological Information"},
+				{"id": "700023", "name": "Toxicological Information"}
 			];
 		
 			$scope.lstClaimDocumentTypesF = [
@@ -1260,7 +1260,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 				{"id": "700020", "name": "FDS du produit - Version antérieure du RPD (bilingue)"},
 				{"id": "700021", "name": "FDS du produit - Version antérieure du RPD (anglais)"}, 
 				{"id": "700022", "name": "FDS du produit - Version antérieure du RPD (français)"},
-				{"id": "700023", "name": "Information toxicologique"},
+				{"id": "700023", "name": "Information toxicologique"}
 			];
 /*			$scope.lstDocumentTypesWHMBInspection = [
 				{"id": "700025", "name": "Complaint"},
