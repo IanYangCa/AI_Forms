@@ -132,6 +132,7 @@ Natural health products; Blood; Blood products; Semen; Tissue; Organs; Veterinar
 										name="submitter_lkpContactContextId" data-ng-show="submission.lkpCaseTypeId != 548762"
 										data-ng-model="submitter.lkpContactContextId" data-ng-change="resetAllNatureOfComplaint();"
 										data-check-reporter-type required>
+		                                <option value="">Select who you are</option>
 										<option data-ng-repeat="reporterType in lstReporterTypes"
 											value="{{reporterType.id}}">{{reporterType.name}}</option>
 									</select>
