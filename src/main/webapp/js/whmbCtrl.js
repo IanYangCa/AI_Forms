@@ -1664,6 +1664,8 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 		        			$scope.claims.claim[pIdx].product.ingredients.ingredient[i].upperlimit = '';
 		        		}
 		        	}
+		        	$scope.claims.claim[pIdx].product.lowerConcentration = Math.round($scope.claims.claim[pIdx].product.lowerConcentration*10000)/10000;
+		        	$scope.claims.claim[pIdx].product.upperConcentration = Math.round($scope.claims.claim[pIdx].product.upperConcentration*10000)/10000;
 		        };
 		        $scope.checkLowUpperConcentration = function(pIdx, idx){
 					var lower = $scope.claims.claim[pIdx].product.ingredients.ingredient[idx].lowerlimit;
