@@ -123,14 +123,14 @@ Produits de santé naturels; Sang; Produits sanguins; Semence; Tissus; Organes; 
 										name="submitter_lkpContactContextId" data-ng-show="submission.lkpCaseTypeId != 548762"
 										data-ng-model="submitter.lkpContactContextId" data-ng-change="resetAllNatureOfComplaint();"
 										data-check-reporter-type required>
-		                                <option value="">Sélectionnez qui vous êtes</option>
+                    <option value="">Sélectionnez qui vous êtes</option>
 										<option data-ng-repeat="reporterType in lstReporterTypesF" value="{{reporterType.id}}">{{reporterType.name}}</option>
 									</select>
 									<select class="form-control" id="submitter_lkpContactContextId"
 										name="submitter_lkpContactContextId" data-ng-show="submission.lkpCaseTypeId == 548762"
 										data-ng-model="submitter.lkpContactContextId" data-ng-change="resetAllNatureOfComplaint();"
 										data-check-reporter-type required>
-		                                <option value="">Sélectionnez qui vous êtes</option>
+                    <option value="">Sélectionnez qui vous êtes</option>
 										<option data-ng-repeat="reporterType in lstReporterUnknownTypesF" value="{{reporterType.id}}">{{reporterType.name}}</option>
 									</select>
 							</div>
