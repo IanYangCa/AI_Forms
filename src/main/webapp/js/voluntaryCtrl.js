@@ -499,9 +499,9 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 			{"id": "681983", "name": "Manufacturing practice/process issue"},
 			{"id": "681994", "name": "Market Authorization/Notification issue"},
 			{"id": "682497", "name": "No site licence"},
-			{"id": "682149", "name": "Packaging issue"},
-			{"id": "682457", "name": "Product quality issue"},
-			{"id": "682484", "name": "Sale/Distribution issue"},
+			{"id": "681995", "name": "Packaging issue"},
+			{"id": "542395", "name": "Product quality issue"},
+			{"id": "569852", "name": "Sale/Distribution issue"},
 			{"id": "681991", "name": "Site licence issue"},	
 			{"id": "681993", "name": "Tampering issue"}
 		];
@@ -527,9 +527,9 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 			{"id": "681983", "name": "Manufacturing practice/process issue"},
 			{"id": "681994", "name": "Market Authorization/Notification issue"},
 			{"id": "682497", "name": "No site licence"},
-			{"id": "682149", "name": "Packaging issue"},
-			{"id": "682457", "name": "Product quality issue"},
-			{"id": "682484", "name": "Sale/Distribution issue"},
+			{"id": "681995", "name": "Packaging issue"},
+			{"id": "542395", "name": "Product quality issue"},
+			{"id": "569852", "name": "Sale/Distribution issue"},
 			{"id": "681991", "name": "Site licence issue"},
 			{"id": "681993", "name": "Tampering issue"},
 			{"id": "-1", "name": "Other"}
@@ -559,9 +559,9 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 			{"id": "681996", "name": "Labelling issue"},
 			{"id": "681983", "name": "Manufacturing practice/process issue"},
 			{"id": "681994", "name": "Market Authorization/Notification issue"},
-			{"id": "682149", "name": "Packaging issue"},
-			{"id": "682457", "name": "Product quality issue"},
-			{"id": "682484", "name": "Sale/Distribution issue"},
+			{"id": "681995", "name": "Packaging issue"},
+			{"id": "542395", "name": "Product quality issue"},
+			{"id": "569852", "name": "Sale/Distribution issue"},
 			{"id": "681993", "name": "Tampering issue"}
 		];
 		
@@ -587,9 +587,9 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 			{"id": "681996", "name": "Labelling issue"},
 			{"id": "681983", "name": "Manufacturing practice/process issue"},
 			{"id": "681994", "name": "Market Authorization/Notification issue"},
-			{"id": "682149", "name": "Packaging issue"},
-			{"id": "682457", "name": "Product quality issue"},
-			{"id": "682484", "name": "Sale/Distribution issue"},
+			{"id": "681995", "name": "Packaging issue"},
+			{"id": "542395", "name": "Product quality issue"},
+			{"id": "569852", "name": "Sale/Distribution issue"},
 			{"id": "681993", "name": "Tampering issue"},
 			{"id": "-1", "name": "Other"},
 		];
@@ -1143,8 +1143,8 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 			{"id": "569853", "name": "Distribution of samples (drug, natural health product or notified veterinary product)"},
 			{"id": "682485", "name": "Falsified information (e.g. report/data manipulation , document falsification)"},
 			{"id": "682486", "name": "Restricted ingredients (C.01.036(1) - C.01.040.1)"},
-			{"id": "682495", "name": "Sale of drug with DPD status 'approved' or 'dormant'"},
-			{"id": "682494", "name": "Sale of drug with DPD status 'restricted access'"},
+			{"id": "682495", "name": 'Sale of drug with DPD status "approved" or "dormant"'},
+			{"id": "682494", "name": 'Sale of drug with DPD status "restricted access"'},
 			{"id": "682487", "name": "Sale of expired product at retail (store or online)"},
 			{"id": "682488", "name": "Sale of expired product by the manufacturer, distributor, supplier etc"},
 			{"id": "682489", "name": "Sale of prescription drug without prescription"},
@@ -1189,7 +1189,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 		];
 
 				
-		/* Natural Health Products - Referral 569852 : Sale/Distribution issue
+		/* Natural Health Products - Referral 569852 : Sale/Distribution issue */
 			
 		$scope.lstNatureOfComplaint_Natural_569852_Referral= [
 			{"id": "682484", "name": "Counterfeit product"},
@@ -1198,7 +1198,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 			{"id": "682486", "name": "Restricted ingredients (C.01.036(1) - C.01.040.1)"},
 			{"id": "682487", "name": "Sale of expired product at retail (store or online)"},
 			{"id": "682488", "name": "Sale of expired product by the manufacturer, distributor, supplier etc"},
-			{"id": "682496", "name": "Sale of Natural Health Product with LNHPD status "stop sale" or "suspended""},	
+			{"id": "682496", "name": 'Sale of Natural Health Product with LNHPD status "stop sale" or "suspended"'},	
 			{"id": "569852", "name": "Sale of recalled product"}
 		];
 
@@ -1214,7 +1214,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 		];
 					
 
-		/* Veterinary Health Products - Referral 569852 : Sale/Distribution issue
+		/* Veterinary Health Products - Referral 569852 : Sale/Distribution issue */
 			
 		$scope.lstNatureOfComplaint_Veterinary_569852_Referral= [
 			{"id": "682484", "name": "Counterfeit product"},
@@ -1238,7 +1238,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 
 	
 				
-		/* Natural Health Products / Veterinary Health Products / Unknown - Complaint 569852 : Sale/Distribution issue
+		/* Natural Health Products / Veterinary Health Products / Unknown - Complaint 569852 : Sale/Distribution issue */
 			
 		$scope.lstNatureOfComplaint_HPC_569852_Complaint= [
 			{"id": "682484", "name": "Counterfeit product"},
@@ -1259,7 +1259,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 		];
 							
 
-		/* Natural Health Products - Referral / Complaint 681991 : Site licence issue
+		/* Natural Health Products - Referral / Complaint 681991 : Site licence issue */
 			
 		$scope.lstNatureOfComplaint_Natural_681991= [
 			{"id": "681991", "name": "Issue with company's site licence"}
@@ -1270,7 +1270,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 		];
 				
 
-		/* Drug Human / Drug Animal /Natural Health Product / Veterinary Health Products / Unknown - Referral / Complaint 682513 : Tampering issue */
+		/* Drug Human / Drug Animal /Natural Health Product / Veterinary Health Products / Unknown - Referral / Complaint 681993 : Tampering issue */
 			
 		$scope.lstNatureOfComplaint_HPC_681993= [
 			{"id": "682513", "name": "Product has been tampered with"}
@@ -1624,6 +1624,18 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
     $scope.copyText = function (val, nm) {
     	commonCtrlMethods.copyText(val, nm);    	
     };
+	$scope.resetAllNatureOfComplaint = function(){
+		if($scope.incident){
+			$scope.incident.lkpNatureOfComplaintParentId = "";
+			$scope.incident.lkpNatureOfComplaintId = "";
+		}
+	};
+	$scope.resetNatureOfComplaintSecondDropdown = function(){
+		if($scope.incident){
+			$scope.incident.lkpNatureOfComplaintId = "";
+		}
+	};
+
     $scope.isSaleInCanada = function(){
 		var result = false;
 		$scope.devices.device.forEach(function(device, index){
