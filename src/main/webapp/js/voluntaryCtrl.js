@@ -397,7 +397,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 		{"id": "682535", "name": "Établissement/personnel ne suivent pas les procédures"},
 		{"id": "682536", "name": "Problème de l'emballage"},
 		{"id": "682537", "name": "Problème d'étiquetage"},
-		{"id": "682538", "name": "Établissement/personnel ne suivent pas les procédures"},
+		{"id": "682538", "name": "Établissement ne détient pas un enregistrement valide"},
 		{"id": "682539", "name": "Utilisation des logos ou de l'image de marque/des graphiques de Santé Canada/du gouvernement"},
 		{"id": "682540", "name": "La publicité suggère une utilisation recommandée non approuvée"},
 		{"id": "682541", "name": "Fausse publicité"},
