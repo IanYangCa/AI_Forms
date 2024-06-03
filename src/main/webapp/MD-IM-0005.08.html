@@ -134,14 +134,14 @@ Natural health products; Blood; Blood products; Semen; Tissue; Organs; Veterinar
 										data-check-reporter-type required>
 		                                <option value="">Select who you are</option>
 										<option data-ng-repeat="reporterType in lstReporterTypes"
-											value="{{reporterType.id}}">{{reporterType.name}}</option>
+											value="{{reporterType.id}}" data-ng-selected="{{reporterType.id==submitter.lkpContactContextId}}">{{reporterType.name}}</option>
 									</select>
 									<select class="form-control" id="submitter_lkpContactContextId"
 										name="submitter_lkpContactContextId" data-ng-show="submission.lkpCaseTypeId == 548762"
 										data-ng-model="submitter.lkpContactContextId" data-ng-change="resetAllNatureOfComplaint();"
 										data-check-reporter-type required>
 										<option data-ng-repeat="reporterType in lstReporterUnknownTypes"
-											value="{{reporterType.id}}">{{reporterType.name}}</option>
+											value="{{reporterType.id}}" data-ng-selected="{{reporterType.id == submitter.lkpContactContextId}}">{{reporterType.name}}</option>
 									</select>
 							</div>
 						</div>
@@ -412,8 +412,15 @@ Natural health products; Blood; Blood products; Semen; Tissue; Organs; Veterinar
 							<div class="form-group">
 								<label for="incident_lkpNatureOfComplaintId" class="required"><span
 									class="field-name">Nature of Complaint</span> <strong
-									class="required">(required)</strong></label> 
+									class="required">(required)</strong></label>
+									<div data-ng-show="oldFormDataLoaded" >
+										<select class="form-control" id="incident_lkpNatureOfComplaintId" name="incident_lkpNatureOfComplaintId" 
+											data-ng-model="incident.lkpNatureOfComplaintId" readonly>
+											<option data-ng-repeat="obj in lstNatureOfComplaint" value="{{obj.id}}">{{obj.name}}</option>
+										</select>
+									</div>
  									<!-- no previous selection -->
+ 									<div data-ng-if="! oldFormDataLoaded">
 									<div data-ng-show="submission.lkpCaseTypeId == null" >
 										<select class="form-control" id="incident_lkpNatureOfComplaintId" name="incident_lkpNatureOfComplaintId" 
 											data-ng-model="incident.lkpNatureOfComplaintId" required>
@@ -936,7 +943,7 @@ Natural health products; Blood; Blood products; Semen; Tissue; Organs; Veterinar
 												value="{{obj.id}}">{{obj.name}}</option>
 										</select>
 									</div>
-								</div
+								</div>
 							</div>
 						</div>
 					</div>
@@ -1818,8 +1825,8 @@ Natural health products; Blood; Blood products; Semen; Tissue; Organs; Veterinar
 					</div>
 					<div class="row" data-ng-show="devices.device.length < 20">
 						<div class="form-group">
-							<button type="button" data-ng-disabled="isAutoFill"
-								id="device_addDevice" class="btn btn-lg btn-primary pull-left"
+							<button type="button" data-ng-disabled="oldFormDataLoaded"
+								id="device_addDevice" class="btn btn-lg btn-primary pull-left" 
 								data-ng-click="addDevice()">Add Product</button>
 						</div>
 					</div>

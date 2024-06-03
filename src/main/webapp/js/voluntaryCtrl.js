@@ -295,12 +295,22 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 	    			//new
 	    			angular.element('#uuid').remove();
 	    			$scope.isAutoFill=false;
+	    			//Added for compatible with old form
+	    			if($scope.incident.lkpNatureOfComplaintParentId == null && $scope.incident.lkpNatureOfComplaintId != null){
+						$scope.lstNatureOfComplaint.forEach(function(item, index){
+							if(item.id == $scope.incident.lkpNatureOfComplaintId){
+								$scope.oldFormDataLoaded = true;
+								$scope.isSubmitProcessing = true;
+							}
+						});
+					}
 	    			angular.element('#report_lkpReportTypeId').focus();
 	    		});
 		}
 	
 	 //----------------------------START OF LIST------------------------------------------------------------------------------
-  	     
+  	 
+  	 $scope.oldFormDataLoaded = false;
 	 $scope.lstReporterTypes= [
         {"id": "538270", "name": "Consumer"},           	   
 	    {"id": "548667", "name": "Health Care Provider"},
