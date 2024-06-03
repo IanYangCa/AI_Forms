@@ -296,7 +296,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 	    			angular.element('#uuid').remove();
 	    			$scope.isAutoFill=false;
 	    			//Added for compatible with old form
-	    			if($scope.incident.lkpNatureOfComplaintParentId == null && $scope.incident.lkpNatureOfComplaintId != null){
+	    			if((!$scope.incident.lkpNatureOfComplaintParentId || $scope.incident.lkpNatureOfComplaintParentId == null) && $scope.incident.lkpNatureOfComplaintId != null){
 						$scope.lstNatureOfComplaint.forEach(function(item, index){
 							if(item.id == $scope.incident.lkpNatureOfComplaintId){
 								$scope.oldFormDataLoaded = true;
@@ -815,7 +815,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 			
 		$scope.lstNatureOfComplaint_Drug_681994_Referral= [
 			{"id": "682128", "name": "Issue with DIN"},
-			{"id": "682127", "name": "No market authorization/notification for prescription drug"},
+			{"id": "682127", "name": "No market authorization for prescription drug"},
 			{"id": "682126", "name": "Product not authorized/notified"}
 		];
 
@@ -872,7 +872,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 		/* Veterinary Health Products / Natural Health Product / Unknown - Complaint 681994 : Market Authorization/Notification issue */
 			
 		$scope.lstNatureOfComplaint_Veterinary_Natural_Unknown_681994_Complaint= [
-			{"id": "682126", "name": "Product not authorized/notified"}
+			{"id": "682126", "name": "No market authorization/notification for over the counter drug, natural health product, or veterinary health product"}
 		];
 				
 		$scope.lstNatureOfComplaint_Veterinary_Natural_Unknown_681994_ComplaintF= [
