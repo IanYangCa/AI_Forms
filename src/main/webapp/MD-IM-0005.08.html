@@ -141,6 +141,7 @@ Natural health products; Blood; Blood products; Semen; Tissue; Organs; Veterinar
 										name="submitter_lkpContactContextId" data-ng-show="submission.lkpCaseTypeId == 548762"
 										data-ng-model="submitter.lkpContactContextId" data-ng-change="resetAllNatureOfComplaint();"
 										data-check-reporter-type required>
+		                                <option value="">Select who you are</option>
 										<option data-ng-repeat="reporterType in lstReporterUnknownTypes"
 											value="{{reporterType.id}}" data-ng-selected="{{reporterType.id == submitter.lkpContactContextId}}">{{reporterType.name}}</option>
 									</select>
@@ -165,25 +166,8 @@ Natural health products; Blood; Blood products; Semen; Tissue; Organs; Veterinar
 							</div>
 						</div>
 					</div>
-					<div class="row">
-						<div class="col-md-6 pull-left">
-							<div class="form-group">
-								<label for="submitter_city"><span class="field-name">City</span></label>
-								<textarea class="form-control word-wrap hidden-print"
-									data-msd-elastic id="submitter_city" name="submitter_city"
-									data-ng-model="submitter.city" placeholder="City" rows="1"
-									cols="60" maxlength="50"
-									data-ng-change="copyText(submitter.city, 'submitter_city')">
-                        </textarea>
-								<div class="panel panel-default visible-print">
-									<div class="panel-body">
-										<p id="submitter_city_txt" class="visible-print">{{submitter.city}}</p>
-									</div>
-								</div>
-							</div>
-						</div>
-						<div class="col-md-6 pull-right"
-							data-ng-show="submitter.lkpContactContextId != 538270">
+					<div class="row" data-ng-if="submitter.lkpContactContextId != 538270">
+						<div class="col-md-12" >
 							<div class="form-group">
 								<label for="submitter_organizationName"><span
 									class="field-name">Your Business/Organization Name (full
@@ -204,17 +188,72 @@ Natural health products; Blood; Blood products; Semen; Tissue; Organs; Veterinar
 						</div>
 					</div>
 					<div class="row">
-						<div class="col-md-6 pull-left">
+						<div class="col-md-6">
 							<div class="form-group">
-								<label for="submitter_postalCode"><span
-									class="field-name">Postal Code/ZIP Code/PIN Code</span></label> <input
-									class="form-control" type="text" id="submitter_postalCode"
-									name="submitter_postalCode"
-									data-ng-model="submitter.postalCode" placeholder="Postal Code"
-									maxlength="10" onkeypress="return noEnter(event)" />
+								<label for="submitter_email"><span class="field-name">Email</span></label>
+								<textarea
+									class="form-control word-wrap hidden-print emailValidation"
+									data-msd-elastic id="submitter_email" name="submitter_email"
+									data-ng-model="submitter.email" required
+									placeholder="email@example.com" rows="1" cols="60"
+									maxlength="50"
+									data-ng-change="copyText(submitter.email, 'submitter_email')">
+                         		</textarea>
+								<div class="panel panel-default visible-print">
+									<div class="panel-body">
+										<p id="submitter_email_txt" class="visible-print">{{submitter.email}}</p>
+									</div>
+								</div>
 							</div>
 						</div>
-						<div class="col-md-6 pull-right">
+						<div class="col-md-6">
+							<div class="form-group">
+								<label for="submitter_telephoneNumber"><span
+									class="field-name">Telephone (including area code)</span></label> <input
+									class="form-control" type="tel" id="submitter_telephoneNumber"
+									name="submitter_telephoneNumber"
+									data-ng-model="submitter.telephoneNumber"
+									placeholder="Telephone" maxlength="50" size="70"
+									onkeypress="return noEnter(event)" />
+							</div>
+						</div>
+					</div>
+					<div class="row">
+						<div class="col-md-6"  data-ng-if="submitter.lkpContactContextId != 538270">
+							<div class="form-group">
+								<label for="submitter_address"><span class="field-name">Address
+										(number and street)</span></label>
+								<textarea class="form-control word-wrap hidden-print"
+									data-msd-elastic id="submitter_address"
+									name="submitter_address" data-ng-model="submitter.address"
+									placeholder="Address" rows="1" cols="60" maxlength="100"
+									data-ng-change="copyText(submitter.address, 'submitter_address')">
+                      			</textarea>
+								<div class="panel panel-default visible-print">
+									<div class="panel-body">
+										<p id="submitter_titleWithinOrganization_txt"
+											class="visible-print">{{submitter.titleWithinOrganization}}</p>
+									</div>
+								</div>
+							</div>
+						</div>
+						<div class="col-md-6">
+							<div class="form-group">
+								<label for="submitter_city"><span class="field-name">City</span></label>
+								<textarea class="form-control word-wrap hidden-print"
+									data-msd-elastic id="submitter_city" name="submitter_city"
+									data-ng-model="submitter.city" placeholder="City" rows="1"
+									cols="60" maxlength="50"
+									data-ng-change="copyText(submitter.city, 'submitter_city')">
+                        		</textarea>
+								<div class="panel panel-default visible-print">
+									<div class="panel-body">
+										<p id="submitter_city_txt" class="visible-print">{{submitter.city}}</p>
+									</div>
+								</div>
+							</div>
+						</div>
+						<div class="col-md-6">
 							<div class="form-group">
 								<label for="submitter_lstCountry"><span
 									class="field-name">Country</span></label> <select class="form-control"
@@ -227,11 +266,9 @@ Natural health products; Blood; Blood products; Semen; Tissue; Organs; Veterinar
 								</select>
 							</div>
 						</div>
-					</div>
-					<div class="row">
-						<div class="col-md-6 pull-left">
+						<div class="col-md-6">
 							<div class="form-group">
-								<div data-ng-show="submitter.lstCountry=='Canada'">
+								<div data-ng-if="submitter.lstCountry=='Canada'">
 									<label for="submitter_lstProvince"><span
 										class="field-name">Province</span></label> <select
 										class="form-control" id="submitter_lstProvince"
@@ -243,7 +280,7 @@ Natural health products; Blood; Blood products; Semen; Tissue; Organs; Veterinar
 											value="{{obj.id}}">{{obj.name}}</option>
 									</select>
 								</div>
-								<div data-ng-show="submitter.lstCountry=='United States'">
+								<div data-ng-if="submitter.lstCountry=='United States'">
 									<label for="submitter_lstState"><span
 										class="field-name">State</span></label> <select class="form-control"
 										id="submitter_lstState" name="submitter_lstState"
@@ -253,7 +290,7 @@ Natural health products; Blood; Blood products; Semen; Tissue; Organs; Veterinar
 										<option data-ng-repeat="obj in lstStates" value="{{obj.id}}">{{obj.name}}</option>
 									</select>
 								</div>
-								<div data-ng-show="submitter.lstCountry=='Other'">
+								<div data-ng-if="submitter.lstCountry=='Other'">
 									<label for="submitter_otherCountry"><span
 										class="field-name">Other Country</span></label>
 									<textarea class="form-control word-wrap hidden-print"
@@ -263,7 +300,7 @@ Natural health products; Blood; Blood products; Semen; Tissue; Organs; Veterinar
 										data-ng-change="populateCounty('submitter.lstCountry', 'submitter.otherCountry', 'submitter.country'); 
                                               copyText(submitter.otherCountry, 'submitter_otherCountry');"
 										placeholder="Country" rows="1" cols="60" maxlength="50">
-                           </textarea>
+		                           </textarea>
 									<div class="panel panel-default visible-print">
 										<div class="panel-body">
 											<p id="submitter_otherCountry_txt" class="visible-print">{{submitter.otherCountry}}</p>
@@ -272,9 +309,8 @@ Natural health products; Blood; Blood products; Semen; Tissue; Organs; Veterinar
 								</div>
 							</div>
 						</div>
-						<div class="col-md-6 pull-right">
+						<div class="col-md-6 pull-left" data-ng-if="submitter.lstCountry=='Other'">
 							<div class="form-group">
-								<div data-ng-show="submitter.lstCountry=='Other'">
 									<label for="submitter_region"><span class="field-name">Region</span></label>
 									<textarea class="form-control word-wrap hidden-print"
 										data-msd-elastic id="submitter_region" name="submitter_region"
@@ -282,66 +318,26 @@ Natural health products; Blood; Blood products; Semen; Tissue; Organs; Veterinar
 										data-ng-change="populateObjectProperty('submitter.region', 'submitter.provinceRegion'); 
                                                 copyText(submitter.region, 'submitter_region');"
 										placeholder="Region" rows="1" cols="60" maxlength="50">
-                           </textarea>
+                           			</textarea>
 									<div class="panel panel-default visible-print">
 										<div class="panel-body">
 											<p id="submitter_region_txt" class="visible-print">{{submitter.region}}</p>
 										</div>
 									</div>
-								</div>
+							</div>
+						</div>
+						<div class="col-md-6"  data-ng-if="submitter.lkpContactContextId != 538270">
+							<div class="form-group">
+								<label for="submitter_postalCode"><span
+									class="field-name">Postal Code/ZIP Code/PIN Code</span></label> <input
+									class="form-control" type="text" id="submitter_postalCode"
+									name="submitter_postalCode"
+									data-ng-model="submitter.postalCode" placeholder="Postal Code"
+									maxlength="10" onkeypress="return noEnter(event)" />
 							</div>
 						</div>
 					</div>
 					<div class="row">
-						<div class="col-md-6 pull-left">
-							<div class="form-group">
-								<label for="submitter_address"><span class="field-name">Address
-										(number and street)</span></label>
-								<textarea class="form-control word-wrap hidden-print"
-									data-msd-elastic id="submitter_address"
-									name="submitter_address" data-ng-model="submitter.address"
-									placeholder="Address" rows="1" cols="60" maxlength="100"
-									data-ng-change="copyText(submitter.address, 'submitter_address')">
-                      </textarea>
-								<div class="panel panel-default visible-print">
-									<div class="panel-body">
-										<p id="submitter_titleWithinOrganization_txt"
-											class="visible-print">{{submitter.titleWithinOrganization}}</p>
-									</div>
-								</div>
-							</div>
-						</div>
-					</div>
-					<div class="row">
-						<div class="col-md-6 pull-left">
-							<div class="form-group">
-								<label for="submitter_email"><span class="field-name">Email</span></label>
-								<textarea
-									class="form-control word-wrap hidden-print emailValidation"
-									data-msd-elastic id="submitter_email" name="submitter_email"
-									data-ng-model="submitter.email" required
-									placeholder="email@example.com" rows="1" cols="60"
-									maxlength="50"
-									data-ng-change="copyText(submitter.email, 'submitter_email')">
-                         </textarea>
-								<div class="panel panel-default visible-print">
-									<div class="panel-body">
-										<p id="submitter_email_txt" class="visible-print">{{submitter.email}}</p>
-									</div>
-								</div>
-							</div>
-						</div>
-						<div class="col-md-6 pull-right">
-							<div class="form-group">
-								<label for="submitter_telephoneNumber"><span
-									class="field-name">Telephone (including area code)</span></label> <input
-									class="form-control" type="tel" id="submitter_telephoneNumber"
-									name="submitter_telephoneNumber"
-									data-ng-model="submitter.telephoneNumber"
-									placeholder="Telephone" maxlength="50" size="70"
-									onkeypress="return noEnter(event)" />
-							</div>
-						</div>
 					</div>
 					<div>
 						<h3>Privacy Notice</h3>
