@@ -3505,7 +3505,21 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 								 		scope.populateCaseNumber("52387");
 	                            	}
 								 	 scope.report.lkpReportTypeId="52387";
-		                         }								
+		                         }
+								 if(scope.formIdentifierVal=="MD-IM-0005.08" || scope.formIdentifierVal=="MD-IM-0006.08"){
+									 if(scope.incident.lkpNatureOfComplaintParentId == null){
+										 scope.incident.lkpNatureOfComplaintParentId = "";
+									 }
+									 if(scope.incident.lkpNatureOfComplaintId == null){
+										 scope.incident.lkpNatureOfComplaintId = "";
+									 }
+									if(scope.submission.lkpCaseTypeId == null ||scope.submission.lkpCaseTypeId == '541051' 
+									|| scope.submission.lkpCaseTypeId=='543759' || scope.submission.lkpCaseTypeId=='543760'){
+									} else {
+										scope.showNatureComplaintChild = false;
+									}
+								 }
+		                         								
 							} else if(scope.formIdentifierVal.indexOf("CPS-SPC-0003.08.B")!= -1
 									|| scope.formIdentifierVal.indexOf("CPS-SPC-0004.08.B")!= -1
 									){

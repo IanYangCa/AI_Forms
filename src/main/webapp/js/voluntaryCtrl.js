@@ -371,7 +371,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 		{"id": "682533", "name": "Donor deferral issue"},
 		{"id": "682534", "name": "Unsanitary conditions"},
 		{"id": "682535", "name": "Establishment/Staff not following procedures"},
-		{"id": "-1", "name": "Other"}
+		{"id": "705000", "name": "Other"}
 	];
 
 	$scope.lstNatureOfComplaintBloodF= [
@@ -379,7 +379,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 		{"id": "682533", "name": "Problème d'exclusion de donneurs"},
 		{"id": "682534", "name": "Conditions non hygiéniques"},
 		{"id": "682535", "name": "Établissement/personnel ne suivent pas les procédures"},
-		{"id": "-1", "name": "Autre"}
+		{"id": "705000", "name": "Autre"}
 	];
 
 
@@ -398,7 +398,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 		{"id": "682539", "name": "Use Of Health Canada/Government logos and branding/graphics"},
 		{"id": "682540", "name": "Advertising suggests unapproved recommended use"},
 		{"id": "682541", "name": "False advertising"},
-		{"id": "-1", "name": "Other"}
+		{"id": "705000", "name": "Other"}
 	];
 
 	$scope.lstNatureOfComplaintCellsTissuesOrgansF= [
@@ -411,7 +411,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 		{"id": "682539", "name": "Utilisation des logos ou de l'image de marque/des graphiques de Santé Canada/du gouvernement"},
 		{"id": "682540", "name": "La publicité suggère une utilisation recommandée non approuvée"},
 		{"id": "682541", "name": "Fausse publicité"},
-		{"id": "-1", "name": "Autre"}
+		{"id": "705000", "name": "Autre"}
 	];
 
 
@@ -425,7 +425,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 		{"id": "682521", "name": "Critical protocol violations"},
 		{"id": "682522", "name": "Safety underreporting"},
 		{"id": "682523", "name": "Ethical issues"},
-		{"id": "-1", "name": "Other"}
+		{"id": "705000", "name": "Other"}
 	];
 
 	$scope.lstNatureOfComplaintClinicalTrialHealthProductF= [
@@ -435,7 +435,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 		{"id": "682521", "name": "Infractions critiques du protocole"},
 		{"id": "682522", "name": "Sous-déclaration de sécurité"},
 		{"id": "682523", "name": "Enjeux d'éthiques"},
-		{"id": "-1", "name": "Autre"}
+		{"id": "705000", "name": "Autre"}
 	];
 
 
@@ -483,7 +483,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 			{"id": "542395", "name": "Product quality issue"},
 			{"id": "569852", "name": "Sale/Distribution issue"},
 			{"id": "682513", "name": "Tampering issue"},
-			{"id": "-1", "name": "Other"}
+			{"id": "705000", "name": "Other"}
 		];
 				
 		$scope.lstNatureOfComplaint_drug_complaint_categoryF= [
@@ -497,7 +497,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 			{"id": "542393", "name": "Problème de publicité"},
 			{"id": "542395", "name": "Problème de qualité du produit"},
 			{"id": "569852", "name": "Problème de vente/distribution"},
-			{"id": "-1", "name": "Autre"}
+			{"id": "705000", "name": "Autre"}
 		];
 			
 
@@ -542,7 +542,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 			{"id": "569852", "name": "Sale/Distribution issue"},
 			{"id": "681991", "name": "Site licence issue"},
 			{"id": "681993", "name": "Tampering issue"},
-			{"id": "-1", "name": "Other"}
+			{"id": "705000", "name": "Other"}
 		];
 
 
@@ -557,7 +557,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 			{"id": "542393", "name": "Problème de publicité"},
 			{"id": "542395", "name": "Problème de qualité du produit"},
 			{"id": "569852", "name": "Problème de vente/distribution"},
-			{"id": "-1", "name": "Autre"}
+			{"id": "705000", "name": "Autre"}
 		];
 			
 
@@ -601,7 +601,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 			{"id": "542395", "name": "Product quality issue"},
 			{"id": "569852", "name": "Sale/Distribution issue"},
 			{"id": "681993", "name": "Tampering issue"},
-			{"id": "-1", "name": "Other"},
+			{"id": "705000", "name": "Other"},
 		];
 
 		$scope.lstNatureOfComplaint_Veterinary_Unknown_Complaint_categoryF= [
@@ -613,7 +613,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 			{"id": "542393", "name": "Problème de publicité"},
 			{"id": "542395", "name": "Problème de qualité du produit"},
 			{"id": "569852", "name": "Problème de vente/distribution"},
-			{"id": "-1", "name": "Autre"},
+			{"id": "705000", "name": "Autre"},
 		];
 			
 
@@ -831,8 +831,8 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 		/* Drug Human / Drug Animal - Complaint 681994 : Market Authorization/Notification issue */
 			
 		$scope.lstNatureOfComplaint_Drug_681994_Complaint= [
-			{"id": "682127", "name": "No market authorization/notification for prescription drug"},
-			{"id": "682126", "name": "Product not authorized/notified"}
+			{"id": "682127", "name": "No market authorization for prescription drug"},
+			{"id": "682126", "name": "No market authorization/notification for over the counter drug, natural health product, or veterinary health product"}
 		];
 				
 		$scope.lstNatureOfComplaint_Drug_681994_ComplaintF= [
@@ -1446,6 +1446,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
  	$scope.form={};
  	$scope.report = {};
  	$scope.submitter={};
+ 	$scope.incident={};
     // Set the default value to the submitter contact context consumer.
 	$scope.submitter.lkpContactContextId = $scope.lstReporterTypes[0].id;
 	$scope.submission.lkpCaseSubtypeId = "545593";	
@@ -1634,16 +1635,23 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
     $scope.copyText = function (val, nm) {
     	commonCtrlMethods.copyText(val, nm);    	
     };
+	$scope.showNatureComplaintChild = true;
 	$scope.resetAllNatureOfComplaint = function(){
 		if($scope.incident){
 			$scope.incident.lkpNatureOfComplaintParentId = "";
 			$scope.incident.lkpNatureOfComplaintId = "";
+		}
+		//submission.lkpCaseTypeId==543759 || submission.lkpCaseTypeId==543760 || submission.lkpCaseTypeId==541051
+		if($scope.submission.lkpCaseTypeId == null ||$scope.submission.lkpCaseTypeId == '541051' || $scope.submission.lkpCaseTypeId=='543759' || $scope.submission.lkpCaseTypeId=='543760'){
+		} else {
+			$scope.showNatureComplaintChild = false;
 		}
 	};
 	$scope.resetNatureOfComplaintSecondDropdown = function(){
 		if($scope.incident){
 			$scope.incident.lkpNatureOfComplaintId = "";
 		}
+		$scope.showNatureComplaintChild = true;
 	};
 
     $scope.isSaleInCanada = function(){
