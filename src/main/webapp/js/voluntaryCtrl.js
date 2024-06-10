@@ -47,43 +47,35 @@ formApp.directive('checkReporterType', function() {
 					//Check if the submitter is a consumer
 	    			if(scope.submitter.lkpContactContextId=="538270")
 	    			{
-	    				if(scope.submission.lkpCaseTypeId=="543759")
+	    				if(scope.submission.lkpCaseTypeId=="543759") // Blood
 	    				{
 	    					scope.submission.lkpCaseSubtypeId="543762";
 	    				}
-	    				else if(scope.submission.lkpCaseTypeId=="543760")
+	    				else if(scope.submission.lkpCaseTypeId=="543760") //Cells, Tissues and Organs
 	    				{
 	    					scope.submission.lkpCaseSubtypeId="543787";
 	    				}
-	    				else if(scope.submission.lkpCaseTypeId=="541051")
+	    				else if(scope.submission.lkpCaseTypeId=="541051") // Human Drug - Clinical Trial
 	    				{
 	    					scope.submission.lkpCaseSubtypeId="541057";
 	    				}
-	    				else if(scope.submission.lkpCaseTypeId=="536068")
+	    				else if(scope.submission.lkpCaseTypeId=="536068") // Vet Drug
 	    				{
 	    					scope.submission.lkpCaseSubtypeId="542213";
 	    				}
-						else if(scope.submission.lkpCaseTypeId=="536066")
+						else if(scope.submission.lkpCaseTypeId=="536066") // Human Drug
 	    				{
 	    					scope.submission.lkpCaseSubtypeId="542226";
 	    				}
-						else if(scope.submission.lkpCaseTypeId=="600852")
-	    				{
-	    					scope.submission.lkpCaseSubtypeId="600855";
-	    				}
-	    				else if(scope.submission.lkpCaseTypeId=="542202")
-	        			{
-	    					scope.submission.lkpCaseSubtypeId="542235";
-	        			}
-	    				else if(scope.submission.lkpCaseTypeId=="545590")
-	        			{
-	    					scope.submission.lkpCaseSubtypeId="545593";
-	        			}
-	    				else if(scope.submission.lkpCaseTypeId=="536067")
+	    				else if(scope.submission.lkpCaseTypeId=="536067") // Natural Health Product
 	        			{
 	    					scope.submission.lkpCaseSubtypeId="542216";
 	        			}
-	    				else if(scope.submission.lkpCaseTypeId=="548762")
+						else if(scope.submission.lkpCaseTypeId=="600852") // Veterinary Health Product
+	    				{
+	    					scope.submission.lkpCaseSubtypeId="600855";
+	    				}
+	    				else if(scope.submission.lkpCaseTypeId=="548762") // Heath Products (Unfonfirmed)
 	        			{
 	    					scope.submission.lkpCaseSubtypeId="548763";
 	        			}    			
@@ -91,74 +83,70 @@ formApp.directive('checkReporterType', function() {
 					//Check if the submitter is a Government Organization - Health Canada
 					else if(scope.submitter.lkpContactContextId=="538272")
 	        			{
-	        				if(scope.submission.lkpCaseTypeId=="543759")
+	        				if(scope.submission.lkpCaseTypeId=="543759") // Blood
 	        				{
 	        					scope.submission.lkpCaseSubtypeId="543771";
 	        				}    				
-	        				else if(scope.submission.lkpCaseTypeId=="543760")
+	        				else if(scope.submission.lkpCaseTypeId=="543760") //Cells, Tissues and Organs
 	        				{
 	        					scope.submission.lkpCaseSubtypeId="543778";
 	        				}     				
-	        				else if(scope.submission.lkpCaseTypeId=="541051")
+	        				else if(scope.submission.lkpCaseTypeId=="541051") // Human Drug - Clinical Trial
 	        				{
 	        					scope.submission.lkpCaseSubtypeId="543756";
 	        				}
-	        				else if(scope.submission.lkpCaseTypeId=="536068")
+	        				else if(scope.submission.lkpCaseTypeId=="536068") // Vet Drug
 	        				{    					
 	        					scope.submission.lkpCaseSubtypeId="542213";
 	        				}
-	        				else if(scope.submission.lkpCaseTypeId=="536066")
+	        				else if(scope.submission.lkpCaseTypeId=="536066") // Human Drug
 	            			{    					
 	        					scope.submission.lkpCaseSubtypeId="542235";
 	            			}
-	        				else if(scope.submission.lkpCaseTypeId=="536067")
+	        				else if(scope.submission.lkpCaseTypeId=="536067") // Natural Health Product
 	            			{
 	        					scope.submission.lkpCaseSubtypeId="542223";
 	            			}
-							else if(scope.submission.lkpCaseTypeId=="600852")
+							else if(scope.submission.lkpCaseTypeId=="600852") // Veterinary Health Product
 	            			{
 	        					scope.submission.lkpCaseSubtypeId="600867";
 	            			}
-	        				else if(scope.submission.lkpCaseTypeId=="548762")
+	        				else if(scope.submission.lkpCaseTypeId=="548762") // Heath Products (Unfonfirmed)
 	            			{
 	        					scope.submission.lkpCaseSubtypeId="682531";
 	            			}    				
 	    			}
 	        		else if(scope.submitter.lkpContactContextId=="538271") // trade
         			{
-        				if(scope.submission.lkpCaseTypeId=="543759")
+        				if(scope.submission.lkpCaseTypeId=="543759") // Blood
         				{
         					scope.submission.lkpCaseSubtypeId="543763";
         				}    				
-        				else if(scope.submission.lkpCaseTypeId=="543760")
+        				else if(scope.submission.lkpCaseTypeId=="543760") //Cells, Tissues and Organs
         				{
         					scope.submission.lkpCaseSubtypeId="543786";
         				}     				
-        				else if(scope.submission.lkpCaseTypeId=="541051")
+        				else if(scope.submission.lkpCaseTypeId=="541051") // Human Drug - Clinical Trial
         				{
         					scope.submission.lkpCaseSubtypeId="543750";
         				}
-        				else if(scope.submission.lkpCaseTypeId=="543761")
-        				{    				
-        					scope.submission.lkpCaseSubtypeId="543789" ;
-        				}
-        				else if(scope.submission.lkpCaseTypeId=="536068")
+        				else if(scope.submission.lkpCaseTypeId=="536068") // Vet Drug
         				{    					
         					scope.submission.lkpCaseSubtypeId="542203";
         				}
-        				else if(scope.submission.lkpCaseTypeId=="536066")
+        				else if(scope.submission.lkpCaseTypeId=="536066") // Human Drug
             			{    					
         					scope.submission.lkpCaseSubtypeId="542227";
             			}
-        				else if(scope.submission.lkpCaseTypeId=="545590")
-            			{
-        					scope.submission.lkpCaseSubtypeId="545594" ;
-            			}
-        				else if(scope.submission.lkpCaseTypeId=="536067")
+        				else if(scope.submission.lkpCaseTypeId=="536067") // Natural Health Product
             			{
         					scope.submission.lkpCaseSubtypeId="542217";
             			}
-        				else if(scope.submission.lkpCaseTypeId=="548762")
+						else if(scope.submission.lkpCaseTypeId=="600852") // Veterinary Health Product
+            			{
+        					scope.submission.lkpCaseSubtypeId="600857";
+            			}
+        				else if(scope.submission.lkpCaseTypeId=="548762") // Heath Products (Unfonfirmed)
             			{
         					scope.submission.lkpCaseSubtypeId="548764";
             			}
@@ -166,77 +154,73 @@ formApp.directive('checkReporterType', function() {
 					//Check if the submitter is a Government Organization - Other
 					else if(scope.submitter.lkpContactContextId=="667951")
 	        			{
-	        				if(scope.submission.lkpCaseTypeId=="543759")
+	        				if(scope.submission.lkpCaseTypeId=="543759") // Blood
 	        				{
 	        					scope.submission.lkpCaseSubtypeId="543772";
 	        				}    				
-	        				else if(scope.submission.lkpCaseTypeId=="543760")
+	        				else if(scope.submission.lkpCaseTypeId=="543760") //Cells, Tissues and Organs
 	        				{
 	        					scope.submission.lkpCaseSubtypeId="543777";
 	        				}     				
-	        				else if(scope.submission.lkpCaseTypeId=="541051")
+	        				else if(scope.submission.lkpCaseTypeId=="541051") // Human Drug - Clinical Trial
 	        				{
 	        					scope.submission.lkpCaseSubtypeId="543757";
 	        				}
-	        				else if(scope.submission.lkpCaseTypeId=="536068")
+	        				else if(scope.submission.lkpCaseTypeId=="536068") // Vet Drug
 	        				{    					
 	        					scope.submission.lkpCaseSubtypeId="542214";
 	        				}
-	        				else if(scope.submission.lkpCaseTypeId=="536066")
+	        				else if(scope.submission.lkpCaseTypeId=="536066") // Human Drug
 	            			{    					
 	        					scope.submission.lkpCaseSubtypeId="542237";
 	            			}
-	        				else if(scope.submission.lkpCaseTypeId=="536067")
+	        				else if(scope.submission.lkpCaseTypeId=="536067") // Natural Health Product
 	            			{
 	        					scope.submission.lkpCaseSubtypeId="542224";
 	            			}
-							else if(scope.submission.lkpCaseTypeId=="600852")
+							else if(scope.submission.lkpCaseTypeId=="600852") // Veterinary Health Product
 	            			{
 	        					scope.submission.lkpCaseSubtypeId="600868";
 	            			}
-	        				else if(scope.submission.lkpCaseTypeId=="548762")
+	        				else if(scope.submission.lkpCaseTypeId=="548762") // Heath Products (Unfonfirmed)
 	            			{
 	        					scope.submission.lkpCaseSubtypeId="682532";
 	            			}    				
 	    				}
-						//Check if the submitter is NOT a consumer or a Government Organization
+						// Health Care Provider
 	        		else 
 						{
-	        				if(scope.submission.lkpCaseTypeId=="543759")
+	        				if(scope.submission.lkpCaseTypeId=="543759") // Blood
 	        				{
-	        					scope.submission.lkpCaseSubtypeId="543763";
+	        					scope.submission.lkpCaseSubtypeId="575851";
 	        				}    				
-	        				else if(scope.submission.lkpCaseTypeId=="543760")
+	        				else if(scope.submission.lkpCaseTypeId=="543760") //Cells, Tissues and Organs
 	        				{
-	        					scope.submission.lkpCaseSubtypeId="543786";
+	        					scope.submission.lkpCaseSubtypeId="575852";
 	        				}     				
-	        				else if(scope.submission.lkpCaseTypeId=="541051")
+	        				else if(scope.submission.lkpCaseTypeId=="541051") // Human Drug - Clinical Trial
 	        				{
-	        					scope.submission.lkpCaseSubtypeId="543750";
+	        					scope.submission.lkpCaseSubtypeId="575855";
 	        				}
-	        				else if(scope.submission.lkpCaseTypeId=="543761")
-	        				{    				
-	        					scope.submission.lkpCaseSubtypeId="543789" ;
-	        				}
-	        				else if(scope.submission.lkpCaseTypeId=="536068")
+	        				else if(scope.submission.lkpCaseTypeId=="536068") // Vet Drug
 	        				{    					
-	        					scope.submission.lkpCaseSubtypeId="542203";
+	        					scope.submission.lkpCaseSubtypeId="575857";
 	        				}
-	        				else if(scope.submission.lkpCaseTypeId=="536066")
+	        				else if(scope.submission.lkpCaseTypeId=="536066") // Human Drug
 	            			{    					
-	        					scope.submission.lkpCaseSubtypeId="542227";
+	        					scope.submission.lkpCaseSubtypeId="575854";
 	            			}
-	        				else if(scope.submission.lkpCaseTypeId=="545590")
+	        				else if(scope.submission.lkpCaseTypeId=="536067") // Natural Health Product
 	            			{
-	        					scope.submission.lkpCaseSubtypeId="545594" ;
+	        					scope.submission.lkpCaseSubtypeId="575856";
 	            			}
-	        				else if(scope.submission.lkpCaseTypeId=="536067")
+	        				else if(scope.submission.lkpCaseTypeId=="600852") // Veterinary Health Product
 	            			{
-	        					scope.submission.lkpCaseSubtypeId="542217";
+	        					scope.submission.lkpCaseSubtypeId="600856";
 	            			}
-	        				else if(scope.submission.lkpCaseTypeId=="548762")
+	        				else if(scope.submission.lkpCaseTypeId=="548762") // Heath Products (Unfonfirmed)
 	            			{
-	        					scope.submission.lkpCaseSubtypeId="548764";
+	        					scope.submission.lkpCaseSubtypeId="682530";
 	            			}
 	    			}
 	
