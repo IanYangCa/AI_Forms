@@ -1244,7 +1244,6 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 			$scope.lstClaimDocumentTypesF = [
 				{"id": "700015", "name": "Autres documents"},
 				{"id": "700016", "name": "Composition du produit"},
-				{"id": "700024", "name": "Demande de retrait"},
 				{"id": "700009", "name": "Étiquette - RPD modifié (bilingue)"},
 				{"id": "700010", "name": "Étiquette - RPD modifié (anglais)"},
 				{"id": "700011", "name": "Étiquette - RPD modifié (français)"},
