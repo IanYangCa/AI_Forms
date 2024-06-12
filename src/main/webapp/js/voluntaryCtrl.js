@@ -61,7 +61,7 @@ formApp.directive('checkReporterType', function() {
 	    				}
 	    				else if(scope.submission.lkpCaseTypeId=="536068") // Vet Drug
 	    				{
-	    					scope.submission.lkpCaseSubtypeId="542213";
+	    					scope.submission.lkpCaseSubtypeId="542202";
 	    				}
 						else if(scope.submission.lkpCaseTypeId=="536066") // Human Drug
 	    				{
