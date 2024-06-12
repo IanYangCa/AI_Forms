@@ -113,7 +113,7 @@ formApp.directive('checkReporterType', function() {
 	            			}
 	        				else if(scope.submission.lkpCaseTypeId=="548762") // Heath Products (Unfonfirmed)
 	            			{
-	        					scope.submission.lkpCaseSubtypeId="682531";
+	        					scope.submission.lkpCaseSubtypeId="682532";
 	            			}    				
 	    			}
 	        		else if(scope.submitter.lkpContactContextId=="538271") // trade
@@ -184,7 +184,7 @@ formApp.directive('checkReporterType', function() {
 	            			}
 	        				else if(scope.submission.lkpCaseTypeId=="548762") // Heath Products (Unfonfirmed)
 	            			{
-	        					scope.submission.lkpCaseSubtypeId="682532";
+	        					scope.submission.lkpCaseSubtypeId="682531";
 	            			}    				
 	    				}
 						// Health Care Provider
