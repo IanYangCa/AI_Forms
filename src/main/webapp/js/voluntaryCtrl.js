@@ -935,6 +935,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 		/* Natural Health Products - Referral / Complaint 681995 : Packaging issue */
 			
 		$scope.lstNatureOfComplaint_Natural_681995= [			
+			{"id": "682151", "name": "Absence of security seal (natural health product)"},
 			{"id": "682152", "name": "Absent/Ineffective child resistant packaging"},
 			{"id": "682149", "name": "Breach of sterility due to packaging issue"},
 			{"id": "682154", "name": "Drug packaged in food/beverage packaging"},
@@ -943,6 +944,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 		];
 				
 		$scope.lstNatureOfComplaint_Natural_681995F= [			
+			{"id": "682151", "name": "Absence de sceau de sécurité (produit de santé naturel)"},
 			{"id": "682152", "name": "Absence ou inefficacité de l’emballage protège-enfants"},
 			{"id": "682149", "name": "Atteinte à la stérilité due à un problème d'emballage"},
 			{"id": "682155", "name": "Autre problème d'emballage"},
