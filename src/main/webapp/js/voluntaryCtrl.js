@@ -47,43 +47,35 @@ formApp.directive('checkReporterType', function() {
 					//Check if the submitter is a consumer
 	    			if(scope.submitter.lkpContactContextId=="538270")
 	    			{
-	    				if(scope.submission.lkpCaseTypeId=="543759")
+	    				if(scope.submission.lkpCaseTypeId=="543759") // Blood
 	    				{
 	    					scope.submission.lkpCaseSubtypeId="543762";
 	    				}
-	    				else if(scope.submission.lkpCaseTypeId=="543760")
+	    				else if(scope.submission.lkpCaseTypeId=="543760") //Cells, Tissues and Organs
 	    				{
 	    					scope.submission.lkpCaseSubtypeId="543787";
 	    				}
-	    				else if(scope.submission.lkpCaseTypeId=="541051")
+	    				else if(scope.submission.lkpCaseTypeId=="541051") // Human Drug - Clinical Trial
 	    				{
 	    					scope.submission.lkpCaseSubtypeId="541057";
 	    				}
-	    				else if(scope.submission.lkpCaseTypeId=="536068")
+	    				else if(scope.submission.lkpCaseTypeId=="536068") // Vet Drug
 	    				{
-	    					scope.submission.lkpCaseSubtypeId="542213";
+	    					scope.submission.lkpCaseSubtypeId="542202";
 	    				}
-						else if(scope.submission.lkpCaseTypeId=="536066")
+						else if(scope.submission.lkpCaseTypeId=="536066") // Human Drug
 	    				{
 	    					scope.submission.lkpCaseSubtypeId="542226";
 	    				}
-						else if(scope.submission.lkpCaseTypeId=="600852")
-	    				{
-	    					scope.submission.lkpCaseSubtypeId="600855";
-	    				}
-	    				else if(scope.submission.lkpCaseTypeId=="542202")
-	        			{
-	    					scope.submission.lkpCaseSubtypeId="542235";
-	        			}
-	    				else if(scope.submission.lkpCaseTypeId=="545590")
-	        			{
-	    					scope.submission.lkpCaseSubtypeId="545593";
-	        			}
-	    				else if(scope.submission.lkpCaseTypeId=="536067")
+	    				else if(scope.submission.lkpCaseTypeId=="536067") // Natural Health Product
 	        			{
 	    					scope.submission.lkpCaseSubtypeId="542216";
 	        			}
-	    				else if(scope.submission.lkpCaseTypeId=="548762")
+						else if(scope.submission.lkpCaseTypeId=="600852") // Veterinary Health Product
+	    				{
+	    					scope.submission.lkpCaseSubtypeId="600855";
+	    				}
+	    				else if(scope.submission.lkpCaseTypeId=="548762") // Heath Products (Unfonfirmed)
 	        			{
 	    					scope.submission.lkpCaseSubtypeId="548763";
 	        			}    			
@@ -91,74 +83,70 @@ formApp.directive('checkReporterType', function() {
 					//Check if the submitter is a Government Organization - Health Canada
 					else if(scope.submitter.lkpContactContextId=="538272")
 	        			{
-	        				if(scope.submission.lkpCaseTypeId=="543759")
+	        				if(scope.submission.lkpCaseTypeId=="543759") // Blood
 	        				{
 	        					scope.submission.lkpCaseSubtypeId="543771";
 	        				}    				
-	        				else if(scope.submission.lkpCaseTypeId=="543760")
+	        				else if(scope.submission.lkpCaseTypeId=="543760") //Cells, Tissues and Organs
 	        				{
 	        					scope.submission.lkpCaseSubtypeId="543778";
 	        				}     				
-	        				else if(scope.submission.lkpCaseTypeId=="541051")
+	        				else if(scope.submission.lkpCaseTypeId=="541051") // Human Drug - Clinical Trial
 	        				{
 	        					scope.submission.lkpCaseSubtypeId="543756";
 	        				}
-	        				else if(scope.submission.lkpCaseTypeId=="536068")
+	        				else if(scope.submission.lkpCaseTypeId=="536068") // Vet Drug
 	        				{    					
 	        					scope.submission.lkpCaseSubtypeId="542213";
 	        				}
-	        				else if(scope.submission.lkpCaseTypeId=="536066")
+	        				else if(scope.submission.lkpCaseTypeId=="536066") // Human Drug
 	            			{    					
 	        					scope.submission.lkpCaseSubtypeId="542235";
 	            			}
-	        				else if(scope.submission.lkpCaseTypeId=="536067")
+	        				else if(scope.submission.lkpCaseTypeId=="536067") // Natural Health Product
 	            			{
 	        					scope.submission.lkpCaseSubtypeId="542223";
 	            			}
-							else if(scope.submission.lkpCaseTypeId=="600852")
+							else if(scope.submission.lkpCaseTypeId=="600852") // Veterinary Health Product
 	            			{
 	        					scope.submission.lkpCaseSubtypeId="600867";
 	            			}
-	        				else if(scope.submission.lkpCaseTypeId=="548762")
+	        				else if(scope.submission.lkpCaseTypeId=="548762") // Heath Products (Unfonfirmed)
 	            			{
-	        					scope.submission.lkpCaseSubtypeId="682531";
+	        					scope.submission.lkpCaseSubtypeId="682532";
 	            			}    				
 	    			}
 	        		else if(scope.submitter.lkpContactContextId=="538271") // trade
         			{
-        				if(scope.submission.lkpCaseTypeId=="543759")
+        				if(scope.submission.lkpCaseTypeId=="543759") // Blood
         				{
         					scope.submission.lkpCaseSubtypeId="543763";
         				}    				
-        				else if(scope.submission.lkpCaseTypeId=="543760")
+        				else if(scope.submission.lkpCaseTypeId=="543760") //Cells, Tissues and Organs
         				{
         					scope.submission.lkpCaseSubtypeId="543786";
         				}     				
-        				else if(scope.submission.lkpCaseTypeId=="541051")
+        				else if(scope.submission.lkpCaseTypeId=="541051") // Human Drug - Clinical Trial
         				{
         					scope.submission.lkpCaseSubtypeId="543750";
         				}
-        				else if(scope.submission.lkpCaseTypeId=="543761")
-        				{    				
-        					scope.submission.lkpCaseSubtypeId="543789" ;
-        				}
-        				else if(scope.submission.lkpCaseTypeId=="536068")
+        				else if(scope.submission.lkpCaseTypeId=="536068") // Vet Drug
         				{    					
         					scope.submission.lkpCaseSubtypeId="542203";
         				}
-        				else if(scope.submission.lkpCaseTypeId=="536066")
+        				else if(scope.submission.lkpCaseTypeId=="536066") // Human Drug
             			{    					
         					scope.submission.lkpCaseSubtypeId="542227";
             			}
-        				else if(scope.submission.lkpCaseTypeId=="545590")
-            			{
-        					scope.submission.lkpCaseSubtypeId="545594" ;
-            			}
-        				else if(scope.submission.lkpCaseTypeId=="536067")
+        				else if(scope.submission.lkpCaseTypeId=="536067") // Natural Health Product
             			{
         					scope.submission.lkpCaseSubtypeId="542217";
             			}
-        				else if(scope.submission.lkpCaseTypeId=="548762")
+						else if(scope.submission.lkpCaseTypeId=="600852") // Veterinary Health Product
+            			{
+        					scope.submission.lkpCaseSubtypeId="600857";
+            			}
+        				else if(scope.submission.lkpCaseTypeId=="548762") // Heath Products (Unfonfirmed)
             			{
         					scope.submission.lkpCaseSubtypeId="548764";
             			}
@@ -166,77 +154,73 @@ formApp.directive('checkReporterType', function() {
 					//Check if the submitter is a Government Organization - Other
 					else if(scope.submitter.lkpContactContextId=="667951")
 	        			{
-	        				if(scope.submission.lkpCaseTypeId=="543759")
+	        				if(scope.submission.lkpCaseTypeId=="543759") // Blood
 	        				{
 	        					scope.submission.lkpCaseSubtypeId="543772";
 	        				}    				
-	        				else if(scope.submission.lkpCaseTypeId=="543760")
+	        				else if(scope.submission.lkpCaseTypeId=="543760") //Cells, Tissues and Organs
 	        				{
 	        					scope.submission.lkpCaseSubtypeId="543777";
 	        				}     				
-	        				else if(scope.submission.lkpCaseTypeId=="541051")
+	        				else if(scope.submission.lkpCaseTypeId=="541051") // Human Drug - Clinical Trial
 	        				{
 	        					scope.submission.lkpCaseSubtypeId="543757";
 	        				}
-	        				else if(scope.submission.lkpCaseTypeId=="536068")
+	        				else if(scope.submission.lkpCaseTypeId=="536068") // Vet Drug
 	        				{    					
 	        					scope.submission.lkpCaseSubtypeId="542214";
 	        				}
-	        				else if(scope.submission.lkpCaseTypeId=="536066")
+	        				else if(scope.submission.lkpCaseTypeId=="536066") // Human Drug
 	            			{    					
 	        					scope.submission.lkpCaseSubtypeId="542237";
 	            			}
-	        				else if(scope.submission.lkpCaseTypeId=="536067")
+	        				else if(scope.submission.lkpCaseTypeId=="536067") // Natural Health Product
 	            			{
 	        					scope.submission.lkpCaseSubtypeId="542224";
 	            			}
-							else if(scope.submission.lkpCaseTypeId=="600852")
+							else if(scope.submission.lkpCaseTypeId=="600852") // Veterinary Health Product
 	            			{
 	        					scope.submission.lkpCaseSubtypeId="600868";
 	            			}
-	        				else if(scope.submission.lkpCaseTypeId=="548762")
+	        				else if(scope.submission.lkpCaseTypeId=="548762") // Heath Products (Unfonfirmed)
 	            			{
-	        					scope.submission.lkpCaseSubtypeId="682532";
+	        					scope.submission.lkpCaseSubtypeId="682531";
 	            			}    				
 	    				}
-						//Check if the submitter is NOT a consumer or a Government Organization
+						// Health Care Provider
 	        		else 
 						{
-	        				if(scope.submission.lkpCaseTypeId=="543759")
+	        				if(scope.submission.lkpCaseTypeId=="543759") // Blood
 	        				{
-	        					scope.submission.lkpCaseSubtypeId="543763";
+	        					scope.submission.lkpCaseSubtypeId="575851";
 	        				}    				
-	        				else if(scope.submission.lkpCaseTypeId=="543760")
+	        				else if(scope.submission.lkpCaseTypeId=="543760") //Cells, Tissues and Organs
 	        				{
-	        					scope.submission.lkpCaseSubtypeId="543786";
+	        					scope.submission.lkpCaseSubtypeId="575852";
 	        				}     				
-	        				else if(scope.submission.lkpCaseTypeId=="541051")
+	        				else if(scope.submission.lkpCaseTypeId=="541051") // Human Drug - Clinical Trial
 	        				{
-	        					scope.submission.lkpCaseSubtypeId="543750";
+	        					scope.submission.lkpCaseSubtypeId="575855";
 	        				}
-	        				else if(scope.submission.lkpCaseTypeId=="543761")
-	        				{    				
-	        					scope.submission.lkpCaseSubtypeId="543789" ;
-	        				}
-	        				else if(scope.submission.lkpCaseTypeId=="536068")
+	        				else if(scope.submission.lkpCaseTypeId=="536068") // Vet Drug
 	        				{    					
-	        					scope.submission.lkpCaseSubtypeId="542203";
+	        					scope.submission.lkpCaseSubtypeId="575857";
 	        				}
-	        				else if(scope.submission.lkpCaseTypeId=="536066")
+	        				else if(scope.submission.lkpCaseTypeId=="536066") // Human Drug
 	            			{    					
-	        					scope.submission.lkpCaseSubtypeId="542227";
+	        					scope.submission.lkpCaseSubtypeId="575854";
 	            			}
-	        				else if(scope.submission.lkpCaseTypeId=="545590")
+	        				else if(scope.submission.lkpCaseTypeId=="536067") // Natural Health Product
 	            			{
-	        					scope.submission.lkpCaseSubtypeId="545594" ;
+	        					scope.submission.lkpCaseSubtypeId="575856";
 	            			}
-	        				else if(scope.submission.lkpCaseTypeId=="536067")
+	        				else if(scope.submission.lkpCaseTypeId=="600852") // Veterinary Health Product
 	            			{
-	        					scope.submission.lkpCaseSubtypeId="542217";
+	        					scope.submission.lkpCaseSubtypeId="600856";
 	            			}
-	        				else if(scope.submission.lkpCaseTypeId=="548762")
+	        				else if(scope.submission.lkpCaseTypeId=="548762") // Heath Products (Unfonfirmed)
 	            			{
-	        					scope.submission.lkpCaseSubtypeId="548764";
+	        					scope.submission.lkpCaseSubtypeId="682530";
 	            			}
 	    			}
 	
@@ -295,12 +279,22 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 	    			//new
 	    			angular.element('#uuid').remove();
 	    			$scope.isAutoFill=false;
+	    			//Added for compatible with old form
+	    			if((!$scope.incident.lkpNatureOfComplaintParentId || $scope.incident.lkpNatureOfComplaintParentId == null) && $scope.incident.lkpNatureOfComplaintId != null){
+						$scope.lstNatureOfComplaint.forEach(function(item, index){
+							if(item.id == $scope.incident.lkpNatureOfComplaintId){
+								$scope.oldFormDataLoaded = true;
+								$scope.isSubmitProcessing = true;
+							}
+						});
+					}
 	    			angular.element('#report_lkpReportTypeId').focus();
 	    		});
 		}
 	
 	 //----------------------------START OF LIST------------------------------------------------------------------------------
-  	     
+  	 
+  	 $scope.oldFormDataLoaded = false;
 	 $scope.lstReporterTypes= [
         {"id": "538270", "name": "Consumer"},           	   
 	    {"id": "548667", "name": "Health Care Provider"},
@@ -317,6 +311,19 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 	    {"id": "667951", "name": "Organisation Gouvernementale - Autre"}
 	 ]; 
 	 
+	 $scope.lstReporterUnknownTypes= [
+        {"id": "538270", "name": "Consumer"},           	   
+	    {"id": "548667", "name": "Health Care Provider"},
+	    {"id": "538271", "name": "Trade"},
+	 ];
+		                                               
+	 $scope.lstReporterUnknownTypesF= [        
+	    {"id": "538270", "name": "Consommateur"}, 
+	    {"id": "548667", "name": "Fournisseur de soins de santé"},
+		{"id": "538271", "name": "Industrie"},
+	 ]; 
+	 
+	/* Old List */ 
 	 $scope.lstNatureOfComplaint= [
         {"id": "542393", "name": "Advertising"},        
         {"id": "542394", "name": "Labelling or Packaging"},
@@ -334,308 +341,940 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
         {"id": "548754", "name": "Question de licences ou autorisations de mise en marché"},
         {"id": "545684", "name": "Inconnu"}
      ];
+     
+
+	/******************************************
+	* Nature of Complaint First DropDown List *
+	******************************************/
 
 
-	/* Drugs animal use or Drugs human use : 536066*/
+	/* Blood and Blood Components : 543759 */
 
-	$scope.lstNatureOfComplaintDrugUse66= [
-		{"id": "697006", "name": "Manufacturing practice/process issue"},
-		{"id": "697007", "name": "Establishment licence issue (Drug)"},
-		{"id": "697008", "name": "No establishment licence (Drug)"},
-		{"id": "697009", "name": "Product quality issue"},
-		{"id": "697010", "name": "Sale/Distribution issue"},
-		{"id": "697011", "name": "Tampering issue"},
-		{"id": "697012", "name": "Market Authorization/Notification issue"},
-		{"id": "697013", "name": "Packaging issue"},
-		{"id": "697014", "name": "Labelling issue"},
-		{"id": "697015", "name": "Advertising issue"},
-		{"id": "536087", "name": "Other"},
-		{"id": "697016", "name": "Drug Shortage Issue"}
+	$scope.lstNatureOfComplaintBlood= [
+		{"id": "682516", "name": "Establishment does not have valid authorization/licence/registration"},
+		{"id": "682533", "name": "Donor deferral issue"},
+		{"id": "682534", "name": "Unsanitary conditions"},
+		{"id": "682535", "name": "Establishment/Staff not following procedures"},
+		{"id": "705000", "name": "Other"}
 	];
 
-	$scope.lstNatureOfComplaintDrugUse66F= [
-		{"id": "697006", "name": "Problème de pratique/processus de fabrication"},
-		{"id": "697007", "name": "Problème de Licence d'établissement"},
-		{"id": "697008", "name": "Aucune Licence d'établissement "},
-		{"id": "697009", "name": "Problème de qualité du produit"},
-		{"id": "697010", "name": "Problème de vente/distribution"},
-		{"id": "697011", "name": "Problème d'adultération"},
-		{"id": "697012", "name": "Problème d'autorisation de mise sur le marché/de notification"},
-		{"id": "697013", "name": "Problème d'emballage"},
-		{"id": "697014", "name": "Problème d'étiquetage, Problème d'étiquetage"},
-		{"id": "697015", "name": "Problème de publicité"},
-		{"id": "536087", "name": "Autre"},
-		{"id": "697016", "name": "Problème de pénurie de médicaments"}
-	];
-
-	/* Drugs animal use or Drugs human use : 536068 */
-
-	$scope.lstNatureOfComplaintDrugUse68= [
-		{"id": "697017", "name": "Manufacturing practice/process issue"},
-		{"id": "697018", "name": "Establishment licence issue (Drug)"},
-		{"id": "697019", "name": "No establishment licence (Drug)"},
-		{"id": "697020", "name": "Product quality issue"},
-		{"id": "697021", "name": "Sale/Distribution issue"},
-		{"id": "697022", "name": "Tampering issue"},
-		{"id": "697023", "name": "Market Authorization/Notification issue"},
-		{"id": "697024", "name": "Packaging issue"},
-		{"id": "697025", "name": "Labelling issue"},
-		{"id": "697026", "name": "Advertising issue"},
-		{"id": "536077", "name": "Other"},
-		{"id": "697027", "name": "Drug Shortage Issue"}
-	];
-
-	$scope.lstNatureOfComplaintDrugUse68F= [
-		{"id": "697017", "name": "Problème de pratique/processus de fabrication"},
-		{"id": "697018", "name": "Problème de Licence d'établissement"},
-		{"id": "697019", "name": "Aucune Licence d'établissement "},
-		{"id": "697020", "name": "Problème de qualité du produit"},
-		{"id": "697021", "name": "Problème de vente/distribution"},
-		{"id": "697022", "name": "Problème d'adultération"},
-		{"id": "697023", "name": "Problème d'autorisation de mise sur le marché/de notification"},
-		{"id": "697024", "name": "Problème d'emballage"},
-		{"id": "697025", "name": "Problème d'étiquetage, Problème d'étiquetage"},
-		{"id": "697026", "name": "Problème de publicité"},
-		{"id": "536077", "name": "Autre"},
-		{"id": "697027", "name": "Problème de pénurie de médicaments"}
-	];
-
-	/* Natural Health Products : 536067 */
-
-	$scope.lstNatureOfComplaintNaturalHealthProducts= [
-		{"id": "697028", "name": "Manufacturing practice/process issue"},
-		{"id": "697029", "name": "Site licence issue"},
-		{"id": "697030", "name": "No site licence"},
-		{"id": "697031", "name": "Product quality issue"},
-		{"id": "697032", "name": "Sale/Distribution issue"},
-		{"id": "697033", "name": "Tampering issue"},
-		{"id": "697034", "name": "Market Authorization/Notification issue"},
-		{"id": "697035", "name": "Packaging issue"},
-		{"id": "697036", "name": "Labelling issue"},
-		{"id": "697037", "name": "Advertising issue"},
-		{"id": "536082", "name": "Other"}
-	];
-
-	$scope.lstNatureOfComplaintNaturalHealthProductsF= [
-		{"id": "697028", "name": "Problème de pratique/processus de fabrication"},
-		{"id": "697029", "name": "FR Problème de Licence d'exploitation"},
-		{"id": "697030", "name": "Aucune Licence d'exploitation"},
-		{"id": "697031", "name": "Problème de qualité du produit"},
-		{"id": "697032", "name": "Problème de vente/distribution"},
-		{"id": "697033", "name": "Problème d'adultération"},
-		{"id": "697034", "name": "Problème d'autorisation de mise sur le marché/de notification"},
-		{"id": "697035", "name": "Problème d'emballage"},
-		{"id": "697036", "name": "Problème d'étiquetage"},
-		{"id": "697037", "name": "Problème de publicité"},
-		{"id": "536082", "name": "Autre"}
+	$scope.lstNatureOfComplaintBloodF= [
+		{"id": "682516", "name": "Établissement ne détient pas une homologation/licence/enregistrement valide"},
+		{"id": "682533", "name": "Problème d'exclusion de donneurs"},
+		{"id": "682534", "name": "Conditions non hygiéniques"},
+		{"id": "682535", "name": "Établissement/personnel ne suivent pas les procédures"},
+		{"id": "705000", "name": "Autre"}
 	];
 
 
-	/* Veterinary Health Products : 600852 */
-
-	$scope.lstNatureOfComplaintVeterinaryHealthProducts= [
-		{"id": "697038", "name": "Manufacturing practice/process issue"},
-		{"id": "697039", "name": "Market Authorization/Notification issue"},
-		{"id": "697040", "name": "Product quality issue"},
-		{"id": "697041", "name": "Sale/Distribution issue"},
-		{"id": "697042", "name": "Tampering issue"},
-		{"id": "697043", "name": "Packaging issue"},
-		{"id": "697044", "name": "Labelling issue"},
-		{"id": "697045", "name": "Advertising issue"},
-		{"id": "697046", "name": "Other"}
-	];
-
-	$scope.lstNatureOfComplaintVeterinaryHealthProductsF= [
-		{"id": "697038", "name": "Problème de pratique/processus de fabrication"},
-		{"id": "697039", "name": "Problème d'autorisation de mise sur le marché/de notification"},
-		{"id": "697040", "name": "Problème de qualité du produit"},
-		{"id": "697041", "name": "Problème de vente/distribution"},
-		{"id": "697042", "name": "Problème d'adultération"},
-		{"id": "697043", "name": "Problème d'emballage"},
-		{"id": "697044", "name": "Problème d'étique543759tage"},
-		{"id": "697045", "name": "Problème de publicité"},
-		{"id": "697046", "name": "Autre"}
-	];
 
 
-	/* cells tissues and organs : 543760 */
+
+	/* Cells, Tissues and Organs : 543760 */
 
 	$scope.lstNatureOfComplaintCellsTissuesOrgans= [
-		{"id": "697047", "name": "Donor deferral issue"},
-		{"id": "697048", "name": "Unsanitary conditions"},
-		{"id": "697049", "name": "Establishment/Staff not following procedures"},
-		{"id": "698000", "name": "Use Of Health Canada/Government logos and branding/graphics"},
-		{"id": "698001", "name": "Advertising suggests unapproved recommended use"},
-		{"id": "698002", "name": "False advertising, Fausse publicité"},
-		{"id": "698008", "name": "Packaging issue"},
-		{"id": "698009", "name": "Labelling issue"},
-		{"id": "698011", "name": "Other"}
+		{"id": "682533", "name": "Donor deferral issue"},
+		{"id": "682534", "name": "Unsanitary conditions"},
+		{"id": "682535", "name": "Establishment/Staff not following procedures"},
+		{"id": "682536", "name": "Packaging issue"},
+		{"id": "682537", "name": "Labelling issue"},
+		{"id": "682538", "name": "Establishment does not have valid registration"},
+		{"id": "682539", "name": "Use Of Health Canada/Government logos and branding/graphics"},
+		{"id": "682540", "name": "Advertising suggests unapproved recommended use"},
+		{"id": "682541", "name": "False advertising"},
+		{"id": "705000", "name": "Other"}
 	];
 
 	$scope.lstNatureOfComplaintCellsTissuesOrgansF= [
-		{"id": "697047", "name": "Problème d'exclusion de donneurs"},
-		{"id": "697048", "name": "Conditions non hygiéniques"},
-		{"id": "697049", "name": "Établissement/personnel ne suivent pas les procédures"},
-		{"id": "698000", "name": "Utilisation des logos ou de l'image de marque/des graphiques de Santé Canada/du gouvernement"},
-		{"id": "698001", "name": "La publicité suggère une utilisation recommandée non approuvée"},
-		{"id": "698002", "name": "Fausse publicité"},
-		{"id": "698008", "name": "Problème d'emballage"},
-		{"id": "698009", "name": "Problème d'étiquetage"},
-		{"id": "698011", "name": "Autre"}
+		{"id": "682533", "name": "Problème d'exclusion de donneurs"},
+		{"id": "682534", "name": "Conditions non hygiéniques"},
+		{"id": "682535", "name": "Établissement/personnel ne suivent pas les procédures"},
+		{"id": "682536", "name": "Problème de l'emballage"},
+		{"id": "682537", "name": "Problème d'étiquetage"},
+		{"id": "682538", "name": "Établissement ne détient pas un enregistrement valide"},
+		{"id": "682539", "name": "Utilisation des logos ou de l'image de marque/des graphiques de Santé Canada/du gouvernement"},
+		{"id": "682540", "name": "La publicité suggère une utilisation recommandée non approuvée"},
+		{"id": "682541", "name": "Fausse publicité"},
+		{"id": "705000", "name": "Autre"}
 	];
 
 
-	/* clinical trial health product : 541051 */
+
+	/* Clinical Trial Health Product : 541051 */
 
 	$scope.lstNatureOfComplaintClinicalTrialHealthProduct= [
-		{"id": "698012", "name": "Fraud"},
-		{"id": "698013", "name": "Study personnel misconduct"},
-		{"id": "698014", "name": "Critical protocol violations"},
-		{"id": "698015", "name": "Safety underreporting"},
-		{"id": "698016", "name": "Ethical issues"},
-		{"id": "698017", "name": "Manufacturing practice/process issue"},
-		{"id": "698018", "name": "Market Authorization/Notification issue"},
-		{"id": "698019", "name": "Product quality issue"},
-		{"id": "698020", "name": "Sale/Distribution issue"},
-		{"id": "698021", "name": "Tampering issue"},
-		{"id": "698022", "name": "Packaging issue"},
-		{"id": "698023", "name": "Labelling issue"},
-		{"id": "698024", "name": "Advertising issue"},
-		{"id": "698025", "name": "Other"},
+		{"id": "682518", "name": "Unauthorized trial"},
+		{"id": "682519", "name": "Fraud"},
+		{"id": "682520", "name": "Study personnel misconduct"},
+		{"id": "682521", "name": "Critical protocol violations"},
+		{"id": "682522", "name": "Safety underreporting"},
+		{"id": "682523", "name": "Ethical issues"},
+		{"id": "705000", "name": "Other"}
 	];
 
 	$scope.lstNatureOfComplaintClinicalTrialHealthProductF= [
-		{"id": "698012", "name": "Fraude"},
-		{"id": "698013", "name": "Inconduite du personnel de l'étude"},
-		{"id": "698014", "name": "Infractions critiques du protocole"},
-		{"id": "698015", "name": "Sous-déclaration de sécurité"},
-		{"id": "698016", "name": "Enjeux d'éthiques"},
-		{"id": "698017", "name": "Problème de pratique/processus de fabrication"},
-		{"id": "698018", "name": "Problème d'autorisation de mise sur le marché/de notification"},
-		{"id": "698019", "name": "Problème de qualité du produit"},
-		{"id": "698020", "name": "Problème de vente/distribution"},
-		{"id": "698021", "name": "Problème d'adultération"},
-		{"id": "698022", "name": "Problème d'emballage"},
-		{"id": "698023", "name": "Problème d'étiquetage"},
-		{"id": "698024", "name": "Problème de publicité"},
-		{"id": "698025", "name": "Autre"},
+		{"id": "682518", "name": "Essai non autorisé"},
+		{"id": "682519", "name": "Fraude"},
+		{"id": "682520", "name": "Inconduite du personnel de l'étude"},
+		{"id": "682521", "name": "Infractions critiques du protocole"},
+		{"id": "682522", "name": "Sous-déclaration de sécurité"},
+		{"id": "682523", "name": "Enjeux d'éthiques"},
+		{"id": "705000", "name": "Autre"}
 	];
 
 
+		/* Drug Human/Animal first dropdown - Referral */
+
+		$scope.lstNatureOfComplaint_drug_referral_category= [
+			{"id": "542393", "name": "Advertising issue"},
+			{"id": "568853", "name": "Drug Shortage Issue"},
+			{"id": "681990", "name": "Establishment licence issue"},
+			{"id": "681996", "name": "Labelling issue"},
+			{"id": "681983", "name": "Manufacturing practice/process issue"},
+			{"id": "681994", "name": "Market Authorization/Notification issue"},
+			{"id": "681992", "name": "No establishment licence"},
+			{"id": "681995", "name": "Packaging issue"},
+			{"id": "542395", "name": "Product quality issue"},
+			{"id": "569852", "name": "Sale/Distribution issue"},
+			{"id": "682513", "name": "Tampering issue"}
+		];
+
+
+		$scope.lstNatureOfComplaint_drug_referral_categoryF= [
+			{"id": "681992", "name": "Aucune Licence d'établissement"},
+			{"id": "681993", "name": "Problème d'adultération"},
+			{"id": "681994", "name": "Problème d'autorisation de mise sur le marché/de notification"},
+			{"id": "681995", "name": "Problème d'emballage"},
+			{"id": "681996", "name": "Problème d'étiquetage"},
+			{"id": "681990", "name": "Problème de Licence d'établissement"},
+			{"id": "568853", "name": "Problème de pénurie de médicaments"},
+			{"id": "681983", "name": "Problème de pratique/processus de fabrication"},
+			{"id": "542393", "name": "Problème de publicité"},
+			{"id": "542395", "name": "Problème de qualité du produit"},
+			{"id": "569852", "name": "Problème de vente/distribution"}
+		];
+
+		/* Drug Human/Animal first DropDown - Complaint */
+
+		$scope.lstNatureOfComplaint_drug_complaint_category= [
+			{"id": "542393", "name": "Advertising issue"},
+			{"id": "681990", "name": "Establishment licence issue"},
+			{"id": "681996", "name": "Labelling issue"},
+			{"id": "681983", "name": "Manufacturing practice/process issue"},
+			{"id": "681994", "name": "Market Authorization/Notification issue"},
+			{"id": "681992", "name": "No establishment licence"},
+			{"id": "681995", "name": "Packaging issue"},
+			{"id": "542395", "name": "Product quality issue"},
+			{"id": "569852", "name": "Sale/Distribution issue"},
+			{"id": "682513", "name": "Tampering issue"},
+			{"id": "705000", "name": "Other"}
+		];
+				
+		$scope.lstNatureOfComplaint_drug_complaint_categoryF= [
+			{"id": "681992", "name": "Aucune Licence d'établissement"},
+			{"id": "681993", "name": "Problème d'adultération"},
+			{"id": "681994", "name": "Problème d'autorisation de mise sur le marché/de notification"},
+			{"id": "681995", "name": "Problème d'emballage"},
+			{"id": "681996", "name": "Problème d'étiquetage"},
+			{"id": "681990", "name": "Problème de Licence d'établissement"},
+			{"id": "681983", "name": "Problème de pratique/processus de fabrication"},
+			{"id": "542393", "name": "Problème de publicité"},
+			{"id": "542395", "name": "Problème de qualité du produit"},
+			{"id": "569852", "name": "Problème de vente/distribution"},
+			{"id": "705000", "name": "Autre"}
+		];
+			
+
+		/* Natural Health Products  first dropdown - Referral */
+
+		$scope.lstNatureOfComplaint_Natural_referral_category= [
+			{"id": "542393", "name": "Advertising issue"},
+			{"id": "681996", "name": "Labelling issue"},
+			{"id": "681983", "name": "Manufacturing practice/process issue"},
+			{"id": "681994", "name": "Market Authorization/Notification issue"},
+			{"id": "682497", "name": "No site licence"},
+			{"id": "681995", "name": "Packaging issue"},
+			{"id": "542395", "name": "Product quality issue"},
+			{"id": "569852", "name": "Sale/Distribution issue"},
+			{"id": "681991", "name": "Site licence issue"},	
+			{"id": "681993", "name": "Tampering issue"}
+		];
+
+		$scope.lstNatureOfComplaint_Natural_referral_categoryF= [
+			{"id": "682497", "name": "Aucune Licence d'exploitation"},
+			{"id": "681993", "name": "Problème d'adultération"},
+			{"id": "681994", "name": "Problème d'autorisation de mise sur le marché/de notification"},
+			{"id": "681995", "name": "Problème d'emballage"},
+			{"id": "681996", "name": "Problème d'étiquetage"},
+			{"id": "681991", "name": "Problème de Licence d'exploitation"},
+			{"id": "681983", "name": "Problème de pratique/processus de fabrication"},
+			{"id": "542393", "name": "Problème de publicité"},
+			{"id": "542395", "name": "Problème de qualité du produit"},
+			{"id": "569852", "name": "Problème de vente/distribution"}
+		];
+
+		/* Natural Health Products  first dropdown - Complaint */
+
+		$scope.lstNatureOfComplaint_Natural_Complaint_category= [
+			{"id": "542393", "name": "Advertising issue"},
+			{"id": "681996", "name": "Labelling issue"},
+			{"id": "681983", "name": "Manufacturing practice/process issue"},
+			{"id": "681994", "name": "Market Authorization/Notification issue"},
+			{"id": "682497", "name": "No site licence"},
+			{"id": "681995", "name": "Packaging issue"},
+			{"id": "542395", "name": "Product quality issue"},
+			{"id": "569852", "name": "Sale/Distribution issue"},
+			{"id": "681991", "name": "Site licence issue"},
+			{"id": "681993", "name": "Tampering issue"},
+			{"id": "705000", "name": "Other"}
+		];
+
+
+		$scope.lstNatureOfComplaint_Natural_Complaint_categoryF= [
+			{"id": "682497", "name": "Aucune Licence d'exploitation"},
+			{"id": "681993", "name": "Problème d'adultération"},
+			{"id": "681994", "name": "Problème d'autorisation de mise sur le marché/de notification"},
+			{"id": "681995", "name": "Problème d'emballage"},
+			{"id": "681996", "name": "Problème d'étiquetage"},
+			{"id": "681991", "name": "Problème de Licence d'exploitation"},
+			{"id": "681983", "name": "Problème de pratique/processus de fabrication"},
+			{"id": "542393", "name": "Problème de publicité"},
+			{"id": "542395", "name": "Problème de qualité du produit"},
+			{"id": "569852", "name": "Problème de vente/distribution"},
+			{"id": "705000", "name": "Autre"}
+		];
+			
+
+	
+		/* Veterinary Health Products  first dropdown - Referral */
+
+		$scope.lstNatureOfComplaint_Veterinary_referral_category= [
+			{"id": "542393", "name": "Advertising issue"},
+			{"id": "681996", "name": "Labelling issue"},
+			{"id": "681983", "name": "Manufacturing practice/process issue"},
+			{"id": "681994", "name": "Market Authorization/Notification issue"},
+			{"id": "681995", "name": "Packaging issue"},
+			{"id": "542395", "name": "Product quality issue"},
+			{"id": "569852", "name": "Sale/Distribution issue"},
+			{"id": "681993", "name": "Tampering issue"}
+		];
+		
+
+		$scope.lstNatureOfComplaint_Veterinary_referral_categoryF= [
+			{"id": "681993", "name": "Problème d'adultération"},
+			{"id": "681994", "name": "Problème d'autorisation de mise sur le marché/de notification"},
+			{"id": "681995", "name": "Problème d'emballage"},
+			{"id": "681996", "name": "Problème d'étiquetage"},
+			{"id": "681983", "name": "Problème de pratique/processus de fabrication"},
+			{"id": "542393", "name": "Problème de publicité"},
+			{"id": "542395", "name": "Problème de qualité du produit"},
+			{"id": "569852", "name": "Problème de vente/distribution"},
+		];
+			
+
+
+		/* Veterinary Health Products / Unknown  first dropdown - Complaint */
+
+
+		$scope.lstNatureOfComplaint_Veterinary_Unknown_Complaint_category= [
+			{"id": "542393", "name": "Advertising issue"},
+			{"id": "681996", "name": "Labelling issue"},
+			{"id": "681983", "name": "Manufacturing practice/process issue"},
+			{"id": "681994", "name": "Market Authorization/Notification issue"},
+			{"id": "681995", "name": "Packaging issue"},
+			{"id": "542395", "name": "Product quality issue"},
+			{"id": "569852", "name": "Sale/Distribution issue"},
+			{"id": "681993", "name": "Tampering issue"},
+			{"id": "705000", "name": "Other"},
+		];
+
+		$scope.lstNatureOfComplaint_Veterinary_Unknown_Complaint_categoryF= [
+			{"id": "681993", "name": "Problème d'adultération"},
+			{"id": "681994", "name": "Problème d'autorisation de mise sur le marché/de notification"},
+			{"id": "681995", "name": "Problème d'emballage"},
+			{"id": "681996", "name": "Problème d'étiquetage"},
+			{"id": "681983", "name": "Problème de pratique/processus de fabrication"},
+			{"id": "542393", "name": "Problème de publicité"},
+			{"id": "542395", "name": "Problème de qualité du produit"},
+			{"id": "569852", "name": "Problème de vente/distribution"},
+			{"id": "705000", "name": "Autre"},
+		];
+			
 
 
 
-	$scope.lstProductQualityType= [
-        {"id": "542409", "name": "Adulterated"},        
-        {"id": "542412", "name": "Contaminated"},
-        {"id": "542416", "name": "Expired Product"},
-        {"id": "682152", "name": "Ineffective"},
-        {"id": "542414", "name": "Out of specification"},
-        {"id": "682484", "name": "Counterfeit"},
-		{"id": "682513", "name": "Tampered"},
-     ];
-
-	$scope.lstProductQualityTypeF= [
-        {"id": "542409", "name": "Adultérés"},        
-        {"id": "542412", "name": "Contaminé"},
-        {"id": "542416", "name": "Produit périmé"},
-        {"id": "682152", "name": "Inefficace"},
-        {"id": "542414", "name": "Cas de non-conformit"},
-        {"id": "682484", "name": "Contrefaire"},
-		{"id": "682513", "name": "Trafiqué"},
-     ];
-
-
-	$scope.lstProductQualityTypeReferral = [
-		{"id": "682457", "name": "Undeclared active (drug/NHP) ingredient"},
-		{"id": "682458", "name": "Lack of sterility (related to product quality)"},
-		{"id": "542412", "name": "Contaminated"},
-		{"id": "682460", "name": "Particulate matter in a solution"},
-		{"id": "682461", "name": "Undeclared priority allergen"},
-		{"id": "682465", "name": "Out of spec (OOS)"},
-		{"id": "682469", "name": "Other product quality"},
-		{"id": "682471", "name": "HC Lab referral (issue with method/validation procedures)"},
-		{"id": "682473", "name": "Lacking/Incomplete product specifications/testing"},
-		{"id": "682474", "name": "Temperature excursion"},
-		{"id": "682475", "name": "Altered product aspect (odour, taste, size, colour etc.)"},
-		{"id": "542415", "name": "Excipient not declared"},
-		{"id": "682476", "name": "Lack of efficacy"},
-		{"id": "682477", "name": "Too effective"},
-		{"id": "682478", "name": "Chipped/broken/missing Pr drug in original package"},
-		{"id": "682479", "name": "Chipped/broken/missing time-release non-Pr drug in original package"},
-		{"id": "682480", "name": "Chipped/broken/missing non-Pr drug/NHP/VHP not in original package and/or not time-release"},
-		{"id": "682481", "name": "Device malfunction in Pr drug"},
-		{"id": "682482", "name": "Device malfunction in non-Pr drug, NHP or VHP"},
-		{"id": "682483", "name": "DQSP Lab referral (Sampling non-responder)"}
-	];
+		/******************************************
+		* Nature of Complaint Second DropDown List *
+		******************************************/
 
 		
-	$scope.lstProductQualityTypeComplaint = [		
-		{"id": "682457", "name": "Undeclared active (drug/NHP) ingredient"},
-		{"id": "682458", "name": "Lack of sterility (related to product quality)"},
-		{"id": "542412", "name": "Contaminated"},
-		{"id": "682460", "name": "Particulate matter in a solution"},
-		{"id": "682461", "name": "Undeclared priority allergen"},
-		{"id": "682465", "name": "Out of spec (OOS)"},
-		{"id": "682469", "name": "Other product quality"},
-		{"id": "682470", "name": "Deficiency in test method validation/procedure *(non-HC Lab)"},
-		{"id": "682473", "name": "Lacking/Incomplete product specifications/testing"},
-		{"id": "682474", "name": "Temperature excursion"},
-		{"id": "682475", "name": "Altered product aspect (odour, taste, size, colour etc.)"},
-		{"id": "542415", "name": "Excipient not declared"},
-		{"id": "682477", "name": "Too effective"},
-		{"id": "682478", "name": "Chipped/broken/missing Pr drug in original package"},
-		{"id": "682479", "name": "Chipped/broken/missing time-release non-Pr drug in original package"},
-		{"id": "682480", "name": "Chipped/broken/missing non-Pr drug/NHP/VHP not in original package and/or not time-release"},
-		{"id": "682481", "name": "Device malfunction in Pr drug"},
-		{"id": "682482", "name": "Device malfunction in non-Pr drug, NHP or VHP"}
-	];
+		/* Drug Human/Animal - Referral 542393 : Advertising issue */
+			
+		$scope.lstNatureOfComplaint_Drug_542393_Referral= [
+			{"id": "542393", "name": "Advertising suggests unapproved recommended use"},
+			{"id": "682452", "name": "Direct To Consumer Advertising in accordance with the Terms of Market Authorization (Prescription Drug)"},
+			{"id": "682451", "name": "Direct To Consumer Advertising outside the Terms of Market Authorization (Prescription Drug)"},
+			{"id": "682453", "name": "Non Schedule A.1 claim outside the Terms of Market Authorization (except licensed prescription drug)"},
+			{"id": "682450", "name": "Ongoing advertising non-compliance"},
+			{"id": "682454", "name": "Schedule A.1 claim for all products except licensed prescription drug"},
+			{"id": "682455", "name": "Use Of Health Canada/Government logos and branding/graphics"}
+		];
+
+		$scope.lstNatureOfComplaint_Drug_542393_ReferralF= [
+			{"id": "682454", "name": "Allégation de l'annexe A.1 pour tous les produits, à l'exception des médicaments sur ordonnance homologués"},
+			{"id": "682453", "name": "Allégation non visée à l'annexe A.1 en dehors des conditions d'autorisation de mise sur le marché (à l'exception des médicaments sur ordonnance autorisés)"},
+			{"id": "542393", "name": "La publicité suggère une utilisation  recommandée non approuvée"},
+			{"id": "682450", "name": "Non-conformité continue relié à la publicité"},
+			{"id": "682452", "name": "Publicité directe au consommateur conformément aux conditions d'autorisation de mise en marché (médicament sur ordonnance)"},
+			{"id": "682451", "name": "Publicité directe au consommateur en dehors des conditions d'autorisation de mise en marché (médicament sur ordonnance)"},
+			{"id": "682455", "name": "Utilisation des logos ou de l'image de marque/des graphiques de Santé Canada/du gouvernement"},
+		];
+
 		
-	$scope.lstProductQualityTypeReferralF = [
-		{"id": "682457", "name": "Ingrédient actif non déclaré (médicament/PSN)"},
-		{"id": "682458", "name": "Défaut de stérilité (lié à la qualité du produit)"},
-		{"id": "542412", "name": "Contaminé"},
-		{"id": "682460", "name": "Particules fines dans une solution"},
-		{"id": "682461", "name": "Allergène prioritaire non déclaré"},
-		{"id": "682465", "name": "Non conforme aux spécifications (NCS)"},
-		{"id": "682469", "name": "Autre qualité du produit"},
-		{"id": "682471", "name": "HC Lab referral (issue with method/validation procedures)"},
-		{"id": "682473", "name": "Les spécifications ou essais sur les produits sont manquants ou incomplets"},
-		{"id": "682474", "name": "Écart de température"},
-		{"id": "682475", "name": "Aspect modifié du produit (odeur, goût, taille, couleur, etc.)"},
-		{"id": "542415", "name": "Excipient non déclaré"},
-		{"id": "682476", "name": "Manque d’efficacité"},
-		{"id": "682477", "name": "Trop efficace"},
-		{"id": "682478", "name": "Médicament Rx écaillé/brisé/manquant dans l’emballage d’origine"},
-		{"id": "682479", "name": "Médicament en VL à action prolongée écaillé/brisé/manquant dans l’emballage d’origine"},
-		{"id": "682480", "name": "Médicament en VL/PSN/PSA écaillé/brisé/manquant qui n’est pas dans l’emballage d’origine ou qui n’est pas à action prolongée"},
-		{"id": "682481", "name": "Dispositif défectueux dans un médicament Rx"},
-		{"id": "682482", "name": "Dispositif défectueux dans un médicament en VL, un PSN ou un PSA"},
-		{"id": "682483", "name": "Aiguillage vers un laboratoire du PSQM (échantillonnage des non-répondants)"}
-	];
+		/* Drug Human/Animal - Complaint 542393 : Advertising issue */
+
+
+		$scope.lstNatureOfComplaint_Drug_542393_Complaint= [
+			{"id": "542393", "name": "Advertising suggests unapproved recommended use"},
+			{"id": "542393", "name": "Direct To Consumer Advertising (Prescription Drug)"},
+			{"id": "682455", "name": "Use Of Health Canada/Government logos and branding/graphics"}
+		];
+
+		$scope.lstNatureOfComplaint_Drug_542393_ComplaintF= [
+			{"id": "542393", "name": "La publicité suggère une utilisation  recommandée non approuvée"},
+			{"id": "542393", "name": "Publicité directe aux consommateurs (médicaments sur ordonnance)"},
+			{"id": "682455", "name": "Utilisation des logos ou de l'image de marque/des graphiques de Santé Canada/du gouvernement"}
+		];
+
+
+		
+		/* Veterinary Health Products / Natural Health Product Referral 542393 : Advertising issue */
+			
+		$scope.lstNatureOfComplaint_HPC_542393_Referral= [
+			{"id": "542393", "name": "Advertising suggests unapproved recommended use"},
+			{"id": "682453", "name": "Non Schedule A.1 claim outside the Terms of Market Authorization (except licensed prescription drug)"},
+			{"id": "682450", "name": "Ongoing advertising non-compliance"},
+			{"id": "682454", "name": "Schedule A.1 claim for all products except licensed prescription drug"},
+			{"id": "682455", "name": "Use Of Health Canada/Government logos and branding/graphics"}
+		];
+				
+		$scope.lstNatureOfComplaint_HPC_542393_ReferralF= [
+			{"id": "682454", "name": "Allégation de l'annexe A.1 pour tous les produits, à l'exception des médicaments sur ordonnance homologués"},
+			{"id": "682453", "name": "Allégation non visée à l'annexe A.1 en dehors des conditions d'autorisation de mise sur le marché (à l'exception des médicaments sur ordonnance autorisés)"},
+			{"id": "542393", "name": "La publicité suggère une utilisation  recommandée non approuvée"},
+			{"id": "682450", "name": "Non-conformité continue relié à la publicité"},
+			{"id": "682455", "name": "Utilisation des logos ou de l'image de marque/des graphiques de Santé Canada/du gouvernement"}
+		];
+			
 		
 
-	$scope.lstProductQualityTypeComplaintF = [		
-		{"id": "682457", "name": "Ingrédient actif non déclaré (médicament/PSN)"},
-		{"id": "682458", "name": "Défaut de stérilité (lié à la qualité du produit)"},
-		{"id": "542412", "name": "Contaminé"},
-		{"id": "682460", "name": "Particules fines dans une solution"},
-		{"id": "682461", "name": "Allergène prioritaire non déclaré"},
-		{"id": "682465", "name": "Non conforme aux spécifications (NCS)"},
-		{"id": "682469", "name": "Autre qualité du produit"},
-		{"id": "682470", "name": "Déficience dans la validation/la procédure de la méthode d’essai *(autre que dans un laboratoire de Santé Canada)"},
-		{"id": "682473", "name": "Les spécifications ou essais sur les produits sont manquants ou incomplets"},
-		{"id": "682474", "name": "Écart de température"},
-		{"id": "682475", "name": "Aspect modifié du produit (odeur, goût, taille, couleur, etc.)"},
-		{"id": "542415", "name": "Excipient non déclaré"},
-		{"id": "682477", "name": "Trop efficace"},
-		{"id": "682478", "name": "Médicament Rx écaillé/brisé/manquant dans l’emballage d’origine"},
-		{"id": "682479", "name": "Médicament en VL à action prolongée écaillé/brisé/manquant dans l’emballage d’origine"},
-		{"id": "682480", "name": "Médicament en VL/PSN/PSA écaillé/brisé/manquant qui n’est pas dans l’emballage d’origine ou qui n’est pas à action prolongée"},
-		{"id": "682481", "name": "Dispositif défectueux dans un médicament Rx"},
-		{"id": "682482", "name": "Dispositif défectueux dans un médicament en VL, un PSN ou un PSA"}
-	];
+		/* Veterinary Health Products / Natural Health Product / Unknown Compalint 542393 : Advertising issue */
+			
+		$scope.lstNatureOfComplaint_HPC_542393_Complaint= [
+			{"id": "542393", "name": "Advertising suggests unapproved recommended use"},
+			{"id": "682455", "name": "Use Of Health Canada/Government logos and branding/graphics"}
+		];
+				
+		$scope.lstNatureOfComplaint_HPC_542393_ComplaintF= [
+			{"id": "542393", "name": "La publicité suggère une utilisation  recommandée non approuvée"},
+			{"id": "682455", "name": "Utilisation des logos ou de l'image de marque/des graphiques de Santé Canada/du gouvernement"},
+		];				
+				
+			
 
+		/* Drug Human/Animal - Referral 568853 : Drug Shortage Issue */
+
+		$scope.lstNatureOfComplaint_Drug_568853_Referral= [
+			{"id": "568854", "name": "Inaccurate Information"},
+			{"id": "568855", "name": "Not Reported"},
+			{"id": "682525", "name": "Not Updated"},
+			{"id": "568856", "name": "Shortage Other"}
+		];
+		
+		$scope.lstNatureOfComplaint_Drug_568853_ReferralF= [
+			{"id": "568856", "name": "Autre pénurie"},
+			{"id": "568855", "name": "Non déclarée"},
+			{"id": "682525", "name": "Pas actualisée"},
+			{"id": "568854", "name": "Renseignements inexacts"}
+		];
+
+
+
+		/* Drug Human/Animal - Referral 681990 : Establishment licence issue */
+			
+		$scope.lstNatureOfComplaint_Drug_681990= [
+			{"id": "681990", "name": "Issue with company's establishment licence"}
+		];
+				
+		$scope.lstNatureOfComplaint_Drug_681990F= [
+			{"id": "681990", "name": "Problème avec la licence d'établissement de l'entreprise"}
+		];
+		
+
+		/* Drug Human / Drug Animal / Natural Health Products / Veterinary Health Products - Referral 681996 : Labelling issue */
+			
+		$scope.lstNatureOfComplaint_HPC_681996_Referral= [
+			{"id": "682118", "name": "Absence of DIN/NPN/DIN-HM"},
+			{"id": "682117", "name": "Absence of information to allow for traceability (Lot#, Company contact information)"},
+			{"id": "682114", "name": "Incorrect dose instruction (EN and/or FR)"},
+			{"id": "682116", "name": "Label claim (not Schedule A.1) outside TMA (including on any inserts)"},
+			{"id": "682125", "name": "Label mix-up"},
+			{"id": "682123", "name": "Label only in FR or EN (includes label not in FR and EN)"},
+			{"id": "682121", "name": "Label readability issue (e.g. issues with font, color, print etc)"},
+			{"id": "682113", "name": "Missing risk statement (EN and/or FR)"},
+			{"id": "682124", "name": "Other labelling issue"},
+			{"id": "682122", "name": "Plain language labelling (PLL) issue"},
+			{"id": "682112", "name": "Priority allergen not declared in label"},
+			{"id": "682115", "name": "Schedule A.1 label claim (including on any inserts)"},
+			{"id": "682119", "name": "Unlabelled active ingredient (Drug/Natural Health Product)"},
+			{"id": "682120", "name": "Unlabelled excipient"}
+		];
+
+		$scope.lstNatureOfComplaint_HPC_681996_ReferralF= [
+			{"id": "682117", "name": "Absence d’information permettant la traçabilité (lot, coordonnées de l'entreprise)"},
+			{"id": "682118", "name": "Absence de DIN/NPN/DIN-HM"},
+			{"id": "682113", "name": "Absence de l’énoncé des risques (en anglais ou en français)"},
+			{"id": "682116", "name": "Allégation non visée à l’annexe A.1 à l’extérieur de l’ATMM (y compris sur la notice du produit)"},
+			{"id": "682115", "name": "Allégation visée à l’annexe A.1 (y compris sur la notice du produit)"},
+			{"id": "682112", "name": "Allergène prioritaire non déclaré sur l'étiquette"},
+			{"id": "682124", "name": "Autre problème d'étiquetage"},
+			{"id": "682123", "name": "Étiquette seulement en français ou en anglais (comprend l’étiquette qui n’est ni en français ni en anglais)"},
+			{"id": "682120", "name": "Excipient non indiqué sur l'étiquette"},
+			{"id": "682119", "name": "Ingrédient actif non indiqué sur l'étiquette  (médicament/produit de santé naturel)"},
+			{"id": "682114", "name": "Instruction posologique incorrecte (en anglais ou en français)"},
+			{"id": "682125", "name": "Mélange d’étiquettes"},
+			{"id": "682122", "name": "Problème d'étiquetage en langage clair (ELC)"},
+			{"id": "682121", "name": "Problème de lisibilité des étiquettes (par exemple, problèmes de police, de couleur, d'impression, etc.)"}
+		];
+		
+		
+		
+			
+				
+		/* Drug Human / Drug Animal / Natural Health Products / Veterinary Health Products / Unknown - Complaint 681996 : Labelling issue */
+			
+		$scope.lstNatureOfComplaint_HPC_681996_Complaint= [
+			{"id": "682118", "name": "Absence of DIN/NPN/DIN-HM"},
+			{"id": "682117", "name": "Absence of information to allow for traceability (Lot#, Company contact information)"},
+			{"id": "682114", "name": "Incorrect dose instruction (EN and/or FR)"},
+			{"id": "682125", "name": "Label mix-up"},
+			{"id": "682123", "name": "Label only in FR or EN (includes label not in FR and EN)"},
+			{"id": "682121", "name": "Label readability issue (e.g. issues with font, color, print etc)"},
+			{"id": "681996", "name": "Label suggests unapproved recommended use"},
+			{"id": "682113", "name": "Missing risk statement (EN and/or FR)"},
+			{"id": "682124", "name": "Other labelling issue"},
+			{"id": "682112", "name": "Priority allergen not declared in label"}
+		];
+				
+		$scope.lstNatureOfComplaint_HPC_681996_ComplaintF= [
+			{"id": "682117", "name": "Absence d’information permettant la traçabilité (lot, coordonnées de l'entreprise)"},
+			{"id": "682118", "name": "Absence de DIN/NPN/DIN-HM"},
+			{"id": "682113", "name": "Absence de l’énoncé des risques (en anglais ou en français)"},
+			{"id": "682112", "name": "Allergène prioritaire non déclaré sur l'étiquette"},
+			{"id": "682124", "name": "Autre problème d'étiquetage"},
+			{"id": "682123", "name": "Étiquette seulement en français ou en anglais (comprend l’étiquette qui n’est ni en français ni en anglais)"},
+			{"id": "682114", "name": "Instruction posologique incorrecte (en anglais ou en français)"},
+			{"id": "681996", "name": "L'étiquette suggère une utilisation recommendée non approuvée"},
+			{"id": "682125", "name": "Mélange d’étiquettes"},
+			{"id": "682121", "name": "Problème de lisibilité des étiquettes (par exemple, problèmes de police, de couleur, d'impression, etc.)"}
+		];
+
+				
+				
+			
+		/* Drug Human / Drug Animal / Natural Health Products / Veterinary Health Products / Unknown - Referral/Complaint 681983 : Manufacturing practice/process issue */
+				
+		$scope.lstNatureOfComplaint_HPC_681938= [
+			{"id": "681983", "name": "Issue with company's manufacturing practices/processes"}
+		];
+				
+		$scope.lstNatureOfComplaint_HPC_681938F= [
+			{"id": "681983", "name": "Problème lié aux pratiques/processus de fabrication de l'entreprise"}
+		];
+
+
+
+
+		/* Drug Human / Drug Animal - Referral 681994 : Market Authorization/Notification issue */
+			
+		$scope.lstNatureOfComplaint_Drug_681994_Referral= [
+			{"id": "682128", "name": "Issue with DIN"},
+			{"id": "682127", "name": "No market authorization for prescription drug"},
+			{"id": "682126", "name": "Product not authorized/notified"}
+		];
+
+		$scope.lstNatureOfComplaint_Drug_681994_ReferralF= [
+			{"id": "682126", "name": "Médicament en vente libre, produit de santé naturel ou produit de santé vétérinaire non autorisé/notifié"},
+			{"id": "682127", "name": "Médicament sur ordonnance non autorisé"},
+			{"id": "682128", "name": "Problème avec le DIN"}
+		];
+
+
+
+
+		/* Drug Human / Drug Animal - Complaint 681994 : Market Authorization/Notification issue */
+			
+		$scope.lstNatureOfComplaint_Drug_681994_Complaint= [
+			{"id": "682127", "name": "No market authorization for prescription drug"},
+			{"id": "682126", "name": "No market authorization/notification for over the counter drug, natural health product, or veterinary health product"}
+		];
+				
+		$scope.lstNatureOfComplaint_Drug_681994_ComplaintF= [
+			{"id": "682126", "name": "Médicament en vente libre, produit de santé naturel ou produit de santé vétérinaire non autorisé/notifié"},
+			{"id": "682127", "name": "Médicament sur ordonnance non autorisé"}
+		];
+
+				
+		/* Veterinary Health Products -Referral 681994 : Market Authorization/Notification issue */
+			
+		$scope.lstNatureOfComplaint_Veterinary_681994_Referral= [
+			{"id": "682130", "name": "Issue with VHP notification"},
+			{"id": "682126", "name": "Product not authorized/notified"}
+		];
+	
+				
+		$scope.lstNatureOfComplaint_Veterinary_681994_ReferralF= [
+			{"id": "682126", "name": "Médicament en vente libre, produit de santé naturel ou produit de santé vétérinaire non autorisé/notifié"},
+			{"id": "682130", "name": "Problème avec la notification du PSA"}
+		];
+
+		
+		/* Natural Health Products - Referral 681994 : Market Authorization/Notification issue */
+			
+		$scope.lstNatureOfComplaint_Natural_681994_Referral= [
+			{"id": "682129", "name": "Issue with NPN/DIN-HM"},
+			{"id": "682126", "name": "Product not authorized/notified"}
+		];
+				
+		$scope.lstNatureOfComplaint_Natural_681994_ReferralF= [
+			{"id": "682126", "name": "Médicament en vente libre, produit de santé naturel ou produit de santé vétérinaire non autorisé/notifié"},
+			{"id": "682129", "name": "Problème avec le NPN/DIN-HM"}
+		];
+
+
+				
+		/* Veterinary Health Products / Natural Health Product / Unknown - Complaint 681994 : Market Authorization/Notification issue */
+			
+		$scope.lstNatureOfComplaint_Veterinary_Natural_Unknown_681994_Complaint= [
+			{"id": "682126", "name": "No market authorization/notification for over the counter drug, natural health product, or veterinary health product"}
+		];
+				
+		$scope.lstNatureOfComplaint_Veterinary_Natural_Unknown_681994_ComplaintF= [
+			{"id": "682126", "name": "Médicament en vente libre, produit de santé naturel ou produit de santé vétérinaire non autorisé/notifié"}
+		];
+		
+				
+		/* Drug Human / Drug Animal - Referral / Complaint 681992 : No establishment licence */
+			
+		$scope.lstNatureOfComplaint_Drug_681992= [
+			{"id": "681992", "name": "Company does not have a valid establishment licence"}
+		];
+				
+		$scope.lstNatureOfComplaint_Drug_681992F= [
+			{"id": "681992", "name": "L'entreprise ne dispose pas d'une licence d'établissement valide"}
+		];
+		
+		
+		
+		/* Natural Health Products - Referral 682497 : No site licence */
+			
+		$scope.lstNatureOfComplaint_Natural_682497= [
+			{"id": "682497", "name": "Company does not have a valid site licence"}
+		];
+
+		$scope.lstNatureOfComplaint_Natural_682497F= [
+			{"id": "682497", "name": "L'entreprise n'a pas une licence d'exploitation valide"}
+		];
+				
+
+
+
+			
+		/* Drug Human / Drug Animal - Referral / Complaint 681995 : Packaging issue */
+			
+		$scope.lstNatureOfComplaint_Drug_681995= [
+			{"id": "682150", "name": "Absence of security seal (over the counter drug)"},
+			{"id": "682152", "name": "Absent/Ineffective child resistant packaging"},
+			{"id": "682149", "name": "Breach of sterility due to packaging issue"},
+			{"id": "682154", "name": "Drug packaged in food/beverage packaging"},
+			{"id": "682153", "name": "Incorrect quantity/volume in package"},
+			{"id": "682155", "name": "Other packaging issue"}
+		];
+
+
+		$scope.lstNatureOfComplaint_Drug_681995F= [
+			{"id": "682150", "name": "Absence de sceau de sécurité (médicament en vente libre)"},
+			{"id": "682152", "name": "Absence ou inefficacité de l’emballage protège-enfants"},
+			{"id": "682149", "name": "Atteinte à la stérilité due à un problème d'emballage"},
+			{"id": "682155", "name": "Autre problème d'emballage"},
+			{"id": "682154", "name": "Emballé dans des emballages pour aliments/boissons"},
+			{"id": "682153", "name": "Quantité/volume incorrect dans l'emballage"}
+		];
+				
+
+			
+		/* Veterinary Health Products / Unknown -Referral / Complaint 681995 : Packaging issue */
+			
+		$scope.lstNatureOfComplaint_HPC_681995= [
+			{"id": "682152", "name": "Absent/Ineffective child resistant packaging"},
+			{"id": "682149", "name": "Breach of sterility due to packaging issue"},
+			{"id": "682154", "name": "Drug packaged in food/beverage packaging"},
+			{"id": "682153", "name": "Incorrect quantity/volume in package"},
+			{"id": "682155", "name": "Other packaging issue"}
+		];
+				
+		$scope.lstNatureOfComplaint_HPC_681995F= [
+			{"id": "682152", "name": "Absence ou inefficacité de l’emballage protège-enfants"},
+			{"id": "682149", "name": "Atteinte à la stérilité due à un problème d'emballage"},
+			{"id": "682155", "name": "Autre problème d'emballage"},
+			{"id": "682154", "name": "Emballé dans des emballages pour aliments/boissons"},
+			{"id": "682153", "name": "Quantité/volume incorrect dans l'emballage"}
+		];
+				
+		
+		/* Natural Health Products - Referral / Complaint 681995 : Packaging issue */
+			
+		$scope.lstNatureOfComplaint_Natural_681995= [			
+			{"id": "682152", "name": "Absent/Ineffective child resistant packaging"},
+			{"id": "682149", "name": "Breach of sterility due to packaging issue"},
+			{"id": "682154", "name": "Drug packaged in food/beverage packaging"},
+			{"id": "682153", "name": "Incorrect quantity/volume in package"},
+			{"id": "682155", "name": "Other packaging issue"}
+		];
+				
+		$scope.lstNatureOfComplaint_Natural_681995F= [			
+			{"id": "682152", "name": "Absence ou inefficacité de l’emballage protège-enfants"},
+			{"id": "682149", "name": "Atteinte à la stérilité due à un problème d'emballage"},
+			{"id": "682155", "name": "Autre problème d'emballage"},
+			{"id": "682154", "name": "Emballé dans des emballages pour aliments/boissons"},
+			{"id": "682153", "name": "Quantité/volume incorrect dans l'emballage"}
+		];
+				
+
+		/* Drug Human / Drug Animal - Referral 542395 : Product quality issue */
+			
+		$scope.lstNatureOfComplaint_Drug_542395_Referral= [
+			{"id": "682482", "name": "Device malfunction in non-prescription (over the counter) drug, natural health product or notified veterinary product"},
+			{"id": "682481", "name": "Device malfunction in prescription drug (e.g. defective pre-filled syringe, inhaler etc)"},
+			{"id": "682471", "name": "Issue with method/validation procedures"},
+			{"id": "682476", "name": "Lack of efficacy"},
+			{"id": "682460", "name": "Liquid product contains particles"},
+			{"id": "682480", "name": "Missing/chipped/broken tablet (over the counter drug and natural health product not in original packaging and/or not time-release)"},
+			{"id": "682478", "name": "Missing/chipped/broken tablet (prescription drug in original packaging)"},
+			{"id": "682479", "name": "Missing/chipped/broken tablet (time release over the counter drug in original packaging)"},
+			{"id": "682469", "name": "Other product quality issue"},
+			{"id": "682461", "name": "Product contains undeclared allergens"},
+			{"id": "682457", "name": "Product contains undeclared drug(s)"},
+			{"id": "542415", "name": "Product contains undeclared non-medicinal ingredient"},
+			{"id": "542412", "name": "Product is contaminated (e.g. microbiological, chemical, foreign matter, heavy metal and others)"},
+			{"id": "682465", "name": "Product is out of specification"},
+			{"id": "682473", "name": "Product specifications and/or testing is absent or incomplete"},
+			{"id": "682474", "name": "Product stored outside of acceptable temperature"},
+			{"id": "682477", "name": "Product too effective"},
+			{"id": "682483", "name": "Sampling non-responder"},
+			{"id": "682458", "name": "Sterile product is contaminated (e.g. microbiological)"},
+			{"id": "682475", "name": "Unusual product odour, taste, colour, size or other aspect"}
+		];
+
+		$scope.lstNatureOfComplaint_Drug_542395_ReferralF= [
+			{"id": "682469", "name": "Autre problème de qualité du produit"},
+			{"id": "682482", "name": "Dispositif défectueux avec un médicament en vente libre, un produit de santé naturel ou un produit de santé vétérinaire"},
+			{"id": "682481", "name": "Dispositif défectueux avec un médicament sur ordonnance (par exemple, seringue préremplie, inhalateur défectueux, etc.)"},
+			{"id": "682475", "name": "L'Odeur, goût, couleur, taille ou autres aspects inhabituels du produit"},
+			{"id": "682461", "name": "Le produit contient des allergènes non déclarés"},
+			{"id": "682457", "name": "Le produit contient des médicaments non déclarés"},
+			{"id": "542415", "name": "Le produit contient un ingrédient non médicinal non déclaré"},
+			{"id": "682473", "name": "Les spécifications et/ou les méthodes d'analyses du produit sont absents ou incomplets"},
+			{"id": "682476", "name": "Manque d’efficacité"},
+			{"id": "682479", "name": "Médicament en vente libre ébréché/brisé/manquant dans son emballage d'origine"},
+			{"id": "682480", "name": "Médicament en vente libre, produit de santé naturel ou produit de santé vétérinaire ébréché, brisé ou manquant, qui n'est pas dans son emballage d'origine et/ou qui n'est pas à libération prolongée."},
+			{"id": "682478", "name": "Médicament sur ordonnance ébréché/brisé/manquant dans l'emballage d'origine"},
+			{"id": "682483", "name": "Non-répondants lors de l'échantillonage"},
+			{"id": "682471", "name": "Problème avec la méthode ou les procédures de validation"},
+			{"id": "682458", "name": "Produit  stérile  contaminé (par exemple microbiologique)"},
+			{"id": "682474", "name": "Produit conservé en dehors de la température acceptable"},
+			{"id": "542412", "name": "Produit contaminé (par exemple microbiologique, chimique, corps étranger, métaux lourds et autres)"},
+			{"id": "682460", "name": "Produit en forme liquide contient des particules"},
+			{"id": "682465", "name": "Produit non conforme aux spécifications"},
+			{"id": "682477", "name": "Produit trop efficace"}
+		];
+
+
+
+				
+		/* Drug Human / Drug Animal - Complaint 542395 : Product quality issue */
+			
+		$scope.lstNatureOfComplaint_Drug_542395_Complaint= [
+			{"id": "682470", "name": "Deficiency in testing methods/validation procedures"},
+			{"id": "682482", "name": "Device malfunction in non-prescription (over the counter) drug, natural health product or notified veterinary product"},
+			{"id": "682481", "name": "Device malfunction in prescription drug (e.g. defective pre-filled syringe, inhaler etc)"},
+			{"id": "682460", "name": "Liquid product contains particles"},
+			{"id": "682480", "name": "Missing/chipped/broken tablet (over the counter drug and natural health product not in original packaging and/or not time-release)"},
+			{"id": "682478", "name": "Missing/chipped/broken tablet (prescription drug in original packaging)"},
+			{"id": "682479", "name": "Missing/chipped/broken tablet (time release over the counter drug in original packaging)"},
+			{"id": "682469", "name": "Other product quality issue"},
+			{"id": "682461", "name": "Product contains undeclared allergens"},
+			{"id": "682457", "name": "Product contains undeclared drug(s)"},
+			{"id": "542415", "name": "Product contains undeclared non-medicinal ingredient"},
+			{"id": "542412", "name": "Product is contaminated (e.g. microbiological, chemical, foreign matter, heavy metal and others)"},
+			{"id": "682465", "name": "Product is out of specification"},
+			{"id": "682473", "name": "Product specifications and/or testing is absent or incomplete"},
+			{"id": "682474", "name": "Product stored outside of acceptable temperature"},
+			{"id": "682477", "name": "Product too effective"},
+			{"id": "682458", "name": "Sterile product is contaminated (e.g. microbiological)"},
+			{"id": "682475", "name": "Unusual product odour, taste, colour, size or other aspect"}
+		];
+				
+		$scope.lstNatureOfComplaint_Drug_542395_ComplaintF= [
+			{"id": "682469", "name": "Autre problème de qualité du produit"},
+			{"id": "682470", "name": "Déficience dans la validation/ procédure de la méthode d’analyse"},
+			{"id": "682482", "name": "Dispositif défectueux avec un médicament en vente libre, un produit de santé naturel ou un produit de santé vétérinaire"},
+			{"id": "682481", "name": "Dispositif défectueux avec un médicament sur ordonnance (par exemple, seringue préremplie, inhalateur défectueux, etc.)"},
+			{"id": "682475", "name": "L'Odeur, goût, couleur, taille ou autres aspects inhabituels du produit"},
+			{"id": "682461", "name": "Le produit contient des allergènes non déclarés"},
+			{"id": "682457", "name": "Le produit contient des médicaments non déclarés"},
+			{"id": "542415", "name": "Le produit contient un ingrédient non médicinal non déclaré"},
+			{"id": "682473", "name": "Les spécifications et/ou les méthodes d'analyses du produit sont absents ou incomplets"},
+			{"id": "682479", "name": "Médicament en vente libre ébréché/brisé/manquant dans son emballage d'origine"},
+			{"id": "682480", "name": "Médicament en vente libre, produit de santé naturel ou produit de santé vétérinaire ébréché, brisé ou manquant, qui n'est pas dans son emballage d'origine et/ou qui n'est pas à libération prolongée."},
+			{"id": "682478", "name": "Médicament sur ordonnance ébréché/brisé/manquant dans l'emballage d'origine"},
+			{"id": "682458", "name": "Produit  stérile  contaminé (par exemple microbiologique)"},
+			{"id": "682474", "name": "Produit conservé en dehors de la température acceptable"},
+			{"id": "542412", "name": "Produit contaminé (par exemple microbiologique, chimique, corps étranger, métaux lourds et autres)"},
+			{"id": "682460", "name": "Produit en forme liquide contient des particules"},
+			{"id": "682465", "name": "Produit non conforme aux spécifications"},
+			{"id": "682477", "name": "Produit trop efficace"}
+		];
+
+
+				
+		/* Veterinary Health Products / Natural Health Product - Referral 542395 : Product quality issue */
+			
+		$scope.lstNatureOfComplaint_HPC_542395_Referral= [
+			{"id": "682482", "name": "Device malfunction in non-prescription (over the counter) drug, natural health product or notified veterinary product"},
+			{"id": "682476", "name": "Lack of efficacy"},
+			{"id": "682460", "name": "Liquid product contains particles"},
+			{"id": "682480", "name": "Missing/chipped/broken tablet (over the counter drug and natural health product not in original packaging and/or not time-release)"},
+			{"id": "682469", "name": "Other product quality issue"},
+			{"id": "682461", "name": "Product contains undeclared allergens"},
+			{"id": "682457", "name": "Product contains undeclared drug(s)"},
+			{"id": "542415", "name": "Product contains undeclared non-medicinal ingredient"},
+			{"id": "542412", "name": "Product is contaminated (e.g. microbiological, chemical, foreign matter, heavy metal and others)"},
+			{"id": "682465", "name": "Product is out of specification"},
+			{"id": "682473", "name": "Product specifications and/or testing is absent or incomplete"},
+			{"id": "682474", "name": "Product stored outside of acceptable temperature"},
+			{"id": "682477", "name": "Product too effective"},
+			{"id": "682483", "name": "Sampling non-responder"},
+			{"id": "682458", "name": "Sterile product is contaminated (e.g. microbiological)"},
+			{"id": "682475", "name": "Unusual product odour, taste, colour, size or other aspect"}
+		];
+				
+		$scope.lstNatureOfComplaint_HPC_542395_ReferralF= [
+			{"id": "682469", "name": "Autre problème de qualité du produit"},
+			{"id": "682482", "name": "Dispositif défectueux avec un médicament en vente libre, un produit de santé naturel ou un produit de santé vétérinaire"},
+			{"id": "682475", "name": "L'Odeur, goût, couleur, taille ou autres aspects inhabituels du produit"},
+			{"id": "682461", "name": "Le produit contient des allergènes non déclarés"},
+			{"id": "682457", "name": "Le produit contient des médicaments non déclarés"},
+			{"id": "542415", "name": "Le produit contient un ingrédient non médicinal non déclaré"},
+			{"id": "682473", "name": "Les spécifications et/ou les méthodes d'analyses du produit sont absents ou incomplets"},
+			{"id": "682476", "name": "Manque d’efficacité"},
+			{"id": "682480", "name": "Médicament en vente libre, produit de santé naturel ou produit de santé vétérinaire ébréché, brisé ou manquant, qui n'est pas dans son emballage d'origine et/ou qui n'est pas à libération prolongée."},
+			{"id": "682483", "name": "Non-répondants lors de l'échantillonage"},
+			{"id": "682458", "name": "Produit  stérile  contaminé (par exemple microbiologique)"},
+			{"id": "682474", "name": "Produit conservé en dehors de la température acceptable"},
+			{"id": "542412", "name": "Produit contaminé (par exemple microbiologique, chimique, corps étranger, métaux lourds et autres)"},
+			{"id": "682460", "name": "Produit en forme liquide contient des particules"},
+			{"id": "682465", "name": "Produit non conforme aux spécifications"},
+			{"id": "682477", "name": "Produit trop efficace"}
+		];
+				
+
+
+
+				
+		/* Veterinary Health Products / Natural Health Product / Unknown - Complaint 542395 : Product quality issue */
+			
+		$scope.lstNatureOfComplaint_HPC_542395_Complaint= [
+			{"id": "682482", "name": "Device malfunction in non-prescription (over the counter) drug, natural health product or notified veterinary product"},
+			{"id": "682460", "name": "Liquid product contains particles"},
+			{"id": "682480", "name": "Missing/chipped/broken tablet (over the counter drug and natural health product not in original packaging and/or not time-release)"},
+			{"id": "682469", "name": "Other product quality issue"},
+			{"id": "682461", "name": "Product contains undeclared allergens"},
+			{"id": "682457", "name": "Product contains undeclared drug(s)"},
+			{"id": "542415", "name": "Product contains undeclared non-medicinal ingredient"},
+			{"id": "542412", "name": "Product is contaminated (e.g. microbiological, chemical, foreign matter, heavy metal and others)"},
+			{"id": "682465", "name": "Product is out of specification"},
+			{"id": "682473", "name": "Product specifications and/or testing is absent or incomplete"},
+			{"id": "682474", "name": "Product stored outside of acceptable temperature"},
+			{"id": "682477", "name": "Product too effective"},
+			{"id": "682458", "name": "Sterile product is contaminated (e.g. microbiological)"},
+			{"id": "682475", "name": "Unusual product odour, taste, colour, size or other aspect"}
+		];
+				
+		$scope.lstNatureOfComplaint_HPC_542395_ComplaintF= [
+			{"id": "682469", "name": "Autre problème de qualité du produit"},
+			{"id": "682482", "name": "Dispositif défectueux avec un médicament en vente libre, un produit de santé naturel ou un produit de santé vétérinaire"},
+			{"id": "682475", "name": "L'Odeur, goût, couleur, taille ou autres aspects inhabituels du produit"},
+			{"id": "682461", "name": "Le produit contient des allergènes non déclarés"},
+			{"id": "682457", "name": "Le produit contient des médicaments non déclarés"},
+			{"id": "542415", "name": "Le produit contient un ingrédient non médicinal non déclaré"},
+			{"id": "682473", "name": "Les spécifications et/ou les méthodes d'analyses du produit sont absents ou incomplets"},
+			{"id": "682480", "name": "Médicament en vente libre, produit de santé naturel ou produit de santé vétérinaire ébréché, brisé ou manquant, qui n'est pas dans son emballage d'origine et/ou qui n'est pas à libération prolongée."},
+			{"id": "682458", "name": "Produit  stérile  contaminé (par exemple microbiologique)"},
+			{"id": "682474", "name": "Produit conservé en dehors de la température acceptable"},
+			{"id": "542412", "name": "Produit contaminé (par exemple microbiologique, chimique, corps étranger, métaux lourds et autres)"},
+			{"id": "682460", "name": "Produit en forme liquide contient des particules"},
+			{"id": "682465", "name": "Produit non conforme aux spécifications"},
+			{"id": "682477", "name": "Produit trop efficace"}
+		];
+				
+
+
+		/* Drug Human / Drug Animal - Referral 569852 : Sale/Distribution issue */
+			
+		$scope.lstNatureOfComplaint_Drug_569852_Referral= [
+			{"id": "682484", "name": "Counterfeit product"},
+			{"id": "569853", "name": "Distribution of samples (drug, natural health product or notified veterinary product)"},
+			{"id": "682485", "name": "Falsified information (e.g. report/data manipulation , document falsification)"},
+			{"id": "682486", "name": "Restricted ingredients (C.01.036(1) - C.01.040.1)"},
+			{"id": "682495", "name": 'Sale of drug with DPD status "approved" or "dormant"'},
+			{"id": "682494", "name": 'Sale of drug with DPD status "restricted access"'},
+			{"id": "682487", "name": "Sale of expired product at retail (store or online)"},
+			{"id": "682488", "name": "Sale of expired product by the manufacturer, distributor, supplier etc"},
+			{"id": "682489", "name": "Sale of prescription drug without prescription"},
+			{"id": "569852", "name": "Sale of recalled product"}
+		];
+				
+		$scope.lstNatureOfComplaint_Drug_569852_ReferralF= [
+			{"id": "569853", "name": "Distribution d'échantillons (médicament, produit de santé naturel ou produit vétérinaire déclaré)"},
+			{"id": "682486", "name": "Ingrédient d’usage restreint (C.01.036(1) - C.01.040.1)"},
+			{"id": "682484", "name": "Produit de Contrefaçon"},
+			{"id": "682485", "name": "Renseignements falsifiés (par exemple, rapport/manipulation de données, falsification de documents)"},
+			{"id": "682495", "name": "Vente de médicament ayant le statut  « approuvé » ou « dormant » dans BDPP"},
+			{"id": "682494", "name": "Vente de médicament ayant statut   « accès restreint » dans BDPP"},
+			{"id": "682489", "name": "Vente de médicaments sur ordonnance sans ordonnance"},
+			{"id": "682487", "name": "Vente de produit périmé au détail (en magasin ou en ligne)"},
+			{"id": "682488", "name": "Vente de produit périmé par le fabricant, distributeur, fournisseur, etc."},
+			{"id": "569852", "name": "Vente du produit faisait l'objet d'un retrait"}
+		];
+
+
+
+		/* Drug Human / Drug Animal - Complaint 569852 : Sale/Distribution issue */
+			
+		$scope.lstNatureOfComplaint_Drug_569852_Complaint= [
+			{"id": "682484", "name": "Counterfeit product"},
+			{"id": "569853", "name": "Distribution of samples (drug, natural health product or notified veterinary product)"},
+			{"id": "682485", "name": "Falsified information (e.g. report/data manipulation , document falsification)"},
+			{"id": "682487", "name": "Sale of expired product at retail (store or online)"},
+			{"id": "682488", "name": "Sale of expired product by the manufacturer, distributor, supplier etc"},
+			{"id": "682489", "name": "Sale of prescription drug without prescription"},
+			{"id": "569852", "name": "Sale of recalled product"}
+		];
+				
+		$scope.lstNatureOfComplaint_Drug_569852_ComplaintF= [
+			{"id": "569853", "name": "Distribution d'échantillons (médicament, produit de santé naturel ou produit vétérinaire déclaré)"},
+			{"id": "682484", "name": "Produit de Contrefaçon"},
+			{"id": "682485", "name": "Renseignements falsifiés (par exemple, rapport/manipulation de données, falsification de documents)"},
+			{"id": "682489", "name": "Vente de médicaments sur ordonnance sans ordonnance"},
+			{"id": "682487", "name": "Vente de produit périmé au détail (en magasin ou en ligne)"},
+			{"id": "682488", "name": "Vente de produit périmé par le fabricant, distributeur, fournisseur, etc."},
+			{"id": "569852", "name": "Vente du produit faisait l'objet d'un retrait"}
+		];
+
+				
+		/* Natural Health Products - Referral 569852 : Sale/Distribution issue */
+			
+		$scope.lstNatureOfComplaint_Natural_569852_Referral= [
+			{"id": "682484", "name": "Counterfeit product"},
+			{"id": "569853", "name": "Distribution of samples (drug, natural health product or notified veterinary product)"},
+			{"id": "682485", "name": "Falsified information (e.g. report/data manipulation , document falsification)"},
+			{"id": "682486", "name": "Restricted ingredients (C.01.036(1) - C.01.040.1)"},
+			{"id": "682487", "name": "Sale of expired product at retail (store or online)"},
+			{"id": "682488", "name": "Sale of expired product by the manufacturer, distributor, supplier etc"},
+			{"id": "682496", "name": 'Sale of Natural Health Product with LNHPD status "stop sale" or "suspended"'},	
+			{"id": "569852", "name": "Sale of recalled product"}
+		];
+
+		$scope.lstNatureOfComplaint_Natural_569852_ReferralF= [
+			{"id": "569853", "name": "Distribution d'échantillons (médicament, produit de santé naturel ou produit vétérinaire déclaré)"},
+			{"id": "682486", "name": "Ingrédient d’usage restreint (C.01.036(1) - C.01.040.1)"},
+			{"id": "682484", "name": "Produit de Contrefaçon"},
+			{"id": "682485", "name": "Renseignements falsifiés (par exemple, rapport/manipulation de données, falsification de documents)"},
+			{"id": "682496", "name": "Vente de produit de santé naturel ayant le statut « cessation de vente » ou « suspension » dans BDPSNH"},
+			{"id": "682487", "name": "Vente de produit périmé au détail (en magasin ou en ligne)"},
+			{"id": "682488", "name": "Vente de produit périmé par le fabricant, distributeur, fournisseur, etc."},
+			{"id": "569852", "name": "Vente du produit faisait l'objet d'un retrait"}
+		];
+					
+
+		/* Veterinary Health Products - Referral 569852 : Sale/Distribution issue */
+			
+		$scope.lstNatureOfComplaint_Veterinary_569852_Referral= [
+			{"id": "682484", "name": "Counterfeit product"},
+			{"id": "569853", "name": "Distribution of samples (drug, natural health product or notified veterinary product)"},
+			{"id": "682485", "name": "Falsified information (e.g. report/data manipulation , document falsification)"},
+			{"id": "682486", "name": "Restricted ingredients (C.01.036(1) - C.01.040.1)"},
+			{"id": "682487", "name": "Sale of expired product at retail (store or online)"},
+			{"id": "682488", "name": "Sale of expired product by the manufacturer, distributor, supplier etc"},
+			{"id": "569852", "name": "Sale of recalled product"}
+		];
+
+		$scope.lstNatureOfComplaint_Veterinary_569852_ReferralF= [
+			{"id": "569853", "name": "Distribution d'échantillons (médicament, produit de santé naturel ou produit vétérinaire déclaré)"},
+			{"id": "682486", "name": "Ingrédient d’usage restreint (C.01.036(1) - C.01.040.1)"},
+			{"id": "682484", "name": "Produit de Contrefaçon"},
+			{"id": "682485", "name": "Renseignements falsifiés (par exemple, rapport/manipulation de données, falsification de documents)"},
+			{"id": "682487", "name": "Vente de produit périmé au détail (en magasin ou en ligne)"},
+			{"id": "682488", "name": "Vente de produit périmé par le fabricant, distributeur, fournisseur, etc."},
+			{"id": "569852", "name": "Vente du produit faisait l'objet d'un retrait"}
+		];
+
+	
+				
+		/* Natural Health Products / Veterinary Health Products / Unknown - Complaint 569852 : Sale/Distribution issue */
+			
+		$scope.lstNatureOfComplaint_HPC_569852_Complaint= [
+			{"id": "682484", "name": "Counterfeit product"},
+			{"id": "569853", "name": "Distribution of samples (drug, natural health product or notified veterinary product)"},
+			{"id": "682485", "name": "Falsified information (e.g. report/data manipulation , document falsification)"},
+			{"id": "682487", "name": "Sale of expired product at retail (store or online)"},
+			{"id": "682488", "name": "Sale of expired product by the manufacturer, distributor, supplier etc"},
+			{"id": "569852", "name": "Sale of recalled product"}
+		];
+
+		$scope.lstNatureOfComplaint_HPC_569852_ComplaintF= [
+			{"id": "569853", "name": "Distribution d'échantillons (médicament, produit de santé naturel ou produit vétérinaire déclaré)"},
+			{"id": "682484", "name": "Produit de Contrefaçon"},
+			{"id": "682485", "name": "Renseignements falsifiés (par exemple, rapport/manipulation de données, falsification de documents)"},
+			{"id": "682487", "name": "Vente de produit périmé au détail (en magasin ou en ligne)"},
+			{"id": "682488", "name": "Vente de produit périmé par le fabricant, distributeur, fournisseur, etc."},
+			{"id": "569852", "name": "Vente du produit faisait l'objet d'un retrait"}
+		];
+							
+
+		/* Natural Health Products - Referral / Complaint 681991 : Site licence issue */
+			
+		$scope.lstNatureOfComplaint_Natural_681991= [
+			{"id": "681991", "name": "Issue with company's site licence"}
+		];
+				
+		$scope.lstNatureOfComplaint_Natural_681991F= [
+			{"id": "681991", "name": "Problème avec la licence  d'exploitation"}
+		];
+				
+
+		/* Drug Human / Drug Animal /Natural Health Product / Veterinary Health Products / Unknown - Referral / Complaint 681993 : Tampering issue */
+			
+		$scope.lstNatureOfComplaint_HPC_681993= [
+			{"id": "682513", "name": "Product has been tampered with"}
+		];
+
+		$scope.lstNatureOfComplaint_HPC_681993F= [
+			{"id": "682513", "name": "Le produit a été altéré"}
+		];
+
+							
 
 
 
@@ -791,6 +1430,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
  	$scope.form={};
  	$scope.report = {};
  	$scope.submitter={};
+ 	$scope.incident={};
     // Set the default value to the submitter contact context consumer.
 	$scope.submitter.lkpContactContextId = $scope.lstReporterTypes[0].id;
 	$scope.submission.lkpCaseSubtypeId = "545593";	
@@ -979,6 +1619,25 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
     $scope.copyText = function (val, nm) {
     	commonCtrlMethods.copyText(val, nm);    	
     };
+	$scope.showNatureComplaintChild = true;
+	$scope.resetAllNatureOfComplaint = function(){
+		if($scope.incident){
+			$scope.incident.lkpNatureOfComplaintParentId = "";
+			$scope.incident.lkpNatureOfComplaintId = "";
+		}
+		//submission.lkpCaseTypeId==543759 || submission.lkpCaseTypeId==543760 || submission.lkpCaseTypeId==541051
+		if($scope.submission.lkpCaseTypeId == null ||$scope.submission.lkpCaseTypeId == '541051' || $scope.submission.lkpCaseTypeId=='543759' || $scope.submission.lkpCaseTypeId=='543760'){
+		} else {
+			$scope.showNatureComplaintChild = false;
+		}
+	};
+	$scope.resetNatureOfComplaintSecondDropdown = function(){
+		if($scope.incident){
+			$scope.incident.lkpNatureOfComplaintId = "";
+		}
+		$scope.showNatureComplaintChild = true;
+	};
+
     $scope.isSaleInCanada = function(){
 		var result = false;
 		$scope.devices.device.forEach(function(device, index){

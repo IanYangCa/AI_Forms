@@ -1238,13 +1238,12 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 				{"id": "700020", "name": "Product SDS - Former HPR (Bilingual)"},
 				{"id": "700021", "name": "Product SDS - Former HPR (English)"},
 				{"id": "700022", "name": "Product SDS - Former HPR (French)"},
-				{"id": "700023", "name": "Toxicological Information"},
+				{"id": "700023", "name": "Toxicological Information"}
 			];
 		
 			$scope.lstClaimDocumentTypesF = [
 				{"id": "700015", "name": "Autres documents"},
 				{"id": "700016", "name": "Composition du produit"},
-				{"id": "700024", "name": "Demande de retrait"},
 				{"id": "700009", "name": "Étiquette - RPD modifié (bilingue)"},
 				{"id": "700010", "name": "Étiquette - RPD modifié (anglais)"},
 				{"id": "700011", "name": "Étiquette - RPD modifié (français)"},
@@ -1260,7 +1259,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 				{"id": "700020", "name": "FDS du produit - Version antérieure du RPD (bilingue)"},
 				{"id": "700021", "name": "FDS du produit - Version antérieure du RPD (anglais)"}, 
 				{"id": "700022", "name": "FDS du produit - Version antérieure du RPD (français)"},
-				{"id": "700023", "name": "Information toxicologique"},
+				{"id": "700023", "name": "Information toxicologique"}
 			];
 /*			$scope.lstDocumentTypesWHMBInspection = [
 				{"id": "700025", "name": "Complaint"},
@@ -1664,6 +1663,8 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 		        			$scope.claims.claim[pIdx].product.ingredients.ingredient[i].upperlimit = '';
 		        		}
 		        	}
+		        	$scope.claims.claim[pIdx].product.lowerConcentration = Math.round($scope.claims.claim[pIdx].product.lowerConcentration*10000)/10000;
+		        	$scope.claims.claim[pIdx].product.upperConcentration = Math.round($scope.claims.claim[pIdx].product.upperConcentration*10000)/10000;
 		        };
 		        $scope.checkLowUpperConcentration = function(pIdx, idx){
 					var lower = $scope.claims.claim[pIdx].product.ingredients.ingredient[idx].lowerlimit;
