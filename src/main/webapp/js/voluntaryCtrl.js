@@ -856,7 +856,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 		/* Veterinary Health Products / Natural Health Product / Unknown - Complaint 681994 : Market Authorization/Notification issue */
 			
 		$scope.lstNatureOfComplaint_Veterinary_Natural_Unknown_681994_Complaint= [
-			{"id": "682126", "name": "No market authorization/notification for over the counter drug, natural health product, or veterinary health product"}
+			{"id": "682126", "name": "Product not authorized/notified"}
 		];
 				
 		$scope.lstNatureOfComplaint_Veterinary_Natural_Unknown_681994_ComplaintF= [
