@@ -442,7 +442,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 
 		$scope.lstNatureOfComplaint_drug_referral_categoryF= [
 			{"id": "681992", "name": "Aucune Licence d'établissement"},
-			{"id": "681993", "name": "Problème d'adultération"},
+			{"id": "681993", "name": "Problème d'altération"},
 			{"id": "681994", "name": "Problème d'autorisation de mise sur le marché/de notification"},
 			{"id": "681995", "name": "Problème d'emballage"},
 			{"id": "681996", "name": "Problème d'étiquetage"},
@@ -472,7 +472,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 				
 		$scope.lstNatureOfComplaint_drug_complaint_categoryF= [
 			{"id": "681992", "name": "Aucune Licence d'établissement"},
-			{"id": "681993", "name": "Problème d'adultération"},
+			{"id": "681993", "name": "Problème d'altération"},
 			{"id": "681994", "name": "Problème d'autorisation de mise sur le marché/de notification"},
 			{"id": "681995", "name": "Problème d'emballage"},
 			{"id": "681996", "name": "Problème d'étiquetage"},
@@ -502,7 +502,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 
 		$scope.lstNatureOfComplaint_Natural_referral_categoryF= [
 			{"id": "682497", "name": "Aucune Licence d'exploitation"},
-			{"id": "681993", "name": "Problème d'adultération"},
+			{"id": "681993", "name": "Problème d'altération"},
 			{"id": "681994", "name": "Problème d'autorisation de mise sur le marché/de notification"},
 			{"id": "681995", "name": "Problème d'emballage"},
 			{"id": "681996", "name": "Problème d'étiquetage"},
@@ -532,7 +532,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 
 		$scope.lstNatureOfComplaint_Natural_Complaint_categoryF= [
 			{"id": "682497", "name": "Aucune Licence d'exploitation"},
-			{"id": "681993", "name": "Problème d'adultération"},
+			{"id": "681993", "name": "Problème d'altération"},
 			{"id": "681994", "name": "Problème d'autorisation de mise sur le marché/de notification"},
 			{"id": "681995", "name": "Problème d'emballage"},
 			{"id": "681996", "name": "Problème d'étiquetage"},
@@ -561,7 +561,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 		
 
 		$scope.lstNatureOfComplaint_Veterinary_referral_categoryF= [
-			{"id": "681993", "name": "Problème d'adultération"},
+			{"id": "681993", "name": "Problème d'altération"},
 			{"id": "681994", "name": "Problème d'autorisation de mise sur le marché/de notification"},
 			{"id": "681995", "name": "Problème d'emballage"},
 			{"id": "681996", "name": "Problème d'étiquetage"},
@@ -589,7 +589,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 		];
 
 		$scope.lstNatureOfComplaint_Veterinary_Unknown_Complaint_categoryF= [
-			{"id": "681993", "name": "Problème d'adultération"},
+			{"id": "681993", "name": "Problème d'altération"},
 			{"id": "681994", "name": "Problème d'autorisation de mise sur le marché/de notification"},
 			{"id": "681995", "name": "Problème d'emballage"},
 			{"id": "681996", "name": "Problème d'étiquetage"},

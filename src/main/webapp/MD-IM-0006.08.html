@@ -81,10 +81,10 @@ Produits de santé naturels; Sang; Produits sanguins; Semence; Tissus; Organes; 
 				</p>
 				<p>
 					<span style="color: #d3080c; font-weight: 700">ATTENTION: </span>Avant
-						de soumettre ce formulaire de plainte à la Direction Générale des
-						Opérations Réglementaires et de l’Application de la Loi de Santé
+						de soumettre ce formulaire de plainte à la Direction générale des
+						opérations réglementaires et de l’application de la Loi de Santé
 						Canada, veuillez visiter <a target="_blank"
-						href="https://www.canada.ca/en/health-canada/services/drugs-health-products/compliance-enforcement/problem-reporting/health-product-complaint-process-summary.html"><b>Rapport
+						href="https://www.canada.ca/fr/sante-canada/services/medicaments-produits-sante/conformite-application-loi/rapport-incident/processus-gestion-plaintes-relatives-produits-sante-sommaire.html"><b>Rapport
 							d'incident</b></a> pour des informations concernant les types de produits
 						de santé, la façon de soumettre les plaintes, la façon dont nous
 						traitons les plaintes et ce à quoi s’attendre comme suivi suite à
@@ -336,7 +336,7 @@ Produits de santé naturels; Sang; Produits sanguins; Semence; Tissus; Organes; 
 					</div>
 					<div class="form-group">
 						<label for="submitter_lkpPersonalInfoReleaseId" class="required">
-							<span class="field-name">J'autorise Santé Canada à fournir mes coordonnées personnelles contenu sur ce formulaire au fabricant, à l'importateur, au distributeur ou au fournisseur, si nécessaire, pour faciliter le suivi de ma plainte.</span> 
+							<span class="field-name">J'autorise Santé Canada à fournir mes coordonnées personnelles contenues sur ce formulaire au fabricant, à l'importateur, au distributeur ou au fournisseur, si nécessaire, pour faciliter le suivi de ma plainte.</span> 
 							<strong class="required">(obligatoire)</strong>
 						</label> 
 						<select class="form-control"
@@ -350,7 +350,7 @@ Produits de santé naturels; Sang; Produits sanguins; Semence; Tissus; Organes; 
 					</div>
 					<div class="form-group">
 						<label for="submitter_lkpPrivacyNoticeCbiId" class="required">
-							<span class="field-name">J'autorise Santé Canada à fournir mes coordonnées personnelles contenu sur ce formulaire à une autre organisation à l’extérieur de Santé Canada, comme les organismes de réglementation ou ministères provinciaux, territoriaux ou fédéraux, au besoin, pour faciliter le suivi de ma plainte.</span> 
+							<span class="field-name">J'autorise Santé Canada à fournir mes coordonnées personnelles contenues sur ce formulaire à une autre organisation à l’extérieur de Santé Canada, comme les organismes de réglementation ou ministères provinciaux, territoriaux ou fédéraux, au besoin, pour faciliter le suivi de ma plainte.</span> 
 							<strong class="required">(obligatoire)</strong>
 						</label> 
 						<select class="form-control" id="submitter_lkpPrivacyNoticeCbiId"
@@ -985,7 +985,7 @@ Produits de santé naturels; Sang; Produits sanguins; Semence; Tissus; Organes; 
 										id="incident_lkpReportedInjuryDeathFlgId"
 										name="incident_lkpReportedInjuryDeathFlgId"
 										data-ng-model="incident.lkpReportedInjuryDeathFlgId">
-										<option value="">SSélectionnez oui ou non ou inconnu</option>
+										<option value="">Sélectionnez oui ou non ou inconnu</option>
 										<option data-ng-repeat="obj in lstHarmReportedF"
 											value="{{obj.id}}">{{obj.name}}</option>
 									</select>
@@ -1486,7 +1486,7 @@ Produits de santé naturels; Sang; Produits sanguins; Semence; Tissus; Organes; 
 														title="Les quatres chiffres de l'année, tiret, les deux chiffres du mois, tiret, les deux chiffres du jour">AAAA-MM-JJ</abbr>)
 												</span> <strong class="required">(obligatoire si la
 														plainte a été signalée à l'entreprise)</strong></label> <input
-													class="form-control"
+													class="form-control maxDate"
 													id="manufacturer_reportedDate_{{$index}}"
 													name="manufacturer_reportedDate_{{$index}}"
 													data-ng-model="device.manufacturer.reportedDate"
@@ -1806,7 +1806,7 @@ Produits de santé naturels; Sang; Produits sanguins; Semence; Tissus; Organes; 
 													class="field-name">Date d'acquisition </span> <span
 													class="datepicker-format">(<abbr
 														title="Les quatres chiffres de l'année, tiret, les deux chiffres du mois, tiret, les deux chiffres du jour">AAAA-MM-JJ</abbr>)
-												</span></label> <input class="form-control"
+												</span></label> <input class="form-control maxDate"
 													id="retailer_productAcquiredDate_{{$index}}"
 													name="retailer_productAcquiredDate_{{$index}}"
 													data-ng-model="device.retailer.productAcquiredDate"
@@ -1824,7 +1824,7 @@ Produits de santé naturels; Sang; Produits sanguins; Semence; Tissus; Organes; 
 														title="Les quatres chiffres de l'année, tiret, les deux chiffres du mois, tiret, les deux chiffres du jour">AAAA-MM-JJ</abbr>)
 												</span> <strong class="required">(obligatoire si la
 														plainte a été signalée à l'entreprise)</strong></label> <input
-													class="form-control" id="retailer_reportedDate_{{$index}}"
+													class="form-control maxDate" id="retailer_reportedDate_{{$index}}"
 													name="retailer_reportedDate_{{$index}}"
 													data-ng-model="device.retailer.reportedDate"
 													data-hcform-datepicker type="date" data-rule-dateISO="true"

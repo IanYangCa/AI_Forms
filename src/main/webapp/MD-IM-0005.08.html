@@ -1459,7 +1459,7 @@ Natural health products; Blood; Blood products; Semen; Tissue; Organs; Veterinar
 														title="Four digits year, dash, two digits month, dash, two digits day">YYYY-MM-DD</abbr>)
 												</span> <strong class="required">(required if the
 														complaint was reported to this organization)</strong></label> <input
-													class="form-control"
+													class="form-control maxDate"
 													id="manufacturer_reportedDate_{{$index}}"
 													name="manufacturer_reportedDate_{{$index}}"
 													data-ng-model="device.manufacturer.reportedDate"
@@ -1779,7 +1779,7 @@ Natural health products; Blood; Blood products; Semen; Tissue; Organs; Veterinar
 													class="field-name">Date acquired </span><span
 													class="datepicker-format">(<abbr
 														title="Four digits year, dash, two digits month, dash, two digits day">YYYY-MM-DD</abbr>)
-												</span></label> <input class="form-control"
+												</span></label> <input class="form-control maxDate"
 													id="retailer_productAcquiredDate_{{$index}}"
 													name="retailer_productAcquiredDate_{{$index}}"
 													data-ng-model="device.retailer.productAcquiredDate"
@@ -1797,7 +1797,7 @@ Natural health products; Blood; Blood products; Semen; Tissue; Organs; Veterinar
 														title="Four digits year, dash, two digits month, dash, two digits day">YYYY-MM-DD</abbr>)
 												</span> <strong class="required">(required if the
 														complaint was reported to this organization)</strong></label> <input
-													class="form-control" id="retailer_reportedDate_{{$index}}"
+													class="form-control maxDate" id="retailer_reportedDate_{{$index}}"
 													name="retailer_reportedDate_{{$index}}"
 													data-ng-model="device.retailer.reportedDate"
 													data-hcform-datepicker type="date" data-rule-dateISO="true"
