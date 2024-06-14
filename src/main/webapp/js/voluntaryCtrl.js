@@ -611,7 +611,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 		/* Drug Human/Animal - Referral 542393 : Advertising issue */
 			
 		$scope.lstNatureOfComplaint_Drug_542393_Referral= [
-			{"id": "542393", "name": "Advertising suggests unapproved recommended use"},
+			{"id": "705002", "name": "Advertising suggests unapproved recommended use"},
 			{"id": "682452", "name": "Direct To Consumer Advertising in accordance with the Terms of Market Authorization (Prescription Drug)"},
 			{"id": "682451", "name": "Direct To Consumer Advertising outside the Terms of Market Authorization (Prescription Drug)"},
 			{"id": "682453", "name": "Non Schedule A.1 claim outside the Terms of Market Authorization (except licensed prescription drug)"},
@@ -623,7 +623,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 		$scope.lstNatureOfComplaint_Drug_542393_ReferralF= [
 			{"id": "682454", "name": "Allégation de l'annexe A.1 pour tous les produits, à l'exception des médicaments sur ordonnance homologués"},
 			{"id": "682453", "name": "Allégation non visée à l'annexe A.1 en dehors des conditions d'autorisation de mise sur le marché (à l'exception des médicaments sur ordonnance autorisés)"},
-			{"id": "542393", "name": "La publicité suggère une utilisation  recommandée non approuvée"},
+			{"id": "705002", "name": "La publicité suggère une utilisation  recommandée non approuvée"},
 			{"id": "682450", "name": "Non-conformité continue relié à la publicité"},
 			{"id": "682452", "name": "Publicité directe au consommateur conformément aux conditions d'autorisation de mise en marché (médicament sur ordonnance)"},
 			{"id": "682451", "name": "Publicité directe au consommateur en dehors des conditions d'autorisation de mise en marché (médicament sur ordonnance)"},
@@ -635,14 +635,14 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 
 
 		$scope.lstNatureOfComplaint_Drug_542393_Complaint= [
-			{"id": "542393", "name": "Advertising suggests unapproved recommended use"},
-			{"id": "542393", "name": "Direct To Consumer Advertising (Prescription Drug)"},
+			{"id": "705002", "name": "Advertising suggests unapproved recommended use"},
+			{"id": "705001", "name": "Direct To Consumer Advertising (Prescription Drug)"},
 			{"id": "682455", "name": "Use Of Health Canada/Government logos and branding/graphics"}
 		];
 
 		$scope.lstNatureOfComplaint_Drug_542393_ComplaintF= [
-			{"id": "542393", "name": "La publicité suggère une utilisation  recommandée non approuvée"},
-			{"id": "542393", "name": "Publicité directe aux consommateurs (médicaments sur ordonnance)"},
+			{"id": "705002", "name": "La publicité suggère une utilisation  recommandée non approuvée"},
+			{"id": "705001", "name": "Publicité directe aux consommateurs (médicaments sur ordonnance)"},
 			{"id": "682455", "name": "Utilisation des logos ou de l'image de marque/des graphiques de Santé Canada/du gouvernement"}
 		];
 
@@ -651,7 +651,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 		/* Veterinary Health Products / Natural Health Product Referral 542393 : Advertising issue */
 			
 		$scope.lstNatureOfComplaint_HPC_542393_Referral= [
-			{"id": "542393", "name": "Advertising suggests unapproved recommended use"},
+			{"id": "705002", "name": "Advertising suggests unapproved recommended use"},
 			{"id": "682453", "name": "Non Schedule A.1 claim outside the Terms of Market Authorization (except licensed prescription drug)"},
 			{"id": "682450", "name": "Ongoing advertising non-compliance"},
 			{"id": "682454", "name": "Schedule A.1 claim for all products except licensed prescription drug"},
@@ -661,7 +661,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 		$scope.lstNatureOfComplaint_HPC_542393_ReferralF= [
 			{"id": "682454", "name": "Allégation de l'annexe A.1 pour tous les produits, à l'exception des médicaments sur ordonnance homologués"},
 			{"id": "682453", "name": "Allégation non visée à l'annexe A.1 en dehors des conditions d'autorisation de mise sur le marché (à l'exception des médicaments sur ordonnance autorisés)"},
-			{"id": "542393", "name": "La publicité suggère une utilisation  recommandée non approuvée"},
+			{"id": "705002", "name": "La publicité suggère une utilisation  recommandée non approuvée"},
 			{"id": "682450", "name": "Non-conformité continue relié à la publicité"},
 			{"id": "682455", "name": "Utilisation des logos ou de l'image de marque/des graphiques de Santé Canada/du gouvernement"}
 		];
@@ -671,12 +671,12 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 		/* Veterinary Health Products / Natural Health Product / Unknown Compalint 542393 : Advertising issue */
 			
 		$scope.lstNatureOfComplaint_HPC_542393_Complaint= [
-			{"id": "542393", "name": "Advertising suggests unapproved recommended use"},
+			{"id": "705002", "name": "Advertising suggests unapproved recommended use"},
 			{"id": "682455", "name": "Use Of Health Canada/Government logos and branding/graphics"}
 		];
 				
 		$scope.lstNatureOfComplaint_HPC_542393_ComplaintF= [
-			{"id": "542393", "name": "La publicité suggère une utilisation  recommandée non approuvée"},
+			{"id": "705002", "name": "La publicité suggère une utilisation  recommandée non approuvée"},
 			{"id": "682455", "name": "Utilisation des logos ou de l'image de marque/des graphiques de Santé Canada/du gouvernement"},
 		];				
 				
