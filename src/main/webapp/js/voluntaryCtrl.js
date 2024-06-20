@@ -1638,6 +1638,9 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 			$scope.incident.lkpNatureOfComplaintId = "";
 		}
 		$scope.showNatureComplaintChild = true;
+		if($scope.incident.lkpNatureOfComplaintParentId == undefined || $scope.incident.lkpNatureOfComplaintParentId ==''){
+			$scope.showNatureComplaintChild = false;
+		}
 	};
 
     $scope.isSaleInCanada = function(){
