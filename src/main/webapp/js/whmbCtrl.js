@@ -2044,21 +2044,21 @@ function validateClaimDocType(){
 	var MsgEn="The Safety Data Sheet and/or label in English and French – This field is required.";
 	var MsgFr="La fiche de données de sécurité et/ou l’étiquette en français et en anglais – Ce champ est obligatoire.";
 	var msgLst = {
-			'1':{'val':0,'rel':'2,3', 'msgEn':'Component SDS (Bilingual)', 'msgFr':'FDS du composant (bilingue)'},
-			'2':{'val':0,'rel':'3', 'msgEn':'Component SDS (French)', 'msgFr':'FDS du composant (français)'},
-		   '3':{'val':0,'rel':'2', 'msgEn':'Component SDS (English)', 'msgFr':'FDS du composant (anglais)'},
-		   '6':{'val':0,'rel':'7,8', 'msgEn':'Component SDS (Bilingual)', 'msgFr':'Étiquette - RPD modifié (bilingue)'},
-		   '7':{'val':0,'rel':'8', 'msgEn':'Component SDS (French)', 'msgFr':'Étiquette - RPD modifié (français)'},
-		   '8':{'val':0,'rel':'7', 'msgEn':'Component SDS (English)', 'msgFr':'Étiquette - RPD modifié (anglais)'},
-		   '9':{'val':0,'rel':'10,11', 'msgEn':'Label - Amended HPR (Bilingual)', 'msgFr':'Étiquette - Version antérieure du RPD (bilingue)'},
-		   '10':{'val':0,'rel':'11', 'msgEn':'Label - Amended HPR (French)', 'msgFr':'Étiquette - Version antérieure du RPD (français)'},
-		   '11':{'val':0,'rel':'10', 'msgEn':'Label - Amended HPR (English)', 'msgFr':'Étiquette - Version antérieure du RPD (anglais)'},
-		   '14':{'val':0,'rel':'15,16', 'msgEn':'Product SDS - Amended HPR (Bilingual)', 'msgFr':'FDS du produit - RPD modifié (bilingue)'},
-		   '15':{'val':0,'rel':'16', 'msgEn':'Product SDS - Amended HPR (French)', 'msgFr':'FDS du produit - RPD modifié (français)'},
-		   '16':{'val':0,'rel':'15', 'msgEn':'Product SDS - Amended HPR (English)', 'msgFr':'FDS du produit - RPD modifié (anglais)'},
-		   '17':{'val':0,'rel':'18,19', 'msgEn':'Product SDS - Former HPR (Bilingual)', 'msgFr':'FDS du produit - Version antérieure du RPD (bilingue)'},
-		   '18':{'val':0,'rel':'19', 'msgEn':'Product SDS - Former HPR (French)', 'msgFr':'FDS du produit - Version antérieure du RPD (français)'},
-		   '19':{'val':0,'rel':'18', 'msgEn':'Product SDS - Former HPR (English)', 'msgFr':'FDS du produit - Version antérieure du RPD (anglais)'},
+			'0':{'val':0,'rel':'1,2', 'msgEn':'Component SDS (Bilingual)', 'msgFr':'FDS du composant (bilingue)'},
+			'1':{'val':0,'rel':'1', 'msgEn':'Component SDS (French)', 'msgFr':'FDS du composant (français)'},
+		   '2':{'val':0,'rel':'1', 'msgEn':'Component SDS (English)', 'msgFr':'FDS du composant (anglais)'},
+		   '3':{'val':0,'rel':'4,5', 'msgEn':'Label - Amended HPR (Bilingual)', 'msgFr':'Étiquette - RPD modifié (bilingue)'},
+		   '4':{'val':0,'rel':'5', 'msgEn':'Label - Amended HPR (French)', 'msgFr':'Étiquette - RPD modifié (français)'},
+		   '5':{'val':0,'rel':'4', 'msgEn':'Label - Amended HPR (English)', 'msgFr':'Étiquette - RPD modifié (anglais)'},
+		   '6':{'val':0,'rel':'7,8', 'msgEn':'Label - Former HPR (Bilingual)', 'msgFr':'Étiquette - Version antérieure du RPD (bilingue)'},
+		   '7':{'val':0,'rel':'8', 'msgEn':'Label - Former HPR (French)', 'msgFr':'Étiquette - Version antérieure du RPD (français)'},
+		   '8':{'val':0,'rel':'7', 'msgEn':'Label - Former HPR (English)', 'msgFr':'Étiquette - Version antérieure du RPD (anglais)'},
+		   '11':{'val':0,'rel':'12,13', 'msgEn':'Product SDS - Amended HPR (Bilingual)', 'msgFr':'FDS du produit - RPD modifié (bilingue)'},
+		   '12':{'val':0,'rel':'13', 'msgEn':'Product SDS - Amended HPR (French)', 'msgFr':'FDS du produit - RPD modifié (français)'},
+		   '13':{'val':0,'rel':'12', 'msgEn':'Product SDS - Amended HPR (English)', 'msgFr':'FDS du produit - RPD modifié (anglais)'},
+		   '14':{'val':0,'rel':'15,16', 'msgEn':'Product SDS - Former HPR (Bilingual)', 'msgFr':'FDS du produit - Version antérieure du RPD (bilingue)'},
+		   '15':{'val':0,'rel':'16', 'msgEn':'Product SDS - Former HPR (French)', 'msgFr':'FDS du produit - Version antérieure du RPD (français)'},
+		   '16':{'val':0,'rel':'15', 'msgEn':'Product SDS - Former HPR (English)', 'msgFr':'FDS du produit - Version antérieure du RPD (anglais)'},
 			};
 	
 	var msg = "";
@@ -2087,13 +2087,13 @@ function validateClaimDocType(){
 			doc_ele = document.getElementById(check_doc);
 			if(doc_ele){
 				check_val = doc_ele.value;
-				if(['2','7','10',"15",'18','3','8','11',"16",'19'].includes(check_val)){
+				if(['1','4','7',"12",'15','2','5','8',"13",'16'].includes(check_val)){
 					if(msgLst[msgLst[check_val].rel].val >0){
 						msgLst[msgLst[check_val].rel].val--;
 					} else {
 						msgLst[check_val].val++;
 					}
-				} else if(['1','6','9',"14",'17'].includes(check_val)){
+				} else if(['0','3','6',"11",'14'].includes(check_val)){
 					msgLst[check_val].val++;
 				}
 				
