@@ -2099,6 +2099,9 @@ function validateClaimDocType(){
 		angular.forEach(msgLst, function(item){
 			item.val = 0;
 		});
+		angular.forEach(msgLstF, function(item){
+			item.val = 0;
+		});
 		while( i < 50 ){
 			check_doc = prefix_docId + i;
 			doc_ele = document.getElementById(check_doc);
