@@ -2060,7 +2060,24 @@ function validateClaimDocType(){
 		   '15':{'val':0,'rel':'16', 'msgEn':'Product SDS - Former HPR (French)', 'msgFr':'FDS du produit - Version antérieure du RPD (français)'},
 		   '16':{'val':0,'rel':'15', 'msgEn':'Product SDS - Former HPR (English)', 'msgFr':'FDS du produit - Version antérieure du RPD (anglais)'},
 			};
-	
+		var msgLstF = {
+			'2':{'val':0,'rel':'3,4', 'msgEn':'Component SDS (Bilingual)', 'msgFr':'FDS du composant (bilingue)'},
+			'3':{'val':0,'rel':'4', 'msgEn':'Component SDS (French)', 'msgFr':'FDS du composant (français)'},
+		    '4':{'val':0,'rel':'3', 'msgEn':'Component SDS (English)', 'msgFr':'FDS du composant (anglais)'},
+		    '5':{'val':0,'rel':'6,7', 'msgEn':'Label - Amended HPR (Bilingual)', 'msgFr':'Étiquette - RPD modifié (bilingue)'},
+		    '6':{'val':0,'rel':'7', 'msgEn':'Label - Amended HPR (French)', 'msgFr':'Étiquette - RPD modifié (français)'},
+		    '7':{'val':0,'rel':'6', 'msgEn':'Label - Amended HPR (English)', 'msgFr':'Étiquette - RPD modifié (anglais)'},
+		    '8':{'val':0,'rel':'9,10', 'msgEn':'Label - Former HPR (Bilingual)', 'msgFr':'Étiquette - Version antérieure du RPD (bilingue)'},
+		   '9':{'val':0,'rel':'10', 'msgEn':'Label - Former HPR (French)', 'msgFr':'Étiquette - Version antérieure du RPD (français)'},
+		   '10':{'val':0,'rel':'9', 'msgEn':'Label - Former HPR (English)', 'msgFr':'Étiquette - Version antérieure du RPD (anglais)'},
+		   '11':{'val':0,'rel':'12,13', 'msgEn':'Product SDS - Amended HPR (Bilingual)', 'msgFr':'FDS du produit - RPD modifié (bilingue)'},
+		   '12':{'val':0,'rel':'13', 'msgEn':'Product SDS - Amended HPR (French)', 'msgFr':'FDS du produit - RPD modifié (français)'},
+		   '13':{'val':0,'rel':'12', 'msgEn':'Product SDS - Amended HPR (English)', 'msgFr':'FDS du produit - RPD modifié (anglais)'},
+		   '14':{'val':0,'rel':'15,16', 'msgEn':'Product SDS - Former HPR (Bilingual)', 'msgFr':'FDS du produit - Version antérieure du RPD (bilingue)'},
+		   '15':{'val':0,'rel':'16', 'msgEn':'Product SDS - Former HPR (French)', 'msgFr':'FDS du produit - Version antérieure du RPD (français)'},
+		   '16':{'val':0,'rel':'15', 'msgEn':'Product SDS - Former HPR (English)', 'msgFr':'FDS du produit - Version antérieure du RPD (anglais)'},
+			};
+
 	var msg = "";
 
 	if(language=="en")
@@ -2082,19 +2099,34 @@ function validateClaimDocType(){
 		angular.forEach(msgLst, function(item){
 			item.val = 0;
 		});
+		angular.forEach(msgLstF, function(item){
+			item.val = 0;
+		});
 		while( i < 50 ){
 			check_doc = prefix_docId + i;
 			doc_ele = document.getElementById(check_doc);
 			if(doc_ele){
 				check_val = doc_ele.value;
-				if(['1','4','7',"12",'15','2','5','8',"13",'16'].includes(check_val)){
-					if(msgLst[msgLst[check_val].rel].val >0){
-						msgLst[msgLst[check_val].rel].val--;
-					} else {
+				if(language=="en"){
+					if(['1','4','7',"12",'15','2','5','8',"13",'16'].includes(check_val) ){
+						if(msgLst[msgLst[check_val].rel].val >0){
+							msgLst[msgLst[check_val].rel].val--;
+						} else {
+							msgLst[check_val].val++;
+						}
+					} else if(['0','3','6',"11",'14'].includes(check_val)){
 						msgLst[check_val].val++;
 					}
-				} else if(['0','3','6',"11",'14'].includes(check_val)){
-					msgLst[check_val].val++;
+				} else {
+					if(['3','4','6',"7",'9','10','12','13',"15",'16'].includes(check_val) ){
+						if(msgLstF[msgLstF[check_val].rel].val >0){
+							msgLstF[msgLstF[check_val].rel].val--;
+						} else {
+							msgLstF[check_val].val++;
+						}
+					} else if(['2','5','8',"11",'14'].includes(check_val)){
+						msgLstF[check_val].val++;
+					}
 				}
 				
 			} else {
@@ -2102,17 +2134,31 @@ function validateClaimDocType(){
 			}
 			i++;
 		}
-		angular.forEach(msgLst, function(item){
-			if(item.val > 0){
-				var relatedDocs = item.rel.split(',');
-				if(relatedDocs.length > 1){
-					msgLst[relatedDocs[0]].val = 0;
-					msgLst[relatedDocs[1]].val = 0;
-				} else {
-					check_doc_618917++;
+		if(language == 'en'){
+			angular.forEach(msgLst, function(item){
+				if(item.val > 0){
+					var relatedDocs = item.rel.split(',');
+					if(relatedDocs.length > 1){
+						msgLst[relatedDocs[0]].val = 0;
+						msgLst[relatedDocs[1]].val = 0;
+					} else {
+						check_doc_618917++;
+					}
 				}
-			}
-		});
+			});
+		} else {
+			angular.forEach(msgLstF, function(item){
+				if(item.val > 0){
+					var relatedDocs = item.rel.split(',');
+					if(relatedDocs.length > 1){
+						msgLstF[relatedDocs[0]].val = 0;
+						msgLstF[relatedDocs[1]].val = 0;
+					} else {
+						check_doc_618917++;
+					}
+				}
+			});
+		}
 		if(check_doc_618917 > 0){
 			return false;
 		} else {

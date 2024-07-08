@@ -2015,6 +2015,8 @@
 							validateEmail('emailValidationRequired', language);
 							validatePhone('phoneValidationRequired', language);
 							validateSignature();
+							validateUpperLimitMin();
+							validateClaimDocType();
 
 							(function resolveNullPrefix(){
 								var nodes = $('a[href^="null"]').each(function(index, node){
