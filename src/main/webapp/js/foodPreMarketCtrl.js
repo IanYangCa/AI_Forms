@@ -235,12 +235,12 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
     $scope.lstFoodTypesF = [
         {"id": "527061", "name": "Additifs alimentaires"},        
         {"id": "665965", "name": "Aliments supplémentés"},
+        {"id": "570851", "name": "Fortifiant pour lait humain"},
         {"id": "550600", "name": "Ingrédient nouveau dans une préparation pour nourrisson"},
         {"id": "669961", "name": "Initiative de transparence"},
         {"id": "707003", "name": "Matériau d’emballage alimentaire"},
         {"id": "531124", "name": "Nouveaux aliments"},
-        {"id": "531125", "name": "Préparations pour nourrissons"},
-        {"id": "570851", "name": "Fortifiant pour lait humain"}
+        {"id": "531125", "name": "Préparations pour nourrissons"}
     ];
     
     $scope.lstFdSubTypesAdditive = [
