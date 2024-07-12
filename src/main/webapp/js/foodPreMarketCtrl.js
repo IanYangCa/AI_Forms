@@ -83,6 +83,11 @@ formApp.directive('checkFoodType', function(){
 					  	scope.product.lkpProductTypeId=subjectTypeProduct;
 					  	scope.submission.subjectDefId=subjectTypeProduct;
 					}					
+					else if(foodType=='707003')
+					{
+					  	scope.product.lkpProductTypeId=subjectTypeProduct;
+					  	scope.submission.subjectDefId=subjectTypeProduct;
+					}					
 					else
 					{
 						scope.product.lkpProductTypeId="";
