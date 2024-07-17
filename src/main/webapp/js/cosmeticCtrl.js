@@ -1011,23 +1011,35 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
     ];
     
     $scope.lstRange=[
-       {"id": "1", "name": "1 = 30%-100%", "lower": "30", "upper":"100"},                
-       {"id": "2", "name": "2 = 10%-30%", "lower": "10", "upper":"30"},                
-       {"id": "3", "name": "3 = 3%-10%", "lower": "3", "upper":"10"}, 
-       {"id": "4", "name": "4 = 1%-3%", "lower": "1", "upper":"3"}, 
-       {"id": "5", "name": "5 = 0.3%-1%", "lower": "0.3","upper":"1"}, 
-       {"id": "6", "name": "6 = 0.1%-0.3%", "lower": "0.1","upper":"0.3"}, 
-       {"id": "7", "name": "7 = 0%-0.1%", "lower": "0","upper":"0.1"} 
+       {"id": "1", "name": "More than 80% up to 100%", "lower": "80", "upper":"100"},                
+       {"id": "2", "name": "More than 65% but no more than 80%", "lower": "65", "upper":"80"},                
+       {"id": "3", "name": "More than 50% but no more than 65%", "lower": "50", "upper":"65"}, 
+       {"id": "4", "name": "More than 40% but no more than 50%", "lower": "40", "upper":"50"}, 
+       {"id": "5", "name": "More than 30% but no more than 40%", "lower": "30","upper":"40"}, 
+       {"id": "6", "name": "More than 20% but no more than 30%", "lower": "20","upper":"30"}, 
+       {"id": "7", "name": "More than 10% but no more than 20%", "lower": "10","upper":"20"}, 
+       {"id": "8", "name": "More than 3% but no more than 10%", "lower": "3","upper":"10"}, 
+       {"id": "9", "name": "More than 1% but no more than 3%", "lower": "1","upper":"3"}, 
+       {"id": "10", "name": "More than 0.3% but no more than 1%", "lower": "0.3","upper":"1"}, 
+       {"id": "11", "name": "More than 0.1% but no more than 0.3%", "lower": "0.1","upper":"0.3"}, 
+       {"id": "12", "name": "More than 0.001% but no more than 0.1%", "lower": "0.001","upper":"0.1"}, 
+       {"id": "13", "name": "More than 0% but no more than 0.001%", "lower": "0","upper":"0.001"} 
     ];
     
     $scope.lstRangeF=[
-	 {"id": "1", "name": "1 = 30%-100%", "lowerf": "30", "upper":"100"},                
-	 {"id": "2", "name": "2 = 10%-30%", "lowerf": "10", "upper":"30"},                
-	 {"id": "3", "name": "3 = 3%-10%", "lowerf": "3", "upper":"10"}, 
-	 {"id": "4", "name": "4 = 1%-3%", "lowerf": "1", "upper":"3"}, 
-	 {"id": "5", "name": "5 = 0.3%-1%", "lowerf": "0.3","upper":"1"}, 
-	 {"id": "6", "name": "6 = 0.1%-0.3%", "lowerf": "0.1","upper":"0.3"}, 
-	 {"id": "7", "name": "7 = 0%-0.1%", "lowerf": "0","upper":"0.1"} 
+       {"id": "1", "name": "Plus de 80% jusqu’à 100%", "lowerf": "80", "upper":"100"},                
+       {"id": "2", "name": "Plus de 65% mais pas plus de 80%", "lowerf": "65", "upper":"80"},                
+       {"id": "3", "name": "Plus de 50% mais pas plus de 65%", "lowerf": "50", "upper":"65"}, 
+       {"id": "4", "name": "Plus de 40% mais pas plus de 50%", "lowerf": "40", "upper":"50"}, 
+       {"id": "5", "name": "Plus de 30% mais pas plus de 40%", "lowerf": "30","upper":"40"}, 
+       {"id": "6", "name": "Plus de 20% mais pas plus de 30%", "lowerf": "20","upper":"30"}, 
+       {"id": "7", "name": "Plus de 10% mais pas plus de 20%", "lowerf": "10","upper":"20"}, 
+       {"id": "8", "name": "Plus de 3% mais pas plus de 10%", "lowerf": "3","upper":"10"}, 
+       {"id": "9", "name": "Plus de 1% mais pas plus de 3%", "lowerf": "1","upper":"3"}, 
+       {"id": "10", "name": "Plus de 0.3% mais pas plus de 1%", "lowerf": "0.3","upper":"1"}, 
+       {"id": "11", "name": "Plus de 0.1% mais pas plus de 0.3%", "lowerf": "0.1","upper":"0.3"}, 
+       {"id": "12", "name": "Plus de 0.001% mais pas plus de 0.1%", "lowerf": "0.001","upper":"0.1"}, 
+       {"id": "13", "name": "Plus de 0% mais pas plus de 0.001%", "lowerf": "0","upper":"0.001"} 
 	 ];
  
     //----------------------------START OF IMPORT/EXPORT FUNCTIONS---------------------------------------------------------------------------
