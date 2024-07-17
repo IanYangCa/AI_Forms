@@ -974,14 +974,14 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
     
     $scope.lstContactTypes_cn= [
         {"id": "51764", "name": "Agent"},
-        {"id": "51748", "name": "Distributor"},
+        {"id": "51765", "name": "Label Contact"},
         {"id": "51749", "name": "Importer"},                
         {"id": "51751", "name": "Manufacturer"}
        ];
      
     $scope.lstContactTypesF_cn= [		
         {"id": "51764", "name": "Agente"},                    
-        {"id": "51748", "name": "Distributeur"},                    
+        {"id": "51765", "name": "Coordonnées figurant sur l’étiquette"},                    
 	    {"id": "51751", "name": "Fabricant"},
 	    {"id": "51749", "name": "Importateur"}   
     ];
