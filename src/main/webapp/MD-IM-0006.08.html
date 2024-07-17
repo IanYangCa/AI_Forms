@@ -422,10 +422,12 @@ Produits de santé naturels; Sang; Produits sanguins; Semence; Tissus; Organes; 
 					<div class="row">
 						<div class="col-md-12 pull-left">
 							<div class="form-group">
-								<label for="incident_lkpNatureOfComplaintId" class="required"><span
+								<label for="incident_lkpNatureOfComplaintParentId" class="required"  data-ng-show='!showNatureComplaintChild'><span
 									class="field-name">Nature de la plainte</span><strong class="required">(obligatoire)</strong></label>
+								<label for="incident_lkpNatureOfComplaintId" class="required" data-ng-show='showNatureComplaintChild'>
+									<span class="field-name">Nature de la plainte</span> <strong class="required">(obligatoire)</strong></label>
 									<p>S'il y a plusieurs problématiques, sélectionnez la problématique la plus importante. Veuillez inclure toutes les autres problématiques dans le champ de texte de description ci-dessous.</p>
-									<div data-ng-show="oldFormDataLoaded" >
+									<div data-ng-if="oldFormDataLoaded" >
 										<select class="form-control" id="incident_lkpNatureOfComplaintId" name="incident_lkpNatureOfComplaintId" 
 											data-ng-model="incident.lkpNatureOfComplaintId" readonly>
 											<option data-ng-repeat="obj in lstNatureOfComplaint" value="{{obj.id}}">{{obj.name}}</option>
@@ -433,7 +435,7 @@ Produits de santé naturels; Sang; Produits sanguins; Semence; Tissus; Organes; 
 									</div>
  									<!-- no previous selection -->
  									<div data-ng-if="! oldFormDataLoaded">
-									<div data-ng-show="submission.lkpCaseTypeId == null" >
+									<div data-ng-if="submission.lkpCaseTypeId == null" >
 										<select class="form-control" id="incident_lkpNatureOfComplaintId" name="incident_lkpNatureOfComplaintId" 
 											data-ng-model="incident.lkpNatureOfComplaintId" required>
 											<option value="">Sélectionnez un type de produit</option>
@@ -443,7 +445,7 @@ Produits de santé naturels; Sang; Produits sanguins; Semence; Tissus; Organes; 
 									<!--  Single Level Nature of Complaints -->
 									
 									<!-- Blood and Blood Components 543759 -->
-									<div data-ng-show="submission.lkpCaseTypeId==543759" > 
+									<div data-ng-if="submission.lkpCaseTypeId==543759" > 
 										<select class="form-control" id="incident_lkpNatureOfComplaintId" name="incident_lkpNatureOfComplaintId" 
 											data-ng-model="incident.lkpNatureOfComplaintId" required>
 											<option value="">Sélectionnez la nature de la plainte</option>
@@ -453,7 +455,7 @@ Produits de santé naturels; Sang; Produits sanguins; Semence; Tissus; Organes; 
 									</div>
 
 									<!-- cells tissues and organs : 543760 -->
-									<div data-ng-show="submission.lkpCaseTypeId==543760 "> 
+									<div data-ng-if="submission.lkpCaseTypeId==543760 "> 
 										<select class="form-control" id="incident_lkpNatureOfComplaintId" name="incident_lkpNatureOfComplaintId" 
 											data-ng-model="incident.lkpNatureOfComplaintId" required>
 											<option value="">Sélectionnez la nature de la plainte</option>
@@ -463,7 +465,7 @@ Produits de santé naturels; Sang; Produits sanguins; Semence; Tissus; Organes; 
 									</div>
 									
 									<!-- Clinical Trial Health Product : 541051  -->
-									<div data-ng-show="submission.lkpCaseTypeId==541051 ">
+									<div data-ng-if="submission.lkpCaseTypeId==541051 ">
 										<select class="form-control" id="incident_lkpNatureOfComplaintId" name="incident_lkpNatureOfComplaintId" 
 											data-ng-model="incident.lkpNatureOfComplaintId" required>
 											<option value="">Sélectionnez la nature de la plainte</option>
@@ -486,6 +488,7 @@ Produits de santé naturels; Sang; Produits sanguins; Semence; Tissus; Organes; 
 											<option data-ng-repeat="obj in lstNatureOfComplaint_drug_referral_categoryF"
 												value="{{obj.id}}">{{obj.name}}</option>
 										</select>
+										<p />
 									</div>
 
 									<!-- Drug Human/Animal first dropdown - Complaint -->
@@ -512,6 +515,7 @@ Produits de santé naturels; Sang; Produits sanguins; Semence; Tissus; Organes; 
 											<option data-ng-repeat="obj in lstNatureOfComplaint_Natural_referral_categoryF"
 												value="{{obj.id}}">{{obj.name}}</option>
 										</select>
+										<p />
 									</div>
 
 									<!-- Natural Health Products  first dropdown - Complaint -->
@@ -537,6 +541,7 @@ Produits de santé naturels; Sang; Produits sanguins; Semence; Tissus; Organes; 
 											<option data-ng-repeat="obj in lstNatureOfComplaint_Veterinary_referral_categoryF"
 												value="{{obj.id}}">{{obj.name}}</option>
 										</select>
+										<p />
 									</div>
 
 									<!-- Veterinary Health Products / Unknown first dropdown - Complaint -->
@@ -558,7 +563,7 @@ Produits de santé naturels; Sang; Produits sanguins; Semence; Tissus; Organes; 
 									<!-- Advertising issue -->
 
 									<!-- Drug Human(536066)/Animal(536068) - Referral 542393 : Advertising issue -->
-									<div data-ng-show="(submission.lkpCaseTypeId==536068 || submission.lkpCaseTypeId==536066) 
+									<div data-ng-if="(submission.lkpCaseTypeId==536068 || submission.lkpCaseTypeId==536066) 
 												&& incident.lkpNatureOfComplaintParentId== 542393
 												&& (submitter.lkpContactContextId == 538272 || submitter.lkpContactContextId == 667951)">
 										<select class="form-control" id="incident_lkpNatureOfComplaintId" name="incident_lkpNatureOfComplaintId" 
@@ -571,7 +576,7 @@ Produits de santé naturels; Sang; Produits sanguins; Semence; Tissus; Organes; 
 
 
 									<!-- Drug Human(536066)/Animal(536068) - Complaint 542393 : Advertising issue -->
-									<div data-ng-show="(submission.lkpCaseTypeId==536068 || submission.lkpCaseTypeId==536066) 
+									<div data-ng-if="(submission.lkpCaseTypeId==536068 || submission.lkpCaseTypeId==536066) 
 												&& incident.lkpNatureOfComplaintParentId== 542393
 												&& (submitter.lkpContactContextId == 538270 || submitter.lkpContactContextId == 548667 || submitter.lkpContactContextId == 538271)">
 										<select class="form-control" id="incident_lkpNatureOfComplaintId" name="incident_lkpNatureOfComplaintId" 
@@ -584,7 +589,7 @@ Produits de santé naturels; Sang; Produits sanguins; Semence; Tissus; Organes; 
 
 
 									<!-- Veterinary Health Products (600852) / Natural Health Product (536067) - Referral 542393 : Advertising issue -->
-									<div data-ng-show="(submission.lkpCaseTypeId==600852 || submission.lkpCaseTypeId==536067) 
+									<div data-ng-if="(submission.lkpCaseTypeId==600852 || submission.lkpCaseTypeId==536067) 
 												&& incident.lkpNatureOfComplaintParentId== 542393
 												&& (submitter.lkpContactContextId == 538272 || submitter.lkpContactContextId == 667951)">
 										<select class="form-control" id="incident_lkpNatureOfComplaintId" name="incident_lkpNatureOfComplaintId" 
@@ -597,7 +602,7 @@ Produits de santé naturels; Sang; Produits sanguins; Semence; Tissus; Organes; 
 
 
 									<!-- Veterinary Health Products (600852) / Natural Health Product (536067) / Unknown (548762) Complaint 542393 : Advertising issue -->
-									<div data-ng-show="(submission.lkpCaseTypeId==600852 || submission.lkpCaseTypeId==536067 || submission.lkpCaseTypeId==548762) 
+									<div data-ng-if="(submission.lkpCaseTypeId==600852 || submission.lkpCaseTypeId==536067 || submission.lkpCaseTypeId==548762) 
 												&& incident.lkpNatureOfComplaintParentId== 542393
 												&& (submitter.lkpContactContextId == 538270 || submitter.lkpContactContextId == 548667 || submitter.lkpContactContextId == 538271)">
 										<select class="form-control" id="incident_lkpNatureOfComplaintId" name="incident_lkpNatureOfComplaintId" 
@@ -612,7 +617,7 @@ Produits de santé naturels; Sang; Produits sanguins; Semence; Tissus; Organes; 
 									<!-- Drug Shortage Issue -->
 
 									<!-- Drug Human(536066)/Animal(536068) - Referral 542393 : Advertising issue -->
-									<div data-ng-show="(submission.lkpCaseTypeId==536068 || submission.lkpCaseTypeId==536066) 
+									<div data-ng-if="(submission.lkpCaseTypeId==536068 || submission.lkpCaseTypeId==536066) 
 												&& incident.lkpNatureOfComplaintParentId== 568853
 												&& (submitter.lkpContactContextId == 538272 || submitter.lkpContactContextId == 667951)">
 										<select class="form-control" id="incident_lkpNatureOfComplaintId" name="incident_lkpNatureOfComplaintId" 
@@ -625,7 +630,7 @@ Produits de santé naturels; Sang; Produits sanguins; Semence; Tissus; Organes; 
 
 
 									<!-- Drug Human(536066)/Animal(536068) - Referral 681990 : Establishment licence issue -->
-									<div data-ng-show="(submission.lkpCaseTypeId==536068 || submission.lkpCaseTypeId==536066) 
+									<div data-ng-if="(submission.lkpCaseTypeId==536068 || submission.lkpCaseTypeId==536066) 
 												&& incident.lkpNatureOfComplaintParentId== 681990">
 										<select class="form-control" id="incident_lkpNatureOfComplaintId" name="incident_lkpNatureOfComplaintId" 
 											data-ng-model="incident.lkpNatureOfComplaintId" required>
@@ -639,7 +644,7 @@ Produits de santé naturels; Sang; Produits sanguins; Semence; Tissus; Organes; 
 
 
 									<!-- Drug Human(536066)/Animal(536068) / Veterinary Health Products (600852) / Natural Health Product (536067) - Referral 681996 : Labelling issue -->
-									<div data-ng-show="(submission.lkpCaseTypeId==536068 || submission.lkpCaseTypeId==536066 || submission.lkpCaseTypeId==600852 || submission.lkpCaseTypeId==536067 ) 
+									<div data-ng-if="(submission.lkpCaseTypeId==536068 || submission.lkpCaseTypeId==536066 || submission.lkpCaseTypeId==600852 || submission.lkpCaseTypeId==536067 ) 
 												&& incident.lkpNatureOfComplaintParentId== 681996
 												&& (submitter.lkpContactContextId == 538272 || submitter.lkpContactContextId == 667951)">
 										<select class="form-control" id="incident_lkpNatureOfComplaintId" name="incident_lkpNatureOfComplaintId" 
@@ -652,7 +657,7 @@ Produits de santé naturels; Sang; Produits sanguins; Semence; Tissus; Organes; 
 
 
 									<!-- Drug Human(536066)/Animal(536068) / Veterinary Health Products (600852) / Natural Health Product (536067) / Unknown (548762) - Referral 681996 : Labelling issue -->
-									<div data-ng-show="(submission.lkpCaseTypeId==536068 || submission.lkpCaseTypeId==536066 || submission.lkpCaseTypeId==600852 || submission.lkpCaseTypeId==536067 || submission.lkpCaseTypeId==548762) 
+									<div data-ng-if="(submission.lkpCaseTypeId==536068 || submission.lkpCaseTypeId==536066 || submission.lkpCaseTypeId==600852 || submission.lkpCaseTypeId==536067 || submission.lkpCaseTypeId==548762) 
 												&& incident.lkpNatureOfComplaintParentId== 681996
 												&& (submitter.lkpContactContextId == 538270 || submitter.lkpContactContextId == 548667 || submitter.lkpContactContextId == 538271)">
 										<select class="form-control" id="incident_lkpNatureOfComplaintId" name="incident_lkpNatureOfComplaintId" 
@@ -666,7 +671,7 @@ Produits de santé naturels; Sang; Produits sanguins; Semence; Tissus; Organes; 
 									<!-- Manufacturing practice/process issue -->
 
 									<!-- Drug Human(536066)/Animal(536068) / Veterinary Health Products (600852) / Natural Health Product (536067) / Unknown (548762) - Referral / Complaint 681983 : Manufacturing practice/process issue -->
-									<div data-ng-show="(submission.lkpCaseTypeId==536068 || submission.lkpCaseTypeId==536066 || submission.lkpCaseTypeId==600852 || submission.lkpCaseTypeId==536067 || submission.lkpCaseTypeId==548762) 
+									<div data-ng-if="(submission.lkpCaseTypeId==536068 || submission.lkpCaseTypeId==536066 || submission.lkpCaseTypeId==600852 || submission.lkpCaseTypeId==536067 || submission.lkpCaseTypeId==548762) 
 												&& incident.lkpNatureOfComplaintParentId== 681983">
 										<select class="form-control" id="incident_lkpNatureOfComplaintId" name="incident_lkpNatureOfComplaintId" 
 											data-ng-model="incident.lkpNatureOfComplaintId" required>
@@ -678,7 +683,7 @@ Produits de santé naturels; Sang; Produits sanguins; Semence; Tissus; Organes; 
 
 
 									<!-- Drug Human(536066)/Animal(536068) - Referral 681994 : Market Authorization/Notification issue -->
-									<div data-ng-show="(submission.lkpCaseTypeId==536068 || submission.lkpCaseTypeId==536066) 
+									<div data-ng-if="(submission.lkpCaseTypeId==536068 || submission.lkpCaseTypeId==536066) 
 												&& incident.lkpNatureOfComplaintParentId== 681994
 												&& (submitter.lkpContactContextId == 538272 || submitter.lkpContactContextId == 667951)">
 										<select class="form-control" id="incident_lkpNatureOfComplaintId" name="incident_lkpNatureOfComplaintId" 
@@ -691,7 +696,7 @@ Produits de santé naturels; Sang; Produits sanguins; Semence; Tissus; Organes; 
 
 
 									<!-- Drug Human(536066)/Animal(536068) - Complaint 681994 : Market Authorization/Notification issue -->
-									<div data-ng-show="(submission.lkpCaseTypeId==536068 || submission.lkpCaseTypeId==536066) 
+									<div data-ng-if="(submission.lkpCaseTypeId==536068 || submission.lkpCaseTypeId==536066) 
 												&& incident.lkpNatureOfComplaintParentId== 681994
 												&& (submitter.lkpContactContextId == 538270 || submitter.lkpContactContextId == 548667 || submitter.lkpContactContextId == 538271)">
 										<select class="form-control" id="incident_lkpNatureOfComplaintId" name="incident_lkpNatureOfComplaintId" 
@@ -704,7 +709,7 @@ Produits de santé naturels; Sang; Produits sanguins; Semence; Tissus; Organes; 
 
 
 									<!-- Veterinary Health Products (600852)  -Referral 681994 : Market Authorization/Notification issue -->
-									<div data-ng-show="(submission.lkpCaseTypeId==600852) 
+									<div data-ng-if="(submission.lkpCaseTypeId==600852) 
 												&& incident.lkpNatureOfComplaintParentId== 681994
 												&& (submitter.lkpContactContextId == 538272 || submitter.lkpContactContextId == 667951)">
 										<select class="form-control" id="incident_lkpNatureOfComplaintId" name="incident_lkpNatureOfComplaintId" 
@@ -716,7 +721,7 @@ Produits de santé naturels; Sang; Produits sanguins; Semence; Tissus; Organes; 
 									</div>
 
 									<!-- Natural Health Product (536067)  -Referral 681994 : Market Authorization/Notification issue -->
-									<div data-ng-show="(submission.lkpCaseTypeId==536067) 
+									<div data-ng-if="(submission.lkpCaseTypeId==536067) 
 												&& incident.lkpNatureOfComplaintParentId== 681994
 												&& (submitter.lkpContactContextId == 538272 || submitter.lkpContactContextId == 667951)">
 										<select class="form-control" id="incident_lkpNatureOfComplaintId" name="incident_lkpNatureOfComplaintId" 
@@ -730,7 +735,7 @@ Produits de santé naturels; Sang; Produits sanguins; Semence; Tissus; Organes; 
 
 
 									<!-- Veterinary Health Products (600852) / Natural Health Product (536067) / Unknown (548762) - Complaint 681994 : Market Authorization/Notification issue -->
-									<div data-ng-show="(submission.lkpCaseTypeId==600852 || submission.lkpCaseTypeId==536067 || submission.lkpCaseTypeId==548762) 
+									<div data-ng-if="(submission.lkpCaseTypeId==600852 || submission.lkpCaseTypeId==536067 || submission.lkpCaseTypeId==548762) 
 												&& incident.lkpNatureOfComplaintParentId== 681994
 												&& (submitter.lkpContactContextId == 538270 || submitter.lkpContactContextId == 548667 || submitter.lkpContactContextId == 538271)">
 										<select class="form-control" id="incident_lkpNatureOfComplaintId" name="incident_lkpNatureOfComplaintId" 
@@ -744,7 +749,7 @@ Produits de santé naturels; Sang; Produits sanguins; Semence; Tissus; Organes; 
 									<!-- No establishment licence -->
 
 									<!-- Drug Human(536066)/Animal(536068) - Referral / Complaint 681992 : No establishment licence -->
-									<div data-ng-show="(submission.lkpCaseTypeId==536068 || submission.lkpCaseTypeId==536066) 
+									<div data-ng-if="(submission.lkpCaseTypeId==536068 || submission.lkpCaseTypeId==536066) 
 												&& incident.lkpNatureOfComplaintParentId== 681992">
 										<select class="form-control" id="incident_lkpNatureOfComplaintId" name="incident_lkpNatureOfComplaintId" 
 											data-ng-model="incident.lkpNatureOfComplaintId" required>
@@ -758,7 +763,7 @@ Produits de santé naturels; Sang; Produits sanguins; Semence; Tissus; Organes; 
 									<!-- No site licence -->
 
 									<!-- Natural Health Product (536067)  -Referral / Complaint 682497 : No site licence -->
-									<div data-ng-show="(submission.lkpCaseTypeId==536067) 
+									<div data-ng-if="(submission.lkpCaseTypeId==536067) 
 												&& incident.lkpNatureOfComplaintParentId== 682497">
 										<select class="form-control" id="incident_lkpNatureOfComplaintId" name="incident_lkpNatureOfComplaintId" 
 											data-ng-model="incident.lkpNatureOfComplaintId" required>
@@ -771,7 +776,7 @@ Produits de santé naturels; Sang; Produits sanguins; Semence; Tissus; Organes; 
 									<!-- Packaging issue -->
 
 									<!-- Drug Human(536066)/Animal(536068) - Referral / Complaint 681995 : Packaging issue -->
-									<div data-ng-show="(submission.lkpCaseTypeId==536068 || submission.lkpCaseTypeId==536066) 
+									<div data-ng-if="(submission.lkpCaseTypeId==536068 || submission.lkpCaseTypeId==536066) 
 												&& incident.lkpNatureOfComplaintParentId== 681995">
 										<select class="form-control" id="incident_lkpNatureOfComplaintId" name="incident_lkpNatureOfComplaintId" 
 											data-ng-model="incident.lkpNatureOfComplaintId" required>
@@ -783,7 +788,7 @@ Produits de santé naturels; Sang; Produits sanguins; Semence; Tissus; Organes; 
 
 
 									<!-- Veterinary Health Products (600852) / Unknown (548762) - Referral / Complaint 681995 : Packaging issue  -->
-									<div data-ng-show="(submission.lkpCaseTypeId==600852 || submission.lkpCaseTypeId==548762) 
+									<div data-ng-if="(submission.lkpCaseTypeId==600852 || submission.lkpCaseTypeId==548762) 
 												&& incident.lkpNatureOfComplaintParentId== 681995">
 										<select class="form-control" id="incident_lkpNatureOfComplaintId" name="incident_lkpNatureOfComplaintId" 
 											data-ng-model="incident.lkpNatureOfComplaintId" required>
@@ -794,7 +799,7 @@ Produits de santé naturels; Sang; Produits sanguins; Semence; Tissus; Organes; 
 									</div>
 
 									<!-- Natural Health Product (536067) - Referral / Complaint 681995 : Packaging issue  -->
-									<div data-ng-show="(submission.lkpCaseTypeId==536067) 
+									<div data-ng-if="(submission.lkpCaseTypeId==536067) 
 												&& incident.lkpNatureOfComplaintParentId== 681995">
 										<select class="form-control" id="incident_lkpNatureOfComplaintId" name="incident_lkpNatureOfComplaintId" 
 											data-ng-model="incident.lkpNatureOfComplaintId" required>
@@ -807,7 +812,7 @@ Produits de santé naturels; Sang; Produits sanguins; Semence; Tissus; Organes; 
 									<!-- Product Quality Issue -->
 
 									<!-- Drug Human(536066)/Animal(536068) - Referral 542395 : Product quality issue -->
-									<div data-ng-show="(submission.lkpCaseTypeId==536068 || submission.lkpCaseTypeId==536066) 
+									<div data-ng-if="(submission.lkpCaseTypeId==536068 || submission.lkpCaseTypeId==536066) 
 												&& incident.lkpNatureOfComplaintParentId== 542395
 												&& (submitter.lkpContactContextId == 538272 || submitter.lkpContactContextId == 667951)">
 										<select class="form-control" id="incident_lkpNatureOfComplaintId" name="incident_lkpNatureOfComplaintId" 
@@ -820,7 +825,7 @@ Produits de santé naturels; Sang; Produits sanguins; Semence; Tissus; Organes; 
 
 
 									<!-- Drug Human(536066)/Animal(536068) - Complaint 542395 : Product quality issue -->
-									<div data-ng-show="(submission.lkpCaseTypeId==536068 || submission.lkpCaseTypeId==536066) 
+									<div data-ng-if="(submission.lkpCaseTypeId==536068 || submission.lkpCaseTypeId==536066) 
 												&& incident.lkpNatureOfComplaintParentId== 542395
 												&& (submitter.lkpContactContextId == 538270 || submitter.lkpContactContextId == 548667 || submitter.lkpContactContextId == 538271)">
 										<select class="form-control" id="incident_lkpNatureOfComplaintId" name="incident_lkpNatureOfComplaintId" 
@@ -834,7 +839,7 @@ Produits de santé naturels; Sang; Produits sanguins; Semence; Tissus; Organes; 
 
 
 									<!-- Veterinary Health Products (600852) / Natural Health Product (536067) - Referral 542395 : Product quality issue -->
-									<div data-ng-show="(submission.lkpCaseTypeId==600852 || submission.lkpCaseTypeId==536067) 
+									<div data-ng-if="(submission.lkpCaseTypeId==600852 || submission.lkpCaseTypeId==536067) 
 												&& incident.lkpNatureOfComplaintParentId== 542395
 												&& (submitter.lkpContactContextId == 538272 || submitter.lkpContactContextId == 667951)">
 										<select class="form-control" id="incident_lkpNatureOfComplaintId" name="incident_lkpNatureOfComplaintId" 
@@ -847,7 +852,7 @@ Produits de santé naturels; Sang; Produits sanguins; Semence; Tissus; Organes; 
 
 
 									<!-- Veterinary Health Products (600852) / Natural Health Product (536067) / Unknown (548762) Complaint 542395 : Product quality issue -->
-									<div data-ng-show="(submission.lkpCaseTypeId==600852 || submission.lkpCaseTypeId==536067 || submission.lkpCaseTypeId==548762) 
+									<div data-ng-if="(submission.lkpCaseTypeId==600852 || submission.lkpCaseTypeId==536067 || submission.lkpCaseTypeId==548762) 
 												&& incident.lkpNatureOfComplaintParentId== 542395
 												&& (submitter.lkpContactContextId == 538270 || submitter.lkpContactContextId == 548667 || submitter.lkpContactContextId == 538271)">
 										<select class="form-control" id="incident_lkpNatureOfComplaintId" name="incident_lkpNatureOfComplaintId" 
@@ -862,7 +867,7 @@ Produits de santé naturels; Sang; Produits sanguins; Semence; Tissus; Organes; 
 									<!-- Sale/Distribution issue -->
 
 									<!-- Drug Human(536066)/Animal(536068) - Referral 569852 : Sale/Distribution issue -->
-									<div data-ng-show="(submission.lkpCaseTypeId==536068 || submission.lkpCaseTypeId==536066) 
+									<div data-ng-if="(submission.lkpCaseTypeId==536068 || submission.lkpCaseTypeId==536066) 
 												&& incident.lkpNatureOfComplaintParentId== 569852
 												&& (submitter.lkpContactContextId == 538272 || submitter.lkpContactContextId == 667951)">
 										<select class="form-control" id="incident_lkpNatureOfComplaintId" name="incident_lkpNatureOfComplaintId" 
@@ -875,7 +880,7 @@ Produits de santé naturels; Sang; Produits sanguins; Semence; Tissus; Organes; 
 
 
 									<!-- Drug Human(536066)/Animal(536068) - Complaint 569852 : Sale/Distribution issue -->
-									<div data-ng-show="(submission.lkpCaseTypeId==536068 || submission.lkpCaseTypeId==536066) 
+									<div data-ng-if="(submission.lkpCaseTypeId==536068 || submission.lkpCaseTypeId==536066) 
 												&& incident.lkpNatureOfComplaintParentId== 569852
 												&& (submitter.lkpContactContextId == 538270 || submitter.lkpContactContextId == 548667 || submitter.lkpContactContextId == 538271)">
 										<select class="form-control" id="incident_lkpNatureOfComplaintId" name="incident_lkpNatureOfComplaintId" 
@@ -888,7 +893,7 @@ Produits de santé naturels; Sang; Produits sanguins; Semence; Tissus; Organes; 
 
 
 									<!-- Natural Health Product (536067)  -Referral  569852 : Sale/Distribution issue -->
-									<div data-ng-show="(submission.lkpCaseTypeId==536067) 
+									<div data-ng-if="(submission.lkpCaseTypeId==536067) 
 												&& incident.lkpNatureOfComplaintParentId== 569852
 												&& (submitter.lkpContactContextId == 538272 || submitter.lkpContactContextId == 667951)">
 										<select class="form-control" id="incident_lkpNatureOfComplaintId" name="incident_lkpNatureOfComplaintId" 
@@ -901,7 +906,7 @@ Produits de santé naturels; Sang; Produits sanguins; Semence; Tissus; Organes; 
 
 
 									<!-- Veterinary Health Products (600852)  -Referral 569852 : Sale/Distribution issue -->
-									<div data-ng-show="(submission.lkpCaseTypeId==600852) 
+									<div data-ng-if="(submission.lkpCaseTypeId==600852) 
 												&& incident.lkpNatureOfComplaintParentId== 569852
 												&& (submitter.lkpContactContextId == 538272 || submitter.lkpContactContextId == 667951)">
 										<select class="form-control" id="incident_lkpNatureOfComplaintId" name="incident_lkpNatureOfComplaintId" 
@@ -914,7 +919,7 @@ Produits de santé naturels; Sang; Produits sanguins; Semence; Tissus; Organes; 
 
 
 									<!-- Veterinary Health Products (600852) / Natural Health Product (536067) / Unknown (548762) Complaint 569852 : Sale/Distribution issue -->
-									<div data-ng-show="(submission.lkpCaseTypeId==600852 || submission.lkpCaseTypeId==536067 || submission.lkpCaseTypeId==548762) 
+									<div data-ng-if="(submission.lkpCaseTypeId==600852 || submission.lkpCaseTypeId==536067 || submission.lkpCaseTypeId==548762) 
 												&& incident.lkpNatureOfComplaintParentId== 569852
 												&& (submitter.lkpContactContextId == 538270 || submitter.lkpContactContextId == 548667 || submitter.lkpContactContextId == 538271)">
 										<select class="form-control" id="incident_lkpNatureOfComplaintId" name="incident_lkpNatureOfComplaintId" 
@@ -929,7 +934,7 @@ Produits de santé naturels; Sang; Produits sanguins; Semence; Tissus; Organes; 
 									<!-- Site licence issue -->
 
 									<!-- Natural Health Product (536067)  -Referral / Complaint 681991 : Site licence issue -->
-									<div data-ng-show="(submission.lkpCaseTypeId==536067) 
+									<div data-ng-if="(submission.lkpCaseTypeId==536067) 
 												&& incident.lkpNatureOfComplaintParentId== 681991">
 										<select class="form-control" id="incident_lkpNatureOfComplaintId" name="incident_lkpNatureOfComplaintId" 
 											data-ng-model="incident.lkpNatureOfComplaintId" required>
@@ -942,7 +947,7 @@ Produits de santé naturels; Sang; Produits sanguins; Semence; Tissus; Organes; 
 									<!-- Tampering issue  -->
 
 									<!-- Drug Human(536066)/Animal(536068) / Veterinary Health Products (600852) / Natural Health Product (536067) / Unknown (548762) - Referral / Complaint  682513 : Tampering issue -->
-									<div data-ng-show="(submission.lkpCaseTypeId==536068 || submission.lkpCaseTypeId==536066 || submission.lkpCaseTypeId==600852 || submission.lkpCaseTypeId==536067 || submission.lkpCaseTypeId==548762) 
+									<div data-ng-if="(submission.lkpCaseTypeId==536068 || submission.lkpCaseTypeId==536066 || submission.lkpCaseTypeId==600852 || submission.lkpCaseTypeId==536067 || submission.lkpCaseTypeId==548762) 
 												&& incident.lkpNatureOfComplaintParentId== 682513">
 										<select class="form-control" id="incident_lkpNatureOfComplaintId" name="incident_lkpNatureOfComplaintId" 
 											data-ng-model="incident.lkpNatureOfComplaintId" required>

@@ -83,6 +83,11 @@ formApp.directive('checkFoodType', function(){
 					  	scope.product.lkpProductTypeId=subjectTypeProduct;
 					  	scope.submission.subjectDefId=subjectTypeProduct;
 					}					
+					else if(foodType=='707003')
+					{
+					  	scope.product.lkpProductTypeId=subjectTypeProduct;
+					  	scope.submission.subjectDefId=subjectTypeProduct;
+					}					
 					else
 					{
 						scope.product.lkpProductTypeId="";
@@ -223,22 +228,24 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 	//----------------------------START FOOD LIST---------------------------------------------------------------------------
     $scope.lstFoodTypes = [
         {"id": "527061", "name": "Food Additives"},                
+        {"id": "707003", "name": "Food Packaging Material"},
+        {"id": "570851", "name": "Human Milk Fortifier"},
         {"id": "531125", "name": "Infant Formula"},
+        {"id": "550600", "name": "New Infant Formula Ingredient"},
         {"id": "531124", "name": "Novel Foods"},
         {"id": "665965", "name": "Supplemented Foods"},
-        {"id": "550600", "name": "New Infant Formula Ingredient"},
-        {"id": "570851", "name": "Human Milk Fortifier"},
         {"id": "669961", "name": "Transparency Initiative"}
     ];
     
     $scope.lstFoodTypesF = [
         {"id": "527061", "name": "Additifs alimentaires"},        
-        {"id": "531125", "name": "Préparations pour nourrissons"},
-        {"id": "531124", "name": "Nouveaux aliments"},
         {"id": "665965", "name": "Aliments supplémentés"},
+        {"id": "570851", "name": "Fortifiant pour lait humain"},
         {"id": "550600", "name": "Ingrédient nouveau dans une préparation pour nourrisson"},
-        {"id": "570851", "name": "Fortifiant pour lait human"},
-        {"id": "669961", "name": "Initiative de transparence"}
+        {"id": "669961", "name": "Initiative de transparence"},
+        {"id": "707003", "name": "Matériau d’emballage alimentaire"},
+        {"id": "531124", "name": "Nouveaux aliments"},
+        {"id": "531125", "name": "Préparations pour nourrissons"}
     ];
     
     $scope.lstFdSubTypesAdditive = [
@@ -315,6 +322,17 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
     $scope.lstFdSubTypesTransparentF = [
         {"id": "669962", "name": "Produit végétal issu de l’édition génique"}
 		];
+    $scope.lstFdSubTypesPkgMtrl = [
+        {"id": "707004", "name": "Finished Product"},
+        {"id": "707005", "name": "Formulated Product"},
+        {"id": "707006", "name": "Single Component"}
+		];
+    $scope.lstFdSubTypesPkgMtrlF = [
+        {"id": "707006", "name": "Composant simple"},
+        {"id": "707004", "name": "Produit fini"},
+        {"id": "707005", "name": "Produit formulé"}
+		];
+
     $scope.lstWhoAreYouFd= [                      
         {"id": "531063", "name": "Consultant"},        
         {"id": "531062", "name": "Petitioner"}
