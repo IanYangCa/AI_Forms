@@ -3518,6 +3518,14 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 									} else {
 										scope.showNatureComplaintChild = false;
 									}
+									scope.devices.device.forEach(function(device){
+										if(device.productSamePreviousProductPurchaseLocation == 0){
+											device.productSamePreviousProductPurchaseLocation = 1502;
+										}
+										if(device.productSameManufacturer == 0){
+											device.productSameManufacturer = 1502;
+										}
+									});
 								 }
 		                         								
 							} else if(scope.formIdentifierVal.indexOf("CPS-SPC-0003.08.B")!= -1
