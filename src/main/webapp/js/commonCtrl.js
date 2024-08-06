@@ -3518,6 +3518,26 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 									} else {
 										scope.showNatureComplaintChild = false;
 									}
+									scope.devices.device.forEach(function(device){
+										if(device.productSamePreviousProductPurchaseLocation == 0){
+											device.productSamePreviousProductPurchaseLocation = 1502;
+										}
+										if(device.productSameManufacturer == 0){
+											device.productSameManufacturer = 1502;
+										}
+										if(device.isProductAuthorized == 0){
+											device.isProductAuthorized = 1502;
+										}
+										if(device.availableProductInfo == 0){
+											device.availableProductInfo = 1502;
+										}
+										if(device.productAvailablePurchaseInfo == 0){
+											device.productAvailablePurchaseInfo = 1502;
+										}
+										if(device.productSameManufacturerPurchaseLocation == 0){
+											device.productSameManufacturerPurchaseLocation = 1502;
+										}
+									});
 								 }
 		                         								
 							} else if(scope.formIdentifierVal.indexOf("CPS-SPC-0003.08.B")!= -1

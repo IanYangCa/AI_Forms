@@ -288,6 +288,14 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 							}
 						});
 					}
+					$scope.devices.device.forEach(function(device){
+						if(device.productSamePreviousProductPurchaseLocation == 0){
+							device.productSamePreviousProductPurchaseLocation = 1502;
+						}
+						if(device.productSameManufacturer == 0){
+							device.productSameManufacturer = 1502;
+						}
+					});
 	    			angular.element('#report_lkpReportTypeId').focus();
 	    		});
 		}
@@ -1666,6 +1674,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 
     $scope.exportExclusions = [{'section': 'submitter', 'fields': [{'name': 'lstCountry'}, {'name': 'otherCountry'}, {'name': 'lstProvince'}, {'name':'lstState'},{'name': 'region'}]},
                                {'section': 'report', 'fields': [{'name': 'caseNo'}]},
+                               {'section': 'incident', 'fields': [{'name': 'lktProductQualityTypeId'}]},
                                {'section': 'devices.device', 'fields': [{'name': 'assignCaseNo'}]},
                                {'section': 'devices.device.retailer', 'fields': [{'name': 'lstCountry'}, {'name': 'otherCountry'}, {'name': 'lstProvince'}, {'name': 'lstState'}, {'name': 'region'}]}, 
                                {'section': 'devices.device.manufacturer', 'fields': [{'name': 'lstCountry'}, {'name': 'otherCountry'}, {'name': 'lstProvince'}, {'name': 'lstState'}, {'name': 'region'}]}, 

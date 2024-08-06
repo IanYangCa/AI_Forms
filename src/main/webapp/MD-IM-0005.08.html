@@ -434,7 +434,7 @@ Natural health products; Blood; Blood products; Semen; Tissue; Organs; Veterinar
 											data-ng-model="incident.lkpNatureOfComplaintId" required>
 											<option value="">Select Nature of Complaint</option>
 											<option data-ng-repeat="obj in lstNatureOfComplaintBlood"
-												value="{{obj.id}}">{{obj.name}}</option>
+												value="{{obj.id}}" data-ng-selected="obj.id == incident.lkpNatureOfComplaintId">{{obj.name}}</option>
 										</select>
 									</div>
 
@@ -444,7 +444,7 @@ Natural health products; Blood; Blood products; Semen; Tissue; Organs; Veterinar
 											data-ng-model="incident.lkpNatureOfComplaintId" required>
 											<option value="">Select Nature of Complaint</option>
 											<option data-ng-repeat="obj in lstNatureOfComplaintCellsTissuesOrgans"
-												value="{{obj.id}}">{{obj.name}}</option>
+												value="{{obj.id}}" data-ng-selected="obj.id == incident.lkpNatureOfComplaintId">{{obj.name}}</option>
 										</select>
 									</div>
 									
@@ -470,7 +470,7 @@ Natural health products; Blood; Blood products; Semen; Tissue; Organs; Veterinar
 											data-ng-model="incident.lkpNatureOfComplaintParentId" required>
 											<option value="">Select Nature of Complaint</option>
 											<option data-ng-repeat="obj in lstNatureOfComplaint_drug_referral_category"
-												value="{{obj.id}}">{{obj.name}}</option>
+												value="{{obj.id}}" data-ng-selected="obj.id == incident.lkpNatureOfComplaintParentId">{{obj.name}}</option>
 										</select>
 										<p />
 									</div>
@@ -531,7 +531,7 @@ Natural health products; Blood; Blood products; Semen; Tissue; Organs; Veterinar
 									<!-- Veterinary Health Products / Unknown first dropdown - Complaint -->
 									<div data-ng-show="(submission.lkpCaseTypeId==600852 || submission.lkpCaseTypeId==548762) 
 												&& (submitter.lkpContactContextId == 538270 || submitter.lkpContactContextId == 548667 || submitter.lkpContactContextId == 538271)">
-										<select class="form-control" id="incident_lkpNatureOfComplaintParentId" name="incident_lkpNatureOfComplaintParentId" 
+										<select class="form-control" id="incident_lkpNatureOfComplaintParendata-ng-selected="incident.lkpNatureOfComplaintId == obj.id"tId" name="incident_lkpNatureOfComplaintParentId" 
 											data-ng-change="resetNatureOfComplaintSecondDropdown();"
 											data-ng-model="incident.lkpNatureOfComplaintParentId" required>
 											<option value="">Select Nature of Complaint</option>
@@ -954,7 +954,7 @@ Natural health products; Blood; Blood products; Semen; Tissue; Organs; Veterinar
 									name="incident_lkpReactnInjuryDeathFlgId"
 									data-ng-model="incident.lkpReactnInjuryDeathFlgId">
 									<option value="">Select Yes or No or Unknown</option>
-									<option data-ng-repeat="obj in lstLevelHarm" value="{{obj.id}}">{{obj.name}}</option>
+									<option data-ng-repeat="obj in lstLevelHarm" value="{{obj.id}}" data-ng-selected="incident.lkpReactnInjuryDeathFlgId">{{obj.name}}</option>
 								</select>
 							</div>
 						</div>
