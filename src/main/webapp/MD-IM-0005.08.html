@@ -954,7 +954,7 @@ Natural health products; Blood; Blood products; Semen; Tissue; Organs; Veterinar
 									name="incident_lkpReactnInjuryDeathFlgId"
 									data-ng-model="incident.lkpReactnInjuryDeathFlgId">
 									<option value="">Select Yes or No or Unknown</option>
-									<option data-ng-repeat="obj in lstLevelHarm" value="{{obj.id}}" data-ng-selected="incident.lkpReactnInjuryDeathFlgId">{{obj.name}}</option>
+									<option data-ng-repeat="obj in lstLevelHarm" value="{{obj.id}}" data-ng-selected="obj.id == incident.lkpReactnInjuryDeathFlgId">{{obj.name}}</option>
 								</select>
 							</div>
 						</div>
@@ -973,7 +973,7 @@ Natural health products; Blood; Blood products; Semen; Tissue; Organs; Veterinar
 									data-ng-model="incident.lkpReportedInjuryDeathFlgId">
 									<option value="">Select Yes or No or Unknown</option>
 									<option data-ng-repeat="obj in lstHarmReported"
-										value="{{obj.id}}">{{obj.name}}</option>
+										value="{{obj.id}}" data-ng-selected="obj.id == incident.lkpReportedInjuryDeathFlgId">{{obj.name}}</option>
 								</select>
 							</div>
 						</div>
