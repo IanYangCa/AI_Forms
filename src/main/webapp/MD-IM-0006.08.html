@@ -104,7 +104,7 @@ Produits de santé naturels; Sang; Produits sanguins; Semence; Tissus; Organes; 
 									required>
 									<option value="">Sélectionnez un type de produit</option>
 									<option data-ng-repeat="obj in lstProductTypeF"
-										value="{{obj.id}}">{{obj.name}}</option>
+										value="{{obj.id}}" data-ng-selected="obj.id == submission.lkpCaseTypeId">{{obj.name}}</option>
 								</select>
 							</div>
 						</div>
@@ -253,7 +253,7 @@ Produits de santé naturels; Sang; Produits sanguins; Semence; Tissus; Organes; 
                                             resetCountryRelatedFields('submitter.otherCountry', 'submitter.lstProvince', 'submitter.lstState', 'submitter.region', 'submitter.provinceRegion')">
 									<option value="">Sélectionnez un pays</option>
 									<option data-ng-repeat="obj in lstCountriesF"
-										value="{{obj.id}}">{{obj.name}}</option>
+										value="{{obj.id}}" data-ng-selected="obj.id == submitter.lstCountry">{{obj.name}}</option>
 								</select>
 							</div>
 						</div>
@@ -269,7 +269,7 @@ Produits de santé naturels; Sang; Produits sanguins; Semence; Tissus; Organes; 
 										<option value="">Sélectionnez une province ou un
 											territoire</option>
 										<option data-ng-repeat="obj in lstProvincesF"
-											value="{{obj.id}}">{{obj.name}}</option>
+											value="{{obj.id}}" data-ng-selected="obj.id == submitter.lstProvince">{{obj.name}}</option>
 									</select>
 								</div>
 								<div data-ng-show="submitter.lstCountry=='États-Unis'">
@@ -345,7 +345,7 @@ Produits de santé naturels; Sang; Produits sanguins; Semence; Tissus; Organes; 
 							data-ng-model="submitter.lkpPersonalInfoReleaseId" required>
 							<option value="">Sélectionnez oui ou non</option>
 							<option data-ng-repeat="obj in lstReleaseInfoF"
-								value="{{obj.id}}">{{obj.name}}</option>
+								value="{{obj.id}}" data-ng-selected="obj.id == submitter.lkpPersonalInfoReleaseId">{{obj.name}}</option>
 						</select>
 					</div>
 					<div class="form-group">
@@ -358,7 +358,7 @@ Produits de santé naturels; Sang; Produits sanguins; Semence; Tissus; Organes; 
 							data-ng-model="submitter.lkpPrivacyNoticeCbiId" required>
 							<option value="">Sélectionnez oui ou non</option>
 							<option data-ng-repeat="obj in lstReleaseInfoF"
-								value="{{obj.id}}">{{obj.name}}</option>
+								value="{{obj.id}}" data-ng-selected="obj.id == submitter.lkpPrivacyNoticeCbiId">{{obj.name}}</option>
 						</select>
 					</div>
 					<details class="form-group">
@@ -450,7 +450,7 @@ Produits de santé naturels; Sang; Produits sanguins; Semence; Tissus; Organes; 
 											data-ng-model="incident.lkpNatureOfComplaintId" required>
 											<option value="">Sélectionnez la nature de la plainte</option>
 											<option data-ng-repeat="obj in lstNatureOfComplaintBloodF"
-												value="{{obj.id}}">{{obj.name}}</option>
+												value="{{obj.id}}" data-ng-selected="obj.id == incident.lkpNatureOfComplaintId">{{obj.name}}</option>
 										</select>
 									</div>
 
@@ -460,7 +460,7 @@ Produits de santé naturels; Sang; Produits sanguins; Semence; Tissus; Organes; 
 											data-ng-model="incident.lkpNatureOfComplaintId" required>
 											<option value="">Sélectionnez la nature de la plainte</option>
 											<option data-ng-repeat="obj in lstNatureOfComplaintCellsTissuesOrgansF"
-												value="{{obj.id}}">{{obj.name}}</option>
+												value="{{obj.id}}" data-ng-selected="obj.id == incident.lkpNatureOfComplaintId">{{obj.name}}</option>
 										</select>
 									</div>
 									
@@ -470,7 +470,7 @@ Produits de santé naturels; Sang; Produits sanguins; Semence; Tissus; Organes; 
 											data-ng-model="incident.lkpNatureOfComplaintId" required>
 											<option value="">Sélectionnez la nature de la plainte</option>
 											<option data-ng-repeat="obj in lstNatureOfComplaintClinicalTrialHealthProductF"
-												value="{{obj.id}}">{{obj.name}}</option>
+												value="{{obj.id}}" data-ng-selected="obj.id == incident.lkpNatureOfComplaintId">{{obj.name}}</option>
 										</select>
 									</div>
 	
@@ -486,7 +486,7 @@ Produits de santé naturels; Sang; Produits sanguins; Semence; Tissus; Organes; 
 											data-ng-model="incident.lkpNatureOfComplaintParentId" required>
 											<option value="">Sélectionnez la nature de la plainte</option>
 											<option data-ng-repeat="obj in lstNatureOfComplaint_drug_referral_categoryF"
-												value="{{obj.id}}">{{obj.name}}</option>
+												value="{{obj.id}}" data-ng-selected="obj.id == incident.lkpNatureOfComplaintParentId">{{obj.name}}</option>
 										</select>
 										<p />
 									</div>
@@ -499,7 +499,7 @@ Produits de santé naturels; Sang; Produits sanguins; Semence; Tissus; Organes; 
 											data-ng-model="incident.lkpNatureOfComplaintParentId" required>
 											<option value="">Sélectionnez la nature de la plainte</option>
 											<option data-ng-repeat="obj in lstNatureOfComplaint_drug_complaint_categoryF"
-												value="{{obj.id}}">{{obj.name}}</option>
+												value="{{obj.id}}" data-ng-selected="obj.id == incident.lkpNatureOfComplaintParentId">{{obj.name}}</option>
 										</select>
 										<p />
 									</div>
@@ -513,7 +513,8 @@ Produits de santé naturels; Sang; Produits sanguins; Semence; Tissus; Organes; 
 											data-ng-model="incident.lkpNatureOfComplaintParentId" required>
 											<option value="">Sélectionnez la nature de la plainte</option>
 											<option data-ng-repeat="obj in lstNatureOfComplaint_Natural_referral_categoryF"
-												value="{{obj.id}}">{{obj.name}}</option>
+												value="{{obj.id}}" data-ng-selected="obj.id == incident.lkpNatureOfComplaintParentId">{{obj.name}}</option>
+
 										</select>
 										<p />
 									</div>
@@ -526,7 +527,7 @@ Produits de santé naturels; Sang; Produits sanguins; Semence; Tissus; Organes; 
 											data-ng-model="incident.lkpNatureOfComplaintParentId" required>
 											<option value="">Sélectionnez la nature de la plainte</option>
 											<option data-ng-repeat="obj in lstNatureOfComplaint_Natural_Complaint_categoryF"
-												value="{{obj.id}}">{{obj.name}}</option>
+												value="{{obj.id}}" data-ng-selected="obj.id == incident.lkpNatureOfComplaintParentId">{{obj.name}}</option>
 										</select>
 										<p />
 									</div>
@@ -539,7 +540,7 @@ Produits de santé naturels; Sang; Produits sanguins; Semence; Tissus; Organes; 
 											data-ng-model="incident.lkpNatureOfComplaintParentId" required>
 											<option value="">Sélectionnez la nature de la plainte</option>
 											<option data-ng-repeat="obj in lstNatureOfComplaint_Veterinary_referral_categoryF"
-												value="{{obj.id}}">{{obj.name}}</option>
+												value="{{obj.id}}" data-ng-selected="obj.id == incident.lkpNatureOfComplaintParentId">{{obj.name}}</option>
 										</select>
 										<p />
 									</div>
@@ -552,7 +553,7 @@ Produits de santé naturels; Sang; Produits sanguins; Semence; Tissus; Organes; 
 											data-ng-model="incident.lkpNatureOfComplaintParentId" required>
 											<option value="">Sélectionnez la nature de la plainte</option>
 											<option data-ng-repeat="obj in lstNatureOfComplaint_Veterinary_Unknown_Complaint_categoryF"
-												value="{{obj.id}}">{{obj.name}}</option>
+												value="{{obj.id}}" data-ng-selected="obj.id == incident.lkpNatureOfComplaintParentId">{{obj.name}}</option>
 										</select>
 										<p />
 									</div>
@@ -993,7 +994,7 @@ Produits de santé naturels; Sang; Produits sanguins; Semence; Tissus; Organes; 
 										data-ng-model="incident.lkpReportedInjuryDeathFlgId">
 										<option value="">Sélectionnez oui ou non ou inconnu</option>
 										<option data-ng-repeat="obj in lstHarmReportedF"
-											value="{{obj.id}}">{{obj.name}}</option>
+											value="{{obj.id}}" data-ng-selected="obj.id == incident.lkpReportedInjuryDeathFlgId">{{obj.name}}</option>
 									</select>
 								</div>
 							</div>
