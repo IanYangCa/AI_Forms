@@ -732,7 +732,7 @@
 						   		<div class="form-group"><label for="ingredient_ingredientName_{{$index}}" class="required"><span class="field-name">Nom INCI</span> <strong class="required">(obligatoire)</strong></label>
 					    			 <div class="errorMessageClr"> {{ingredient.errorMessage}}</div>
 					    				<textarea class="form-control word-wrap hidden-print" msd-elastic id="ingredient_ingredientName_{{$index}}" name="ingredient_ingredientName_{{$index}}" 
-					    				       ng-model="ingredient.ingredientName" data-ng-required="ingredient.otherChemicalName == ''" placeholder="Nom de l'ingrédient" rows="1" cols="100" maxlength="2000"
+					    				       ng-model="ingredient.ingredientName" data-ng-required="ingredient.genericChemicalNameFr == ''" placeholder="Nom de l'ingrédient" rows="1" cols="100" maxlength="2000"
 					    				       ng-change="copyText(ingredient.ingredientName, 'ingredient_ingredientName_{{$index}}')">
 						    			</textarea>
 						    			<div class="panel panel-default visible-print">
@@ -748,18 +748,18 @@
 						   		<div class="form-group"><label for="ingredient_otherChemicalName_{{$index}}" class="required"><span class="field-name"> Autre nom chimique</span> <strong class="required">(obligatoire)</strong></label>
 					    			 <div class="errorMessageClr"> {{ingredient.errorMessage}}</div>
 					    				<textarea class="form-control word-wrap hidden-print" msd-elastic id="ingredient_otherChemicalName_{{$index}}" name="ingredient_otherChemicalName_{{$index}}" 
-					    				       ng-model="ingredient.otherChemicalName" data-ng-required="ingredient.ingredientName == ''" placeholder="Nom de l'ingrédient" rows="1" cols="100" maxlength="2000"
-					    				       ng-change="copyText(ingredient.otherChemicalName, 'ingredient_ingredientName_{{$index}}')">
+					    				       ng-model="ingredient.genericChemicalNameFr" data-ng-required="ingredient.ingredientName == ''" placeholder="Nom de l'ingrédient" rows="1" cols="100" maxlength="2000"
+					    				       ng-change="copyText(ingredient.genericChemicalNameFr, 'ingredient_ingredientName_{{$index}}')">
 						    			</textarea>
 						    			<div class="panel panel-default visible-print">
                               	       	     <div class="panel-body">
-                                    	         <p id="ingredient_otherChemicalName_{{$index}}_txt" class="visible-print">{{ingredient.otherChemicalName}}</p>
+                                    	         <p id="ingredient_otherChemicalName_{{$index}}_txt" class="visible-print">{{ingredient.genericChemicalNameFr}}</p>
                                        	     </div>
                               	 	    </div>
 					    		 </div>
 					    	</div>
 					    	<div class="col-md-3 pull-right"> 	
-					    		<div><button type="button" ng-disabled="isAutoFill" class="btn btn-lg btn-primary pull-right" ng-click="searchIngredient(ingredient.ingredientName,ingredient.otherChemicalName,$index)">Rechercher l'ingrédient
+					    		<div><button type="button" ng-disabled="isAutoFill" class="btn btn-lg btn-primary pull-right" ng-click="searchIngredient(ingredient.ingredientName,ingredient.genericChemicalNameFr,$index)">Rechercher l'ingrédient
 			            	 		</button>
 			            	 	</div>
 			            	</div>

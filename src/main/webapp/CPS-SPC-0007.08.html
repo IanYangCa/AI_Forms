@@ -720,7 +720,7 @@
 					   			<label for="ingredient_ingredientName_{{$index}}" class="required"><span class="field-name">INCI Name</span> 
 					   			<strong class="required">(required)</strong></label>
 				    				<textarea class="form-control word-wrap hidden-print " msd-elastic id="ingredient_ingredientName_{{$index}}" name="ingredient_ingredientName_{{$index}}" 
-				    				       data-ng-model="ingredient.ingredientName" data-ng-required="ingredient.otherChemicalName == ''" placeholder="Ingredient Name" rows="1" cols="150" maxlength="2000"
+				    				       data-ng-model="ingredient.ingredientName" data-ng-required="ingredient.genericChemicalNameEn == ''" placeholder="Ingredient Name" rows="1" cols="150" maxlength="2000"
 				    				       data-ng-change="copyText(ingredient.ingredientName, 'ingredient_ingredientName_{{$index}}')">
 					    			</textarea>
 					    			<div class="panel panel-default visible-print">
@@ -737,19 +737,19 @@
 					   			<label for="ingredient_ingredientName_{{$index}}" class="required"><span class="field-name">Other Chemical Name</span> 
 					   			<strong class="required">(required)</strong></label>
 				    				<textarea class="form-control word-wrap hidden-print " msd-elastic id="ingredient_otherChemicalName_{{$index}}" name="ingredient_otherChemicalName_{{$index}}" 
-				    				       data-ng-model="ingredient.otherChemicalName" data-ng-required="ingredient.ingredientName == ''" placeholder="Other Chemical Name" rows="1" cols="150" maxlength="256"
-				    				       data-ng-change="copyText(ingredient.otherChemicalName, 'ingredient_otherChemicalName_{{$index}}')">
+				    				       data-ng-model="ingredient.genericChemicalNameEn" data-ng-required="ingredient.ingredientName == ''" placeholder="Other Chemical Name" rows="1" cols="150" maxlength="256"
+				    				       data-ng-change="copyText(ingredient.genericChemicalNameEn, 'ingredient_otherChemicalName_{{$index}}')">
 					    			</textarea>
 					    			<div class="panel panel-default visible-print">
                               	       	<div class="panel-body">
-                                    	    <p id="ingredient_ingredientName_{{$index}}_txt" class="visible-print">{{ingredient.otherChemicalName}}</p>
+                                    	    <p id="ingredient_ingredientName_{{$index}}_txt" class="visible-print">{{ingredient.genericChemicalNameEn}}</p>
                                        	</div>
                               	 	</div>
 				    		</div>				    	
 				    	</div>
 				        <div class="col-md-3 pull-right">
 				    	      <div><button type="button" data-ng-disabled="isAutoFill" class="btn btn-lg btn-primary pull-right" 
-				    	                  data-ng-click="searchIngredient(ingredient.ingredientName,ingredient.otherChemicalName, $index)">Search Ingredient
+				    	                  data-ng-click="searchIngredient(ingredient.ingredientName,ingredient.genericChemicalNameEn, $index)">Search Ingredient
 		            	 	      </button></div>		            	 	  
 		            	</div>		            	
             	 	</div>
