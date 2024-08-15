@@ -3552,6 +3552,9 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 								scope.updateSubmissionValues();
 							} else if(scope.formIdentifierVal.indexOf("HCT-TSC-")!= -1){
 								scope.programChange(false);
+							} else if(scope.formIdentifierVal.indexOf("CPS-SPC-0007")!= -1
+									|| scope.formIdentifierVal.indexOf("CPS-SPC-0008")!= -1){
+										scope.updateLowerUpperlimit();
 							}
 						});
 
