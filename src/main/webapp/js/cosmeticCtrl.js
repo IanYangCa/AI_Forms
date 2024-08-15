@@ -306,7 +306,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 			ingredient.lowerlimit=parseFloat(ingredientVar.lower);
 			ingredient.upperlimit=parseFloat(ingredientVar.upper);
 		}
-		
+		$scope.updateLowerUpperlimit();
 	}
 
 	$scope.setHiddenValues = function(report, submission)
@@ -510,6 +510,8 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
     ];
         
     $scope.ingredients = {};
+    $scope.lowerConcentration = 0;
+    $scope.upperConcentration = 0;
     
     //NOTE: lkpIngredientValidationId is defaulted to "not validated"  (520068)
     //When the search ingredient button is not selected and the form is submitted this will ensure that lkpIngredientValidationId has a value
@@ -567,13 +569,13 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
     	});
     }
     
-    $scope.searchIngredient = function(name,index)
+    $scope.searchIngredient = function(name,otherName,index)
     {
         var language = $( "html" ).attr("lang");
 		var errorMessage ="";
 		if(name!="" && name!=undefined)
 		{
-			 $scope.callAjax(name,index,language);  
+			 $scope.callAjax(name,otherName,index,language);  
 		}
 		else
 	        {
@@ -597,11 +599,12 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
     };
     
     //Ajax call
-    $scope.callAjax = function(name,index,language)
+    $scope.callAjax = function(name,otherName,index,language)
     {
     	var map = {};
     	map['language']=language;
     	map['index']=index;
+    	map['otherName']=otherName;
     	var encodedName = encodeURIComponent(name);
 		 $.ajax({
 			 //url: "http://10.148.180.242:8780/cosmetic-server/api/"+ 'v1/substance/findSubstance?name='+encodedName,			
@@ -623,6 +626,11 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
     {
     	 var language = this.map['language'];
     	 var index = this.map['index'];
+        if('Not_found' === data.conditions[0].cosTextEn && this.map['otherName'] && this.map['otherName'] != ''){
+			var other = this.map['otherName'];
+			this.map['otherName'] = '';
+			$scope.callAjax(other, '', index,language);
+		}
          $scope.setIngredientsFromCosmeticValidation(data,index,language);
     };
     
@@ -661,9 +669,9 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
     //Set the retrieved cosmetic validation values to the hidden fields and the search result constant and note fields on the cosmetic form
     $scope.setIngredientsFromCosmeticValidation = function(data,index,language)
     {
-        var conditionTextE="";
-        var conditionTextF="";
-        var lkpIngredientValidationIds;
+//        var conditionTextE="";
+//        var conditionTextF="";
+//        var lkpIngredientValidationIds;
 		if(language=='en')
 		{
 			//conditionTextE=data.conditions[0].textEn;
@@ -740,6 +748,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
     $scope.resetRangeDropDownMenu = function(ingredient)
     {
     	ingredient.range="";
+    	$scope.updateLowerUpperlimit();
     }
     //----------------------------END OF INGREDIENT---------------------------------------------------------------------------
 	
@@ -1229,6 +1238,72 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
       	event.preventDefault();
 
     };
+    
+    $scope.showHideLabel = function(element, index){
+		if($scope.ingredients && $scope.ingredients.ingredient.length > 0){
+			if(element == 'range'){
+				if($scope.ingredients.ingredient[index].nominallimit && $scope.ingredients.ingredient[index].nominallimit > 0){
+					$scope.ingredients.ingredient[index].lowerlimit = 0;
+					$scope.ingredients.ingredient[index].upperlimit = 0;
+					$scope.ingredients.ingredient[index].range = '';
+					return true;
+				} else {
+					return false;
+				}
+			} else {
+				if($scope.ingredients.ingredient[index].lowerlimit && $scope.ingredients.ingredient[index].lowerlimit > 0
+					|| $scope.ingredients.ingredient[index].upperlimit && $scope.ingredients.ingredient[index].upperlimit>0){
+						$scope.ingredients.ingredient[index].nominallimit = 0;
+					return false;
+				} else {
+					return true;
+				}
+			}
+		}
+	}
+	$scope.updateLowerUpperlimit = function(){
+		var totalLowerSum = 0;
+		var totalUpperSum = 0;
+		var lowerLimits = $('.lowerLimit_validation');
+		var upperLimits = $('.upperLimit_validation');
+		var exactLimits = $('.limit_validation');
+		$scope.ingredients
+		var i = 0;
+//		while (i < upperLimits.length) {
+//			var valueTmpMin="";
+//			var valueTmpMax="";
+//			var exactVal = "";
+//			if($scope.language=="fr") {
+//				valueTmpMax=lowerLimits[i].value.replace(/\,/g,".").replace(/\s+/g, '');
+//				valueTmpMin=upperLimits[i].value.replace(/\,/g,".").replace(/\s+/g, '');
+//				exactVal=exactLimits[i].value.replace(/\,/g,".").replace(/\s+/g, '');
+//			} else {
+//				valueTmpMax=lowerLimits[i].value.replace(/\,/g,"").replace(/\s+/g, '');
+//				valueTmpMin=upperLimits[i].value.replace(/\,/g,"").replace(/\s+/g, '');
+//				exactVal=exactLimits[i].value.replace(/\,/g,"").replace(/\s+/g, '');
+//			}
+//			totalLowerSum += parseFloat(valueTmpMax) || 0;
+//			totalUpperSum += parseFloat(valueTmpMin) || 0;
+//			totalLowerSum += parseFloat(exactVal) || 0;
+//			totalUpperSum += parseFloat(exactVal) || 0;
+//		    i++;
+//		}
+		while (i < $scope.ingredients.ingredient.length) {
+			var valueTmpMin="";
+			var valueTmpMax="";
+			var exactVal = "";
+				valueTmpMax=$scope.ingredients.ingredient[i].lowerlimit;
+				valueTmpMin=$scope.ingredients.ingredient[i].upperlimit;
+				exactVal=$scope.ingredients.ingredient[i].nominallimit;
+			totalLowerSum += parseFloat(valueTmpMax) || 0;
+			totalUpperSum += parseFloat(valueTmpMin) || 0;
+			totalLowerSum += parseFloat(exactVal) || 0;
+			totalUpperSum += parseFloat(exactVal) || 0;
+		    i++;
+		}
+		$('.limitLowerErrorValidation').val(totalLowerSum);
+		$('.limitUpperErrorValidation').val(totalUpperSum);
+	}
 
     //----------------------------END OF IMPORT/EXPORT FUNCTIONS---------------------------------------------------------------------------
 }]);
@@ -1255,40 +1330,46 @@ function validateConcentrationLimits() {
 		maxMsg=maxMsgFr;
 	}		
 			
-	$.validator.addMethod("minValue100", function(value, element) {	
+	$.validator.addMethod("minValue100", function() {	
 		var totalSum = 0;
 		var upperLimits = $('.upperLimit_validation');
-		var mayContains = $('.may_contain');
+//		var mayContains = $('.may_contain');
+		var exactLimits = $('.limit_validation');
 	
 		let i = 0;
 	
 		while (i < upperLimits.length) {
 			
 			var valueTmpMin="";
+			var exactVal = "";
 	
 			// if the ingredient has "May Contain" checkbox checked, do not add to calculation
-			if(!mayContains[i].checked){
+//			if(!mayContains[i].checked){
 				if(language=="fr")
 				{
 					valueTmpMin=upperLimits[i].value.replace(/\,/g,".").replace(/\s+/g, '');
+					exactVal=exactLimits[i].value.replace(/\,/g,".").replace(/\s+/g, '');
 				}
 				else if(language=="en")
 				{
 					valueTmpMin=upperLimits[i].value.replace(/\,/g,"").replace(/\s+/g, '');
+					exactVal=exactLimits[i].value.replace(/\,/g,"").replace(/\s+/g, '');
 				}
-			}
+//			}
 			totalSum += parseFloat(valueTmpMin) || 0;
-	
+			totalSum += parseFloat(exactVal) || 0;
 		    i++;
 		}
 		totalSum = totalSum.toFixed(6);
+		$('.limitUpperErrorValidation').val(totalSum);
 		return totalSum >= 100; 
 	}, minMsg);
 	
-	$.validator.addMethod("maxValue100", function(value, element) {	
+	$.validator.addMethod("maxValue100", function() {	
 		var totalSum = 0;
 		var lowerLimits = $('.lowerLimit_validation');
-		var mayContains = $('.may_contain');
+//		var mayContains = $('.may_contain');
+		var exactLimits = $('.limit_validation');
 	
 		let i = 0;
 	
@@ -1297,22 +1378,25 @@ function validateConcentrationLimits() {
 			var valueTmpMax="";
 	
 			// if the ingredient has "May Contain" checkbox checked, do not add to calculation
-			if(!mayContains[i].checked){
+//			if(!mayContains[i].checked){
 				if(language=="fr")
 				{
 					valueTmpMax=lowerLimits[i].value.replace(/\,/g,".").replace(/\s+/g, '');
+					exactVal=exactLimits[i].value.replace(/\,/g,".").replace(/\s+/g, '');
 				}
 				else if(language=="en")
 				{
 					valueTmpMax=lowerLimits[i].value.replace(/\,/g,"").replace(/\s+/g, '');
+					exactVal=exactLimits[i].value.replace(/\,/g,"").replace(/\s+/g, '');
 				}
-			}
+//			}
 			totalSum += parseFloat(valueTmpMax) || 0;
-	
+			totalSum += parseFloat(exactVal) || 0;
 		    i++;
 		}
 		
 		totalSum = totalSum.toFixed(6);
+		$('.limitLowerErrorValidation').val(totalSum);
 		return totalSum <= 100; 
 	}, maxMsg);
 				

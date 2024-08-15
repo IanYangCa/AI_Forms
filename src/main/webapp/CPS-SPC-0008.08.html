@@ -732,7 +732,7 @@
 						   		<div class="form-group"><label for="ingredient_ingredientName_{{$index}}" class="required"><span class="field-name">Nom INCI</span> <strong class="required">(obligatoire)</strong></label>
 					    			 <div class="errorMessageClr"> {{ingredient.errorMessage}}</div>
 					    				<textarea class="form-control word-wrap hidden-print" msd-elastic id="ingredient_ingredientName_{{$index}}" name="ingredient_ingredientName_{{$index}}" 
-					    				       ng-model="ingredient.ingredientName" required placeholder="Nom de l'ingrédient" rows="1" cols="100" maxlength="2000"
+					    				       ng-model="ingredient.ingredientName" data-ng-required="ingredient.otherChemicalName == ''" placeholder="Nom de l'ingrédient" rows="1" cols="100" maxlength="2000"
 					    				       ng-change="copyText(ingredient.ingredientName, 'ingredient_ingredientName_{{$index}}')">
 						    			</textarea>
 						    			<div class="panel panel-default visible-print">
@@ -742,8 +742,24 @@
                               	 	    </div>
 					    		 </div>
 					    	</div>
+	            	 	</div>
+				   		<div class="row">
+				   			<div class="col-md-9 pull-left"> 
+						   		<div class="form-group"><label for="ingredient_otherChemicalName_{{$index}}" class="required"><span class="field-name"> Autre nom chimique</span> <strong class="required">(obligatoire)</strong></label>
+					    			 <div class="errorMessageClr"> {{ingredient.errorMessage}}</div>
+					    				<textarea class="form-control word-wrap hidden-print" msd-elastic id="ingredient_otherChemicalName_{{$index}}" name="ingredient_otherChemicalName_{{$index}}" 
+					    				       ng-model="ingredient.otherChemicalName" data-ng-required="ingredient.ingredientName == ''" placeholder="Nom de l'ingrédient" rows="1" cols="100" maxlength="2000"
+					    				       ng-change="copyText(ingredient.otherChemicalName, 'ingredient_ingredientName_{{$index}}')">
+						    			</textarea>
+						    			<div class="panel panel-default visible-print">
+                              	       	     <div class="panel-body">
+                                    	         <p id="ingredient_otherChemicalName_{{$index}}_txt" class="visible-print">{{ingredient.otherChemicalName}}</p>
+                                       	     </div>
+                              	 	    </div>
+					    		 </div>
+					    	</div>
 					    	<div class="col-md-3 pull-right"> 	
-					    		<div><button type="button" ng-disabled="isAutoFill" class="btn btn-lg btn-primary pull-right" ng-click="searchIngredient(ingredient.ingredientName,$index)">Rechercher l'ingrédient
+					    		<div><button type="button" ng-disabled="isAutoFill" class="btn btn-lg btn-primary pull-right" ng-click="searchIngredient(ingredient.ingredientName,ingredient.otherChemicalName,$index)">Rechercher l'ingrédient
 			            	 		</button>
 			            	 	</div>
 			            	</div>
@@ -758,11 +774,20 @@
 									  		
 							</div>
 					    </div>
+					    <div class="row">
+					        <div class="col-md-9 pull-left">				    	    		
+							     <div class="form-group"><label for="ingredient_exactlimit_{{$index}}" class="required"><span class="field-name">Concentration exacte % (nombre entre 0 et 100, format : 99 ou 99.999999)</span> <strong class="required">(required)</strong></label>
+								      <input class="form-control ingredLimit_validation limit_validation" type="text" id="ingredient_exactlimit_{{$index}}" 
+								      name="ingredient_exactlimit_{{$index}}" data-ng-model="ingredient.nominallimit"  data-ng-disabled="! showHideLabel('exact', $index)"
+								      data-ng-change="resetRangeDropDownMenu(ingredient)" placeholder="Exact Concentration %" required size="30" onkeypress="return noEnter(event)"/>
+			   				     </div>
+			   				</div>				    	
+					    </div>
 	            	 	<div class="row">
 					   		<div class="col-md-6 pull-left">  
 								 <div class="form-group" on-Model-Update="ngModelUpdate"><label for="ingredient_range_{{$index}}"><span class="field-name">Code de plage</span></label>
 	    							  <select class="form-control" id="ingredient_range_{{$index}}" name="ingredient_range_{{$index}}"
-	    							          ng-model="ingredient.range"
+	    							          ng-model="ingredient.range" data-ng-disabled="showHideLabel('range',$index)"
 	    							          ng-change="rangeChange(ingredient,ingredient.range)"
 	    							          ng-options="obj.id as obj.name for obj in lstRangeF"
 	    							          title="Code de plage : Si vous sélectionnez un code de plage de la liste, le niveau inférieur et le niveau supérieur seront automatiquement inscrits">
@@ -775,7 +800,8 @@
 					    	<div class="col-md-9 pull-left">	    		
 								<div class="form-group"><label for="ingredient_lowerlimit_{{$index}}" class="required"><span class="field-name">Concentration inférieure % (nombre entre 0 et 100, format : 99 ou 99.999999)</span> <strong class="required">(obligatoire)</strong></label>
 					    			<input class="form-control ingredLimit_validation lowerLimit_validation" type="text" id="ingredient_lowerlimit_{{$index}}" name="ingredient_lowerlimit_{{$index}}"   
-					    			       ng-model="ingredient.lowerlimit" ng-change="resetRangeDropDownMenu(ingredient)" placeholder="Concentration inférieure %" required size="30" onkeypress="return noEnter(event)"/>
+					    			       ng-model="ingredient.lowerlimit" data-ng-disabled="showHideLabel('range',$index)"
+					    			       ng-change="resetRangeDropDownMenu(ingredient)" placeholder="Concentration inférieure %" required size="30" onkeypress="return noEnter(event)"/>
 			   					</div>				    		    		
 					    	</div>
 					    </div>
@@ -783,7 +809,8 @@
 					   		<div class="col-md-9 pull-left">  
 								 <div class="form-group"><label for="ingredient_upperlimit_{{$index}}" class="required"><span class="field-name">Concentration supérieure % (nombre entre 0 et 100, format : 99 ou 99.999999)</span> <strong class="required">(obligatoire)</strong></label>
 					    		      <input class="form-control ingredLimit_validation upperLimit_validation" type="text" id="ingredient_upperlimit_{{$index}}" name="ingredient_upperlimit_{{$index}}" upper-limit 
-					    		             ng-model="ingredient.upperlimit" ng-change="resetRangeDropDownMenu(ingredient)" placeholder="Concentration supérieure %" required size="30" onkeypress="return noEnter(event)"/>
+					    		             ng-model="ingredient.upperlimit" data-ng-disabled="showHideLabel('range',$index)"
+					    		             ng-change="resetRangeDropDownMenu(ingredient)" placeholder="Concentration supérieure %" required size="30" onkeypress="return noEnter(event)"/>
 			   					</div>
 					    	</div>
 					    </div>					   
@@ -814,6 +841,24 @@
 				   	</div>			   	
 				 </div>
 				 <div>
+				<div class="row">
+					<div class="col-md-12">
+						<div class="form-group">
+							<div class="col-md-6">
+								<label for="lowerConcentration"><span class="field-name">Total Lower Concentration (%):</span>
+								</label>
+								<input type="number" min="0" class="form-control limitLowerErrorValidation" id="lowerConcentration" 
+								name="lowerConcentration" data-ng-model="lowerConcentration" readonly required><br/>
+							</div>
+							<div class="col-md-6">
+								<label for="upperConcentration"><span class="field-name">Total Upper Concentration (%):</span>
+								</label> 
+								<input type="number" class="form-control limitUpperErrorValidation" id="upperConcentration" name="upperConcentration" 
+								data-ng-model="upperConcentration" readonly required>
+							</div>
+						</div>
+					</div>
+				</div>
 		   			<div class="row" ng-show="ingredients.ingredient.length < 150">
 	        			<button type="button" ng-disabled="isAutoFill" id="ingredient_addIngredient" class="btn btn-lg btn-primary pull-left" ng-click="addIngredient()">Ajouter un ingrédient</button>           			  			
 	        		</div>

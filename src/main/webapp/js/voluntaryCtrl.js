@@ -295,6 +295,24 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 						if(device.productSameManufacturer == 0){
 							device.productSameManufacturer = 1502;
 						}
+						if(device.isProductAuthorized == 0){
+							device.isProductAuthorized = 1502;
+						}
+						if(device.availableProductInfo == 0){
+							device.availableProductInfo = 1502;
+							if(device.manufacture && device.manufacture != null){
+								device.availableProductInfo = 1501;
+							}
+						}
+						if(device.productAvailablePurchaseInfo == 0){
+							device.productAvailablePurchaseInfo = 1502;
+							if(device.retailer && device.retailer != null){
+								device.productAvailablePurchaseInfo = 1501;
+							}
+						}
+						if(device.productSameManufacturerPurchaseLocation == 0){
+							device.productSameManufacturerPurchaseLocation = 1502;
+						}
 					});
 	    			angular.element('#report_lkpReportTypeId').focus();
 	    		});
