@@ -455,7 +455,10 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
     //----------------------------START CONTACTS---------------------------------------------------------------------------
     $scope.contacts = {};
     $scope.contacts.contact = [{}];
-    
+    $scope.canadaContactSize=0;
+    $scope.hasLabelContact=false;
+    $scope.hasManufacturer=false;    
+
     $scope.addContact = function () {
     	$scope.contacts.contact.push({});	
 	};
@@ -1052,6 +1055,30 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 	 ];
  
     //----------------------------START OF IMPORT/EXPORT FUNCTIONS---------------------------------------------------------------------------
+    $scope.countCanadaContact = function(){
+    	
+    	var submitter=$scope.submitter;
+	    $scope.canadaContactSize = (submitter.country =="Canada")? 1:0;
+   };
+    
+   $scope.validateContactType = function(){
+    	
+    	var submitter=$scope.submitter;
+	   	var contactObject=$scope.contacts;
+		 
+		var contactSize = contactObject.contact.length;
+		var canadaContactSize = (submitter.country =="Canada")? 1:0;
+		
+	    for (var count=0; count<contactSize; count++) {
+	    	if (contactObject.contact[count].country == "Canada") {
+	    		canadaContactSize ++;
+	    	}
+	    }
+	    
+	    $scope.canadaContactSize = canadaContactSize;
+
+   };
+    
     $scope.exportSections = [
                              'form',
                              'report',
@@ -1225,6 +1252,9 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
     };
     
     $scope.submitForm = function(event) {
+		$scope.countCanadaContact();
+		//$scope.validateContactType();
+		$scope.$apply();
 
    	  if(!angular.element("#hcform").valid())
      {
@@ -1412,6 +1442,58 @@ function validateConcentrationLimits() {
 		});
 	});
 }
+
+function validateContacts(){
+ 
+	var language = $( "html" ).attr("lang");
+	var labelContactMissingEn="add label contact ";
+	var labelContactMissingFr="add label contact ";
+	var manufacturerContactMissingEn="add label contact ";
+	var manufacturerContactMissingFr="add label contact ";
+	var labelContactMissing="";
+	var manufacturerContactMissing="";
+	if(language=="en")
+	{	
+		labelContactMissing=labelContactMissingEn;
+		manufacturerContactMissing=manufacturerContactMissingEn;
+	}
+	else if(language=="fr")
+	{
+		labelContactMissing=labelContactMissingFr;
+		manufacturerContactMissing=manufacturerContactMissingFr;
+	}		
+ 
+ 
+	$.validator.addMethod("lableContactVerification", function(value, element) {	
+ 
+		var contactList = $('.contactType_validation');
+		var labelContactCounter = 0;
+ 
+		let i = 0;
+ 
+		while (i < contactList.length){
+			var contact = contactList[i];
+			if (contact.selectedOptions[0].text == 'Label Contact'){ //  label contact ID
+				labelContactCounter ++;
+			}
+			i++
+		}
+ 
+		if (labelContactCounter < 1){
+			return false;
+		}
+		return true;
+ 
+	}, labelContactMissing);
+ 
+	$(".contactVerification").each(function () {
+		$(this).rules('add', {				
+			lableContactVerification:true,
+		});
+	});
+ 
+}
+ 
 
 window.onbeforeunload = function (event) {
     var message = 'Sure you want to leave?';

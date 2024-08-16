@@ -285,6 +285,11 @@
 			<h2>Déclarant - Section 3</h2>
 			<p>Le déclarant peut être le fabricant, un importateur ou la personne responsable désignée. Toute correspondance sera envoyée au déclarant. Indiquez la dénomination sociale officielle complète, 
 			l'adresse postale en entier et les coordonnées de la personne/entreprise qui soumet la déclaration.</p>			
+	
+	       	<label for="canadaContactSize">
+	       		<span class="field-name" style="visibility:hidden;">Contact Information</span> 
+	    	</label>
+	    	<input type="text" style="visibility:hidden;" id="canadaContactSize" readonly name="canadaContactSize" ng-model="canadaContactSize" min="1" />
 	     		
 		    <div class="row">
 			   	<div class="col-md-6 pull-left">     		
@@ -927,7 +932,7 @@ $(".wb-frmvld").on("wb-ready.wb-frmvld", function (event) {
 	validateEmail('emailValidation', language);
 	validateNumberDecimalsIngredLimit('ingredLimit_validation',language);
 	$.extend($.validator.messages, {
-	    min: $.validator.format( "Une des personne-ressource de la section 3 ou 4 doit être située au Canada." )
+	    min: $.validator.format( "Le déclarant doit être situé au Canada." )
 	});
 });
 $(document).ready(function(){

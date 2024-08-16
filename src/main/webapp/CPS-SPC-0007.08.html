@@ -283,6 +283,14 @@
     	<p>The notifier can be the manufacturer, an importer or the person responsible on their behalf. All correspondence will be sent to the notifier. 
     	Indicate the full legal business name, complete mailing address and contact information of 
     	the person/company submitting the notification.</p>
+       	<label for="canadaContactSize">
+       		<span class="field-name" style="visibility:hidden;">Contact Information</span> 
+    	</label>
+    	<input type="text" style="visibility:hidden;" id="canadaContactSize" readonly name="canadaContactSize" ng-model="canadaContactSize" min="1" />
+
+<!-- 		<input class="contactVerification" style="visibility: hidden;" type="text" id="contactError" name="contactError" ng-model="contactError" />
+ -->
+
 	    <div class="row">
 	         <div class="col-md-6">
 	              <div class="form-group"><label for="submitter_organizationName" class="required"><span class="field-name">Business Name (full legal name)</span> <strong class="required">(required)</strong></label>
@@ -472,7 +480,7 @@
     		<h2>Manufacturing and Label Contact - Section 4</h2>
     		<div>
     			<p>Select the contact. List the manufacturer as it appears on the product label. Also list any additional manufacturers, Canadian distributors and agents authorized to act on behalf of the notifier.</p>
-    			<p>You have to create a contact for both the manufacturer and the contact information for consumers present on the product label. You can also add contacts for any additional manufacturers, and agents authorized to act on behalf of the notifier. Click on the “Add Contact” button to add each additional contact. Click on the “Remove Contact” button to remove a contact.</p>
+    			    			<p>You have to create a contact for both the manufacturer and the contact information for consumers present on the product label. You can also add contacts for any additional manufacturers, and agents authorized to act on behalf of the notifier. Click on the “Add Contact” button to add each additional contact. Click on the “Remove Contact” button to remove a contact.</p>
     		</div>
     		<div class="panel panel-primary" data-ng-repeat="contact in contacts.contact track by $index" on-finish-render-contacts>
 	   			<div class="panel-heading"><h3 class="panel-title">Contact {{$index + 1}} </h3></div>
@@ -483,7 +491,7 @@
 						</div>
 						<div class="col-md-6 pull-right"> 
 							<div class="form-group"><label for="contact_lkpContactContextId_{{$index}}" class="required"><span class="field-name">Contact Type</span> <strong class="required">(required)</strong></label>
-				    			 <select class="form-control" id="contact_lkpContactContextId_{{$index}}" name="contact_lkpContactContextId_{{$index}}"
+				    			 <select class="form-control contactType_validation" id="contact_lkpContactContextId_{{$index}}" name="contact_lkpContactContextId_{{$index}}"
 				    					 data-ng-model="contact.lkpContactContextId"
 				    					 data-ng-options="obj.id as obj.name for obj in lstContactTypes_cn" required>
 				  						 <option value="">Select Contact Type</option>
@@ -914,8 +922,9 @@ $(".wb-frmvld").on("wb-ready.wb-frmvld", function (event) {
 	validateEmail('emailValidationRequired', language);
 	validateNumberDecimalsIngredLimit('ingredLimit_validation',language);
 	$.extend($.validator.messages, {
-	    min: $.validator.format( "One of the contacts in section 3 or 4 must be located in Canada" )
+	    min: $.validator.format( "The notifier must be located in Canada." )
 	});
+//	validateContacts();
 });
 $(document).ready(function(){
 	var language = $( "html" ).attr("lang");
