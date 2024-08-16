@@ -608,7 +608,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
     	var encodedName = encodeURIComponent(name);
 		 $.ajax({
 			 //url: "http://10.148.180.242:8780/cosmetic-server/api/"+ 'v1/substance/findSubstance?name='+encodedName,			
-			 url: radar_cosmetic_endpoint + 'v1/substance/findSubstance?name='+encodedName,
+			 url: radar_cosmetic_endpoint + 'v1/substance/findSubstanceExt?name='+encodedName,
 			 //url: 'http://localhost:8080/cosmetic-server/api/'+'v1/substance/findSubstance?name='+encodedName,
 			 async: true,
 	         type:'GET',
