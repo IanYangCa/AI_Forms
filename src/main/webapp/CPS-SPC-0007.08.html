@@ -770,15 +770,6 @@
 								</div>								  		
 						</div>
 					</div>
-				    <div class="row">
-				        <div class="col-md-9 pull-left">				    	    		
-						     <div class="form-group"><label for="ingredient_exactlimit_{{$index}}" class="required"><span class="field-name">Exact Concentration % (number between 0 and 100, format: 99 or 99.999999)</span> <strong class="required">(required)</strong></label>
-							      <input class="form-control ingredLimit_validation limit_validation" type="text" id="ingredient_exactlimit_{{$index}}" 
-							      name="ingredient_exactlimit_{{$index}}" data-ng-model="ingredient.nominallimit"  data-ng-disabled="! showHideLabel('exact', $index)"
-							      data-ng-change="resetRangeDropDownMenu(ingredient)" placeholder="Exact Concentration %" required size="30" onkeypress="return noEnter(event)"/>
-		   				     </div>
-		   				</div>				    	
-				    </div>
             	 	<div class="row">
 				   		<div class="col-md-6 pull-left">  
 							 <div class="form-group" on-Model-Update="ngModelUpdate"><label for="ingredient_range_{{$index}}"><span class="field-name">Range Code</span></label>
@@ -798,6 +789,15 @@
 							      <input class="form-control ingredLimit_validation lowerLimit_validation" type="text" id="ingredient_lowerlimit_{{$index}}" 
 							      name="ingredient_lowerlimit_{{$index}}" data-ng-model="ingredient.lowerlimit" data-ng-disabled="showHideLabel('range',$index)"
 							      data-ng-change="resetRangeDropDownMenu(ingredient)" placeholder="Lower Concentration %" required size="30" onkeypress="return noEnter(event)"/>
+		   				     </div>
+		   				</div>				    	
+				    </div>
+				    <div class="row">
+				        <div class="col-md-9 pull-left">				    	    		
+						     <div class="form-group"><label for="ingredient_exactlimit_{{$index}}" class="required"><span class="field-name">Exact Concentration % (number between 0 and 100, format: 99 or 99.999999)</span> <strong class="required">(required)</strong></label>
+							      <input class="form-control ingredLimit_validation limit_validation" type="text" id="ingredient_exactlimit_{{$index}}" 
+							      name="ingredient_exactlimit_{{$index}}" data-ng-model="ingredient.nominallimit"  data-ng-disabled="! showHideLabel('exact', $index)"
+							      data-ng-change="resetRangeDropDownMenu(ingredient)" placeholder="Exact Concentration %" required size="30" onkeypress="return noEnter(event)"/>
 		   				     </div>
 		   				</div>				    	
 				    </div>
