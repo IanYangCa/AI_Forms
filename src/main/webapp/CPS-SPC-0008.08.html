@@ -285,12 +285,6 @@
 			<h2>Déclarant - Section 3</h2>
 			<p>Le déclarant peut être le fabricant, un importateur ou la personne responsable désignée. Toute correspondance sera envoyée au déclarant. Indiquez la dénomination sociale officielle complète, 
 			l'adresse postale en entier et les coordonnées de la personne/entreprise qui soumet la déclaration.</p>			
-	
-	       	<label for="canadaContactSize">
-	       		<span class="field-name" style="visibility:hidden;">Contact Information</span> 
-	    	</label>
-	    	<input type="text" style="visibility:hidden;" id="canadaContactSize" readonly name="canadaContactSize" ng-model="canadaContactSize" min="1" />
-	     		
 		    <div class="row">
 			   	<div class="col-md-6 pull-left">     		
 			      	<div class="form-group"><label for="submitter_organizationName" class="required"><span class="field-name">Nom de l'entreprise (dénomination sociale officielle)</span> <strong class="required">(obligatoire)</strong></label>
@@ -355,7 +349,7 @@
 			    </div>
 	            <div class="col-md-6 pull-right">
 	                <div class="form-group"><label for="submitter_lstCountry"><span class="field-name">Pays</span></label>
-	                                <select class="form-control" id="submitter_lstCountry" name="submitter_lstCountry" ng-model="submitter.lstCountry" 
+	                                <select class="form-control submitter_country" id="submitter_lstCountry" name="submitter_lstCountry" ng-model="submitter.lstCountry" 
 	                                        ng-change="populateObjectProperty('submitter.lstCountry', 'submitter.country');
 	                                                   resetCountryRelatedFields('submitter.otherCountry', 'submitter.lstProvince', 'submitter.lstState', 'submitter.region', 'submitter.provinceRegion');">
 	                                    <option value="">Sélectionnez un pays</option>
@@ -488,6 +482,17 @@
 	    			<p>Sélectionnez la personne-ressource. Fournissez le nom du fabricant comme il apparaît sur l'étiquette du produit. Fournissez également tout autre fabricants, distributeur canadien et les agents authorisé d’agir au nom du notifiant.</p>
 	    			<p>Vous devez créer une personne-ressource pour le fabricant et pour les coordonnées destinées aux consommateurs qui figurent sur l'étiquette du produit. Vous pouvez également ajouter des personnes-ressources pour des fabricants additionnels et des agents autorisés à agir au nom du déclarant. Cliquez sur le bouton « Ajouter une personne-ressource » pour ajouter une autre personne-ressource. Cliquez sur le bouton « Enlever personne-ressource » pour enlever une personne-ressource.</p>
 	    		</div>
+	    		<!-- This area is for contact type message -->
+				<label for="labelContactTypeMsg" ></label>
+				<label for="manufacturerContactTypeMsg" ></label>
+				<input type="text" style="visibility:hidden;" class="labelContactTypeMsg" value="invalidContactType"
+					name="labelContactTypeMsg" readonly
+					id="labelContactTypeMsg"/>
+				<input type="text" style="visibility:hidden;" class="manufacturerContactTypeMsg" value="manufacturerContactTypeMsg"
+					name="manufacturerContactTypeMsg" readonly
+					id="manufacturerContactTypeMsg"/>
+
+	
 	    		<div class="panel panel-primary" ng-repeat="contact in contacts.contact track by $index" on-finish-render-contacts>
 		   			<div class="panel-heading"><h3 class="panel-title">Personne-ressource {{$index + 1}} </h3></div>
 		   			<div class="panel-body">
@@ -497,7 +502,7 @@
 							</div>
 							<div class="col-md-6 pull-right"> 
 								<div class="form-group"><label for="contact_lkpContactContextId_{{$index}}" class="required"> <span class="field-name">Type de personne-ressource</span> <strong class="required">(obligatoire)</strong></label>
-					    			<select class="form-control" id="contact_lkpContactContextId_{{$index}}" name="contact_lkpContactContextId_{{$index}}"
+					    			<select class="form-control contactType_validation" id="contact_lkpContactContextId_{{$index}}" name="contact_lkpContactContextId_{{$index}}"
 					    					ng-model="contact.lkpContactContextId"
 					    					ng-options="obj.id as obj.name for obj in lstContactTypesF_cn" required>
 					  						<option value="">Sélectionnez un type de personne-ressource</option>
@@ -927,13 +932,12 @@
 <script>
 $(".wb-frmvld").on("wb-ready.wb-frmvld", function (event) {
 	  var language = $( "html" ).attr("lang");
-	validateGroup('required_group', 'Un courriel ou un Nº de téléphone est obligatoire.');	
 	validateEmail('emailValidationRequired', language);
 	validateEmail('emailValidation', language);
 	validateNumberDecimalsIngredLimit('ingredLimit_validation',language);
-	$.extend($.validator.messages, {
-	    min: $.validator.format( "Le déclarant doit être situé au Canada." )
-	});
+	validateNotifierCountry();
+	validateLabelContact();
+	validateManufacturerContact();
 });
 $(document).ready(function(){
 	var language = $( "html" ).attr("lang");
