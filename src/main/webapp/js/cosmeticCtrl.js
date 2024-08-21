@@ -576,29 +576,28 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
     {
         var language = $( "html" ).attr("lang");
 		var errorMessage ="";
-		if(name!="" && name!=undefined)
-		{
+		if(name!="" && name!=undefined) {
 			 $scope.callAjax(name,otherName,index,language);  
-		}
-		else
-	        {
-	            if(language=="en")
-	            {
-			   		errorMessage=$scope.ingredientSearchErrorMessage[1].value;
-	            }
-	            else if(language=="fr")
-	            {
-					errorMessage=$scope.ingredientSearchErrorMessageF[1].value;
-	            }
-				angular.forEach($scope.ingredients.ingredient, function(value, key) 
-     			{
-					if(key==index)
-					{	
-						//Add error message to ingredient object error message field				    	
-							value.errorMessage=errorMessage;
-					}
-     			});	            
-	        }
+		} else if(otherName!="" && otherName!=undefined){
+			 $scope.callAjax(otherName,name,index,language);  
+		} else {
+            if(language=="en")
+            {
+		   		errorMessage=$scope.ingredientSearchErrorMessage[1].value;
+            }
+            else if(language=="fr")
+            {
+				errorMessage=$scope.ingredientSearchErrorMessageF[1].value;
+            }
+			angular.forEach($scope.ingredients.ingredient, function(value, key) 
+ 			{
+				if(key==index)
+				{	
+					//Add error message to ingredient object error message field				    	
+						value.errorMessage=errorMessage;
+				}
+ 			});	            
+	    }
     };
     
     //Ajax call
@@ -611,7 +610,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
     	var encodedName = encodeURIComponent(name);
 		 $.ajax({
 			 //url: "http://10.148.180.242:8780/cosmetic-server/api/"+ 'v1/substance/findSubstance?name='+encodedName,			
-			 url: radar_cosmetic_endpoint + 'v1/substance/findSubstance?name='+encodedName,
+			 url: radar_cosmetic_endpoint + 'v1/substance/findSubstanceExt?name='+encodedName,
 			 //url: 'http://localhost:8080/cosmetic-server/api/'+'v1/substance/findSubstance?name='+encodedName,
 			 async: true,
 	         type:'GET',
