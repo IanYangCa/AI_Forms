@@ -827,7 +827,7 @@
 					    <div class="row">
 					    	<div class="col-md-6 pull-left"> 				    	
 							    <div class="form-group"><label for="ingredient_lkpIngredientValidationIdStr_{{$index}}"><span class="field-name">Résultat de recherche</span></label>					
-							    			 <input class="form-control" type="text" id="ingredient_lkpIngredientValidationIdStr_{{$index}}" name="ingredient_lkpIngredientValidationIdStr_{{$index}}" ng-model="ingredient.lkpIngredientValidationIdStr" size="70" readonly="readonly" onkeypress="return noEnter(event)"/>
+							    			 <input class="form-control searchResult" type="text" id="ingredient_lkpIngredientValidationIdStr_{{$index}}" name="ingredient_lkpIngredientValidationIdStr_{{$index}}" ng-model="ingredient.lkpIngredientValidationIdStr" size="70" readonly="readonly" onkeypress="return noEnter(event)"/>
 						    	</div>
 						    </div>
 						</div>
@@ -875,13 +875,16 @@
 	       		</div>
 	  </div>
 	  <div id="document">
-  		  <div common-documents-main></div>
+  		  <div common-documents-main-csmtc></div>
   	  </div>
+	 <div id="SaveOrExport" >	
+		 <div common-save></div>
+	 </div>   
 	  <div id="submitForm" >                    
          <div common-Submit-Online-Only-Incident-Report-Captcha-Fr></div>
      </div>
-	 <div id="SaveOrExport" >	
-		 <div common-save-view-report-main></div>
+	 <div id="Import" >	
+		 <div common-import></div>
 	 </div>   
     </form>
 </div>
@@ -938,6 +941,7 @@ $(".wb-frmvld").on("wb-ready.wb-frmvld", function (event) {
 	validateNotifierCountry();
 	validateLabelContact();
 	validateManufacturerContact();
+	validateDocumentTypes();
 });
 $(document).ready(function(){
 	var language = $( "html" ).attr("lang");

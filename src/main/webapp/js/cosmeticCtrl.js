@@ -125,6 +125,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 	    $scope.formIdTemp=mapLstNo["formId"];
 
 
+
     if(angular.element('#caseNoSubmissionNo').length)
 	   	{
  
@@ -1253,7 +1254,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
     $scope.submitForm = function(event) {
 		$scope.countCanadaContact();
 		//$scope.validateContactType();
-		$scope.$apply();
+		//$scope.$apply();
 
    	  if(!angular.element("#hcform").valid())
      {
@@ -1293,30 +1294,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 	$scope.updateLowerUpperlimit = function(){
 		var totalLowerSum = 0;
 		var totalUpperSum = 0;
-		var lowerLimits = $('.lowerLimit_validation');
-		var upperLimits = $('.upperLimit_validation');
-		var exactLimits = $('.limit_validation');
-		$scope.ingredients
 		var i = 0;
-//		while (i < upperLimits.length) {
-//			var valueTmpMin="";
-//			var valueTmpMax="";
-//			var exactVal = "";
-//			if($scope.language=="fr") {
-//				valueTmpMax=lowerLimits[i].value.replace(/\,/g,".").replace(/\s+/g, '');
-//				valueTmpMin=upperLimits[i].value.replace(/\,/g,".").replace(/\s+/g, '');
-//				exactVal=exactLimits[i].value.replace(/\,/g,".").replace(/\s+/g, '');
-//			} else {
-//				valueTmpMax=lowerLimits[i].value.replace(/\,/g,"").replace(/\s+/g, '');
-//				valueTmpMin=upperLimits[i].value.replace(/\,/g,"").replace(/\s+/g, '');
-//				exactVal=exactLimits[i].value.replace(/\,/g,"").replace(/\s+/g, '');
-//			}
-//			totalLowerSum += parseFloat(valueTmpMax) || 0;
-//			totalUpperSum += parseFloat(valueTmpMin) || 0;
-//			totalLowerSum += parseFloat(exactVal) || 0;
-//			totalUpperSum += parseFloat(exactVal) || 0;
-//		    i++;
-//		}
 		while (i < $scope.ingredients.ingredient.length) {
 			var valueTmpMin="";
 			var valueTmpMax="";
@@ -1338,6 +1316,35 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 }]);
 //-----------------------RADAR-3313-----------------------
 
+function validateDocumentTypes() {
+	var language = $( "html" ).attr("lang");
+	var msgEn='One or more ingredient is described as restricted on the Cosmetic Ingredient Hotlist . A copy of the label must be attached in Section 6 of the form. The document type to be selected must be “Label – Text” or “Label – Marketplace”';
+	var msgFr="Un ou plusieurs ingrédients sont décrits comme étant restreints sur la Liste critique des ingrédients de cosmétiques. Une copie de l'étiquette doit être jointe à la section 6 du formulaire. Le type de document à sélectionner doit être « Étiquette – Texte » ou « Étiquette – Marché ».";
+	var msg="";
+	if(language=="fr") {
+		msg=msgFr;
+	} else {
+		msg=msgEn;
+	}
+	$.validator.addMethod("docTypeRequired", function() {	
+		var checkDoc = false;
+		angular.forEach($(".searchResult"),function(element){
+			if("Restricted"==element.value || "Restreinte"==element.value){
+				checkDoc = true;
+			}
+		});
+		if(checkDoc){
+			checkDoc = false;
+			angular.forEach($(".documentType"),function(element){
+				if(element.value && (element.value == 4 || element.value==5)){
+					checkDoc = true;
+				}
+			});
+		}
+		return checkDoc;
+	}, msg);
+
+}
 function validateConcentrationLimits() {
 	var language = $( "html" ).attr("lang");
 	var minMsgEn="Invalid upper concentration value(s). The total upper concentration for all the entered ingredients must be >=100%.";
@@ -1362,7 +1369,6 @@ function validateConcentrationLimits() {
 	$.validator.addMethod("minValue100", function() {	
 		var totalSum = 0;
 		var upperLimits = $('.upperLimit_validation');
-//		var mayContains = $('.may_contain');
 		var exactLimits = $('.limit_validation');
 	
 		let i = 0;
@@ -1372,19 +1378,16 @@ function validateConcentrationLimits() {
 			var valueTmpMin="";
 			var exactVal = "";
 	
-			// if the ingredient has "May Contain" checkbox checked, do not add to calculation
-//			if(!mayContains[i].checked){
-				if(language=="fr")
-				{
-					valueTmpMin=upperLimits[i].value.replace(/\,/g,".").replace(/\s+/g, '');
-					exactVal=exactLimits[i].value.replace(/\,/g,".").replace(/\s+/g, '');
-				}
-				else if(language=="en")
-				{
-					valueTmpMin=upperLimits[i].value.replace(/\,/g,"").replace(/\s+/g, '');
-					exactVal=exactLimits[i].value.replace(/\,/g,"").replace(/\s+/g, '');
-				}
-//			}
+			if(language=="fr")
+			{
+				valueTmpMin=upperLimits[i].value.replace(/\,/g,".").replace(/\s+/g, '');
+				exactVal=exactLimits[i].value.replace(/\,/g,".").replace(/\s+/g, '');
+			}
+			else if(language=="en")
+			{
+				valueTmpMin=upperLimits[i].value.replace(/\,/g,"").replace(/\s+/g, '');
+				exactVal=exactLimits[i].value.replace(/\,/g,"").replace(/\s+/g, '');
+			}
 			totalSum += parseFloat(valueTmpMin) || 0;
 			totalSum += parseFloat(exactVal) || 0;
 		    i++;
@@ -1406,19 +1409,16 @@ function validateConcentrationLimits() {
 			
 			var valueTmpMax="";
 	
-			// if the ingredient has "May Contain" checkbox checked, do not add to calculation
-//			if(!mayContains[i].checked){
-				if(language=="fr")
-				{
-					valueTmpMax=lowerLimits[i].value.replace(/\,/g,".").replace(/\s+/g, '');
-					exactVal=exactLimits[i].value.replace(/\,/g,".").replace(/\s+/g, '');
-				}
-				else if(language=="en")
-				{
-					valueTmpMax=lowerLimits[i].value.replace(/\,/g,"").replace(/\s+/g, '');
-					exactVal=exactLimits[i].value.replace(/\,/g,"").replace(/\s+/g, '');
-				}
-//			}
+			if(language=="fr")
+			{
+				valueTmpMax=lowerLimits[i].value.replace(/\,/g,".").replace(/\s+/g, '');
+				exactVal=exactLimits[i].value.replace(/\,/g,".").replace(/\s+/g, '');
+			}
+			else if(language=="en")
+			{
+				valueTmpMax=lowerLimits[i].value.replace(/\,/g,"").replace(/\s+/g, '');
+				exactVal=exactLimits[i].value.replace(/\,/g,"").replace(/\s+/g, '');
+			}
 			totalSum += parseFloat(valueTmpMax) || 0;
 			totalSum += parseFloat(exactVal) || 0;
 		    i++;

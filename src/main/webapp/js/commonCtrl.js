@@ -531,13 +531,13 @@ return {
 		if(language=="en")
 		{
 			$scope.formTitle="Cosmetic Notification Form";
-			$scope.submitTitleInsertVal="How to submit your Cosmetic Notification Form - Section 7";
+			$scope.submitTitleInsertVal="How to submit your Cosmetic Notification Form - Section 8";
 			$scope.sectionNumber="- Section 8"; 
 			$scope.uploadSideBtnMsg="Cosmetic Notification Form";
 			$scope.howToViewFormHeader="Viewing or editing a previously saved Cosmetic Notification Form";
 			$scope.howToSaveFormHeader="Saving your Cosmetic Notification Form information";
 		//	$scope.saveViewMainTitle1="How to save your Cosmetic Notification Form or edit a previously saved Cosmetic Notification Form - Section 8";
-			$scope.saveViewMainTitle1="How to save your Cosmetic Notification Form - Section 8";
+			$scope.saveViewMainTitle1="How to save your Cosmetic Notification Form - Section 7";
 			$scope.saveViewMainTitle2="How to view/edit your previous Cosmetic Notification Form - Section 9";
 			$scope.howToViewFormMsg1='From a blank form webpage (use F5/refresh to clear current form and refresh the page).';
 			$scope.howToViewFormMsg7='Ensure the online form is empty (does not contain information from another Cosmetic Notification Form) BEFORE you upload your information file.';
@@ -546,7 +546,7 @@ return {
 			$scope.lstSubmitOption=$scope.lstSubmitOptions;
 			$scope.lstDocumentTypes=$scope.lstDocumentTypesCosme;
 			$scope.DocumentsTitle="Documents and pictures - Section 6";
-			$scope.DocumentsSubText="Add any additional required documents. Consult the guide.";
+			$scope.DocumentsSubText="Use this section to submit product labels, evidence of safety, or any other documents relevant to this product, if applicable.  Refer to the Guidance Document <a href='https://www.canada.ca/en/health-canada/services/consumer-product-safety/cosmetics/notification-cosmetics/guidance-document-complete-cosmetic-notification-form.html#6' target='_blank'>How to complete a Cosmetic Notification form</a> for more information.";
 		//	$scope.howToSaveFormMsg5="Save AFTER the Case Number and Submission Number are provided. Rename your file to include the Case Number and Submission Number.";
 			$scope.howToSubmitSectionBulletMsg3="You will see a pop up displaying a confirmation that your submission was successful along with the assigned Case Number and Submission Number.";
 			$scope.howToSubmitSectionBulletMsg4="Save the information entered on the online form on your computer once the Case Number and Submission Number are provided.  See section on 'How to save' for more details.";
@@ -556,16 +556,20 @@ return {
 		    $scope.alertMsg3 = 'Warning: You clicked on "Upload Information". A ' + $scope.uploadSideBtnMsg + ' Information file must be selected before you attempt to upload one. <br><br>Please select a file using the "Browse" button.';
 		    $scope.title="Title";
 			$scope.howToSaveFormMsgMain2='We also recommend that you save a readable copy of your form (e.g. “Print to PDF” from the webpage) should you wish to share the ' + formList['CPS-SPC-0007.08'].formName + ' with third parties.';
+		    $scope.howToSaveFormMsgMain1 = "You must save a copy of your form in the .HCXS file format (default). You will need this copy in order to submit an amendment or to discontinue the sale of the product to comply with the relevant regulatory requirements. The .HCXS file is proprietary to Health Canada intended to save the information inputted into the form, not the actual form itself, and cannot be accessed outside the form. The .HCXS files can only be viewed by uploading them into Section 9 of a blank form.";
+		    $scope.howToSaveFormMsgMain2 = "Please note that if you do not save a copy of the .HCXS file, you will be required to manually re-enter the information when submitting an amendment or a discontinuation of sale for the product.";
+		    $scope.howToSaveFormMsgMain3 = "Health Canada recommends you save a PDF version of your form (e.g. \“Print to PDF\” from the webpage) as this format will allow you to recall and see the information as it was entered into the form without having to access the information again via the online form. In addition, should you wish, you could share the PDF version of the form with third parties.";
+		    $scope.howToSaveFormMsgMain4 = "As you must use the Case and Submission number(s) when communicating with Health Canada about your file, it is a good idea to include either of them/one of them in the file name when saving your form.";
 		}
 		else if(language=="fr")
 		{
 			$scope.formTitle="Déclaration de cosmétique - Formulaire";
-			$scope.submitTitleInsertVal="Comment soumettre votre Déclaration de cosmétique - Section 7";
+			$scope.submitTitleInsertVal="Comment soumettre votre Déclaration de cosmétique - Section 8";
 			$scope.sectionNumber="- Section 8";
 			$scope.uploadSideBtnMsg="Déclaration de cosmétique";
 			$scope.howToViewFormHeader="Consulter ou modifier les renseignements d\'une Déclaration de cosmétique préalablement sauvegardée";
 			$scope.howToSaveFormHeader="Sauvegarder les renseignements de votre Déclaration de cosmétique";
-			$scope.saveViewMainTitle1="Comment sauvegarder votre Déclaration de cosmétique - Section 8";
+			$scope.saveViewMainTitle1="Comment sauvegarder votre Déclaration de cosmétique - Section 7";
 			$scope.saveViewMainTitle2="Comment consulter ou modifier une Déclaration de cosmétique préalablement sauvegardée - Section 9";
 			$scope.howToViewFormMsg1='À partir d\'un formulaire vierge de la page Web (tapez F5 ou Actualiser pour vider le formulaire et rafraîchir la page).';
 			$scope.howToViewFormMsg7=' Assurez-vous que le formulaire en ligne soit vide (ne contienne pas de renseignements d\'un autre formulaire de Déclaration de cosmétique) AVANT de télécharger les renseignements.';
@@ -574,7 +578,7 @@ return {
 			$scope.lstSubmitOption=$scope.lstSubmitOptionsF;
 			$scope.lstDocumentTypes=$scope.lstDocumentTypesCosmeF;
 			$scope.DocumentsTitle="Documents et images - Section 6";
-			$scope.DocumentsSubText="Ajoutez tous les documents supplémentaires requis. Consultez le guide.";
+			$scope.DocumentsSubText="Utilisez cette section pour joindre une copie des étiquettes du produit, des preuves de sécurité ou autres documents pertinents pour ce produit, s’il y a lieu. Pour en savoir plus, consultez le document d’orientation <a href='https://www.canada.ca/fr/sante-canada/services/securite-produits-consommation/cosmetiques/declaration-produits-cosmetiques/document-reference-comment-remplir-formulaire-declaration-cosmetiques.html#6' target='_blank'>Comment remplir un formulaire de déclaration de cosmétiques</a>. ";
 		//	$scope.howToSaveFormMsg5="Sauvegardez APRÈS avoir reçu le Numéro de cas et le Numéro de soumission. Renommez votre fichier pour y inclure le Numéro de cas et le Numéro de soumission.";
 			$scope.howToSubmitSectionBulletMsg3="Une fois le formulaire soumis avec succès, une fenêtre contextuelle s\'ouvrira et elle affichera la confirmation d\'envoi de la soumission ainsi que le Numéro de cas et le Numéro de soumission.";
 			$scope.howToSubmitSectionBulletMsg4="Sauvegardez les renseignements de votre formulaire en ligne lorsque le Numéro de cas et le Numéro de soumission sont présents sur le formulaire. Veuillez consulter la section « Comment sauvegarder » pour de plus amples détails.";
@@ -1261,6 +1265,25 @@ angular.module('commonCtrl').directive('commonDocumentsMainBrowseButtonFood',fun
 angular.module('commonCtrl').directive('commonDocumentsMainBrowseButtonClaim',function()
 		{
 			return{	templateUrl:'formTemplates/DocumentsMain_BrowseButtonClaim.html'};	
+		});
+angular.module('commonCtrl').directive('commonDocumentsMainCsmtc',function()
+		{
+			return{	templateUrl:'formTemplates/DocumentsMainCsmtc.html'};	
+		});
+angular.module('commonCtrl').directive('commonDocumentsMainBodyPanelCsmtc',function()
+		{
+			return{	templateUrl:'formTemplates/DocumentsMain_PanelBodyCsmtc.html'};	
+		});
+angular.module('commonCtrl').directive('commonDocumentsMainBrowseButtonCsmtc',function()
+		{
+			return{	templateUrl:'formTemplates/DocumentsMain_BrowseButtonCsmtc.html'};	
+		});
+angular.module('commonCtrl').directive('commonSave', function(){
+			return{	templateUrl:'formTemplates/HowToSaveMain.html'};	
+		});
+angular.module('commonCtrl').directive('commonImport',function()
+		{
+			return{	templateUrl:'formTemplates/HowToViewMain.html'};	
 		});
 
 
