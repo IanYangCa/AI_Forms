@@ -456,9 +456,6 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
     //----------------------------START CONTACTS---------------------------------------------------------------------------
     $scope.contacts = {};
     $scope.contacts.contact = [{}];
-    $scope.canadaContactSize=0;
-    $scope.hasLabelContact=false;
-    $scope.hasManufacturer=false;    
 
     $scope.addContact = function () {
     	$scope.contacts.contact.push({});	
@@ -1055,29 +1052,6 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 	 ];
  
     //----------------------------START OF IMPORT/EXPORT FUNCTIONS---------------------------------------------------------------------------
-    $scope.countCanadaContact = function(){
-    	
-    	var submitter=$scope.submitter;
-	    $scope.canadaContactSize = (submitter.country =="Canada")? 1:0;
-   };
-    
-   $scope.validateContactType = function(){
-    	
-    	var submitter=$scope.submitter;
-	   	var contactObject=$scope.contacts;
-		 
-		var contactSize = contactObject.contact.length;
-		var canadaContactSize = (submitter.country =="Canada")? 1:0;
-		
-	    for (var count=0; count<contactSize; count++) {
-	    	if (contactObject.contact[count].country == "Canada") {
-	    		canadaContactSize ++;
-	    	}
-	    }
-	    
-	    $scope.canadaContactSize = canadaContactSize;
-
-   };
     
     $scope.exportSections = [
                              'form',
@@ -1252,9 +1226,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
     };
     
     $scope.submitForm = function(event) {
-		$scope.countCanadaContact();
-		//$scope.validateContactType();
-		//$scope.$apply();
+
 
    	  if(!angular.element("#hcform").valid())
      {
@@ -1442,24 +1414,147 @@ function validateConcentrationLimits() {
 	});
 }
 
-function validateContacts(){
+
+function validateLabelContactInfo(){
+
+	var language = $( "html" ).attr("lang");
+	var notifierCanadaRegidencyMsgEn="error msg en.";
+	var notifierCanadaRegidencyMsgFr="error msg fr.";
+	var notifierCanadaRegidencyMsg="";
+	if(language=="en")
+	{	
+		notifierCanadaRegidencyMsg = notifierCanadaRegidencyMsgEn;
+	}
+	else if(language=="fr")
+	{
+		notifierCanadaRegidencyMsg = notifierCanadaRegidencyMsgFr;
+	}		
+
+	$.validator.addMethod("notifierContactVerification", function(value, element) {	
+ 
+		var submitterCountry = $('.submitter_country');
+
+		let i = 0;
+
+		while (i < submitterCountry.length){
+			var selectedCountry = submitterCountry[i];
+ 		
+			if(selectedCountry.selectedOptions[0].text == 'Canada'){
+				return true;
+			}
+			i++;
+		}
+		return false;
+ 
+	}, notifierCanadaRegidencyMsg);
+ 
+	
+	$(".submitter_country").each(function () {
+		$(this).rules('add', {				
+			notifierContactVerification:true,
+		});
+	}); 
+}
+
+
+function validateNotifierCountry(){
+
+	var language = $( "html" ).attr("lang");
+	var notifierCanadaRegidencyMsgEn="The notifier must be located in Canada.";
+	var notifierCanadaRegidencyMsgFr="Le déclarant doit être situé au Canada.";
+	var notifierCanadaRegidencyMsg="";
+	if(language=="en")
+	{	
+		notifierCanadaRegidencyMsg = notifierCanadaRegidencyMsgEn;
+	}
+	else if(language=="fr")
+	{
+		notifierCanadaRegidencyMsg = notifierCanadaRegidencyMsgFr;
+	}		
+
+	$.validator.addMethod("notifierContactVerification", function(value, element) {	
+ 
+		var submitterCountry = $('.submitter_country');
+
+		let i = 0;
+
+		while (i < submitterCountry.length){
+			var selectedCountry = submitterCountry[i];
+ 		
+			if(selectedCountry.selectedOptions[0].text == 'Canada'){
+				return true;
+			}
+			i++;
+		}
+		return false;
+ 
+	}, notifierCanadaRegidencyMsg);
+ 
+	
+	$(".submitter_country").each(function () {
+		$(this).rules('add', {				
+			notifierContactVerification:true,
+		});
+	}); 
+}
+
+
+function validateManufacturerContact(){
  
 	var language = $( "html" ).attr("lang");
-	var labelContactMissingEn="add label contact ";
-	var labelContactMissingFr="add label contact ";
-	var manufacturerContactMissingEn="add label contact ";
-	var manufacturerContactMissingFr="add label contact ";
-	var labelContactMissing="";
+	var manufacturerContactMissingEn="Please provide the information on the manufacturer.";
+	var manufacturerContactMissingFr="Veuillez fournir les renseignements sur le fabricant.";
 	var manufacturerContactMissing="";
 	if(language=="en")
 	{	
-		labelContactMissing=labelContactMissingEn;
 		manufacturerContactMissing=manufacturerContactMissingEn;
 	}
 	else if(language=="fr")
 	{
-		labelContactMissing=labelContactMissingFr;
 		manufacturerContactMissing=manufacturerContactMissingFr;
+	}		
+ 
+	$.validator.addMethod("manufacturerContactVerification", function(value, element) {	
+ 
+		var contactList = $('.contactType_validation');
+		var manufacturerContactCounter = 0;
+ 
+		let i = 0;
+ 
+		while (i < contactList.length){
+			var contact = contactList[i];
+			if (contact.selectedOptions[0].text == 'Manufacturer' ||
+					contact.selectedOptions[0].text == 'Fabricant'){ //  Manufacturer contact type
+				manufacturerContactCounter ++;
+			}
+			i++
+		}
+ 
+		return manufacturerContactCounter >= 1;
+ 
+	}, manufacturerContactMissing);
+ 
+
+	$(".manufacturerContactTypeMsg").each(function () {
+		$(this).rules('add', {				
+			manufacturerContactVerification:true,
+		});
+	}); 
+}
+
+function validateLabelContact(){
+ 
+	var language = $( "html" ).attr("lang");
+	var labelContactMissingEn="Please provide the contact information as it appears on the product label.";
+	var labelContactMissingFr="Veuillez fournir les coordonnées figurant sur l’étiquette du produit.";
+	var labelContactMissing="";
+	if(language=="en")
+	{	
+		labelContactMissing=labelContactMissingEn;
+	}
+	else if(language=="fr")
+	{
+		labelContactMissing=labelContactMissingFr;
 	}		
  
  
@@ -1472,25 +1567,23 @@ function validateContacts(){
  
 		while (i < contactList.length){
 			var contact = contactList[i];
-			if (contact.selectedOptions[0].text == 'Label Contact'){ //  label contact ID
+			if (contact.selectedOptions[0].text == 'Label Contact' ||
+					contact.selectedOptions[0].text == 'Coordonnées figurant sur l’étiquette'){ //  label contact type
 				labelContactCounter ++;
 			}
 			i++
 		}
  
-		if (labelContactCounter < 1){
-			return false;
-		}
-		return true;
+		return labelContactCounter >= 1;
  
 	}, labelContactMissing);
  
-	$(".contactVerification").each(function () {
+	$(".labelContactTypeMsg").each(function () {
 		$(this).rules('add', {				
 			lableContactVerification:true,
 		});
 	});
- 
+
 }
  
 
