@@ -589,6 +589,10 @@ return {
 		     		"<br><br>Veuillez choisir un fichier à l'aide du bouton « Parcourir »";
 		    $scope.title="Titre";
 			$scope.howToSaveFormMsgMain2='Nous vous recommandons également d’enregistrer une copie lisible de votre formulaire (p. ex. « Imprimer au format PDF » à partir de la page Web) si vous souhaitez partager votre ' + formList['CPS-SPC-0008.08'].formName + ' avec des tiers.';
+			$scope.howToSaveFormMsgMain1 = "Vous devez enregistrer une copie de votre formulaire au format de fichier .HCXS (par défaut). Vous aurez besoin de cette copie pour soumettre une modification ou un arrêt de la vente pour vous conformer aux exigences réglementaires pertinentes. Le fichier .HCXS appartient à Santé Canada et vise à sauvegarder l’information saisi dans le formulaire, et non le formulaire lui-même, et ne peut pas être consulté en dehors du formulaire. Les fichiers .HCXS ne peuvent être consultés qu’en les téléchargeant dans la section 9 d’un formulaire vierge. ";
+			$scope.howToSaveFormMsgMain2 = "Veuillez noter que si vous ne sauvegardez pas une copie du fichier .HCXS, vous devrez manuellement saisir à nouveau les informations lorsque vous soumettez une modification ou un arrêt de vente pour le produit.";
+			$scope.howToSaveFormMsgMain3 = "Santé Canada vous recommande de sauvegarder une version PDF de votre formulaire (p. ex., « Imprimer en format PDF » à partir de la page Web), car ce format vous permettra de vous rappeler et de voir l’information comme elle a été entrée dans le formulaire sans avoir à accéder de nouveau à l’information au moyen du formulaire en ligne. De plus, si vous le souhaitez, vous pouvez partager la version PDF du formulaire avec des tiers. ";
+			$scope.howToSaveFormMsgMain4 = "Comme vous devez utiliser le(s) numéro(s) de cas et de soumission lorsque vous communiquez avec Santé Canada au sujet de votre dossier, il est judicieux d’inclure l’un ou l’autre dans le nom du fichier lors de la sauvegarde de votre formulaire.";
 		}
 	}
 }
