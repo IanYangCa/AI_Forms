@@ -3,8 +3,6 @@ let lang = "EN";
 const MIN_SCORE_THRESHOLD = 0.3;
 
 function onSubmit(token, form_lang) {
-	submitForm();
-/*
 	if (form_lang == "FR") {
 		lang = "FR";
 	}
@@ -22,7 +20,6 @@ function onSubmit(token, form_lang) {
     .then(handleRecaptchaResponse)
     .catch(handleError)
     .finally(enableBtn);
-*/
 }
 
 function handleRecaptchaResponse(result) {
