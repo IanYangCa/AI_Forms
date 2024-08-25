@@ -1418,8 +1418,8 @@ function validateConcentrationLimits() {
 function validateLabelContactInfo(){
 
 	var language = $( "html" ).attr("lang");
-	var notifierCanadaRegidencyMsgEn="error msg en.";
-	var notifierCanadaRegidencyMsgFr="error msg fr.";
+	var notifierCanadaRegidencyMsgEn="For Label Contact, Postal Address, Email, Telephone or Website is required.";
+	var notifierCanadaRegidencyMsgFr="For Label Contact, Postal Address, Email, Telephone or Website is required. FR";
 	var notifierCanadaRegidencyMsg="";
 	if(language=="en")
 	{	
@@ -1430,30 +1430,45 @@ function validateLabelContactInfo(){
 		notifierCanadaRegidencyMsg = notifierCanadaRegidencyMsgFr;
 	}		
 
-	$.validator.addMethod("notifierContactVerification", function(value, element) {	
+	$.validator.addMethod("labelContactVerification", function(value, element) {	
  
-		var submitterCountry = $('.submitter_country');
+		var elementId = element.id;
 
-		let i = 0;
+		var id = elementId.split('_')[1];
 
-		while (i < submitterCountry.length){
-			var selectedCountry = submitterCountry[i];
- 		
-			if(selectedCountry.selectedOptions[0].text == 'Canada'){
-				return true;
+		if ($("#contact_lkpContactContextId_"+id)[0].selectedOptions[0].text == 'Label Contact' ||
+				$("#contact_lkpContactContextId_"+id)[0].selectedOptions[0].text == 'Coordonnées figurant sur l’étiquette'){ //  label contact type
+	
+			var addressString = $("#contact_address_"+id)[0].value.trim();
+			var emailString   = $("#contact_email_"+id)[0].value.trim();
+			var phoneString   = $("#contact_telephoneNumber_"+id)[0].value.trim();
+			var websiteString = $("#contact_website_"+id)[0].value.trim();
+
+			if( addressString == "" 
+					&& emailString == "" 
+					&& phoneString == "" 
+					&& websiteString == ""){
+				return false;
 			}
-			i++;
+
 		}
-		return false;
+
+		return true;
  
 	}, notifierCanadaRegidencyMsg);
  
-	
-	$(".submitter_country").each(function () {
-		$(this).rules('add', {				
-			notifierContactVerification:true,
+	var labelContactMsgList = $('.labelContactMsg');
+	let i = 0;
+
+	while (i< labelContactMsgList.length){
+
+		$(".labelContactMsg").each(function () {
+			$(this).rules('add', {				
+				labelContactVerification:true,
+			});
 		});
-	}); 
+		i++
+	} 
 }
 
 
@@ -1499,7 +1514,7 @@ function validateNotifierCountry(){
 }
 
 
-function validateManufacturerContact(){
+function validateManufacturerContactExists(){
  
 	var language = $( "html" ).attr("lang");
 	var manufacturerContactMissingEn="Please provide the information on the manufacturer.";
@@ -1542,7 +1557,7 @@ function validateManufacturerContact(){
 	}); 
 }
 
-function validateLabelContact(){
+function validateLabelContactExists(){
  
 	var language = $( "html" ).attr("lang");
 	var labelContactMissingEn="Please provide the contact information as it appears on the product label.";

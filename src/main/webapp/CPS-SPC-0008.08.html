@@ -496,6 +496,11 @@
 	    		<div class="panel panel-primary" ng-repeat="contact in contacts.contact track by $index" on-finish-render-contacts>
 		   			<div class="panel-heading"><h3 class="panel-title">Personne-ressource {{$index + 1}} </h3></div>
 		   			<div class="panel-body">
+		   				<div class="row">
+		   					<div class="col-md-12">
+		   						<label for="labelContactMsg_{{$index}}"></label>
+		   						<input type="text" style="visibility:hidden;" readonly class="labelContactMsg labelContactMsg_{{$index}}" id="labelContactMsg_{{$index}}" name="labelContactMsg_{{$index}}" data-ng-model="contact.lkpContactContextId" />
+		   				</div>
 			    		<div class="row">
 					   		<div class="col-md-6 pull-left">							
 								<input type="checkbox" id="contact_sameAsNotifier_{{$index}}" name="contact_sameAsNotifier_{{$index}}" ng-model="contact.sameAsNotifier" ng-change="sameNotifierChange($index,submitter,contact)" ><label for="contact_sameAsNotifier_{{$index}}" >&#160;&#160;Même que le déclarant</label>
@@ -939,14 +944,15 @@ $(".wb-frmvld").on("wb-ready.wb-frmvld", function (event) {
 	validateEmail('emailValidation', language);
 	validateNumberDecimalsIngredLimit('ingredLimit_validation',language);
 	validateNotifierCountry();
-	validateLabelContact();
-	validateManufacturerContact();
+	validateLabelContactExists();
+	validateManufacturerContactExists();
 	validateDocumentTypes();
 });
 $(document).ready(function(){
 	var language = $( "html" ).attr("lang");
 	$('#submitForm').on("click",function(event){
 		validateConcentrationLimits();
+		validateLabelContactInfo();
 	});
 });
 </script>
