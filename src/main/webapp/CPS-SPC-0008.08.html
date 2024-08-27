@@ -109,13 +109,21 @@
 	  					 </div>					
 					</div>					
 					<div class="col-md-6 pull-right">
-						<div class="form-group" ng-show="report.lkpPurposeId==545622 || report.lkpPurposeId==545625"><label for="report_regulatoryIdentifier"><span class="field-name">Nº de cosmétique (nombre d'un à huit chiffres)</span></label>
+						<div class="form-group" ng-show="report.lkpPurposeId==545622 || report.lkpPurposeId==545625"><label for="report_regulatoryIdentifier"><span class="field-name"><p title="Un numéro de cosmétique est un identifiant unique à 8 chiffres attribué par Santé Canada. Une fois la déclaration de cosmétique traitée, un numéro de cosmétique sera attribué puis envoyé au déclarant par courriel. Si vous n’avez pas encore reçu le numéro de cosmétique pour ce produit, le champ du formulaire pour une modification ou un arrêt de vente peut être laissé vide et le numéro sera ajouté par un agent de Santé Canada.">Nº de cosmétique (nombre d'un à huit chiffres)</p></span></label>
 	            			<input class="form-control" id="report_regulatoryIdentifier" name="report_regulatoryIdentifier" ng-model="report.regulatoryIdentifier" type="text"
 	            				placeholder="ex.00002654" data-rule-digits="true" maxlength="8" onkeypress="return noEnter(event)"/>
 	        			</div>					
 	   				</div>
-	     		</div>      		
-		</div>
+	     		</div>    
+	     		  	<div class="row" data-ng-show="report.lkpPurposeId"> 
+						<div class="col-md-12 pull-left">
+							<div class="form-group">
+								<div data-ng-show="report.lkpPurposeId=='545626'"><span>C’est la première fois que vous transmettez une déclaration cosmétique pour ce produit.</span></div>
+								<div data-ng-show="report.lkpPurposeId=='545622'"><span>Vous avez déjà présenté une déclaration cosmétique pour le produit et vous devez modifier certains renseignements (par exemple, des changements apportées à la marque et au nom du produit, à information de contact ou à la liste/formule des ingrédients). Vous devrez indiquer le numéro de cosmétique dans votre formulaire avant de le transmettre, si disponible.</span></div>
+								<div data-ng-show="report.lkpPurposeId=='545625'"><span>Vous avez déjà déclaré ce produit, mais vous souhaitez aviser Santé Canada que vous avez cessé la vente du produit sur le marché canadien. Vous devrez indiquer le numéro de cosmétique dans votre formulaire avant de le transmettre, si disponible.</span></div>
+							</div>
+						</div>
+					</div>		
 		
 	   	<div id="product">
    			<h2>Produit - Section 2</h2>
