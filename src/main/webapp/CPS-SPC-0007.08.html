@@ -97,7 +97,7 @@
   		  novalidate ng-submit="submitForm($event)">
    	<p><small>Protected when completed and received by Health Canada in accordance with the <a href="https://www.tbs-sct.canada.ca/pol/doc-eng.aspx?id=16578">Policy on Government Security</a> from the Treasury Board Secretariat. </small></p>   	
    	<div class="report">   	 	
-   	 		<h2>Notification Type - Section 1</h2>
+   	 		<h2>Notification Type - Section 1</h2>	   	 	
    	  		<div class="row">
    				<div class="col-md-6 pull-left">
     		 		<div class="form-group"><label for="report_lkpPurposeId" class="required"><span class="field-name">Notification Type</span> <strong class="required">(required)</strong></label>
@@ -106,15 +106,23 @@
 		  							<option data-ng-repeat="obj in lstNotificationTypes" value="{{obj.id}}">{{obj.name}}</option>
 								  </select>
 					</div>
-				</div>					
+				</div>		
 				<div class="col-md-6 pull-right">
-					<div class="form-group" data-ng-show="report.lkpPurposeId==545622 || report.lkpPurposeId==545625"><label for="report_regulatoryIdentifier"><span class="field-name">Cosmetic Number (one to eight-digit number)</span></label>
+					<div class="form-group" data-ng-show="report.lkpPurposeId==545622 || report.lkpPurposeId==545625"><label for="report_regulatoryIdentifier"><span class="field-name"><p title="A Cosmetic Number is a 8-digit unique identifier assigned by Health Canada. Once the cosmetic notification is processed, a Cosmetic Number will be assigned and sent to the notifier via email. If you have not yet received the Cosmetic Number for this product, the field on the form for amendment or discontinuation can be left blank and the number will be added by a Health Canada Officer.">Cosmetic Number (one to eight-digit number)</p></span></label>
             			<input class="form-control" id="report_regulatoryIdentifier" name="report_regulatoryIdentifier" data-ng-model="report.regulatoryIdentifier" type="text"
             				placeholder="ex.00002654" data-rule-digits="true" maxlength="8" onkeypress="return noEnter(event)"/>
         			</div>					
    				</div>
-     		</div>	     
-    </div>
+     		</div>	  
+     		<div class="row" data-ng-show="report.lkpPurposeId"> 
+				<div class="col-md-12 pull-left">
+					<div class="form-group">
+						<div data-ng-show="report.lkpPurposeId=='545626'"><span>This is the first time you are submitting a cosmetic notification for this product.</span></div>
+						<div data-ng-show="report.lkpPurposeId=='545622'"><span>You have previously submitted a cosmetic notification for the product and you need to change some of the information (for example, changes to product brand and name, contact information or ingredient list/formula). You will need to include the cosmetic number to your form before submitting it, if available.</span></div>
+						<div data-ng-show="report.lkpPurposeId=='545625'"><span>You have previously notified this product but wish to advise Health Canada that you have stopped selling the product on the Canadian market. You will need to include the cosmetic number to your form before submitting it, if available.</span></div>
+					</div>
+				</div>
+			</div>
    	
    	<div id="product">
    			<h2>Product - Section 2</h2>
