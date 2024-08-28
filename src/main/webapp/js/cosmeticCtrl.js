@@ -1418,8 +1418,8 @@ function validateConcentrationLimits() {
 function validateLabelContactInfo(){
 
 	var language = $( "html" ).attr("lang");
-	var notifierCanadaRegidencyMsgEn="For Label Contact, Postal Address, Email, Telephone or Website is required.";
-	var notifierCanadaRegidencyMsgFr="For Label Contact, Postal Address, Email, Telephone or Website is required. FR";
+	var notifierCanadaRegidencyMsgEn="Label Contact – At least one of the following fields is required: email, telephone, website or mailing address.";
+	var notifierCanadaRegidencyMsgFr="Coordonnées figurant sur l’étiquette – Au moins un des champs suivants est obligatoire : courriel, numéro de téléphone, site Web ou adresse postale.";
 	var notifierCanadaRegidencyMsg="";
 	if(language=="en")
 	{	
