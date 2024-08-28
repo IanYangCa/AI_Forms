@@ -1312,6 +1312,8 @@ function validateDocumentTypes() {
 					checkDoc = true;
 				}
 			});
+		} else {
+			checkDoc = true;
 		}
 		return checkDoc;
 	}, msg);
