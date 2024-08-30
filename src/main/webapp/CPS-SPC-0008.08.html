@@ -129,7 +129,15 @@
    			<h2>Produit - Section 2</h2>
    			<div class="row">
 	   			<div class="col-md-6 pull-left">
-		   			<div class="form-group"><label for="product_productBrandName" class="required"><span class="field-name">Nom de marque primaire et nom commun du produit (tel qu'il apparaît sur l'emballage)</span> <strong class="required">(obligatoire)</strong></label>					
+		   			<div class="form-group"><label for="product_productBrandName" class="required"><span class="field-name">Nom de marque principal et le nom commun du produit (tel qu’il apparaît sur l’emballage</span> <strong class="required">(obligatoire)</strong></label>					
+		    			
+		    			<div>
+			                Le nom de marque principal et le nom commun du produit sont la gamme de produits (le cas échéant) – Nom du produit. 
+			                À titre d’exemple, si un produit appelé « Shampooing doux à la lavande » est commercialisé par une entreprise nommée « Marque du cosmétique », 
+			                le nom de marque primaire et nom commun du produit serait « Marque du cosmétique – Shampooing doux à la lavande ». 
+			                Un nom comme « Shampooing » n’est pas assez spécifique pour identifier le produit. 
+			            </div>
+		    			
 		    			<textarea class="form-control word-wrap hidden-print" msd-elastic id="product_productBrandName" name="product_productBrandName" ng-model="product.productBrandName" required 
 		    			      placeholder="Nom de marque primaire et nom commun du produit" rows="1" cols="60" maxlength="100" ng-change="copyText(product.productBrandName, 'product_productBrandName')">
 		    			</textarea>
@@ -141,7 +149,13 @@
 		    		</div>		   			
 		    	</div>
 		    	<div class="col-md-6 pull-right">
-		   			<div class="form-group"><label for="product_industryProductIdentifier"><span class="field-name">Référence du déclarant</span></label>					
+		   			<div class="form-group"><label for="product_industryProductIdentifier"><span class="field-name">Référence du déclarant</span></label>	
+		   				<div>
+			                Vous pouvez utiliser ce champ pour les noms ou les numéros que vous utilisez pour le produit à vos propres fins, 
+			                comme un code de formule utilisé par les fabricants sous contrat. Ce champ n’est pas destiné à être utilisé pour communiquer avec Santé Canada.
+			            </div>
+		   			
+		   							
 		    			<textarea class="form-control word-wrap hidden-print" msd-elastic id="product_industryProductIdentifier" name="product_industryProductIdentifier" ng-model="product.industryProductIdentifier" 
 		    			         placeholder="Référence du déclarant" rows="1" cols="60" maxlength="100" ng-change="copyText(product.industryProductIdentifier, 'product_industryProductIdentifier')">
 		    			</textarea>
@@ -169,6 +183,17 @@
 		    
 		    		   
 			<h3>Autres noms du produit</h3>
+			<div>
+		        <p>Vous pouvez indiquer le nom dans d’autres langues ou tout autre nom du produit. <br> <br>
+		           Pour une gamme de produits avec la même composition de base mais qui comportent des variations de nuances ou de couleurs, 
+		           d’odeurs ou de parfums et d’arômes ou de saveurs, vous devez soumettre une seule déclaration. 
+		           Veuillez énumérer les différentes variations de nuances ou de couleurs, d’odeurs ou de parfums et d’arômes ou de saveurs dans cette section.  <br> <br>
+
+		           Entrez un nom de produit par ligne. Cliquez sur le bouton « Ajouter un autre nom » pour ajouter un autre nom de produit. 
+		           Cliquez sur le bouton « Enlever nom » pour enlever un nom de produit. 
+		        </p>
+		    </div>
+			
 			 <div>
 			    <p>Les autres noms du produit inclus les variations de couleur, parfum/fragrance et arôme/saveur où la formulation de base est la même ou les traductions alternatives. 
 			    Entrez un nom de produit par ligne. Cliquez sur le bouton « Ajouter un autre nom » pour ajouter un autre nom de produit. Cliquez sur le bouton « Enlever nom » pour enlever un nom de produit.</p>
@@ -207,9 +232,15 @@
        		<div class="row">
 	   			<div class="col-sm-10"> 
 	    			<div class="form-group"><label for="product_productDescription"><span class="field-name">Description du produit</span></label><br>
-		   				<div id="characterRemaining"><small>Caractères restants : <span>{{1500-product.productDescription.length}}</span></small></div>
+	    				<p>
+		                    Vous pouvez utiliser ce champ pour décrire la raison d’être du produit. 
+		                    Par exemple : c’est un sérum lustrant pour les cheveux ou un shampooing démêlant.  <br><br>
+		                    Vous pouvez également utiliser ce champ pour identifier les produits cosmétiques emballés ensemble. 
+		                    Dans ce cas, vous devriez indiquer le nom et le numéro de cosmétique du ou des produits avec lesquels il est emballé.
+		                </p>
+		   				<div id="characterRemaining"><small>Caractères restants : <span>{{750-product.productDescription.length}}</span></small></div>
 		    			<textarea class="form-control word-wrap hidden-print" msd-elastic id="product_productDescription" name="product_productDescription" ng-model="product.productDescription" 
-		    				       ng-trim="false" placeholder="Description du produit" rows="5" cols="150" maxlength="1500"
+		    				       ng-trim="false" placeholder="Description du produit" rows="5" cols="150" maxlength="750"
 		    				       ng-change="copyText(product.productDescription, 'product_productDescription')">
 		    			</textarea>
 		    			<div class="panel panel-default visible-print">
@@ -222,12 +253,27 @@
 		   	</div>		
  			<div id="areafuncform">
 	    		<br>
-	    		<p>Les trois sections ci-dessous contiennent plusieurs cases à cocher. Veuillez choisir la case la plus appropriée pour chaque section : Zone d'application, Fonction du produit et Forme du produit. 
-	    		Choisissez toutes les cases qui s'appliquent.</p>
+	    		<p>Les quatre sections ci-dessous contiennent plusieurs cases à cocher. Identifiez si le cosmétique est considéré comme sans rinçage ou à rincer. Veuillez également choisir la case la plus appropriée pour chaque section : Zone d'application, Fonction du produit et Forme du produit. Choisissez toutes les cases qui s’appliquent. </p>
+		    	<div class="col-lg-12 col-md-16">
+		            <div class="form-group">
+		                <label for="lkpProductTypeId" class="required">
+		                    <span class="field-name">Type de produit</span> 
+		                    <strong class="required">(obligatoire)</strong>
+		                </label>
+		                <select class="form-control" id="product_type_lkpProductTypeId" name="product_type_lkpProductTypeId" 
+		                        ng-model="product.lkpProductTypeId" required>
+		                    <option value="">Sélectionnez le type de produit</option>
+		                    <option data-ng-repeat="areaType in areaTypeList" value="{{areaType.id}}">
+		                        {{areaType.text}}
+		                    </option>
+		                </select>
+		            </div>
+		        </div>
+		    	
 		    	<div class="row">
 					<div class="col-lg-4 col-md-6">
 		    			<fieldset class="checkboxFieldset">							
-							<legend>Zone d'application</legend>
+							<legend class="required"><span class="field-name">Zone d'application  </span> <strong class="required">(obligatoire)</strong></legend>
 							<div ng-repeat ="areaProduct in areaProductsF" ng-if="$index<areaProducts.length/2" >
 								<input type="checkbox" name="product_area_lkpProductCategoryId_{{$index}}" ng-model="areaProduct.isSelected"  id="product_area_lkpProductCategoryId_{{$index}}" />
 								<label for="product_area_lkpProductCategoryId_{{$index}}"  format-txt-to-html-area-product class="alignCheckboxLabel"></label>
