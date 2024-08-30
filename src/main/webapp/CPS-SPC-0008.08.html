@@ -254,20 +254,25 @@
  			<div id="areafuncform">
 	    		<br>
 	    		<p>Les quatre sections ci-dessous contiennent plusieurs cases à cocher. Identifiez si le cosmétique est considéré comme sans rinçage ou à rincer. Veuillez également choisir la case la plus appropriée pour chaque section : Zone d'application, Fonction du produit et Forme du produit. Choisissez toutes les cases qui s’appliquent. </p>
-		    	<div class="col-lg-12 col-md-16">
-		            <div class="form-group">
-		                <label for="lkpProductTypeId" class="required">
-		                    <span class="field-name">Type de produit</span> 
+		    	<div class="row">
+					 <div class="col-lg-12 col-md-16">
+		            <fieldset class="checkboxFieldset">    
+		                <legend class="required">
+		                    <span class="field-name">Type de Produit</span>
 		                    <strong class="required">(obligatoire)</strong>
-		                </label>
-		                <select class="form-control" id="product_type_lkpProductTypeId" name="product_type_lkpProductTypeId" 
-		                        ng-model="product.lkpProductTypeId" required>
-		                    <option value="">Sélectionnez le type de produit</option>
-		                    <option data-ng-repeat="areaType in areaTypeList" value="{{areaType.id}}">
-		                        {{areaType.text}}
-		                    </option>
-		                </select>
-		            </div>
+		                </legend>                                                                
+		                <div ng-repeat="areaType in areaTypeList">
+						  <label for="product_type_lkpProductTypeId_{{$index}}" format-txt-to-html-area-type class="alignCheckboxLabel">                   
+						    <input type="radio" 
+						           data-ng-model="product.lkpProductTypeId" 
+						           id="product_type_lkpProductTypeId_{{$index}}"
+						           name="product_type_lkpProductTypeId" data-ng-selected=""areaType.id==product.lkpProductTypeId""
+						           ng-click="angular.element(document.getElementById('product_type_lkpProductTypeId_{{$index}}')).scope().populatePropertyByValue($(this).val(), 'product.lkpProductTypeId')"
+						           data-ng-value="areaType.id" />	
+						    {{areaType.text}}
+						  </label>
+						</div>
+		            </fieldset>
 		        </div>
 		    	
 		    	<div class="row">
