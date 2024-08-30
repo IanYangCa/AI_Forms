@@ -516,7 +516,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
     
     //NOTE: lkpIngredientValidationId is defaulted to "not validated"  (520068)
     //When the search ingredient button is not selected and the form is submitted this will ensure that lkpIngredientValidationId has a value
-    $scope.ingredients.ingredient = [{'lkpIngredientValidationId':'520068', 'mayContain': '0'}];
+    $scope.ingredients.ingredient = [{'lkpIngredientValidationId':'520068', 'mayContain': '0','contain':'false','ingredientList':[]}];
     
     $scope.addIngredient = function () {
        $scope.ingredients.ingredient.push({'lkpIngredientValidationId':'520068', 'mayContain': '0'});
@@ -704,7 +704,62 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
     		});
     	});    	
     };
-    
+    $scope.findIngredient = function(contain, searchFor, index){
+		console.log('contain: ' + contain + '    searchFor: ' + searchFor + '   index: ' + index);
+		if(searchFor.length < 3){
+			return;
+		}
+        var language = $( "html" ).attr("lang");
+		var errorMessage ="";
+		if(searchFor!="" && searchFor!=undefined) {
+			 $scope.callAjaxFind(searchFor,contain, index,language);  
+		} else {
+            if(language=="en")
+            {
+		   		errorMessage=$scope.ingredientSearchErrorMessage[1].value;
+            }
+            else if(language=="fr")
+            {
+				errorMessage=$scope.ingredientSearchErrorMessageF[1].value;
+            }
+			angular.forEach($scope.ingredients.ingredient, function(value, key) 
+ 			{
+				if(key==index)
+				{	
+					//Add error message to ingredient object error message field				    	
+						value.errorMessage=errorMessage;
+				}
+ 			});	            
+	    }
+	};
+    $scope.callAjaxFind = function(name,contain,index,language)
+    {
+    	var map = {};
+    	map['language']=language;
+    	map['index']=index;
+    	map['contain']=contain;
+    	var encodedName = encodeURIComponent(name);
+		 $.ajax({
+			 //url: "http://10.148.180.242:8780/cosmetic-server/api/"+ 'v1/substance/findSubstance?name='+encodedName,			
+			 url: radar_cosmetic_endpoint + 'cosmeticService?substanceName='+encodedName+'&contain='+contain,
+			 //url: 'http://localhost:8080/cosmetic-server/api/'+'v1/substance/findSubstance?name='+encodedName,
+			 async: true,
+	         type:'GET',
+	         map:map,
+	         headers: {},
+	         dataType: 'json',
+	         success: $scope.ajaxSuccessFind,
+	         error: $scope.ajaxError	
+		 });
+
+    };
+    $scope.ajaxSuccessFind = function(data, status, headers, config,map)
+    {
+    	 var index = this.map['index'];
+         $scope.ingredients.ingredient[index].ingredientList = data;
+         jQuery('#ingredient_name_'+index).removeClass('hidden');
+         $scope.$apply();
+    };
     $scope.lkpIngredientValidationIdsE=[
                  	 {"id": "1", "lkpId": "520053","name": "Not_found","nameStr": "Not Found"},                
                  	 {"id": "2", "lkpId": "520054","name": "Unknown","nameStr": "Unknown"},                
@@ -945,6 +1000,12 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
     };
     $scope.copyText = function (val, nm) {
     	commonCtrlMethods.copyText(val, nm);    	
+    };
+    $scope.operatorChange = function (elm) {
+    	var id = elm.id;
+    	var temp = id.split('_');
+    	var index = temp[temp.length -1];
+    	$scope.ingredients.ingredient[index].contain = $(elm).val();    	
     };
 	//----------------------------END OF CALLING COMMON FUNCTIONS---------------------------------------------------------------------------
     
