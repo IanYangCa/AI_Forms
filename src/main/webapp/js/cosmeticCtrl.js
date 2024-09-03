@@ -516,10 +516,10 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
     
     //NOTE: lkpIngredientValidationId is defaulted to "not validated"  (520068)
     //When the search ingredient button is not selected and the form is submitted this will ensure that lkpIngredientValidationId has a value
-    $scope.ingredients.ingredient = [{'lkpIngredientValidationId':'520068', 'mayContain': '0','contain':'false','ingredientList':[]}];
+    $scope.ingredients.ingredient = [{'ingredientName':'','lkpIngredientValidationId':'520068', 'mayContain': '0','contain':'false','ingredientList':[]}];
     
     $scope.addIngredient = function () {
-       $scope.ingredients.ingredient.push({'lkpIngredientValidationId':'520068', 'mayContain': '0'});
+       $scope.ingredients.ingredient.push({'ingredientName':'','lkpIngredientValidationId':'520068', 'mayContain': '0', 'contain':'false'});
     };
     
     $scope.deleteIngredient = function (index) {
@@ -704,6 +704,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
     		});
     	});    	
     };
+    $scope.showSearchResult = false;
     $scope.findIngredient = function(contain, searchFor, index){
 		console.log('contain: ' + contain + '    searchFor: ' + searchFor + '   index: ' + index);
 		if(searchFor.length < 3){
@@ -757,7 +758,10 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
     {
     	 var index = this.map['index'];
          $scope.ingredients.ingredient[index].ingredientList = data;
-         jQuery('#ingredient_name_'+index).removeClass('hidden');
+         if(!$scope.showSearchResult && data.length > 0){
+	         jQuery('#ingredient_name_'+index).toggle();
+	         $scope.showSearchResult = true;
+		 }
          $scope.$apply();
     };
     $scope.lkpIngredientValidationIdsE=[

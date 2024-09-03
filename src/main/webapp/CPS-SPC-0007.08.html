@@ -762,20 +762,24 @@
             	 	<!-- angular.element(document.getElementById('product_industryProductIdentifier')).scope(). -->
             	 	<div class="row">
 			   			<div class="col-md-12 pull-left">
-					    			<label for="ingredient_contain_{{$index}}" style="display:inline-flex;"><span class="field-name">Operator</span>&nbsp;&nbsp;
-						    			 <select class="form-control" id="ingredient_contain_{{$index}}" name="ingredient_contain_{{$index}}"
+					    			<label for="ingredient_contain_{{$index}}" style="display:inline-flex;"><span class="field-name">Operator</span>&nbsp;&nbsp;</label>
+						    			 <select class=" id="ingredient_contain_{{$index}}" name="ingredient_contain_{{$index}}"
 						    					 data-ng-model="ingredient.contain" 
 						    					 onchange="angular.element(document.getElementById('product_industryProductIdentifier')).scope().operatorChange(this)">
 						  						 <option value="false" label="Begins With">Begins With</option>
 						  						 <option value="true" label="Contain">Contain</option>
 										 </select>
 						    			&nbsp;&nbsp;  
-					    			 </label>
+					    			 
 					    			 <button type="button" data-ng-disabled="isAutoFill || ingredient.ingredientName == null || ( ingredient.ingredientName != null && ingredient.ingredientName.length < 3)" class="btn btn-md btn-default" data-ng-click="findIngredient(ingredient.contain,ingredient.ingredientName,$index)" >Find INCI name</button>
 						    			&nbsp;&nbsp;&nbsp;&nbsp;
-		   							 <select id="ingredient_name_{{$index}}" name="ingredient_name_{{$index}}" class="hidden"
+						    		<span data-ng-if="ingredient.ingredientList != null && ingredient.ingredientList.length ==0 && ingredient.ingredientName !=''">
+						    			Not Found
+						    		</span>
+		   							 <select id="ingredient_name_{{$index}}" name="ingredient_name_{{$index}}"
+		   							 		data-ng-if="ingredient.ingredientList != null && ingredient.ingredientList.length >0"
 		    							          size="1" data-ng-model="ingredient.ingredientName" 
-		    							          onchange="$(this).toggle()"
+		    							          onchange="angular.element(document.getElementById('product_industryProductIdentifier')).scope().showSearchResult = false; $(this).toggle()"
 		    							          title="INCI Names">
 		    							 <option data-ng-repeat="name in ingredient.ingredientList" >{{name}}</option>
 									</select>
