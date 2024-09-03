@@ -260,7 +260,7 @@
 						           data-ng-model="product.lkpProductTypeId" 
 						           id="product_type_lkpProductTypeId_{{$index}}"
 						           name="product_type_lkpProductTypeId" checked
-						           ng-click="angular.element(document.getElementById('product_type_lkpProductTypeId_{{$index}}')).scope().populatePropertyByValue($(this).val(), 'product.lkpProductTypeId')"
+						           ng-click="angular.element(document.getElementById('report_lkpPurposeId')).scope().populateObjectPropertyByValue($(this).val(), 'product.lkpProductTypeId')"
 						           data-ng-value="{{areaType.id}}" >	
 						  </label>
 						  </div>
@@ -270,7 +270,7 @@
 						           data-ng-model="product.lkpProductTypeId" 
 						           id="product_type_lkpProductTypeId_{{$index}}"
 						           name="product_type_lkpProductTypeId"
-						           ng-click="angular.element(document.getElementById('product_type_lkpProductTypeId_{{$index}}')).scope().populatePropertyByValue($(this).val(), 'product.lkpProductTypeId')"
+						           onclick="angular.element(document.getElementById('report_lkpPurposeId')).scope().populateObjectPropertyByValue($(this).val(), 'product.lkpProductTypeId')"
 						           data-ng-value="{{areaType.id}}" >	
 						  </label>
 						  </div>
