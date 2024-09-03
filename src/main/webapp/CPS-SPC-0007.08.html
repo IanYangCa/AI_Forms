@@ -250,19 +250,30 @@
 					 <div class="col-lg-12 col-md-16">
 		            <fieldset class="checkboxFieldset">    
 		                <legend class="required">
-		                    <span class="field-name">Type of Product</span>
+		                    <span class="field-name">Type of Product ({{product.lkpProductTypeId}})</span>
 		                    <strong class="required">(required)</strong>
 		                </legend>                                                                
 		                <div ng-repeat="areaType in areaTypeList">
+		                  <div data-ng-if="areaType.id == product.lkpProductTypeId">
 						  <label for="product_type_lkpProductTypeId_{{$index}}" format-txt-to-html-area-type class="alignCheckboxLabel">                   
 						    <input type="radio" 
 						           data-ng-model="product.lkpProductTypeId" 
 						           id="product_type_lkpProductTypeId_{{$index}}"
-						           name="product_type_lkpProductTypeId" data-ng-selected=""areaType.id==product.lkpProductTypeId""
+						           name="product_type_lkpProductTypeId" checked
 						           ng-click="angular.element(document.getElementById('product_type_lkpProductTypeId_{{$index}}')).scope().populatePropertyByValue($(this).val(), 'product.lkpProductTypeId')"
-						           data-ng-value="areaType.id" />	
-						    {{areaType.text}}
+						           data-ng-value="{{areaType.id}}" >	
 						  </label>
+						  </div>
+		                  <div data-ng-if="areaType.id != product.lkpProductTypeId">
+						  <label for="product_type_lkpProductTypeId_{{$index}}" format-txt-to-html-area-type class="alignCheckboxLabel">                   
+						    <input type="radio" 
+						           data-ng-model="product.lkpProductTypeId" 
+						           id="product_type_lkpProductTypeId_{{$index}}"
+						           name="product_type_lkpProductTypeId"
+						           ng-click="angular.element(document.getElementById('product_type_lkpProductTypeId_{{$index}}')).scope().populatePropertyByValue($(this).val(), 'product.lkpProductTypeId')"
+						           data-ng-value="{{areaType.id}}" >	
+						  </label>
+						  </div>
 						</div>
 		            </fieldset>
 		        </div>

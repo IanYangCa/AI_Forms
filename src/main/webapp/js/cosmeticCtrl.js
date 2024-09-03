@@ -39,6 +39,16 @@ formApp.directive('onFinishRenderIngredients', function ($timeout) {
     }
 });
 
+formApp.directive('formatTxtToHtmlAreaType', function () {
+    return {
+    	restrict: 'A',
+    	link: function (scope, element, attr) { 
+
+    			 element.append(scope.areaType.text);	 
+
+    	}
+    }
+});
 formApp.directive('formatTxtToHtmlAreaProduct', function () {
     return {
     	restrict: 'A',
