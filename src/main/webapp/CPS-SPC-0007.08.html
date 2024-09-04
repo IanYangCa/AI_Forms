@@ -257,7 +257,7 @@
 			                <div ng-repeat="areaType in areaTypeList">
 			                  <div data-ng-if="areaType.id == product.lkpProductTypeId">
 							  <label for="product_type_lkpProductTypeId_{{$index}}" format-txt-to-html-area-type class="alignCheckboxLabel">                   
-							    <input type="radio" 
+							    <input type="radio" required="required"
 							           data-ng-model="product.lkpProductTypeId" 
 							           id="product_type_lkpProductTypeId_{{$index}}"
 							           name="product_type_lkpProductTypeId" checked
@@ -267,7 +267,7 @@
 							  </div>
 			                  <div data-ng-if="areaType.id != product.lkpProductTypeId">
 							  <label for="product_type_lkpProductTypeId_{{$index}}" format-txt-to-html-area-type class="alignCheckboxLabel">                   
-							    <input type="radio" 
+							    <input type="radio" required="
 							           data-ng-model="product.lkpProductTypeId" 
 							           id="product_type_lkpProductTypeId_{{$index}}"
 							           name="product_type_lkpProductTypeId"
