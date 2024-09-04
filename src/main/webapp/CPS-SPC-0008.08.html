@@ -82,7 +82,7 @@
   <h1 property="name" id="wb-cont">Déclaration de cosmétique - Formulaire</h1>
   	<p><small>Conformément aux articles 30 et 31 du <a href="https://laws-lois.justice.gc.ca/fra/reglements/C.R.C.%2C_ch._869/TexteComplet.html" target="_blank">Règlement sur les cosmétiques</a> pris en vertu de la <a href="https://laws-lois.justice.gc.ca/fra/lois/f-27/TexteComplet.html" target="_blank">Loi sur les aliments et drogues,</a> les fabricants et les importateurs canadiens de cosmétiques doivent informer Santé Canada dans les 10 jours suivant la première vente du produit cosmétique au Canada.</p>
    	
-   	<p>La <a href="qhttps://laws-lois.justice.gc.ca/fra/lois/f-27/TexteComplet.html" target="_blank">Loi sur les aliments et drogues</a> définit ainsi les cosmétiques: « substances ou mélanges de substances fabriqués, vendus ou présentés comme pouvant servir à embellir, purifier ou modifier le teint, la peau, les cheveux ou les dents, y compris les désodorisants et les parfums ». Cette définition englobe:</p>
+   	<p>La <a href="https://laws-lois.justice.gc.ca/fra/lois/f-27/TexteComplet.html"target="_blank">Loi sur les aliments et drogues</a> définit ainsi les cosmétiques: « substances ou mélanges de substances fabriqués, vendus ou présentés comme pouvant servir à embellir, purifier ou modifier le teint, la peau, les cheveux ou les dents, y compris les désodorisants et les parfums ». Cette définition englobe:</p>
     <ul>
 		<li>les cosmétiques utilisés par les professionnels des soins esthétiques</li>
 		<li>les produits en vrac utilisés par les services institutionnels, comme les savons pour les mains dans les toilettes d'écoles</li>
@@ -92,7 +92,7 @@
     <p><b>Le 22 décembre 2023, la <i>Loi sur les aliments et drogues</i> a été modifiée pour inclure les articles 16.1, 16.2 et 16.3 qui interdisent les essais de cosmétiques sur les animaux. Pour plus de renseignements sur ces nouvelles exigences, veuillez vous référer aux Lignes directrices: <a href="https://www.canada.ca/fr/sante-canada/services/cosmetiques/interdiction-essais-produits-animaux/lignes-directrices.html" target="_blank">Interdiction des essais de produits cosmétiques sur les animaux.</a></b></p>
     <p>Pour plus de renseignements concernant la façon de remplir un formulaire de déclaration des cosmétiques, veuillez consulter le <a href="https://www.canada.ca/fr/sante-canada/services/securite-produits-consommation/cosmetiques/declaration-produits-cosmetiques/document-reference-comment-remplir-formulaire-declaration-cosmetiques.html" target="_blank">Guide pour les déclarations des cosmétiques.</a></p>
     
-	<p>Si vous avez des questions concernant la façon de remplir un formulaire de déclaration des cosmétiques, veuillez communiquez avec nous à <a href="cosmetics@hc-sc.gc.ca" target="_blank">cosmetics@hc-sc.gc.ca.</a></small></p>
+	<p>Si vous avez des questions concernant la façon de remplir un formulaire de déclaration des cosmétiques, veuillez communiquez avec nous à <a href="mailto:cosmetics@hc-sc.gc.ca">cosmetics@hc-sc.gc.ca.</a></p>
 <!--    	<p><small>Les champs qui portent un astérisque (*) doivent être remplis.</small></p> -->
 
  <div class="wb-frmvld" common-message-display set-text-cos>
@@ -111,7 +111,7 @@
 	  					 </div>					
 					</div>					
 					<div class="col-md-6 pull-right">
-						<div class="form-group" ng-show="report.lkpPurposeId==545622 || report.lkpPurposeId==545625"><label for="report_regulatoryIdentifier"><span class="field-name"><p title="Un numéro de cosmétique est un identifiant unique à 8 chiffres attribué par Santé Canada. Une fois la déclaration de cosmétique traitée, un numéro de cosmétique sera attribué puis envoyé au déclarant par courriel. Si vous n’avez pas encore reçu le numéro de cosmétique pour ce produit, le champ du formulaire pour une modification ou un arrêt de vente peut être laissé vide et le numéro sera ajouté par un agent de Santé Canada.">Nº de cosmétique (nombre d'un à huit chiffres)</p></span></label>
+						<div class="form-group" ng-show="report.lkpPurposeId==545622 || report.lkpPurposeId==545625"><label for="report_regulatoryIdentifier"><span class="field-name"><span title="Un numéro de cosmétique est un identifiant unique à 8 chiffres attribué par Santé Canada. Une fois la déclaration de cosmétique traitée, un numéro de cosmétique sera attribué puis envoyé au déclarant par courriel. Si vous n’avez pas encore reçu le numéro de cosmétique pour ce produit, le champ du formulaire pour une modification ou un arrêt de vente peut être laissé vide et le numéro sera ajouté par un agent de Santé Canada.">Nº de cosmétique (nombre d'un à huit chiffres)</span></label>
 	            			<input class="form-control" id="report_regulatoryIdentifier" name="report_regulatoryIdentifier" ng-model="report.regulatoryIdentifier" type="text"
 	            				placeholder="ex.00002654" data-rule-digits="true" maxlength="8" onkeypress="return noEnter(event)"/>
 	        			</div>					
@@ -121,7 +121,7 @@
 						<div class="col-md-12 pull-left">
 							<div class="form-group">
 								<div data-ng-show="report.lkpPurposeId=='545626'"><span>C’est la première fois que vous transmettez une déclaration cosmétique pour ce produit.</span></div>
-								<div data-ng-show="report.lkpPurposeId=='545622'"><span>Vous avez déjà présenté une déclaration cosmétique pour le produit et vous devez modifier certains renseignements (par exemple, des changements apportées à la marque et au nom du produit, à information de contact ou à la liste/formule des ingrédients). Vous devrez indiquer le numéro de cosmétique dans votre formulaire avant de le transmettre, si disponible.</span></div>
+								<div data-ng-show="report.lkpPurposeId=='545622'"><span>Vous avez déjà présenté une déclaration cosmétique pour le produit et vous devez modifier certains renseignements (par exemple, des changements apportées à la marque et au nom du produit, aux coordonnées ou à la liste/formule des ingrédients). Vous devrez indiquer le numéro de cosmétique dans votre formulaire avant de le transmettre, si disponible.</span></div>
 								<div data-ng-show="report.lkpPurposeId=='545625'"><span>Vous avez déjà déclaré ce produit, mais vous souhaitez aviser Santé Canada que vous avez cessé la vente du produit sur le marché canadien. Vous devrez indiquer le numéro de cosmétique dans votre formulaire avant de le transmettre, si disponible.</span></div>
 							</div>
 						</div>
