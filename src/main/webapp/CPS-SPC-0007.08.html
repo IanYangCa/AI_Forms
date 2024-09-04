@@ -128,8 +128,15 @@
    	<div id="product">
    			<h2>Product - Section 2</h2>
    			<div class="row">
-	   			<div class="col-md-6 pull-left">
+	   			<div class="form-group col-md-12">
 		   			<div class="form-group"><label for="product_productBrandName" class="required"><span class="field-name">Primary Product Brand and Name (as it appears on the product label) </span> <strong class="required">(required)</strong></label>
+	    				<div>
+			                The primary product brand and name is the Product Line (if applicable) - Product Name. 
+			                For example, if a product called “Gentle Lavender Shampoo” is marketed by a company called "Cosmetic Brand," 
+			                the primary brand and name of the product would be "Cosmetic Brand - Gentle Lavender Shampoo". 
+			                Product names such as "Shampoo" are not enough to identify the product.
+			            </div>
+		    			
 		    			<textarea class="form-control word-wrap hidden-print" msd-elastic id="product_productBrandName" name="product_productBrandName" data-ng-model="product.productBrandName" required 
 		    			          placeholder="Primary Product Brand and Name" rows="1" cols="60" maxlength="100" data-ng-change="copyText(product.productBrandName, 'product_productBrandName')">
 		    			</textarea>
@@ -140,10 +147,15 @@
                          </div>
 		    		</div>		   			
 		    	</div>
-		    	<div class="col-md-6 pull-right">
+		    	<div class="form-group col-md-12">
 		   			 <div class="form-group"><label for="product_industryProductIdentifier"><span class="field-name">Notifier's Reference</span></label>
+		   			 	<div>
+			                You may use this field for names or numbers that you use for the product for your own purposes, 
+			                such as a formula code used by contract manufacturers. This field is not intended to communicate 
+			                with Health Canada.
+			            </div>
 		    			 <textarea class="form-control word-wrap hidden-print" msd-elastic id="product_industryProductIdentifier" name="product_industryProductIdentifier" data-ng-model="product.industryProductIdentifier" 
-		    			           placeholder="Notifier's Reference" maxlength="100" data-ng-change="copyText(product.industryProductIdentifier, 'product_industryProductIdentifier')">
+		    			           placeholder="Notifier's Reference" rows="1" maxlength="100" data-ng-change="copyText(product.industryProductIdentifier, 'product_industryProductIdentifier')">
 		    			 </textarea>
 		    			 <div class="panel panel-default visible-print">
                               <div class="panel-body">
@@ -171,9 +183,12 @@
 		    		    
 			<h3>Other Product Names</h3>
 			<div>
-			    <p>Other product names include shade/colour, scent/fragrance and aroma/flavour variations where the base formulation is the same or alternate language translations. Enter one product name per line. Click on the “Add Another Name” button to add each additional product name. 
-			    Click on the “Remove Name” button to remove a product name. </p>
-			</div>
+		        <p>You may enter other language translations or names for the product. <br> <br>
+		           You are to submit only one notification for multiple products with the same base formulation 
+		           (but different shade/colour, scent/fragrance or aroma/flavour variations). 
+		           You should list the different variations in shade/colour, scent/fragrance or aroma/flavour in this field.
+		        </p>
+		    </div>
 			<div id="otherProductName">
 	    		<div class="panel panel-primary" data-ng-repeat="otherProduct in product.otherProducts.otherProduct track by $index" on-finish-render-other-product-names>	
 		   			<div class="panel-heading"><h4 class="panel-title">Other Name {{$index + 1}} </h4></div>
@@ -207,10 +222,16 @@
        		<div class="row">
 	   			<div class="col-sm-10"> 
 	    			<div class="form-group"><label for="product_productDescription"><span class="field-name">Product Description</span></label><br>
-		   				<div id="characterRemaining"><small>Characters remaining: <span>{{1500-product.productDescription.length}}</span></small></div>
+	    				<p>
+		                    You may use this field to describe the product's purpose. 
+		                    For example: this is a shine serum for hair or a detangling shampoo. <br><br>
+		                    You may also use this field to identify cosmetic products that are packaged together. 
+		                    In that case, you should include the name and cosmetic number of the other product(s) in the package. 	
+		                </p>
+		   				<div id="characterRemaining"><small>Characters remaining: <span>{{750-product.productDescription.length}}</span></small></div>
 		    			<textarea class="form-control word-wrap hidden-print" msd-elastic id="product_productDescription" name="product_productDescription" 
 		    				        data-ng-model="product.productDescription" data-ng-trim="false" placeholder="Product Description"
-		    				         rows="5" cols="150" maxlength="1500" data-ng-change="copyText(product.productDescription, 'product_productDescription')">
+		    				         rows="5" cols="150" maxlength="750" data-ng-change="copyText(product.productDescription, 'product_productDescription')">
 		    			</textarea>
 		   			    <div class="panel panel-default visible-print">
                              <div class="panel-body">
@@ -222,11 +243,47 @@
 		   	</div>		
       		<div id="areafuncform">   
 	    		<br>
-	    		<p>The three sections below have multiple check boxes. Choose the most appropriate check box for each section:  Area of Application, Function of Product and Form of Product. Choose all boxes that apply.</p>
+	    		<p>The four sections below have multiple check boxes. Identify whether the cosmetic is considered leave-on or rinse-off. You must also choose the most appropriate check box for each section: Area of Application, Function of Product and Form of Product. Choose all boxes that apply. 
+				</p>
+    	 		
+
     	 		<div class="row">
+					 <div class="col-lg-12 col-md-16">
+			            <fieldset class="checkboxFieldset">    
+			                <legend class="required">
+			                    <span class="field-name">Type of Product</span>
+			                    <strong class="required">(required)</strong>
+			                </legend>                                                                
+			                <div ng-repeat="areaType in areaTypeList">
+			                  <div data-ng-if="areaType.id == product.lkpProductTypeId">
+							  <label for="product_type_lkpProductTypeId_{{$index}}" format-txt-to-html-area-type class="alignCheckboxLabel">                   
+							    <input type="radio" 
+							           data-ng-model="product.lkpProductTypeId" 
+							           id="product_type_lkpProductTypeId_{{$index}}"
+							           name="product_type_lkpProductTypeId" checked
+							           onclick="angular.element(document.getElementById('report_lkpPurposeId')).scope().populateObjectPropertyByValue($(this).val(), 'product.lkpProductTypeId')"
+							           data-ng-value="{{areaType.id}}" >	
+							  </label>
+							  </div>
+			                  <div data-ng-if="areaType.id != product.lkpProductTypeId">
+							  <label for="product_type_lkpProductTypeId_{{$index}}" format-txt-to-html-area-type class="alignCheckboxLabel">                   
+							    <input type="radio" 
+							           data-ng-model="product.lkpProductTypeId" 
+							           id="product_type_lkpProductTypeId_{{$index}}"
+							           name="product_type_lkpProductTypeId"
+							           onclick="angular.element(document.getElementById('report_lkpPurposeId')).scope().populateObjectPropertyByValue($(this).val(), 'product.lkpProductTypeId')"
+							           data-ng-value="{{areaType.id}}" >	
+							  </label>
+							  </div>
+							</div>
+			            </fieldset>
+		        	</div>
+		        </div>
+		        
+				<div class="row">	 
 					<div class="col-lg-4 col-md-6">
 		    			<fieldset class="checkboxFieldset">							
-							<legend>Area of Application</legend>																	
+	                        <legend class="required"><span class="field-name">Area of Application </span> <strong class="required">(required)</strong></legend>	                        
 							<div data-ng-repeat ="areaProduct in areaProducts" data-ng-if="$index<areaProducts.length/2" >
 								<input type="checkbox" name="product_area_lkpProductCategoryId_{{$index}}" data-ng-model="areaProduct.isSelected"  id="product_area_lkpProductCategoryId_{{$index}}" />
 								<label for="product_area_lkpProductCategoryId_{{$index}}" format-txt-to-html-area-product class="alignCheckboxLabel"></label>
@@ -237,7 +294,7 @@
 		    			<fieldset class="checkboxFieldset">
 							<legend>&nbsp;</legend>
 							<div data-ng-repeat ="areaProduct in areaProducts" data-ng-if="$index>=areaProducts.length/2" >
-								<input type="checkbox" name="product_area_lkpProductCategoryId_{{$index}}" data-ng-model="areaProduct.isSelected"  id="product_area_lkpProductCategoryId_{{$index}}" />
+								<input type="checkbox" name="product_area_lkpProductCategoryId_{{$index}}" data-ng-model="areaProduct.isSelected"  id="product_area_lkpProductCategoryId_{{$index}} required="required"" />
 								<label for="product_area_lkpProductCategoryId_{{$index}}" format-txt-to-html-area-product class="alignCheckboxLabel"></label>
 							</div>
 						</fieldset>
