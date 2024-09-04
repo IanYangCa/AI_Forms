@@ -154,7 +154,7 @@
 			                with Health Canada.
 			            </div>
 		    			 <textarea class="form-control word-wrap hidden-print" msd-elastic id="product_industryProductIdentifier" name="product_industryProductIdentifier" data-ng-model="product.industryProductIdentifier" 
-		    			           placeholder="Notifier's Reference" maxlength="100" data-ng-change="copyText(product.industryProductIdentifier, 'product_industryProductIdentifier')">
+		    			           placeholder="Notifier's Reference" rows="1" maxlength="100" data-ng-change="copyText(product.industryProductIdentifier, 'product_industryProductIdentifier')">
 		    			 </textarea>
 		    			 <div class="panel panel-default visible-print">
                               <div class="panel-body">
@@ -248,41 +248,39 @@
 
     	 		<div class="row">
 					 <div class="col-lg-12 col-md-16">
-		            <fieldset class="checkboxFieldset">    
-		                <legend class="required">
-		                    <span class="field-name">Type of Product</span>
-		                    <strong class="required">(required)</strong>
-		                </legend>                                                                
-		                <div ng-repeat="areaType in areaTypeList">
-		                  <div data-ng-if="areaType.id == product.lkpProductTypeId">
-						  <label for="product_type_lkpProductTypeId_{{$index}}" format-txt-to-html-area-type class="alignCheckboxLabel">                   
-						    <input type="radio" 
-						           data-ng-model="product.lkpProductTypeId" 
-						           id="product_type_lkpProductTypeId_{{$index}}"
-						           name="product_type_lkpProductTypeId" checked
-						           onclick="angular.element(document.getElementById('report_lkpPurposeId')).scope().populateObjectPropertyByValue($(this).val(), 'product.lkpProductTypeId')"
-						           data-ng-value="{{areaType.id}}" >	
-						  </label>
-						  </div>
-		                  <div data-ng-if="areaType.id != product.lkpProductTypeId">
-						  <label for="product_type_lkpProductTypeId_{{$index}}" format-txt-to-html-area-type class="alignCheckboxLabel">                   
-						    <input type="radio" 
-						           data-ng-model="product.lkpProductTypeId" 
-						           id="product_type_lkpProductTypeId_{{$index}}"
-						           name="product_type_lkpProductTypeId"
-						           onclick="angular.element(document.getElementById('report_lkpPurposeId')).scope().populateObjectPropertyByValue($(this).val(), 'product.lkpProductTypeId')"
-						           data-ng-value="{{areaType.id}}" >	
-						  </label>
-						  </div>
-						</div>
-		            </fieldset>
+			            <fieldset class="checkboxFieldset">    
+			                <legend class="required">
+			                    <span class="field-name">Type of Product</span>
+			                    <strong class="required">(required)</strong>
+			                </legend>                                                                
+			                <div ng-repeat="areaType in areaTypeList">
+			                  <div data-ng-if="areaType.id == product.lkpProductTypeId">
+							  <label for="product_type_lkpProductTypeId_{{$index}}" format-txt-to-html-area-type class="alignCheckboxLabel">                   
+							    <input type="radio" 
+							           data-ng-model="product.lkpProductTypeId" 
+							           id="product_type_lkpProductTypeId_{{$index}}"
+							           name="product_type_lkpProductTypeId" checked
+							           onclick="angular.element(document.getElementById('report_lkpPurposeId')).scope().populateObjectPropertyByValue($(this).val(), 'product.lkpProductTypeId')"
+							           data-ng-value="{{areaType.id}}" >	
+							  </label>
+							  </div>
+			                  <div data-ng-if="areaType.id != product.lkpProductTypeId">
+							  <label for="product_type_lkpProductTypeId_{{$index}}" format-txt-to-html-area-type class="alignCheckboxLabel">                   
+							    <input type="radio" 
+							           data-ng-model="product.lkpProductTypeId" 
+							           id="product_type_lkpProductTypeId_{{$index}}"
+							           name="product_type_lkpProductTypeId"
+							           onclick="angular.element(document.getElementById('report_lkpPurposeId')).scope().populateObjectPropertyByValue($(this).val(), 'product.lkpProductTypeId')"
+							           data-ng-value="{{areaType.id}}" >	
+							  </label>
+							  </div>
+							</div>
+			            </fieldset>
+		        	</div>
 		        </div>
-					 
+		        
+				<div class="row">	 
 					<div class="col-lg-4 col-md-6">
-						
-						
-						
-						
 		    			<fieldset class="checkboxFieldset">							
 	                        <legend class="required"><span class="field-name">Area of Application </span> <strong class="required">(required)</strong></legend>	                        
 							<div data-ng-repeat ="areaProduct in areaProducts" data-ng-if="$index<areaProducts.length/2" >
