@@ -92,7 +92,7 @@
 	<p><b>The <i>Food and Drugs Act</i> was amended on December 22, 2023 to include sections 16.1, 16.2 and 16.3 which ban cosmetic testing on animals. For more information on these new requirements, please refer to the Guidance Document: <a href="https://www.canada.ca/en/health-canada/services/cosmetics/animal-testing-ban/guidance-document.html" target="_blank">Banning of cosmetic testing on animals.</a></b></p>
 	<p>For more information on how to complete the Cosmetic Notification Form, please refer to the <a href="https://www.canada.ca/en/health-canada/services/consumer-product-safety/cosmetics/notification-cosmetics/guidance-document-complete-cosmetic-notification-form.html" target="_blank"> Guide for Cosmetic Notifications.</a></p>
    
-   	<p>For any questions on how to complete the cosmetic notification form, please contact us at <a href="cosmetics@hc-sc.gc.ca" target="_blank">cosmetics@hc-sc.gc.ca.</a></small></p>
+   	<p>For any questions on how to complete the cosmetic notification form, please contact us at <a href="mailto:cosmetics@hc-sc.gc.ca">cosmetics@hc-sc.gc.ca.</a></p>
    	<div class="wb-frmvld" common-message-display set-text-cos>
   	<form role="form" name="hcform" action="#" method="post" id="hcform" ng-controller="hcFormCtrl" enctype="multipart/form-data" accept-charset="UTF-8" autocomplete="off"
   		  novalidate ng-submit="submitForm($event)">
@@ -109,7 +109,7 @@
 					</div>
 				</div>		
 				<div class="col-md-6 pull-right">
-					<div class="form-group" data-ng-show="report.lkpPurposeId==545622 || report.lkpPurposeId==545625"><label for="report_regulatoryIdentifier"><span class="field-name"><p title="A Cosmetic Number is a 8-digit unique identifier assigned by Health Canada. Once the cosmetic notification is processed, a Cosmetic Number will be assigned and sent to the notifier via email. If you have not yet received the Cosmetic Number for this product, the field on the form for amendment or discontinuation can be left blank and the number will be added by a Health Canada Officer.">Cosmetic Number (one to eight-digit number)</p></span></label>
+					<div class="form-group" data-ng-show="report.lkpPurposeId==545622 || report.lkpPurposeId==545625"><label for="report_regulatoryIdentifier"><span class="field-name"><span title="A Cosmetic Number is a 8-digit unique identifier assigned by Health Canada. Once the cosmetic notification is processed, a Cosmetic Number will be assigned and sent to the notifier via email. If you have not yet received the Cosmetic Number for this product, the field on the form for amendment or discontinuation can be left blank and the number will be added by a Health Canada Officer.">Cosmetic Number</span></label>
             			<input class="form-control" id="report_regulatoryIdentifier" name="report_regulatoryIdentifier" data-ng-model="report.regulatoryIdentifier" type="text"
             				placeholder="ex.00002654" data-rule-digits="true" maxlength="8" onkeypress="return noEnter(event)"/>
         			</div>					
@@ -122,9 +122,8 @@
 						<div data-ng-show="report.lkpPurposeId=='545622'"><span>You have previously submitted a cosmetic notification for the product and you need to change some of the information (for example, changes to product brand and name, contact information or ingredient list/formula). You will need to include the cosmetic number to your form before submitting it, if available.</span></div>
 						<div data-ng-show="report.lkpPurposeId=='545625'"><span>You have previously notified this product but wish to advise Health Canada that you have stopped selling the product on the Canadian market. You will need to include the cosmetic number to your form before submitting it, if available.</span></div>
 					</div>
-				</div>
+				</div>.
 			</div>
-   	
    	<div id="product">
    			<h2>Product - Section 2</h2>
    			<div class="row">
