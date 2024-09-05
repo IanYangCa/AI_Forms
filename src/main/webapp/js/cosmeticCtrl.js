@@ -1152,7 +1152,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
        	                 {'name':'otherCountry'},{'name':'lstProvince'},{'name':'lstState'},{'name':'hiddenProvinceRegion'},{'name':'region'}]},
        	                 {'section': 'contacts.contact', 'fields': [{'name':'lstCountry'}, {'name':'sameAsNotifier'},
        	                 {'name':'otherCountry'},{'name':'lstProvince'},{'name':'lstState'},{'name':'hiddenProvinceRegion'},{'name':'region'}]},
-       	                 {'section': 'ingredients.ingredient', 'fields': [{'name':'lkpIngredientValidationIdStr'},{'name':'range'},{'name':'errorMessage'}]}, 
+       	                 {'section': 'ingredients.ingredient', 'fields': [{'name':'lkpIngredientValidationIdStr'},{'name':'range'},{'name':'errorMessage'},{'name':'contain'}]}, 
        	                 {'section': 'form', 'fields': [{'name': 'instructions'}, {'name': 'assignCaseNo'}, {'name': 'submissionNo'},{'name':'formEnvironment'}]},
        	                 {'section': 'documents.document', 'fields': [{'name': 'fileDataUrl'},{'name':'fileSize'}]}];
        	                    
