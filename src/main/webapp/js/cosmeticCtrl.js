@@ -770,8 +770,8 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
          $scope.ingredients.ingredient[index].ingredientList = data;
          if(!$scope.showSearchResult && data.length > 0){
 	         jQuery('#ingredient_name_'+index).toggle();
-	         $scope.showSearchResult = true;
 		 }
+         $scope.showSearchResult = true;
          $scope.$apply();
     };
     $scope.lkpIngredientValidationIdsE=[

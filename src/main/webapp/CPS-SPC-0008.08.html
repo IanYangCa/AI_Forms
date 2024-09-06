@@ -779,16 +779,29 @@
 		</div>     
 	  	<div id="ingredient">   		
 	   		  <h2>Ingrédients - Section 5</h2>
-				
-	   				<p>Indiquez un ingrédient par ligne en utilisant la Nomenclature internationale des ingrédients cosmétiques (INCI) dans la mesure du possible. Vous trouverez plus d’information sur les noms INCI sur le site Web du <a href="https://incipedia.personalcarecouncil.org/" target="_blank">Personal Care Products Council</a>. Entrez au moins trois caractères dans le champ Nom INCI, sélectionnez l’opérateur « Commence par » ou « Contient » et cliquez sur le bouton « Trouver le nom INCI ». Sélectionnez l’ingrédient sur la liste qui est présent dans le produit déclaré.</p> 
+					<div class="row">
+						<div class="col-md-12 pull-left">
+							<label for="limitUpperError"><span class="field-name"></span></label>
+							<input class="limitUpperErrorValidation"
+								style="visibility: hidden;" type="text"
+								id="limitUpperError" name="limitUpperError"
+								ng-model="limitUpperError" />
+							<label for="limitLowerError"><span class="field-name"></span></label>
+							<input class="limitLowerErrorValidation"
+								style="visibility: hidden;" type="text"
+								id="limitLowerError" name="limitLowerError"
+								ng-model="limitLowerError" />
+						</div>
+					</div>
+	   			<p>Indiquez un ingrédient par ligne en utilisant la Nomenclature internationale des ingrédients cosmétiques (INCI) dans la mesure du possible. Vous trouverez plus d’information sur les noms INCI sur le site Web du <a href="https://incipedia.personalcarecouncil.org/" target="_blank">Personal Care Products Council</a>. Entrez au moins trois caractères dans le champ Nom INCI et cliquez sur le bouton « Trouver le nom INCI ». Sélectionnez l’ingrédient sur la liste qui est présent dans le produit déclaré.</p> 
 
-					<p>Un ingrédient qui n’a pas de nom INCI ou qui n’est pas trouvé lors de l’utilisation du bouton « Trouver le nom INCI » doit être entré en utilisant son nom chimique dans le champ « Autre nom chimique ». Vous devez indiquer tous les ingrédients de ce produit déclaré. Conformément au <i>Règlement sur les cosmétiques</i>, la liste complète des ingrédients et leur concentration ou plage de concentration doivent être fournies.  La soumission d’un nom autre qu’un nom INCI peut entraîner des retards dans le traitement de votre déclaration de cosmétique.</p> 
+				<p>Un ingrédient qui n’a pas de nom INCI ou qui n’est pas trouvé lors de l’utilisation du bouton « Trouver le nom INCI » doit être entré en utilisant son nom chimique dans le champ « Autre nom chimique ». Vous devez indiquer tous les ingrédients de ce produit déclaré. Conformément au Règlement sur les cosmétiques, la liste complète des ingrédients et leur concentration ou plage de concentration doivent être fournies.  La soumission d’un nom autre qu’un nom INCI peut entraîner des retards dans le traitement de votre déclaration de cosmétique.</p> 
 
-					<p>Après avoir entré le nom de l’ingrédient, cliquez sur le bouton « Rechercher l’ingrédient » pour valider l’ingrédient. Le statut de l’ingrédient apparaîtra dans le champ « Résultat de la recherche ». Toute condition qui s’applique à l’ingrédient apparaîtra dans le champ « Condition d’utilisation ». Si le statut de l’ingrédient est « Inconnu » ou « Non trouvé », vérifiez l’orthographe, la ponctuation et les espaces supplémentaires.</p> 
+				<p>Après avoir entré le nom de l’ingrédient, cliquez sur le bouton « Rechercher l’ingrédient » pour valider l’ingrédient. Le statut de l’ingrédient apparaîtra dans le champ « Résultat de la recherche ». Toute condition qui s’applique à l’ingrédient apparaîtra dans le champ « Condition d’utilisation ». Si le statut de l’ingrédient est « Inconnu » ou « Non trouvé », vérifiez l’orthographe, la ponctuation et les espaces supplémentaires.</p> 
 
-					<p>Si vous indiquez la concentration exacte, saisissez la valeur dans le champ « Concentration exacte ». Vous pouvez également sélectionner une plage de concentration dans la liste déroulante et les concentrations inférieure et supérieure seront automatiquement saisies.</p>  
+				<p>Si vous indiquez la concentration exacte, saisissez la valeur dans le champ « Concentration exacte ». Vous pouvez également sélectionner une plage de concentration dans la liste déroulante et les concentrations inférieure et supérieure seront automatiquement saisies.</p>  
 
-					<p>Cochez « Peut contenir » seulement si l’ingrédient est variable. Il ne devrait pas être sélectionné pour tous les ingrédients. </p>
+				<p>Cochez « Peut contenir » seulement si l’ingrédient est variable. Il ne devrait pas être sélectionné pour tous les ingrédients. </p>
 	   			
 	   			<div class="panel panel-primary" ng-repeat="ingredient in ingredients.ingredient track by $index" on-finish-render-ingredients>		   			
 		   			<div class="panel-heading"><h3 class="panel-title">Ingrédient {{$index + 1}} </h3></div>
@@ -825,16 +838,18 @@
 							    			&nbsp;&nbsp;
 						    			 <button type="button" data-ng-disabled="isAutoFill || ingredient.ingredientName == null || ( ingredient.ingredientName != null && ingredient.ingredientName.length < 3)" class="btn btn-md btn-default" data-ng-click="findIngredient(ingredient.contain,ingredient.ingredientName,$index)" >Trouver le nom INCI</button>
 							    			&nbsp;&nbsp;&nbsp;&nbsp;
-							    		<span data-ng-if="ingredient.ingredientList != null && ingredient.ingredientList.length ==0 && ingredient.ingredientName !=''">
+							    		<span data-ng-if="ingredient.ingredientList != null && ingredient.ingredientList.length ==0 && showSearchResult">
 							    			Not Found
 							    		</span>
-			   							 <select id="ingredient_name_{{$index}}" name="ingredient_name_{{$index}}" 
-		   							 		data-ng-if="ingredient.ingredientList != null && ingredient.ingredientList.length >0"
-			    							          size="1" data-ng-model="ingredient.ingredientName" 
-		    							          onchange="angular.element(document.getElementById('product_industryProductIdentifier')).scope().showSearchResult = false; $(this).toggle()"
-			    							          title="INCI Names">
-			    							 <option data-ng-repeat="name in ingredient.ingredientList" >{{name}}</option>
-										</select>
+						    			<span data-ng-if="ingredient.ingredientList != null && ingredient.ingredientList.length >0" style="vertical-align:text-top">
+				   							 <select id="ingredient_name_{{$index}}" name="ingredient_name_{{$index}}" 
+				    							          size="3" data-ng-model="ingredient.ingredientName" 
+			    							          	  onchange="angular.element(document.getElementById('product_industryProductIdentifier')).scope().showSearchResult = false; $(this).toggle()"
+				    							          data-ng-options="name as name for name in ingredient.ingredientList"
+				    							          title="INCI Names">
+				    							 <option value="">Sélectionnez l’ingrédient</option>
+											</select>
+										</span>
 				   			</div>
 				   		</div> 
 				   		<div class="row">

@@ -759,16 +759,15 @@
    	</div>     
    	<div id="ingredient">   		
    		  <h2>Product Ingredients - Section 5</h2>
+			<p>Enter one ingredient per line using the International Nomenclature of Cosmetic Ingredients (INCI) where possible. More information on INCI names can be found on the <a href="https://incipedia.personalcarecouncil.org/" target="_blank">Personal Care Products Council</a> website. Enter at least 3 characters in the INCI Name field, <i>select the operator “Begins With” or “Contains”</i> and click on the button “Find INCI Name”. Select the ingredient contained in the notified product from the list.</p> 
 
-			<p>Enter one ingredient per line using the International Nomenclature of Cosmetic Ingredients (INCI) where possible. More information on INCI names can be found on the <a href="https://incipedia.personalcarecouncil.org/" target="_blank">Personal Care Products Council</a> website. Enter at least 3 characters in the INCI Name field, select the operator "Begins With" or "Contains" and click on the button “Find INCI Name”. Select the ingredient contained in the notified product from the list.</p> 
+			<p>An ingredient that has no INCI name or that is not found when using the “Find INCI Name” button must be entered using its chemical name in the field “Other Chemical Name”. You must indicate all ingredients of this notified product.  As per the Cosmetic Regulations, the complete list of ingredients and their concentration or concentration ranges must be provided. Submitting a non-INCI name may cause delays in processing your cosmetic notification.</p> 
 
-			<p>An ingredient that has no INCI name or that is not found when using the “Find INCI Name” button must be entered using its chemical name in the field “Other Chemical Name”. You must indicate all ingredients of this notified product.  As per the <i>Cosmetic Regulations</i>, the complete list of ingredients and their concentration or concentration ranges must be provided. Submitting a non-INCI name may cause delays in processing your cosmetic notification.</p> 
+			<p>After you have entered the ingredient name, click the “Search Ingredient” button to validate the ingredient. The status of the ingredient will appear in the “Search Result” field. Any condition that applies to the ingredient will appear in the “Condition of Use” field. If the status of the ingredient is “Unknown” or “Not found” check for spelling, punctuation errors, and extra spaces. </p>  
 
-			<p>After you have entered the ingredient name, click the “Search Ingredient” button to validate the ingredient. The status of the ingredient will appear in the “Search Result” field. Any condition that applies to the ingredient will appear in the “Condition of Use” field. If the status of the ingredient is “Unknown” or “Not found” check for spelling, punctuation errors, and extra spaces.</p>  
+			<p>If entering the exact concentration, enter the concentration in the “Exact concentration” field. You may also select a range code from the drop-down list and the lower and upper concentrations will be automatically entered. </p>  
 
-			<p>If entering the exact concentration, enter the concentration in the “Exact concentration” field. You may also select a range code from the drop-down list and the lower and upper concentrations will be automatically entered.</p>  
-
-			<p>Check “May Contain” only if the ingredient is variable. It should not be selected for all ingredients. </p>
+			<p>Check “May Contain” only if the ingredient is variable. It should not be selected for all ingredients.</p>
 					
 			<div class="panel panel-primary" data-ng-repeat="ingredient in ingredients.ingredient track by $index" on-finish-render-ingredients>
 	   			<div class="panel-heading"><h3 class="panel-title">Ingredient {{$index + 1}}</h3></div>
@@ -778,10 +777,6 @@
 					   		<div class="form-group">
 					   			<label for="ingredient_ingredientName_{{$index}}" class="required"><span class="field-name">INCI Name</span> 
 					   			<strong class="required">(required)</strong></label>
-<!-- 				    				<textarea class="form-control word-wrap hidden-print " msd-elastic id="ingredient_ingredientName_{{$index}}" name="ingredient_ingredientName_{{$index}}"  -->
-<!-- 				    				       data-ng-model="ingredient.ingredientName" data-ng-required="ingredient.genericChemicalNameEn == ''" placeholder="Ingredient Name" rows="1" cols="150" maxlength="2000" -->
-<!-- 				    				       data-ng-change="copyText(ingredient.ingredientName, 'ingredient_ingredientName_{{$index}}')"> -->
-<!-- 					    			</textarea> -->
 					    			<input type="text" class="form-control word-wrap hidden-print " id="ingredient_ingredientName_{{$index}}" name="ingredient_ingredientName_{{$index}}" 
 				    				       data-ng-model="ingredient.ingredientName" data-ng-required="ingredient.genericChemicalNameEn == ''" placeholder="Ingredient Name"  size="80">
 					    			<div class="panel panel-default visible-print">
@@ -811,16 +806,18 @@
 					    			 
 					    			 <button type="button" data-ng-disabled="isAutoFill || ingredient.ingredientName == null || ( ingredient.ingredientName != null && ingredient.ingredientName.length < 3)" class="btn btn-md btn-default" data-ng-click="findIngredient(ingredient.contain,ingredient.ingredientName,$index)" >Find INCI name</button>
 						    			&nbsp;&nbsp;&nbsp;&nbsp;
-						    		<span data-ng-if="ingredient.ingredientList != null && ingredient.ingredientList.length ==0 && ingredient.ingredientName !=''">
+						    		<span data-ng-if="ingredient.ingredientList != null && ingredient.ingredientList.length ==0 && showSearchResult">
 						    			Not Found
 						    		</span>
-		   							 <select id="ingredient_name_{{$index}}" name="ingredient_name_{{$index}}"
-		   							 		data-ng-if="ingredient.ingredientList != null && ingredient.ingredientList.length >0"
-		    							          size="1" data-ng-model="ingredient.ingredientName" 
-		    							          onchange="angular.element(document.getElementById('product_industryProductIdentifier')).scope().showSearchResult = false; $(this).toggle()"
-		    							          title="INCI Names">
-		    							 <option data-ng-repeat="name in ingredient.ingredientList" >{{name}}</option>
-									</select>
+						    		<span data-ng-if="ingredient.ingredientList != null && ingredient.ingredientList.length >0" style="vertical-align:text-top">
+			   							 <select id="ingredient_name_{{$index}}" name="ingredient_name_{{$index}}"
+			    							          size="3" data-ng-model="ingredient.ingredientName" 
+			    							          onchange="angular.element(document.getElementById('product_industryProductIdentifier')).scope().showSearchResult = false; $(this).toggle()"
+			    							          data-ng-options="name as name for name in ingredient.ingredientList"
+			    							          title="INCI Names"">
+			    							 <option value="">Select ingredient</option>
+										</select>
+						    		</span>
 			   			</div>
 			   		</div> 
             	 	
