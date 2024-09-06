@@ -80,7 +80,11 @@
 </div>	 
 <main role="main" property="mainContentOfPage" class="container">
   <h1 property="name" id="wb-cont">Déclaration de cosmétique - Formulaire</h1>
-  	<p><small>Conformément aux articles 30 et 31 du <a href="https://laws-lois.justice.gc.ca/fra/reglements/C.R.C.%2C_ch._869/TexteComplet.html" target="_blank">Règlement sur les cosmétiques</a> pris en vertu de la <a href="https://laws-lois.justice.gc.ca/fra/lois/f-27/TexteComplet.html" target="_blank">Loi sur les aliments et drogues,</a> les fabricants et les importateurs canadiens de cosmétiques doivent informer Santé Canada dans les 10 jours suivant la première vente du produit cosmétique au Canada.</p>
+
+ <div class="wb-frmvld" common-message-display set-text-cos>
+  <form role="form" name="hcform" action="#" method="post" id="hcform" ng-controller="hcFormCtrl" enctype="multipart/form-data" accept-charset="UTF-8" autocomplete="off"
+  	      novalidate ng-submit="submitForm($event)">
+  	<p>Conformément aux articles 30 et 31 du <a href="https://laws-lois.justice.gc.ca/fra/reglements/C.R.C.%2C_ch._869/TexteComplet.html" target="_blank">Règlement sur les cosmétiques</a> pris en vertu de la <a href="https://laws-lois.justice.gc.ca/fra/lois/f-27/TexteComplet.html" target="_blank">Loi sur les aliments et drogues,</a> les fabricants et les importateurs canadiens de cosmétiques doivent informer Santé Canada dans les 10 jours suivant la première vente du produit cosmétique au Canada.</p>
    	
    	<p>La <a href="https://laws-lois.justice.gc.ca/fra/lois/f-27/TexteComplet.html"target="_blank">Loi sur les aliments et drogues</a> définit ainsi les cosmétiques: « substances ou mélanges de substances fabriqués, vendus ou présentés comme pouvant servir à embellir, purifier ou modifier le teint, la peau, les cheveux ou les dents, y compris les désodorisants et les parfums ». Cette définition englobe:</p>
     <ul>
@@ -95,9 +99,6 @@
 	<p>Si vous avez des questions concernant la façon de remplir un formulaire de déclaration des cosmétiques, veuillez communiquez avec nous à <a href="mailto:cosmetics@hc-sc.gc.ca">cosmetics@hc-sc.gc.ca.</a></p>
 <!--    	<p><small>Les champs qui portent un astérisque (*) doivent être remplis.</small></p> -->
 
- <div class="wb-frmvld" common-message-display set-text-cos>
-  <form role="form" name="hcform" action="#" method="post" id="hcform" ng-controller="hcFormCtrl" enctype="multipart/form-data" accept-charset="UTF-8" autocomplete="off"
-  	      novalidate ng-submit="submitForm($event)">
   	   <p><small>Protégé une fois rempli et soumis à Santé Canada conformément à la <a href="https://www.tbs-sct.canada.ca/pol/doc-fra.aspx?id=16578" target="_blank">Politique sur la sécurité du gouvernement</a> du Secrétariat du Conseil du Trésor.</small></p>    		   
 	   <div class="report">   	      	  		 	
 	   	 		<h2>Type de déclaration - Section 1</h2>	   	 		
@@ -136,7 +137,7 @@
 		    			<div>
 			                Le nom de marque principal et le nom commun du produit sont la gamme de produits (le cas échéant) – Nom du produit. 
 			                À titre d’exemple, si un produit appelé « Shampooing doux à la lavande » est commercialisé par une entreprise nommée « Marque du cosmétique », 
-			                le nom de marque primaire et nom commun du produit serait « Marque du cosmétique – Shampooing doux à la lavande ». 
+			                le nom de marque principal et nom commun du produit serait « Marque du cosmétique – Shampooing doux à la lavande ». 
 			                Un nom comme « Shampooing » n’est pas assez spécifique pour identifier le produit. 
 			            </div>
 		    			
@@ -778,29 +779,16 @@
 		</div>     
 	  	<div id="ingredient">   		
 	   		  <h2>Ingrédients - Section 5</h2>
-					<div class="row">
-						<div class="col-md-12 pull-left">
-							<label for="limitUpperError"><span class="field-name"></span></label>
-							<input class="limitUpperErrorValidation"
-								style="visibility: hidden;" type="text"
-								id="limitUpperError" name="limitUpperError"
-								ng-model="limitUpperError" />
-							<label for="limitLowerError"><span class="field-name"></span></label>
-							<input class="limitLowerErrorValidation"
-								style="visibility: hidden;" type="text"
-								id="limitLowerError" name="limitLowerError"
-								ng-model="limitLowerError" />
-						</div>
-					</div>
-	   			<p>Indiquez un ingrédient par ligne en utilisant la Nomenclature internationale des ingrédients cosmétiques (INCI) dans la mesure du possible. Vous trouverez plus d’information sur les noms INCI sur le site Web du <a href="https://incipedia.personalcarecouncil.org/" target="_blank">Personal Care Products Council</a>. Entrez au moins trois caractères dans le champ Nom INCI et cliquez sur le bouton « Trouver le nom INCI ». Sélectionnez l’ingrédient sur la liste qui est présent dans le produit déclaré.</p> 
+				
+	   				<p>Indiquez un ingrédient par ligne en utilisant la Nomenclature internationale des ingrédients cosmétiques (INCI) dans la mesure du possible. Vous trouverez plus d’information sur les noms INCI sur le site Web du <a href="https://incipedia.personalcarecouncil.org/" target="_blank">Personal Care Products Council</a>. Entrez au moins trois caractères dans le champ Nom INCI, sélectionnez l’opérateur « Commence par » ou « Contient » et cliquez sur le bouton « Trouver le nom INCI ». Sélectionnez l’ingrédient sur la liste qui est présent dans le produit déclaré.</p> 
 
-				<p>Un ingrédient qui n’a pas de nom INCI ou qui n’est pas trouvé lors de l’utilisation du bouton « Trouver le nom INCI » doit être entré en utilisant son nom chimique dans le champ « Autre nom chimique ». Vous devez indiquer tous les ingrédients de ce produit déclaré. Conformément au Règlement sur les cosmétiques, la liste complète des ingrédients et leur concentration ou plage de concentration doivent être fournies.  La soumission d’un nom autre qu’un nom INCI peut entraîner des retards dans le traitement de votre déclaration de cosmétique.</p> 
+					<p>Un ingrédient qui n’a pas de nom INCI ou qui n’est pas trouvé lors de l’utilisation du bouton « Trouver le nom INCI » doit être entré en utilisant son nom chimique dans le champ « Autre nom chimique ». Vous devez indiquer tous les ingrédients de ce produit déclaré. Conformément au <i>Règlement sur les cosmétiques</i>, la liste complète des ingrédients et leur concentration ou plage de concentration doivent être fournies.  La soumission d’un nom autre qu’un nom INCI peut entraîner des retards dans le traitement de votre déclaration de cosmétique.</p> 
 
-				<p>Après avoir entré le nom de l’ingrédient, cliquez sur le bouton « Rechercher l’ingrédient » pour valider l’ingrédient. Le statut de l’ingrédient apparaîtra dans le champ « Résultat de la recherche ». Toute condition qui s’applique à l’ingrédient apparaîtra dans le champ « Condition d’utilisation ». Si le statut de l’ingrédient est « Inconnu » ou « Non trouvé », vérifiez l’orthographe, la ponctuation et les espaces supplémentaires.</p> 
+					<p>Après avoir entré le nom de l’ingrédient, cliquez sur le bouton « Rechercher l’ingrédient » pour valider l’ingrédient. Le statut de l’ingrédient apparaîtra dans le champ « Résultat de la recherche ». Toute condition qui s’applique à l’ingrédient apparaîtra dans le champ « Condition d’utilisation ». Si le statut de l’ingrédient est « Inconnu » ou « Non trouvé », vérifiez l’orthographe, la ponctuation et les espaces supplémentaires.</p> 
 
-				<p>Si vous indiquez la concentration exacte, saisissez la valeur dans le champ « Concentration exacte ». Vous pouvez également sélectionner une plage de concentration dans la liste déroulante et les concentrations inférieure et supérieure seront automatiquement saisies.</p>  
+					<p>Si vous indiquez la concentration exacte, saisissez la valeur dans le champ « Concentration exacte ». Vous pouvez également sélectionner une plage de concentration dans la liste déroulante et les concentrations inférieure et supérieure seront automatiquement saisies.</p>  
 
-				<p>Cochez « Peut contenir » seulement si l’ingrédient est variable. Il ne devrait pas être sélectionné pour tous les ingrédients. </p>
+					<p>Cochez « Peut contenir » seulement si l’ingrédient est variable. Il ne devrait pas être sélectionné pour tous les ingrédients. </p>
 	   			
 	   			<div class="panel panel-primary" ng-repeat="ingredient in ingredients.ingredient track by $index" on-finish-render-ingredients>		   			
 		   			<div class="panel-heading"><h3 class="panel-title">Ingrédient {{$index + 1}} </h3></div>

@@ -80,23 +80,22 @@
 </div>	
 <main role="main" property="mainContentOfPage" class="container">
   <h1 property="name" id="wb-cont">Cosmetic Notification Form</h1>
-  	<p><small> Pursuant to sections 30 and 31 of the <a href="https://laws-lois.justice.gc.ca/eng/regulations/c.r.c.,_c._869/FullText.html" target="_blank">Cosmetic Regulations</a> under the <a href="https://laws-lois.justice.gc.ca/eng/acts/f-27/FullText.html" target="_blank">Food and Drugs Act,</a> manufacturers and Canadian importers of cosmetics must notify Health Canada within 10 days after they first sell the cosmetic product in Canada.</p>
-
-   	<p>Under the <a href="https://laws-lois.justice.gc.ca/eng/acts/f-27/FullText.html" target="_blank">Food and Drugs Act,</a> a cosmetic includes "any substance or mixture of substances, manufactured, sold or represented for use in cleansing, improving or altering the complexion, skin, hair or teeth and includes deodorants and perfumes." This includes:</p>
-	<ul>
-		<li>cosmetics used by professional esthetic services</li>
-		<li>bulk institutional products such as hand soap in school rest rooms</li>
-		<li>"handmade" cosmetics sold through home-based businesses or craft sales</li>
-	</ul>
-
-	<p><b>The <i>Food and Drugs Act</i> was amended on December 22, 2023 to include sections 16.1, 16.2 and 16.3 which ban cosmetic testing on animals. For more information on these new requirements, please refer to the Guidance Document: <a href="https://www.canada.ca/en/health-canada/services/cosmetics/animal-testing-ban/guidance-document.html" target="_blank">Banning of cosmetic testing on animals.</a></b></p>
-	<p>For more information on how to complete the Cosmetic Notification Form, please refer to the <a href="https://www.canada.ca/en/health-canada/services/consumer-product-safety/cosmetics/notification-cosmetics/guidance-document-complete-cosmetic-notification-form.html" target="_blank"> Guide for Cosmetic Notifications.</a></p>
-   
-   	<p>For any questions on how to complete the cosmetic notification form, please contact us at <a href="mailto:cosmetics@hc-sc.gc.ca">cosmetics@hc-sc.gc.ca.</a></p>
    	<div class="wb-frmvld" common-message-display set-text-cos>
   	<form role="form" name="hcform" action="#" method="post" id="hcform" ng-controller="hcFormCtrl" enctype="multipart/form-data" accept-charset="UTF-8" autocomplete="off"
   		  novalidate ng-submit="submitForm($event)">
-   	<p><small>Protected when completed and received by Health Canada in accordance with the <a href="https://www.tbs-sct.canada.ca/pol/doc-eng.aspx?id=16578" target="_blank">Policy on Government Security</a> from the Treasury Board Secretariat. </small></p>   	
+  	  		<p>Pursuant to sections 30 and 31 of the <a href="https://laws-lois.justice.gc.ca/eng/regulations/c.r.c.,_c._869/FullText.html" target="_blank">Cosmetic Regulations</a> under the <a href="https://laws-lois.justice.gc.ca/eng/acts/f-27/FullText.html" target="_blank">Food and Drugs Act,</a> manufacturers and Canadian importers of cosmetics must notify Health Canada within 10 days after they first sell the cosmetic product in Canada.</p>
+   			<p>Under the <a href="https://laws-lois.justice.gc.ca/eng/acts/f-27/FullText.html" target="_blank">Food and Drugs Act,</a> a cosmetic includes "any substance or mixture of substances, manufactured, sold or represented for use in cleansing, improving or altering the complexion, skin, hair or teeth and includes deodorants and perfumes." This includes:</p>
+				<ul>
+					<li>cosmetics used by professional esthetic services</li>
+					<li>bulk institutional products such as hand soap in school rest rooms</li>
+					<li>"handmade" cosmetics sold through home-based businesses or craft sales</li>
+				</ul>
+			<p><b>The <i>Food and Drugs Act</i> was amended on December 22, 2023 to include sections 16.1, 16.2 and 16.3 which ban cosmetic testing on animals. For more information on these new requirements, please refer to the Guidance Document: <a href="https://www.canada.ca/en/health-canada/services/cosmetics/animal-testing-ban/guidance-document.html" target="_blank">Banning of cosmetic testing on animals.</a></b></p>
+			<p>For more information on how to complete the Cosmetic Notification Form, please refer to the <a href="https://www.canada.ca/en/health-canada/services/consumer-product-safety/cosmetics/notification-cosmetics/guidance-document-complete-cosmetic-notification-form.html" target="_blank"> Guide for Cosmetic Notifications.</a></p>
+   			<p>For any questions on how to complete the cosmetic notification form, please contact us at <a href="mailto:cosmetics@hc-sc.gc.ca" target="_blank">cosmetics@hc-sc.gc.ca.</a></p>
+   		
+   	<small>Protected when completed and received by Health Canada in accordance with the <a href="https://www.tbs-sct.canada.ca/pol/doc-eng.aspx?id=16578" target="_blank">Policy on Government Security</a> from the Treasury Board Secretariat. </small>
+   	
    	<div class="report">   	 	
    	 		<h2>Notification Type - Section 1</h2>	   	 	
    	  		<div class="row">
@@ -183,9 +182,8 @@
 			<h3>Other Product Names</h3>
 			<div>
 		        <p>You may enter other language translations or names for the product. <br> <br>
-		           You are to submit only one notification for multiple products with the same base formulation 
-		           (but different shade/colour, scent/fragrance or aroma/flavour variations). 
-		           You should list the different variations in shade/colour, scent/fragrance or aroma/flavour in this field.
+		           For multiple products with the same base formulation but different shade/colour, scent/fragrance or aroma/flavour variations, you are to submit only one notification. You should list the different variations in shade/colour, scent/fragrance or aroma/flavour in this field.<br> <br>
+		           Enter one product name per line. Click on the "Add Another Name" button to add each additional product name. Click on the "Remove Name" button to remove a product name.
 		        </p>
 		    </div>
 			<div id="otherProductName">
@@ -761,25 +759,10 @@
    	</div>     
    	<div id="ingredient">   		
    		  <h2>Product Ingredients - Section 5</h2>
-<!-- 
-					<div class="row">
-						<div class="col-md-12 pull-left">
-							<label for="limitUpperError"><span class="field-name"></span></label>
-							<input class="limitUpperErrorValidation"
-								style="visibility: hidden;" type="text"
-								id="limitUpperError" name="limitUpperError"
-								data-ng-model="limitUpperError" />
-							<label for="limitLowerError"><span class="field-name"></span></label>
-							<input class="limitLowerErrorValidation"
-								style="visibility: hidden;" type="text"
-								id="limitLowerError" name="limitLowerError"
-								data-ng-model="limitLowerError" />
-						</div>
-					</div>
- -->
-			<p>Enter one ingredient per line using the International Nomenclature of Cosmetic Ingredients (INCI) where possible. More information on INCI names can be found on the <a href="https://incipedia.personalcarecouncil.org/" target="_blank">Personal Care Products Council</a> website. Enter at least 3 characters in the INCI Name field and click on the button “Find INCI Name”. Select the ingredient contained in the notified product from the list.</p> 
 
-			<p>An ingredient that has no INCI name or that is not found when using the “Find INCI Name” button must be entered using its chemical name in the field “Other Chemical Name”. You must indicate all ingredients of this notified product.  As per the Cosmetic Regulations, the complete list of ingredients and their concentration or concentration ranges must be provided. Submitting a non-INCI name may cause delays in processing your cosmetic notification.</p> 
+			<p>Enter one ingredient per line using the International Nomenclature of Cosmetic Ingredients (INCI) where possible. More information on INCI names can be found on the <a href="https://incipedia.personalcarecouncil.org/" target="_blank">Personal Care Products Council</a> website. Enter at least 3 characters in the INCI Name field, select the operator "Begins With" or "Contains" and click on the button “Find INCI Name”. Select the ingredient contained in the notified product from the list.</p> 
+
+			<p>An ingredient that has no INCI name or that is not found when using the “Find INCI Name” button must be entered using its chemical name in the field “Other Chemical Name”. You must indicate all ingredients of this notified product.  As per the <i>Cosmetic Regulations</i>, the complete list of ingredients and their concentration or concentration ranges must be provided. Submitting a non-INCI name may cause delays in processing your cosmetic notification.</p> 
 
 			<p>After you have entered the ingredient name, click the “Search Ingredient” button to validate the ingredient. The status of the ingredient will appear in the “Search Result” field. Any condition that applies to the ingredient will appear in the “Condition of Use” field. If the status of the ingredient is “Unknown” or “Not found” check for spelling, punctuation errors, and extra spaces.</p>  
 
