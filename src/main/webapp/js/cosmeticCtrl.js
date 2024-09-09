@@ -1120,19 +1120,19 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
     ];
     
     $scope.lstRangeF=[
-       {"id": "1", "name": "1 = Plus de 80% jusqu’à 100%", "lowerf": "80", "upper":"100"},                
-       {"id": "2", "name": "2 = Plus de 65% mais pas plus de 80%", "lowerf": "65", "upper":"80"},                
-       {"id": "3", "name": "3 = Plus de 50% mais pas plus de 65%", "lowerf": "50", "upper":"65"}, 
-       {"id": "4", "name": "4 = Plus de 40% mais pas plus de 50%", "lowerf": "40", "upper":"50"}, 
-       {"id": "5", "name": "5 = Plus de 30% mais pas plus de 40%", "lowerf": "30","upper":"40"}, 
-       {"id": "6", "name": "6 = Plus de 20% mais pas plus de 30%", "lowerf": "20","upper":"30"}, 
-       {"id": "7", "name": "7 = Plus de 10% mais pas plus de 20%", "lowerf": "10","upper":"20"}, 
-       {"id": "8", "name": "8 = Plus de 3% mais pas plus de 10%", "lowerf": "3","upper":"10"}, 
-       {"id": "9", "name": "9 = Plus de 1% mais pas plus de 3%", "lowerf": "1","upper":"3"}, 
-       {"id": "10", "name": "10 = Plus de 0.3% mais pas plus de 1%", "lowerf": "0.3","upper":"1"}, 
-       {"id": "11", "name": "11 = Plus de 0.1% mais pas plus de 0.3%", "lowerf": "0.1","upper":"0.3"}, 
-       {"id": "12", "name": "12 = Plus de 0.001% mais pas plus de 0.1%", "lowerf": "0.001","upper":"0.1"}, 
-       {"id": "13", "name": "13 = Plus de 0% mais pas plus de 0.001%", "lowerf": "0","upper":"0.001"} 
+       {"id": "1", "name": "1 = Supérieure à 80%, jusqu’à 100%", "lowerf": "80", "upper":"100"},                
+       {"id": "2", "name": "2 = Supérieure à 65%, sans dépasser 80%", "lowerf": "65", "upper":"80"},                
+       {"id": "3", "name": "3 = Supérieure à 50%, sans dépasser 65%", "lowerf": "50", "upper":"65"}, 
+       {"id": "4", "name": "4 = Supérieure à 40%, sans dépasser 50%", "lowerf": "40", "upper":"50"}, 
+       {"id": "5", "name": "5 = Supérieure à 30%, sans dépasser 40%", "lowerf": "30","upper":"40"}, 
+       {"id": "6", "name": "6 = Supérieure à 20%, sans dépasser 30%", "lowerf": "20","upper":"30"}, 
+       {"id": "7", "name": "7 = Supérieure à 10%, sans dépasser 20%", "lowerf": "10","upper":"20"}, 
+       {"id": "8", "name": "8 = Supérieure à 3%, sans dépasser 10%", "lowerf": "3","upper":"10"}, 
+       {"id": "9", "name": "9 = Supérieure à 1%, sans dépasser 3%", "lowerf": "1","upper":"3"}, 
+       {"id": "10", "name": "10 = Supérieure à 0,3%, sans dépasser 1%", "lowerf": "0.3","upper":"1"}, 
+       {"id": "11", "name": "11 = Supérieure à 0,1%, sans dépasser 0,3%", "lowerf": "0.1","upper":"0.3"}, 
+       {"id": "12", "name": "12 =Supérieure à 0,001%, sans dépasser 0,1%", "lowerf": "0.001","upper":"0.1"}, 
+       {"id": "13", "name": "13 = Supérieure à 0%, sans dépasser 0,001%", "lowerf": "0","upper":"0.001"} 
 	 ];
  
     //----------------------------START OF IMPORT/EXPORT FUNCTIONS---------------------------------------------------------------------------
@@ -1410,7 +1410,7 @@ function validateConcentrationLimits() {
 	var minMsg="";
 
 	var maxMsgEn="Invalid lower concentration value(s). The total lower concentration for all the entered ingredients must be <=100%.";
-	var maxMsgFr="Valeur(s) baisser(s) de concentration non valide(s). La concentration baissers totale pour tous les ingrédients saisis doit être <=100%.";
+	var maxMsgFr="Valeur(s) inférieure(s) de concentration non valide(s). La concentration inférieure totale pour tous les ingrédients saisis doit être <=100%.";
 	var maxMsg="";
 		
 	if(language=="en")

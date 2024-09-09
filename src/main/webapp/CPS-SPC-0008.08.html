@@ -796,10 +796,8 @@
 				   			<div class="col-md-9 pull-left"> 
 						   		<div class="form-group"><label for="ingredient_ingredientName_{{$index}}" class="required"><span class="field-name">Nom INCI</span> <strong class="required">(obligatoire)</strong></label>
 					    			 <div class="errorMessageClr"> {{ingredient.errorMessage}}</div>
-					    				<textarea class="form-control word-wrap hidden-print" msd-elastic id="ingredient_ingredientName_{{$index}}" name="ingredient_ingredientName_{{$index}}" 
-					    				       ng-model="ingredient.ingredientName" data-ng-required="ingredient.genericChemicalNameFr == ''" placeholder="Nom de l'ingrédient" rows="1" cols="100" maxlength="2000"
-					    				       ng-change="copyText(ingredient.ingredientName, 'ingredient_ingredientName_{{$index}}')">
-						    			</textarea>
+					    			<input type="text" class="form-control word-wrap hidden-print " id="ingredient_ingredientName_{{$index}}" name="ingredient_ingredientName_{{$index}}" 
+				    				       data-ng-model="ingredient.ingredientName" data-ng-required="ingredient.genericChemicalNameEn == null || ingredient.genericChemicalNameEn == ''" placeholder="Ingredient Name"  size="80">
 						    			<div class="panel panel-default visible-print">
                               	       	     <div class="panel-body">
                                     	         <p id="ingredient_ingredientName_{{$index}}_txt" class="visible-print">{{ingredient.ingredientName}}</p>
@@ -825,7 +823,7 @@
 						    			 <button type="button" data-ng-disabled="isAutoFill || ingredient.ingredientName == null || ( ingredient.ingredientName != null && ingredient.ingredientName.length < 3)" class="btn btn-md btn-default" data-ng-click="findIngredient(ingredient.contain,ingredient.ingredientName,$index)" >Trouver le nom INCI</button>
 							    			&nbsp;&nbsp;&nbsp;&nbsp;
 							    		<span data-ng-if="ingredient.ingredientList != null && ingredient.ingredientList.length ==0 && showSearchResult">
-							    			Not Found
+							    			non trouvé
 							    		</span>
 						    			<span data-ng-if="ingredient.ingredientList != null && ingredient.ingredientList.length >0" style="vertical-align:text-top">
 				   							 <select id="ingredient_name_{{$index}}" name="ingredient_name_{{$index}}" 
