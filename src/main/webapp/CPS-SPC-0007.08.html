@@ -80,23 +80,22 @@
 </div>	
 <main role="main" property="mainContentOfPage" class="container">
   <h1 property="name" id="wb-cont">Cosmetic Notification Form</h1>
-  	<p><small> Pursuant to sections 30 and 31 of the <a href="https://laws-lois.justice.gc.ca/eng/regulations/c.r.c.,_c._869/FullText.html" target="_blank">Cosmetic Regulations</a> under the <a href="https://laws-lois.justice.gc.ca/eng/acts/f-27/FullText.html" target="_blank">Food and Drugs Act,</a> manufacturers and Canadian importers of cosmetics must notify Health Canada within 10 days after they first sell the cosmetic product in Canada.</p>
-
-   	<p>Under the <a href="https://laws-lois.justice.gc.ca/eng/acts/f-27/FullText.html" target="_blank">Food and Drugs Act,</a> a cosmetic includes "any substance or mixture of substances, manufactured, sold or represented for use in cleansing, improving or altering the complexion, skin, hair or teeth and includes deodorants and perfumes." This includes:</p>
-	<ul>
-		<li>cosmetics used by professional esthetic services</li>
-		<li>bulk institutional products such as hand soap in school rest rooms</li>
-		<li>"handmade" cosmetics sold through home-based businesses or craft sales</li>
-	</ul>
-
-	<p><b>The <i>Food and Drugs Act</i> was amended on December 22, 2023 to include sections 16.1, 16.2 and 16.3 which ban cosmetic testing on animals. For more information on these new requirements, please refer to the Guidance Document: <a href="https://www.canada.ca/en/health-canada/services/cosmetics/animal-testing-ban/guidance-document.html" target="_blank">Banning of cosmetic testing on animals.</a></b></p>
-	<p>For more information on how to complete the Cosmetic Notification Form, please refer to the <a href="https://www.canada.ca/en/health-canada/services/consumer-product-safety/cosmetics/notification-cosmetics/guidance-document-complete-cosmetic-notification-form.html" target="_blank"> Guide for Cosmetic Notifications.</a></p>
-   
-   	<p>For any questions on how to complete the cosmetic notification form, please contact us at <a href="cosmetics@hc-sc.gc.ca" target="_blank">cosmetics@hc-sc.gc.ca.</a></small></p>
    	<div class="wb-frmvld" common-message-display set-text-cos>
   	<form role="form" name="hcform" action="#" method="post" id="hcform" ng-controller="hcFormCtrl" enctype="multipart/form-data" accept-charset="UTF-8" autocomplete="off"
   		  novalidate ng-submit="submitForm($event)">
-   	<p><small>Protected when completed and received by Health Canada in accordance with the <a href="https://www.tbs-sct.canada.ca/pol/doc-eng.aspx?id=16578" target="_blank">Policy on Government Security</a> from the Treasury Board Secretariat. </small></p>   	
+  	  		<p>Pursuant to sections 30 and 31 of the <a href="https://laws-lois.justice.gc.ca/eng/regulations/c.r.c.,_c._869/FullText.html" target="_blank">Cosmetic Regulations</a> under the <a href="https://laws-lois.justice.gc.ca/eng/acts/f-27/FullText.html" target="_blank">Food and Drugs Act,</a> manufacturers and Canadian importers of cosmetics must notify Health Canada within 10 days after they first sell the cosmetic product in Canada.</p>
+   			<p>Under the <a href="https://laws-lois.justice.gc.ca/eng/acts/f-27/FullText.html" target="_blank">Food and Drugs Act,</a> a cosmetic includes "any substance or mixture of substances, manufactured, sold or represented for use in cleansing, improving or altering the complexion, skin, hair or teeth and includes deodorants and perfumes." This includes:</p>
+				<ul>
+					<li>cosmetics used by professional esthetic services</li>
+					<li>bulk institutional products such as hand soap in school rest rooms</li>
+					<li>"handmade" cosmetics sold through home-based businesses or craft sales</li>
+				</ul>
+			<p><b>The <i>Food and Drugs Act</i> was amended on December 22, 2023 to include sections 16.1, 16.2 and 16.3 which ban cosmetic testing on animals. For more information on these new requirements, please refer to the Guidance Document: <a href="https://www.canada.ca/en/health-canada/services/cosmetics/animal-testing-ban/guidance-document.html" target="_blank">Banning of cosmetic testing on animals.</a></b></p>
+			<p>For more information on how to complete the Cosmetic Notification Form, please refer to the <a href="https://www.canada.ca/en/health-canada/services/consumer-product-safety/cosmetics/notification-cosmetics/guidance-document-complete-cosmetic-notification-form.html" target="_blank"> Guide for Cosmetic Notifications.</a></p>
+   			<p>For any questions on how to complete the cosmetic notification form, please contact us at <a href="mailto:cosmetics@hc-sc.gc.ca" target="_blank">cosmetics@hc-sc.gc.ca.</a></p>
+   		
+   	<small>Protected when completed and received by Health Canada in accordance with the <a href="https://www.tbs-sct.canada.ca/pol/doc-eng.aspx?id=16578" target="_blank">Policy on Government Security</a> from the Treasury Board Secretariat. </small>
+   	
    	<div class="report">   	 	
    	 		<h2>Notification Type - Section 1</h2>	   	 	
    	  		<div class="row">
@@ -109,7 +108,7 @@
 					</div>
 				</div>		
 				<div class="col-md-6 pull-right">
-					<div class="form-group" data-ng-show="report.lkpPurposeId==545622 || report.lkpPurposeId==545625"><label for="report_regulatoryIdentifier"><span class="field-name"><p title="A Cosmetic Number is a 8-digit unique identifier assigned by Health Canada. Once the cosmetic notification is processed, a Cosmetic Number will be assigned and sent to the notifier via email. If you have not yet received the Cosmetic Number for this product, the field on the form for amendment or discontinuation can be left blank and the number will be added by a Health Canada Officer.">Cosmetic Number (one to eight-digit number)</p></span></label>
+					<div class="form-group" data-ng-show="report.lkpPurposeId==545622 || report.lkpPurposeId==545625"><label for="report_regulatoryIdentifier"><span class="field-name"><span title="A Cosmetic Number is a 8-digit unique identifier assigned by Health Canada. Once the cosmetic notification is processed, a Cosmetic Number will be assigned and sent to the notifier via email. If you have not yet received the Cosmetic Number for this product, the field on the form for amendment or discontinuation can be left blank and the number will be added by a Health Canada Officer.">Cosmetic Number</span></label>
             			<input class="form-control" id="report_regulatoryIdentifier" name="report_regulatoryIdentifier" data-ng-model="report.regulatoryIdentifier" type="text"
             				placeholder="ex.00002654" data-rule-digits="true" maxlength="8" onkeypress="return noEnter(event)"/>
         			</div>					
@@ -122,14 +121,20 @@
 						<div data-ng-show="report.lkpPurposeId=='545622'"><span>You have previously submitted a cosmetic notification for the product and you need to change some of the information (for example, changes to product brand and name, contact information or ingredient list/formula). You will need to include the cosmetic number to your form before submitting it, if available.</span></div>
 						<div data-ng-show="report.lkpPurposeId=='545625'"><span>You have previously notified this product but wish to advise Health Canada that you have stopped selling the product on the Canadian market. You will need to include the cosmetic number to your form before submitting it, if available.</span></div>
 					</div>
-				</div>
+				</div>.
 			</div>
-   	
    	<div id="product">
    			<h2>Product - Section 2</h2>
    			<div class="row">
-	   			<div class="col-md-6 pull-left">
+	   			<div class="form-group col-md-12">
 		   			<div class="form-group"><label for="product_productBrandName" class="required"><span class="field-name">Primary Product Brand and Name (as it appears on the product label) </span> <strong class="required">(required)</strong></label>
+	    				<div>
+			                The primary product brand and name is the Product Line (if applicable) - Product Name. 
+			                For example, if a product called “Gentle Lavender Shampoo” is marketed by a company called "Cosmetic Brand," 
+			                the primary brand and name of the product would be "Cosmetic Brand - Gentle Lavender Shampoo". 
+			                Product names such as "Shampoo" are not enough to identify the product.
+			            </div>
+		    			
 		    			<textarea class="form-control word-wrap hidden-print" msd-elastic id="product_productBrandName" name="product_productBrandName" data-ng-model="product.productBrandName" required 
 		    			          placeholder="Primary Product Brand and Name" rows="1" cols="60" maxlength="100" data-ng-change="copyText(product.productBrandName, 'product_productBrandName')">
 		    			</textarea>
@@ -140,10 +145,15 @@
                          </div>
 		    		</div>		   			
 		    	</div>
-		    	<div class="col-md-6 pull-right">
+		    	<div class="form-group col-md-12">
 		   			 <div class="form-group"><label for="product_industryProductIdentifier"><span class="field-name">Notifier's Reference</span></label>
+		   			 	<div>
+			                You may use this field for names or numbers that you use for the product for your own purposes, 
+			                such as a formula code used by contract manufacturers. This field is not intended to communicate 
+			                with Health Canada.
+			            </div>
 		    			 <textarea class="form-control word-wrap hidden-print" msd-elastic id="product_industryProductIdentifier" name="product_industryProductIdentifier" data-ng-model="product.industryProductIdentifier" 
-		    			           placeholder="Notifier's Reference" maxlength="100" data-ng-change="copyText(product.industryProductIdentifier, 'product_industryProductIdentifier')">
+		    			           placeholder="Notifier's Reference" rows="1" maxlength="100" data-ng-change="copyText(product.industryProductIdentifier, 'product_industryProductIdentifier')">
 		    			 </textarea>
 		    			 <div class="panel panel-default visible-print">
                               <div class="panel-body">
@@ -171,9 +181,11 @@
 		    		    
 			<h3>Other Product Names</h3>
 			<div>
-			    <p>Other product names include shade/colour, scent/fragrance and aroma/flavour variations where the base formulation is the same or alternate language translations. Enter one product name per line. Click on the “Add Another Name” button to add each additional product name. 
-			    Click on the “Remove Name” button to remove a product name. </p>
-			</div>
+		        <p>You may enter other language translations or names for the product. <br> <br>
+		           For multiple products with the same base formulation but different shade/colour, scent/fragrance or aroma/flavour variations, you are to submit only one notification. You should list the different variations in shade/colour, scent/fragrance or aroma/flavour in this field.<br> <br>
+		           Enter one product name per line. Click on the "Add Another Name" button to add each additional product name. Click on the "Remove Name" button to remove a product name.
+		        </p>
+		    </div>
 			<div id="otherProductName">
 	    		<div class="panel panel-primary" data-ng-repeat="otherProduct in product.otherProducts.otherProduct track by $index" on-finish-render-other-product-names>	
 		   			<div class="panel-heading"><h4 class="panel-title">Other Name {{$index + 1}} </h4></div>
@@ -207,10 +219,16 @@
        		<div class="row">
 	   			<div class="col-sm-10"> 
 	    			<div class="form-group"><label for="product_productDescription"><span class="field-name">Product Description</span></label><br>
-		   				<div id="characterRemaining"><small>Characters remaining: <span>{{1500-product.productDescription.length}}</span></small></div>
+	    				<p>
+		                    You may use this field to describe the product's purpose. 
+		                    For example: this is a shine serum for hair or a detangling shampoo. <br><br>
+		                    You may also use this field to identify cosmetic products that are packaged together. 
+		                    In that case, you should include the name and cosmetic number of the other product(s) in the package. 	
+		                </p>
+		   				<div id="characterRemaining"><small>Characters remaining: <span>{{750-product.productDescription.length}}</span></small></div>
 		    			<textarea class="form-control word-wrap hidden-print" msd-elastic id="product_productDescription" name="product_productDescription" 
 		    				        data-ng-model="product.productDescription" data-ng-trim="false" placeholder="Product Description"
-		    				         rows="5" cols="150" maxlength="1500" data-ng-change="copyText(product.productDescription, 'product_productDescription')">
+		    				         rows="5" cols="150" maxlength="750" data-ng-change="copyText(product.productDescription, 'product_productDescription')">
 		    			</textarea>
 		   			    <div class="panel panel-default visible-print">
                              <div class="panel-body">
@@ -222,11 +240,47 @@
 		   	</div>		
       		<div id="areafuncform">   
 	    		<br>
-	    		<p>The three sections below have multiple check boxes. Choose the most appropriate check box for each section:  Area of Application, Function of Product and Form of Product. Choose all boxes that apply.</p>
+	    		<p>The four sections below have multiple check boxes. Identify whether the cosmetic is considered leave-on or rinse-off. You must also choose the most appropriate check box for each section: Area of Application, Function of Product and Form of Product. Choose all boxes that apply. 
+				</p>
+    	 		
+
     	 		<div class="row">
+					 <div class="col-lg-12 col-md-16">
+			            <fieldset class="checkboxFieldset">    
+			                <legend class="required">
+			                    <span class="field-name">Type of Product</span>
+			                    <strong class="required">(required)</strong>
+			                </legend>                                                                
+			                <div ng-repeat="areaType in areaTypeList">
+			                  <div data-ng-if="areaType.id == product.lkpProductTypeId">
+							  <label for="product_type_lkpProductTypeId_{{$index}}" format-txt-to-html-area-type class="alignCheckboxLabel">                   
+							    <input type="radio" required="required"
+							           data-ng-model="product.lkpProductTypeId" 
+							           id="product_type_lkpProductTypeId_{{$index}}"
+							           name="product_type_lkpProductTypeId" checked
+							           onclick="angular.element(document.getElementById('report_lkpPurposeId')).scope().populateObjectPropertyByValue($(this).val(), 'product.lkpProductTypeId')"
+							           data-ng-value="{{areaType.id}}" >	
+							  </label>
+							  </div>
+			                  <div data-ng-if="areaType.id != product.lkpProductTypeId">
+							  <label for="product_type_lkpProductTypeId_{{$index}}" format-txt-to-html-area-type class="alignCheckboxLabel">                   
+							    <input type="radio" required="
+							           data-ng-model="product.lkpProductTypeId" 
+							           id="product_type_lkpProductTypeId_{{$index}}"
+							           name="product_type_lkpProductTypeId"
+							           onclick="angular.element(document.getElementById('report_lkpPurposeId')).scope().populateObjectPropertyByValue($(this).val(), 'product.lkpProductTypeId')"
+							           data-ng-value="{{areaType.id}}" >	
+							  </label>
+							  </div>
+							</div>
+			            </fieldset>
+		        	</div>
+		        </div>
+		        
+				<div class="row">	 
 					<div class="col-lg-4 col-md-6">
 		    			<fieldset class="checkboxFieldset">							
-							<legend>Area of Application</legend>																	
+	                        <legend class="required"><span class="field-name">Area of Application </span> <strong class="required">(required)</strong></legend>	                        
 							<div data-ng-repeat ="areaProduct in areaProducts" data-ng-if="$index<areaProducts.length/2" >
 								<input type="checkbox" name="product_area_lkpProductCategoryId_{{$index}}" data-ng-model="areaProduct.isSelected"  id="product_area_lkpProductCategoryId_{{$index}}" />
 								<label for="product_area_lkpProductCategoryId_{{$index}}" format-txt-to-html-area-product class="alignCheckboxLabel"></label>
@@ -237,7 +291,7 @@
 		    			<fieldset class="checkboxFieldset">
 							<legend>&nbsp;</legend>
 							<div data-ng-repeat ="areaProduct in areaProducts" data-ng-if="$index>=areaProducts.length/2" >
-								<input type="checkbox" name="product_area_lkpProductCategoryId_{{$index}}" data-ng-model="areaProduct.isSelected"  id="product_area_lkpProductCategoryId_{{$index}}" />
+								<input type="checkbox" name="product_area_lkpProductCategoryId_{{$index}}" data-ng-model="areaProduct.isSelected"  id="product_area_lkpProductCategoryId_{{$index}} required="required"" />
 								<label for="product_area_lkpProductCategoryId_{{$index}}" format-txt-to-html-area-product class="alignCheckboxLabel"></label>
 							</div>
 						</fieldset>
@@ -705,31 +759,15 @@
    	</div>     
    	<div id="ingredient">   		
    		  <h2>Product Ingredients - Section 5</h2>
-<!-- 
-					<div class="row">
-						<div class="col-md-12 pull-left">
-							<label for="limitUpperError"><span class="field-name"></span></label>
-							<input class="limitUpperErrorValidation"
-								style="visibility: hidden;" type="text"
-								id="limitUpperError" name="limitUpperError"
-								data-ng-model="limitUpperError" />
-							<label for="limitLowerError"><span class="field-name"></span></label>
-							<input class="limitLowerErrorValidation"
-								style="visibility: hidden;" type="text"
-								id="limitLowerError" name="limitLowerError"
-								data-ng-model="limitLowerError" />
-						</div>
-					</div>
- -->
-			<p>Enter one ingredient per line using the International Nomenclature of Cosmetic Ingredients (INCI) where possible. More information on INCI names can be found on the <a href="https://incipedia.personalcarecouncil.org/" target="_blank">Personal Care Products Council</a> website. Enter at least 3 characters in the INCI Name field and click on the button “Find INCI Name”. Select the ingredient contained in the notified product from the list.</p> 
+			<p>Enter one ingredient per line using the International Nomenclature of Cosmetic Ingredients (INCI) where possible. More information on INCI names can be found on the <a href="https://incipedia.personalcarecouncil.org/" target="_blank">Personal Care Products Council</a> website. Enter at least 3 characters in the INCI Name field, <i>select the operator “Begins With” or “Contains”</i> and click on the button “Find INCI Name”. Select the ingredient contained in the notified product from the list.</p> 
 
-			<p>An ingredient that has no INCI name or that is not found when using the “Find INCI Name” button must be entered using its chemical name in the field “Other Chemical Name”. You must indicate all ingredients of this notified product.  As per the Cosmetic Regulations, the complete list of ingredients and their concentration or concentration ranges must be provided. Submitting a non-INCI name may cause delays in processing your cosmetic notification.</p> 
+			<p>An ingredient that has no INCI name or that is not found when using the “Find INCI Name” button must be entered using its chemical name in the field “Other Chemical Name”. You must indicate all ingredients of this notified product.  As per the Cosmetic Regulations, the complete list of ingredients and their concentration or concentration ranges must be provided. Submitting a non-INCI name may cause delays in processing your cosmetic notification.</p> 
 
-			<p>After you have entered the ingredient name, click the “Search Ingredient” button to validate the ingredient. The status of the ingredient will appear in the “Search Result” field. Any condition that applies to the ingredient will appear in the “Condition of Use” field. If the status of the ingredient is “Unknown” or “Not found” check for spelling, punctuation errors, and extra spaces.</p>  
+			<p>After you have entered the ingredient name, click the “Search Ingredient” button to validate the ingredient. The status of the ingredient will appear in the “Search Result” field. Any condition that applies to the ingredient will appear in the “Condition of Use” field. If the status of the ingredient is “Unknown” or “Not found” check for spelling, punctuation errors, and extra spaces. </p>  
 
-			<p>If entering the exact concentration, enter the concentration in the “Exact concentration” field. You may also select a range code from the drop-down list and the lower and upper concentrations will be automatically entered.</p>  
+			<p>If entering the exact concentration, enter the concentration in the “Exact concentration” field. You may also select a range code from the drop-down list and the lower and upper concentrations will be automatically entered. </p>  
 
-			<p>Check “May Contain” only if the ingredient is variable. It should not be selected for all ingredients. </p>
+			<p>Check “May Contain” only if the ingredient is variable. It should not be selected for all ingredients.</p>
 					
 			<div class="panel panel-primary" data-ng-repeat="ingredient in ingredients.ingredient track by $index" on-finish-render-ingredients>
 	   			<div class="panel-heading"><h3 class="panel-title">Ingredient {{$index + 1}}</h3></div>
@@ -739,10 +777,6 @@
 					   		<div class="form-group">
 					   			<label for="ingredient_ingredientName_{{$index}}" class="required"><span class="field-name">INCI Name</span> 
 					   			<strong class="required">(required)</strong></label>
-<!-- 				    				<textarea class="form-control word-wrap hidden-print " msd-elastic id="ingredient_ingredientName_{{$index}}" name="ingredient_ingredientName_{{$index}}"  -->
-<!-- 				    				       data-ng-model="ingredient.ingredientName" data-ng-required="ingredient.genericChemicalNameEn == ''" placeholder="Ingredient Name" rows="1" cols="150" maxlength="2000" -->
-<!-- 				    				       data-ng-change="copyText(ingredient.ingredientName, 'ingredient_ingredientName_{{$index}}')"> -->
-<!-- 					    			</textarea> -->
 					    			<input type="text" class="form-control word-wrap hidden-print " id="ingredient_ingredientName_{{$index}}" name="ingredient_ingredientName_{{$index}}" 
 				    				       data-ng-model="ingredient.ingredientName" data-ng-required="ingredient.genericChemicalNameEn == ''" placeholder="Ingredient Name"  size="80">
 					    			<div class="panel panel-default visible-print">
@@ -761,23 +795,29 @@
             	 	<!-- angular.element(document.getElementById('product_industryProductIdentifier')).scope(). -->
             	 	<div class="row">
 			   			<div class="col-md-12 pull-left">
-					    			<label for="ingredient_contain_{{$index}}" style="display:inline-flex;"><span class="field-name">Operator</span>&nbsp;&nbsp;
-						    			 <select class="form-control" id="ingredient_contain_{{$index}}" name="ingredient_contain_{{$index}}"
+					    			<label for="ingredient_contain_{{$index}}" style="display:inline-flex;"><span class="field-name">Operator</span>&nbsp;&nbsp;</label>
+						    			 <select class=" id="ingredient_contain_{{$index}}" name="ingredient_contain_{{$index}}"
 						    					 data-ng-model="ingredient.contain" 
 						    					 onchange="angular.element(document.getElementById('product_industryProductIdentifier')).scope().operatorChange(this)">
 						  						 <option value="false" label="Begins With">Begins With</option>
 						  						 <option value="true" label="Contain">Contain</option>
 										 </select>
 						    			&nbsp;&nbsp;  
-					    			 </label>
+					    			 
 					    			 <button type="button" data-ng-disabled="isAutoFill || ingredient.ingredientName == null || ( ingredient.ingredientName != null && ingredient.ingredientName.length < 3)" class="btn btn-md btn-default" data-ng-click="findIngredient(ingredient.contain,ingredient.ingredientName,$index)" >Find INCI name</button>
 						    			&nbsp;&nbsp;&nbsp;&nbsp;
-		   							 <select id="ingredient_name_{{$index}}" name="ingredient_name_{{$index}}" class="hidden"
-		    							          size="1" data-ng-model="ingredient.ingredientName" 
-		    							          onchange="$(this).toggle()"
-		    							          title="INCI Names">
-		    							 <option data-ng-repeat="name in ingredient.ingredientList" >{{name}}</option>
-									</select>
+						    		<span data-ng-if="ingredient.ingredientList != null && ingredient.ingredientList.length ==0 && showSearchResult">
+						    			Not Found
+						    		</span>
+						    		<span data-ng-if="ingredient.ingredientList != null && ingredient.ingredientList.length >0" style="vertical-align:text-top">
+			   							 <select id="ingredient_name_{{$index}}" name="ingredient_name_{{$index}}"
+			    							          size="3" data-ng-model="ingredient.ingredientName" 
+			    							          onchange="angular.element(document.getElementById('product_industryProductIdentifier')).scope().showSearchResult = false; $(this).toggle()"
+			    							          data-ng-options="name as name for name in ingredient.ingredientList"
+			    							          title="INCI Names"">
+			    							 <option value="">Select ingredient</option>
+										</select>
+						    		</span>
 			   			</div>
 			   		</div> 
             	 	

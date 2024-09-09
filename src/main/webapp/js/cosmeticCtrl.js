@@ -39,6 +39,16 @@ formApp.directive('onFinishRenderIngredients', function ($timeout) {
     }
 });
 
+formApp.directive('formatTxtToHtmlAreaType', function () {
+    return {
+    	restrict: 'A',
+    	link: function (scope, element, attr) { 
+
+    			 element.append(scope.areaType.text);	 
+
+    	}
+    }
+});
 formApp.directive('formatTxtToHtmlAreaProduct', function () {
     return {
     	restrict: 'A',
@@ -516,10 +526,10 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
     
     //NOTE: lkpIngredientValidationId is defaulted to "not validated"  (520068)
     //When the search ingredient button is not selected and the form is submitted this will ensure that lkpIngredientValidationId has a value
-    $scope.ingredients.ingredient = [{'lkpIngredientValidationId':'520068', 'mayContain': '0','contain':'false','ingredientList':[]}];
+    $scope.ingredients.ingredient = [{'ingredientName':'','lkpIngredientValidationId':'520068', 'mayContain': '0','contain':'false','ingredientList':[]}];
     
     $scope.addIngredient = function () {
-       $scope.ingredients.ingredient.push({'lkpIngredientValidationId':'520068', 'mayContain': '0'});
+       $scope.ingredients.ingredient.push({'ingredientName':'','lkpIngredientValidationId':'520068', 'mayContain': '0', 'contain':'false'});
     };
     
     $scope.deleteIngredient = function (index) {
@@ -704,6 +714,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
     		});
     	});    	
     };
+    $scope.showSearchResult = false;
     $scope.findIngredient = function(contain, searchFor, index){
 		console.log('contain: ' + contain + '    searchFor: ' + searchFor + '   index: ' + index);
 		if(searchFor.length < 3){
@@ -757,7 +768,10 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
     {
     	 var index = this.map['index'];
          $scope.ingredients.ingredient[index].ingredientList = data;
-         jQuery('#ingredient_name_'+index).removeClass('hidden');
+         if(!$scope.showSearchResult && data.length > 0){
+	         jQuery('#ingredient_name_'+index).toggle();
+		 }
+         $scope.showSearchResult = true;
          $scope.$apply();
     };
     $scope.lkpIngredientValidationIdsE=[
@@ -840,6 +854,13 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 	 		    }
 	 		});	
 	}
+	$scope.areaTypeList=[
+		 {'text':'Rinse-off','id':'702030', 'isSelected':false},
+		 {'text':'Leave-on','id':'702029', 'isSelected':false}];
+		 
+	$scope.areaTypeListF=[
+		 {'text':'Rinçage','id':'702030', 'isSelected':false},
+		 {'text':'Sans-rinçage','id':'702029', 'isSelected':false}];
 	
 	//Note the values in this array are stored in a alphabetical order based on english values
     $scope.areaProducts=[
@@ -925,6 +946,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 		 {'text':'Mouthwash','id':'518096', 'isSelected':false},
 		 {'text':'Nail Polish','id':'518098', 'isSelected':false},
 		 {'text':'Nail Polish Remover','id':'518099', 'isSelected':false},
+		 {'text':'Nail Product','id':'709007', 'isSelected':false},
 		 {'text':'Shampoo','id':'519050', 'isSelected':false},
 		 {'text':'Shaving Product','id':'519051', 'isSelected':false},
 		 {'text':'Straightening, Waving and Curling Products (permanent/semi-permanent)','id':'519052', 'isSelected':false},
@@ -962,6 +984,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 	   {'text':'Produit de parfum','id':'518097', 'isSelected':false},
 	   {'text':'Produit de rasage','id':'519051', 'isSelected':false},
 	   {'text':'Produit épilatoire','id':'518086', 'isSelected':false},
+	   {'text':'Produit pour les ongles','id':'709007', 'isSelected':false},
 	   {'text':"Rafraîchisseur d'haleine",'id':'518078', 'isSelected':false},
 	   {'text':'Revitalisant','id':'518083', 'isSelected':false},
 	   {'text':'Rince-bouche','id':'518096', 'isSelected':false},
@@ -1129,7 +1152,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
        	                 {'name':'otherCountry'},{'name':'lstProvince'},{'name':'lstState'},{'name':'hiddenProvinceRegion'},{'name':'region'}]},
        	                 {'section': 'contacts.contact', 'fields': [{'name':'lstCountry'}, {'name':'sameAsNotifier'},
        	                 {'name':'otherCountry'},{'name':'lstProvince'},{'name':'lstState'},{'name':'hiddenProvinceRegion'},{'name':'region'}]},
-       	                 {'section': 'ingredients.ingredient', 'fields': [{'name':'lkpIngredientValidationIdStr'},{'name':'range'},{'name':'errorMessage'}]}, 
+       	                 {'section': 'ingredients.ingredient', 'fields': [{'name':'lkpIngredientValidationIdStr'},{'name':'range'},{'name':'errorMessage'},{'name':'contain'},{'name':'ingredientList'}]}, 
        	                 {'section': 'form', 'fields': [{'name': 'instructions'}, {'name': 'assignCaseNo'}, {'name': 'submissionNo'},{'name':'formEnvironment'}]},
        	                 {'section': 'documents.document', 'fields': [{'name': 'fileDataUrl'},{'name':'fileSize'}]}];
        	                    
