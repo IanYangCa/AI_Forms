@@ -896,7 +896,7 @@
 					    <div class="row">
 					   		<div class="col-md-9 pull-left">  
 								 <div class="form-group"><label for="ingredient_upperlimit_{{$index}}" class="required"><span class="field-name">Concentration supérieure % (nombre entre 0 et 100, format : 99 ou 99.999999)</span> <strong class="required">(obligatoire)</strong></label>
-					    		      <input class="form-control ingredLimit_validation upperLimit_validation" type="text" id="ingredient_upperlimit_{{$index}}" name="ingredient_upperlimit_{{$index}}" upper-limit 
+					    		      <input class="form-control ingredLimit_validation upperLimit_validation" type="text" id="ingredient_upperlimit_{{$index}}" name="ingredient_upperlimit_{{$index}}"
 					    		             ng-model="ingredient.upperlimit" data-ng-disabled="showHideLabel('range',$index)"
 					    		             ng-change="resetRangeDropDownMenu(ingredient)" placeholder="Concentration supérieure %" required size="30" onkeypress="return noEnter(event)"/>
 			   					</div>
