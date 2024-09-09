@@ -779,7 +779,7 @@
 		</div>     
 	  	<div id="ingredient">   		
 	   		  <h2>Ingrédients - Section 5</h2>
-	   			<p>Indiquez un ingrédient par ligne en utilisant la Nomenclature internationale des ingrédients cosmétiques (INCI) dans la mesure du possible. Vous trouverez plus d’information sur les noms INCI sur le site Web du <a href="https://incipedia.personalcarecouncil.org/" target="_blank">Personal Care Products Council</a>. Entrez au moins trois caractères dans le champ Nom INCI et cliquez sur le bouton « Trouver le nom INCI ». Sélectionnez l’ingrédient sur la liste qui est présent dans le produit déclaré.</p> 
+	   			<p>Indiquez un ingrédient par ligne en utilisant la Nomenclature internationale des ingrédients cosmétiques (INCI) dans la mesure du possible. Vous trouverez plus d’information sur les noms INCI sur le site Web du <a href="https://incipedia.personalcarecouncil.org/" target="_blank">Personal Care Products Council</a>. Entrez au moins trois caractères dans le champ Nom INCI, <i>sélectionnez l’opérateur « Commence par » ou « Contient »</i> et cliquez sur le bouton « Trouver le nom INCI ». Sélectionnez l’ingrédient sur la liste qui est présent dans le produit déclaré.</p> 
 
 				<p>Un ingrédient qui n’a pas de nom INCI ou qui n’est pas trouvé lors de l’utilisation du bouton « Trouver le nom INCI » doit être entré en utilisant son nom chimique dans le champ « Autre nom chimique ». Vous devez indiquer tous les ingrédients de ce produit déclaré. Conformément au Règlement sur les cosmétiques, la liste complète des ingrédients et leur concentration ou plage de concentration doivent être fournies.  La soumission d’un nom autre qu’un nom INCI peut entraîner des retards dans le traitement de votre déclaration de cosmétique.</p> 
 
@@ -796,10 +796,8 @@
 				   			<div class="col-md-9 pull-left"> 
 						   		<div class="form-group"><label for="ingredient_ingredientName_{{$index}}" class="required"><span class="field-name">Nom INCI</span> <strong class="required">(obligatoire)</strong></label>
 					    			 <div class="errorMessageClr"> {{ingredient.errorMessage}}</div>
-					    				<textarea class="form-control word-wrap hidden-print" msd-elastic id="ingredient_ingredientName_{{$index}}" name="ingredient_ingredientName_{{$index}}" 
-					    				       ng-model="ingredient.ingredientName" data-ng-required="ingredient.genericChemicalNameFr == ''" placeholder="Nom de l'ingrédient" rows="1" cols="100" maxlength="2000"
-					    				       ng-change="copyText(ingredient.ingredientName, 'ingredient_ingredientName_{{$index}}')">
-						    			</textarea>
+					    			<input type="text" class="form-control word-wrap hidden-print " id="ingredient_ingredientName_{{$index}}" name="ingredient_ingredientName_{{$index}}" 
+				    				       data-ng-model="ingredient.ingredientName" data-ng-required="ingredient.genericChemicalNameEn == null || ingredient.genericChemicalNameEn == ''" placeholder="Nom INCI"  size="80">
 						    			<div class="panel panel-default visible-print">
                               	       	     <div class="panel-body">
                                     	         <p id="ingredient_ingredientName_{{$index}}_txt" class="visible-print">{{ingredient.ingredientName}}</p>
@@ -822,10 +820,10 @@
 							  						 <option value="true">Contient</option>
 											 </select>
 							    			&nbsp;&nbsp;
-						    			 <button type="button" data-ng-disabled="isAutoFill || ingredient.ingredientName == null || ( ingredient.ingredientName != null && ingredient.ingredientName.length < 3)" class="btn btn-md btn-default" data-ng-click="findIngredient(ingredient.contain,ingredient.ingredientName,$index)" >Trouver le nom INCI</button>
+						    			 <button type="button" data-ng-disabled="isAutoFill || ingredient.ingredientName == null || ( ingredient.ingredientName != null && ingredient.ingredientName.length < 3)" class="btn btn-md btn-default" data-ng-click="findIngredient(ingredient.contain,ingredient.ingredientName,$index)" >Sélectionnez l’ingrédient</button>
 							    			&nbsp;&nbsp;&nbsp;&nbsp;
 							    		<span data-ng-if="ingredient.ingredientList != null && ingredient.ingredientList.length ==0 && showSearchResult">
-							    			Not Found
+							    			non trouvé
 							    		</span>
 						    			<span data-ng-if="ingredient.ingredientList != null && ingredient.ingredientList.length >0" style="vertical-align:text-top">
 				   							 <select id="ingredient_name_{{$index}}" name="ingredient_name_{{$index}}" 
@@ -864,6 +862,15 @@
 									  		
 							</div>
 					    </div>
+					    <div class="row">
+					        <div class="col-md-9 pull-left">				    	    		
+							     <div class="form-group"><label for="ingredient_exactlimit_{{$index}}" class="required"><span class="field-name">Concentration exacte % (nombre entre 0 et 100, format : 99 ou 99.999999)</span> <strong class="required">(required)</strong></label>
+								      <input class="form-control ingredLimit_validation limit_validation" type="text" id="ingredient_exactlimit_{{$index}}" 
+								      name="ingredient_exactlimit_{{$index}}" data-ng-model="ingredient.nominallimit"  data-ng-disabled="! showHideLabel('exact', $index)"
+								      data-ng-change="resetRangeDropDownMenu(ingredient)" placeholder="Concentration exacte %" required size="30" onkeypress="return noEnter(event)"/>
+			   				     </div>
+			   				</div>				    	
+					    </div>
 	            	 	<div class="row">
 					   		<div class="col-md-6 pull-left">  
 								 <div class="form-group" on-Model-Update="ngModelUpdate"><label for="ingredient_range_{{$index}}"><span class="field-name">Code de plage</span></label>
@@ -887,18 +894,9 @@
 					    	</div>
 					    </div>
 					    <div class="row">
-					        <div class="col-md-9 pull-left">				    	    		
-							     <div class="form-group"><label for="ingredient_exactlimit_{{$index}}" class="required"><span class="field-name">Concentration exacte % (nombre entre 0 et 100, format : 99 ou 99.999999)</span> <strong class="required">(required)</strong></label>
-								      <input class="form-control ingredLimit_validation limit_validation" type="text" id="ingredient_exactlimit_{{$index}}" 
-								      name="ingredient_exactlimit_{{$index}}" data-ng-model="ingredient.nominallimit"  data-ng-disabled="! showHideLabel('exact', $index)"
-								      data-ng-change="resetRangeDropDownMenu(ingredient)" placeholder="Exact Concentration %" required size="30" onkeypress="return noEnter(event)"/>
-			   				     </div>
-			   				</div>				    	
-					    </div>
-					    <div class="row">
 					   		<div class="col-md-9 pull-left">  
 								 <div class="form-group"><label for="ingredient_upperlimit_{{$index}}" class="required"><span class="field-name">Concentration supérieure % (nombre entre 0 et 100, format : 99 ou 99.999999)</span> <strong class="required">(obligatoire)</strong></label>
-					    		      <input class="form-control ingredLimit_validation upperLimit_validation" type="text" id="ingredient_upperlimit_{{$index}}" name="ingredient_upperlimit_{{$index}}" upper-limit 
+					    		      <input class="form-control ingredLimit_validation upperLimit_validation" type="text" id="ingredient_upperlimit_{{$index}}" name="ingredient_upperlimit_{{$index}}"
 					    		             ng-model="ingredient.upperlimit" data-ng-disabled="showHideLabel('range',$index)"
 					    		             ng-change="resetRangeDropDownMenu(ingredient)" placeholder="Concentration supérieure %" required size="30" onkeypress="return noEnter(event)"/>
 			   					</div>
