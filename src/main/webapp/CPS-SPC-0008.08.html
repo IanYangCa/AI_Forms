@@ -803,7 +803,7 @@
 					    		 </div>
 					    	</div>
 					    	<div class="col-md-3 pull-right"> 	
-					    		<div><button type="button" ng-disabled="isAutoFill" class="btn btn-lg btn-primary pull-right" ng-click="searchIngredient(ingredient.ingredientName,ingredient.genericChemicalNameFr,$index)">Trouver le nom INCI
+					    		<div><button type="button" ng-disabled="isAutoFill" class="btn btn-lg btn-primary pull-right" ng-click="searchIngredient(ingredient.ingredientName,ingredient.genericChemicalNameFr,$index)">Rechercher l'ingrédient
 			            	 		</button>
 			            	 	</div>
 			            	</div>
@@ -817,7 +817,7 @@
 							  						 <option value="true">Contient</option>
 											 </select>
 							    			&nbsp;&nbsp;
-						    			 <button type="button" data-ng-disabled="isAutoFill || ingredient.ingredientName == null || ( ingredient.ingredientName != null && ingredient.ingredientName.length < 3)" class="btn btn-md btn-default" data-ng-click="findIngredient(ingredient.contain,ingredient.ingredientName,$index)" >Sélectionnez l’ingrédient</button>
+						    			 <button type="button" data-ng-disabled="isAutoFill || ingredient.ingredientName == null || ( ingredient.ingredientName != null && ingredient.ingredientName.length < 3)" class="btn btn-md btn-default" data-ng-click="findIngredient(ingredient.contain,ingredient.ingredientName,$index)" >Trouver le nom INCI</button>
 							    			&nbsp;&nbsp;&nbsp;&nbsp;
 							    		<span data-ng-if="ingredient.ingredientList != null && ingredient.ingredientList.length ==0 && showSearchResult">
 							    			non trouvé
