@@ -4977,6 +4977,50 @@ function validateDecimal(groupClassName, language) {
 	}
 
 }
+
+
+function hasFullPostalAddress(index){
+
+	var addressString = $("#contact_address_"+index)[0].value.trim();
+	var citytring = $("#contact_city_"+index)[0].value.trim();
+	var psotalCodeString = $("#contact_postalCode_"+index)[0].value.trim();
+	var countryString = $("#contact_lstCountry_"+index)[0].selectedOptions[0].text.trim();
+	var provinceStateString = "";
+
+	if(countryString == "Select Country" || countryString == "Sélectionnez un pays"){
+		return false;
+	}
+	if(countryString == "Canada"){
+		provinceStateString = $("#contact_lstProvince_"+index)[0].selectedOptions[0].text.trim();
+	}
+	if(countryString == "United States" || countryString == "États-Unis"){
+		provinceStateString = $("#contact_lstState_"+index)[0].selectedOptions[0].text.trim();
+	}
+	if(countryString =="Other" ||  countryString == "Autre"){
+		countryString = $("#contact_otherCountry_"+index)[0].value.trim();
+		provinceStateString = $("#contact_region_"+index)[0].value.trim();
+	}
+
+		if( provinceStateString == "Select Province or Territory" 
+			|| provinceStateString == "Sélectionnez une province ou un territoire"
+			|| provinceStateString == "Select State" 
+			|| provinceStateString == "Sélectionnez un état"){
+			provinceStateString = "";
+		}
+
+
+	if(addressString == "" || citytring == ""  
+		|| psotalCodeString == "" || countryString == "" 
+		|| provinceStateString == ""){
+		return false;
+	}
+
+	return true;
+
+}
+
+
+
 angular.module('commonCtrl').filter('unsafe', function($sce){
 	return function(val){
 		return $sce.trustAsHtml(val);

@@ -1567,12 +1567,23 @@ function validateLabelContactInfo(){
 		if ($("#contact_lkpContactContextId_"+id)[0].selectedOptions[0].text == 'Label Contact' ||
 				$("#contact_lkpContactContextId_"+id)[0].selectedOptions[0].text == 'Coordonnées figurant sur l’étiquette'){ //  label contact type
 	
-			var addressString = $("#contact_address_"+id)[0].value.trim();
+
+
+//			var addressString = $("#contact_address_"+id)[0].value.trim();
+//			var citytring = $("#contact_city_"+id)[0].value.trim();
+//			var psotalCodeString = $("#contact_postalCode_"+id)[0].value.trim();
+//			var countryString = $("#contact_lstCountry_"+id)[0].value.trim();
+//			var otherCountryString = $("#contact_otherCountry_"+id)[0].value.trim();
+
+//			var provinceString = $("#contact_lstProvinces_"+id)[0].value.trim();
+//			var stateString = $("#contact_lstState_"+id)[0].value.trim();
+//			var regionString = $("#contact_region_"+id)[0].value.trim();
+
 			var emailString   = $("#contact_email_"+id)[0].value.trim();
 			var phoneString   = $("#contact_telephoneNumber_"+id)[0].value.trim();
 			var websiteString = $("#contact_website_"+id)[0].value.trim();
-
-			if( addressString == "" 
+	
+			if( !hasFullPostalAddress(id) 
 					&& emailString == "" 
 					&& phoneString == "" 
 					&& websiteString == ""){
@@ -1598,7 +1609,6 @@ function validateLabelContactInfo(){
 		i++
 	} 
 }
-
 
 function validateNotifierCountry(){
 
