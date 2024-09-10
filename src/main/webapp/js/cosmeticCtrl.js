@@ -811,6 +811,16 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
     		 		});	
     	return lkpIdVal;
     },
+
+	$scope.toggleSingleCheckbox = function(element, value){
+		var eles = element.split('.');
+		if (value){
+			commonCtrlMethods.populateObjectPropertyByValue(true,element, $scope);
+		} else {
+			commonCtrlMethods.populateObjectPropertyByValue(false,element, $scope);
+		}
+	}
+
     
     //Reset the ingredient range menu  back to select range code if the values in the upper and/or lower limit text boxes are do not match
     //the selected value shown in the ingredient range code menu
@@ -995,7 +1005,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 
 		//START OF SUBMISSION REPORT AND FORM
 	 	$scope.report = {};
-	 	$scope.submission={};
+	 	$scope.submission={signatureDate: submissionToday};
 		$scope.form={};
 		$scope.submitter={};		
 		//END OF SUBMISSION REPORT AND FORM
@@ -1273,7 +1283,33 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
         
     };
     
+	var submissionToday = new Date();
+	submissionToday = submissionToday.toISOString().split('T')[0];
+
+	$scope.submission.signatureDate = submissionToday;
+
+
+	$scope.clickAlertOk = function(){
+
+		if($scope.submission.acknowledge == 1){
+			$scope.submission.acknowledge = true;
+		} else if($scope.submission.acknowledge == 0){
+			$scope.submission.acknowledge = false;
+		}
+		if($scope.submission.declare == 1){
+			$scope.submission.declare = true;
+		} else if($scope.submission.declare == 0){
+			$scope.submission.declare = false;
+		}
+
+		var submissionToday = new Date();
+		submissionToday = submissionToday.toISOString().split('T')[0];
+
+		$scope.submission.signatureDate = submissionToday;
+	};
   
+
+
     $scope.exportModel = function () {
     	 var language = $( "html" ).attr("lang");    	 
     	 var areaObject;
@@ -1355,7 +1391,9 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 			var valueTmpMin="";
 			var valueTmpMax="";
 			var exactVal = "";
-				valueTmpMax=$scope.ingredients.ingredient[i].lowerlimit;
+				if($scope.ingredients.ingredient[i].mayContain && $scope.ingredients.ingredient[i].mayContain != '1'){
+					valueTmpMax=$scope.ingredients.ingredient[i].lowerlimit;
+				}
 				valueTmpMin=$scope.ingredients.ingredient[i].upperlimit;
 				exactVal=$scope.ingredients.ingredient[i].nominallimit;
 			totalLowerSum += parseFloat(valueTmpMax) || 0;
@@ -1374,8 +1412,8 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 
 function validateDocumentTypes() {
 	var language = $( "html" ).attr("lang");
-	var msgEn='One or more ingredient is described as restricted on the Cosmetic Ingredient Hotlist . A copy of the label must be attached in Section 6 of the form. The document type to be selected must be “Label – Text” or “Label – Marketplace”';
-	var msgFr="Un ou plusieurs ingrédients sont décrits comme étant restreints sur la Liste critique des ingrédients de cosmétiques. Une copie de l'étiquette doit être jointe à la section 6 du formulaire. Le type de document à sélectionner doit être « Étiquette – Texte » ou « Étiquette – Marché ».";
+	var msgEn='One or more ingredient is described as restricted on the <a href="https://www.canada.ca/en/health-canada/services/consumer-product-safety/cosmetics/cosmetic-ingredient-hotlist-prohibited-restricted-ingredients/hotlist.html" target="_blank">Cosmetic Ingredient Hotlist</a> . A copy of the label must be attached in Section 6 of the form. The document type to be selected must be “Label – Text” or “Label – Marketplace”';
+	var msgFr="Un ou plusieurs ingrédients sont décrits comme étant restreints sur la <a href='https://www.canada.ca/fr/sante-canada/services/securite-produits-consommation/cosmetiques/liste-critique-ingredients-cosmetiques-ingredients-interdits-usage-restreint/liste-critique.html' target='_blank'>Liste critique des ingrédients de cosmétiques</a>. Une copie de l'étiquette doit être jointe à la section 6 du formulaire. Le type de document à sélectionner doit être « Étiquette – Texte » ou « Étiquette – Marché ».";
 	var msg="";
 	if(language=="fr") {
 		msg=msgFr;
@@ -1384,6 +1422,7 @@ function validateDocumentTypes() {
 	}
 	$.validator.addMethod("docTypeRequired", function() {	
 		var checkDoc = false;
+		var language = $( "html" ).attr("lang");
 		angular.forEach($(".searchResult"),function(element){
 			if("Restricted"==element.value || "Restreinte"==element.value){
 				checkDoc = true;
@@ -1392,7 +1431,9 @@ function validateDocumentTypes() {
 		if(checkDoc){
 			checkDoc = false;
 			angular.forEach($(".documentType"),function(element){
-				if(element.value && (element.value == 4 || element.value==5)){
+				if(language == 'fr' && element.value && (element.value == 1 || element.value== 2)){
+					checkDoc = true;
+				} else if(language == 'en' && element.value && (element.value == 4 || element.value==5)){
 					checkDoc = true;
 				}
 			});
@@ -1458,7 +1499,7 @@ function validateConcentrationLimits() {
 	$.validator.addMethod("maxValue100", function() {	
 		var totalSum = 0;
 		var lowerLimits = $('.lowerLimit_validation');
-//		var mayContains = $('.may_contain');
+		var mayContains = $('.may_contain');
 		var exactLimits = $('.limit_validation');
 	
 		let i = 0;
@@ -1466,15 +1507,16 @@ function validateConcentrationLimits() {
 		while (i < lowerLimits.length) {
 			
 			var valueTmpMax="";
-	
-			if(language=="fr")
-			{
-				valueTmpMax=lowerLimits[i].value.replace(/\,/g,".").replace(/\s+/g, '');
-				exactVal=exactLimits[i].value.replace(/\,/g,".").replace(/\s+/g, '');
+			if(!mayContains[i].checked){
+				if(language=="fr") {
+					valueTmpMax=lowerLimits[i].value.replace(/\,/g,".").replace(/\s+/g, '');
+				} else {
+					valueTmpMax=lowerLimits[i].value.replace(/\,/g,"").replace(/\s+/g, '');
+				}
 			}
-			else if(language=="en")
-			{
-				valueTmpMax=lowerLimits[i].value.replace(/\,/g,"").replace(/\s+/g, '');
+			if(language=="fr") {
+				exactVal=exactLimits[i].value.replace(/\,/g,".").replace(/\s+/g, '');
+			} else {
 				exactVal=exactLimits[i].value.replace(/\,/g,"").replace(/\s+/g, '');
 			}
 			totalSum += parseFloat(valueTmpMax) || 0;
@@ -1525,12 +1567,23 @@ function validateLabelContactInfo(){
 		if ($("#contact_lkpContactContextId_"+id)[0].selectedOptions[0].text == 'Label Contact' ||
 				$("#contact_lkpContactContextId_"+id)[0].selectedOptions[0].text == 'Coordonnées figurant sur l’étiquette'){ //  label contact type
 	
-			var addressString = $("#contact_address_"+id)[0].value.trim();
+
+
+//			var addressString = $("#contact_address_"+id)[0].value.trim();
+//			var citytring = $("#contact_city_"+id)[0].value.trim();
+//			var psotalCodeString = $("#contact_postalCode_"+id)[0].value.trim();
+//			var countryString = $("#contact_lstCountry_"+id)[0].value.trim();
+//			var otherCountryString = $("#contact_otherCountry_"+id)[0].value.trim();
+
+//			var provinceString = $("#contact_lstProvinces_"+id)[0].value.trim();
+//			var stateString = $("#contact_lstState_"+id)[0].value.trim();
+//			var regionString = $("#contact_region_"+id)[0].value.trim();
+
 			var emailString   = $("#contact_email_"+id)[0].value.trim();
 			var phoneString   = $("#contact_telephoneNumber_"+id)[0].value.trim();
 			var websiteString = $("#contact_website_"+id)[0].value.trim();
-
-			if( addressString == "" 
+	
+			if( !hasFullPostalAddress(id) 
 					&& emailString == "" 
 					&& phoneString == "" 
 					&& websiteString == ""){
@@ -1556,7 +1609,6 @@ function validateLabelContactInfo(){
 		i++
 	} 
 }
-
 
 function validateNotifierCountry(){
 
@@ -1687,6 +1739,33 @@ function validateLabelContactExists(){
 
 }
  
+
+function validateSignature(){
+	var language = $( "html" ).attr("lang");
+	var minMsgEn="Please ensure that the name entered in the Contact Person field in Section 3 matches the name entered in the Signature field in the Declaration section.";
+	var minMsgFr="Veuillez vous assurer que le nom saisi dans le champ Personne-ressource de la section 1 correspond au nom saisi dans le champ Signature de la section Déclaration.";
+	
+	var minMsg = "";
+
+	if(language=="en")
+	{	
+			minMsg = minMsgEn;
+	}
+	else if(language=="fr")
+	{
+			minMsg = minMsgFr;
+	}
+	$.validator.addMethod("matchContact", function(value, element) {
+    	return $('#submitter_personName').val() == value;
+	}, minMsg);
+	$(".submission_signature").each(function () {
+		$(this).rules('add', {				
+			matchContact:true,					
+		});
+	});
+
+}
+
 
 window.onbeforeunload = function (event) {
     var message = 'Sure you want to leave?';

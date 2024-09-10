@@ -135,9 +135,9 @@
 			                Product names such as "Shampoo" are not enough to identify the product.
 			            </div>
 		    			
-		    			<textarea class="form-control word-wrap hidden-print" msd-elastic id="product_productBrandName" name="product_productBrandName" data-ng-model="product.productBrandName" required 
-		    			          placeholder="Primary Product Brand and Name" rows="1" cols="60" maxlength="100" data-ng-change="copyText(product.productBrandName, 'product_productBrandName')">
-		    			</textarea>
+		    			<input type="text" class="form-control word-wrap hidden-print" msd-elastic id="product_productBrandName" name="product_productBrandName" data-ng-model="product.productBrandName" required 
+		    			          placeholder="Primary Product Brand and Name" size="100" maxlength="100" data-ng-change="copyText(product.productBrandName, 'product_productBrandName')">
+		    			</input>
 		    			<div class="panel panel-default visible-print">
                               <div class="panel-body">
                                   <p id="product_productBrandName_txt" class="visible-print">{{product.productBrandName}}</p>
@@ -282,7 +282,7 @@
 		    			<fieldset class="checkboxFieldset">							
 	                        <legend class="required"><span class="field-name">Area of Application </span> <strong class="required">(required)</strong></legend>	                        
 							<div data-ng-repeat ="areaProduct in areaProducts" data-ng-if="$index<areaProducts.length/2" >
-								<input type="checkbox" name="product_area_lkpProductCategoryId_{{$index}}" data-ng-model="areaProduct.isSelected"  id="product_area_lkpProductCategoryId_{{$index}}" />
+								<input type="checkbox" name="product_area_lkpProductCategoryId" data-ng-model="areaProduct.isSelected"  id="product_area_lkpProductCategoryId_{{$index}}" required="required"/>
 								<label for="product_area_lkpProductCategoryId_{{$index}}" format-txt-to-html-area-product class="alignCheckboxLabel"></label>
 							</div>
 						</fieldset>
@@ -291,7 +291,7 @@
 		    			<fieldset class="checkboxFieldset">
 							<legend>&nbsp;</legend>
 							<div data-ng-repeat ="areaProduct in areaProducts" data-ng-if="$index>=areaProducts.length/2" >
-								<input type="checkbox" name="product_area_lkpProductCategoryId_{{$index}}" data-ng-model="areaProduct.isSelected"  id="product_area_lkpProductCategoryId_{{$index}} required="required"" />
+								<input type="checkbox" name="product_area_lkpProductCategoryId" data-ng-model="areaProduct.isSelected"  id="product_area_lkpProductCategoryId_{{$index}}" />
 								<label for="product_area_lkpProductCategoryId_{{$index}}" format-txt-to-html-area-product class="alignCheckboxLabel"></label>
 							</div>
 						</fieldset>
@@ -350,10 +350,9 @@
 	    <div class="row">
 	         <div class="col-md-6">
 	              <div class="form-group"><label for="submitter_organizationName" class="required"><span class="field-name">Business Name (full legal name)</span> <strong class="required">(required)</strong></label>
-	                   <textarea class="form-control word-wrap hidden-print" msd-elastic id="submitter_organizationName" name="submitter_organizationName" 
-	                             data-ng-model="submitter.organizationName" placeholder="Business Name" rows="1" cols="60" maxlength="60" required
+	                   <input type="text" class="form-control word-wrap hidden-print" msd-elastic id="submitter_organizationName" name="submitter_organizationName" 
+	                             data-ng-model="submitter.organizationName" placeholder="Business Name" size="60" maxlength="60" required
 	                             data-ng-change="copyText(submitter.organizationName, 'submitter_organizationName')">
-	                   </textarea>
 	               	   <div class="panel panel-default visible-print">
                               <div class="panel-body">
                                   <p id="submitter_organizationName_txt" class="visible-print">{{submitter.organizationName}}</p>
@@ -479,10 +478,9 @@
 	    <div class="row">
 		   	 <div class="col-md-6 pull-left">	
 		   			 <div class="form-group"><label for="submitter_personName" class="required"><span class="field-name">Contact Person (first name and last name)</span> <strong class="required">(required)</strong></label>
-		                  <textarea class="form-control word-wrap hidden-print" msd-elastic id="submitter_personName" name="submitter_personName" 
-		                         data-ng-model="submitter.personName" placeholder="Contact Person" rows="1" cols="60" maxlength="50" required
+		                  <input class="form-control word-wrap hidden-print" msd-elastic id="submitter_personName" name="submitter_personName" 
+		                         data-ng-model="submitter.personName" placeholder="Contact Person" size="60" maxlength="50" required
 		                         data-ng-change="copyText(submitter.personName, 'submitter_personName')">
-		                  </textarea>
 		             	  <div class="panel panel-default visible-print">
                                <div class="panel-body">
                                     <p id="submitter_personName_txt" class="visible-print">{{submitter.personName}}</p>
@@ -507,10 +505,10 @@
 		<div class="row">
 		   	 <div class="col-md-6 left">
                 	<div class="form-group"><label for="submitter_email" class="required"><span class="field-name">Email</span> <strong class="required">(required)</strong></label>
-                         <textarea class="form-control word-wrap hidden-print emailValidationRequired" msd-elastic id="submitter_email" name="submitter_email" 
-                                 data-ng-model="submitter.email" required placeholder="email@example.com" rows="1" cols="60" maxlength="50"
+                         <input type="email" class="form-control word-wrap hidden-print emailValidationRequired" msd-elastic id="submitter_email" name="submitter_email" 
+                                 data-ng-model="submitter.email" required placeholder="email@example.com" size="60" maxlength="50"
                                  data-ng-change="copyText(submitter.email, 'submitter_email')">
-                         </textarea>
+                         </input>
                 		 <div class="panel panel-default visible-print">
                               <div class="panel-body">
                                     <p id="submitter_email_txt" class="visible-print">{{submitter.email}}</p> 
@@ -554,6 +552,7 @@
 	   					<div class="col-md-12">
 	   						<label for="labelContactMsg_{{$index}}"></label>
 	   						<input type="text" style="visibility:hidden;" readonly class="labelContactMsg labelContactMsg_{{$index}}" id="labelContactMsg_{{$index}}" name="labelContactMsg_{{$index}}" data-ng-model="contact.lkpContactContextId" />
+	   					</div>
 	   				</div>
 		    		<div class="row">
 				   		<div class="col-md-6 pull-left">							
@@ -572,10 +571,9 @@
 			      	<div class="row">
 			            <div class="col-md-6 pull-left">
 			                <div class="form-group"><label for="contact_organizationName_{{$index}}" class="required"><span class="field-name">Business Name (full legal name)</span> <strong class="required">(required)</strong></label>
-			                      <textarea class="form-control word-wrap hidden-print" msd-elastic id="contact_organizationName_{{$index}}" name="contact_organizationName_{{$index}}" 
-			                              data-ng-model="contact.organizationName" placeholder="Business Name" rows="1" cols="60" maxlength="60" required
+			                      <input type="text" class="form-control word-wrap hidden-print" msd-elastic id="contact_organizationName_{{$index}}" name="contact_organizationName_{{$index}}" 
+			                              data-ng-model="contact.organizationName" placeholder="Business Name" size="60" maxlength="60" required
 			                              data-ng-change="copyText(contact.organizationName, 'contact_organizationName_{{$index}}')">
-			                      </textarea>
 			               		  <div class="panel panel-default visible-print">
                                        <div class="panel-body">
                                             <p id="contact_organizationName_{{$index}}_txt" class="visible-print">{{contact.organizationName}}</p>                                       
@@ -696,10 +694,10 @@
 			   		<div class="row">
 				   		<div class="col-md-6 pull-left">				   			 
 				             <div class="form-group"><label for="contact_personName_{{$index}}" class="required"><span class="field-name">Contact Person (first name and last name)</span> <strong class="required">(required)</strong></label>
-				                  <textarea class="form-control word-wrap hidden-print" msd-elastic id="contact_personName_{{$index}}" name="contact_personName_{{$index}}" 
-				                         data-ng-model="contact.personName" placeholder="Contact Person" rows="1" cols="60" maxlength="50" required
+				                  <input type="text" class="form-control word-wrap hidden-print" msd-elastic id="contact_personName_{{$index}}" name="contact_personName_{{$index}}" 
+				                         data-ng-model="contact.personName" placeholder="Contact Person" size="60" maxlength="50" required
 				                         data-ng-change="copyText(contact.personName, 'contact_personName_{{$index}}')">
-				                  </textarea>
+				                  </input>
 				                  <div class="panel panel-default visible-print">
                               	       <div class="panel-body">
                                     	    <p id="contact_personName_{{$index}}_txt" class="visible-print">{{contact.personName}}</p>
@@ -761,7 +759,7 @@
    		  <h2>Product Ingredients - Section 5</h2>
 			<p>Enter one ingredient per line using the International Nomenclature of Cosmetic Ingredients (INCI) where possible. More information on INCI names can be found on the <a href="https://incipedia.personalcarecouncil.org/" target="_blank">Personal Care Products Council</a> website. Enter at least 3 characters in the INCI Name field, <i>select the operator “Begins With” or “Contains”</i> and click on the button “Find INCI Name”. Select the ingredient contained in the notified product from the list.</p> 
 
-			<p>An ingredient that has no INCI name or that is not found when using the “Find INCI Name” button must be entered using its chemical name in the field “Other Chemical Name”. You must indicate all ingredients of this notified product.  As per the Cosmetic Regulations, the complete list of ingredients and their concentration or concentration ranges must be provided. Submitting a non-INCI name may cause delays in processing your cosmetic notification.</p> 
+			<p>An ingredient that has no INCI name or that is not found when using the “Find INCI Name” button must be entered using its chemical name in the field “Other Chemical Name”. You must indicate all ingredients of this notified product.  As per the <i>Cosmetic Regulations</i>, the complete list of ingredients and their concentration or concentration ranges must be provided. Submitting a non-INCI name may cause delays in processing your cosmetic notification.</p> 
 
 			<p>After you have entered the ingredient name, click the “Search Ingredient” button to validate the ingredient. The status of the ingredient will appear in the “Search Result” field. Any condition that applies to the ingredient will appear in the “Condition of Use” field. If the status of the ingredient is “Unknown” or “Not found” check for spelling, punctuation errors, and extra spaces. </p>  
 
@@ -804,7 +802,7 @@
 										 </select>
 						    			&nbsp;&nbsp;  
 					    			 
-					    			 <button type="button" data-ng-disabled="isAutoFill || ingredient.ingredientName == null || ( ingredient.ingredientName != null && ingredient.ingredientName.length < 3)" class="btn btn-md btn-default" data-ng-click="findIngredient(ingredient.contain,ingredient.ingredientName,$index)" >Seelect ingredient</button>
+					    			 <button type="button" data-ng-disabled="isAutoFill || ingredient.ingredientName == null || ( ingredient.ingredientName != null && ingredient.ingredientName.length < 3)" class="btn btn-md btn-default" data-ng-click="findIngredient(ingredient.contain,ingredient.ingredientName,$index)" >Find INCI Name</button>
 						    			&nbsp;&nbsp;&nbsp;&nbsp;
 						    		<span data-ng-if="ingredient.ingredientList != null && ingredient.ingredientList.length ==0 && showSearchResult">
 						    			Not Found
@@ -826,10 +824,9 @@
 					   		<div class="form-group">
 					   			<label for="ingredient_ingredientName_{{$index}}" class="required"><span class="field-name">Other Chemical Name</span> 
 					   			<strong class="required">(required)</strong></label>
-				    				<textarea class="form-control word-wrap hidden-print " msd-elastic id="ingredient_otherChemicalName_{{$index}}" name="ingredient_otherChemicalName_{{$index}}" 
-				    				       data-ng-model="ingredient.genericChemicalNameEn" data-ng-required="ingredient.ingredientName == ''" placeholder="Other Chemical Name" rows="1" cols="150" maxlength="256"
+				    				<input type="text" class="form-control word-wrap hidden-print " msd-elastic id="ingredient_otherChemicalName_{{$index}}" name="ingredient_otherChemicalName_{{$index}}" 
+				    				       data-ng-model="ingredient.genericChemicalNameEn" data-ng-required="ingredient.ingredientName == ''" placeholder="Other Chemical Name" size="150" maxlength="256"
 				    				       data-ng-change="copyText(ingredient.genericChemicalNameEn, 'ingredient_otherChemicalName_{{$index}}')">
-					    			</textarea>
 					    			<div class="panel panel-default visible-print">
                               	       	<div class="panel-body">
                                     	    <p id="ingredient_ingredientName_{{$index}}_txt" class="visible-print">{{ingredient.genericChemicalNameEn}}</p>
@@ -1004,6 +1001,7 @@ $(".wb-frmvld").on("wb-ready.wb-frmvld", function (event) {
 	validateLabelContactExists();
 	validateManufacturerContactExists();
 	validateDocumentTypes();
+	validateSignature();
 });
 $(document).ready(function(){
 	var language = $( "html" ).attr("lang");
