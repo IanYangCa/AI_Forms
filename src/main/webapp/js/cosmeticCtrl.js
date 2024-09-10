@@ -1308,8 +1308,6 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 		$scope.submission.signatureDate = submissionToday;
 	};
   
-
-
     $scope.exportModel = function () {
     	 var language = $( "html" ).attr("lang");    	 
     	 var areaObject;
@@ -1391,7 +1389,9 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 			var valueTmpMin="";
 			var valueTmpMax="";
 			var exactVal = "";
-				valueTmpMax=$scope.ingredients.ingredient[i].lowerlimit;
+				if($scope.ingredients.ingredient[i].mayContain && $scope.ingredients.ingredient[i].mayContain != '1'){
+					valueTmpMax=$scope.ingredients.ingredient[i].lowerlimit;
+				}
 				valueTmpMin=$scope.ingredients.ingredient[i].upperlimit;
 				exactVal=$scope.ingredients.ingredient[i].nominallimit;
 			totalLowerSum += parseFloat(valueTmpMax) || 0;
