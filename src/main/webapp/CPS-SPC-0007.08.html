@@ -282,7 +282,7 @@
 		    			<fieldset class="checkboxFieldset">							
 	                        <legend class="required"><span class="field-name">Area of Application </span> <strong class="required">(required)</strong></legend>	                        
 							<div data-ng-repeat ="areaProduct in areaProducts" data-ng-if="$index<areaProducts.length/2" >
-								<input type="checkbox" name="product_area_lkpProductCategoryId_{{$index}}" data-ng-model="areaProduct.isSelected"  id="product_area_lkpProductCategoryId_{{$index}}" />
+								<input type="checkbox" name="product_area_lkpProductCategoryId" data-ng-model="areaProduct.isSelected"  id="product_area_lkpProductCategoryId_{{$index}}" required="required"/>
 								<label for="product_area_lkpProductCategoryId_{{$index}}" format-txt-to-html-area-product class="alignCheckboxLabel"></label>
 							</div>
 						</fieldset>
@@ -291,7 +291,7 @@
 		    			<fieldset class="checkboxFieldset">
 							<legend>&nbsp;</legend>
 							<div data-ng-repeat ="areaProduct in areaProducts" data-ng-if="$index>=areaProducts.length/2" >
-								<input type="checkbox" name="product_area_lkpProductCategoryId_{{$index}}" data-ng-model="areaProduct.isSelected"  id="product_area_lkpProductCategoryId_{{$index}} required="required"" />
+								<input type="checkbox" name="product_area_lkpProductCategoryId" data-ng-model="areaProduct.isSelected"  id="product_area_lkpProductCategoryId_{{$index}}" />
 								<label for="product_area_lkpProductCategoryId_{{$index}}" format-txt-to-html-area-product class="alignCheckboxLabel"></label>
 							</div>
 						</fieldset>
