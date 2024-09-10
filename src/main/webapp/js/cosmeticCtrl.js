@@ -811,6 +811,16 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
     		 		});	
     	return lkpIdVal;
     },
+
+	$scope.toggleSingleCheckbox = function(element, value){
+		var eles = element.split('.');
+		if (value){
+			commonCtrlMethods.populateObjectPropertyByValue(true,element, $scope);
+		} else {
+			commonCtrlMethods.populateObjectPropertyByValue(false,element, $scope);
+		}
+	}
+
     
     //Reset the ingredient range menu  back to select range code if the values in the upper and/or lower limit text boxes are do not match
     //the selected value shown in the ingredient range code menu
@@ -995,7 +1005,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 
 		//START OF SUBMISSION REPORT AND FORM
 	 	$scope.report = {};
-	 	$scope.submission={};
+	 	$scope.submission={signatureDate: submissionToday};
 		$scope.form={};
 		$scope.submitter={};		
 		//END OF SUBMISSION REPORT AND FORM
@@ -1273,7 +1283,33 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
         
     };
     
+	var submissionToday = new Date();
+	submissionToday = submissionToday.toISOString().split('T')[0];
+
+	$scope.submission.signatureDate = submissionToday;
+
+
+	$scope.clickAlertOk = function(){
+
+		if($scope.submission.acknowledge == 1){
+			$scope.submission.acknowledge = true;
+		} else if($scope.submission.acknowledge == 0){
+			$scope.submission.acknowledge = false;
+		}
+		if($scope.submission.declare == 1){
+			$scope.submission.declare = true;
+		} else if($scope.submission.declare == 0){
+			$scope.submission.declare = false;
+		}
+
+		var submissionToday = new Date();
+		submissionToday = submissionToday.toISOString().split('T')[0];
+
+		$scope.submission.signatureDate = submissionToday;
+	};
   
+
+
     $scope.exportModel = function () {
     	 var language = $( "html" ).attr("lang");    	 
     	 var areaObject;
@@ -1687,6 +1723,33 @@ function validateLabelContactExists(){
 
 }
  
+
+function validateSignature(){
+	var language = $( "html" ).attr("lang");
+	var minMsgEn="Please ensure that the name entered in the Contact Person field in Section 3 matches the name entered in the Signature field in the Declaration section.";
+	var minMsgFr="Veuillez vous assurer que le nom saisi dans le champ Personne-ressource de la section 1 correspond au nom saisi dans le champ Signature de la section Déclaration.";
+	
+	var minMsg = "";
+
+	if(language=="en")
+	{	
+			minMsg = minMsgEn;
+	}
+	else if(language=="fr")
+	{
+			minMsg = minMsgFr;
+	}
+	$.validator.addMethod("matchContact", function(value, element) {
+    	return $('#submitter_personName').val() == value;
+	}, minMsg);
+	$(".submission_signature").each(function () {
+		$(this).rules('add', {				
+			matchContact:true,					
+		});
+	});
+
+}
+
 
 window.onbeforeunload = function (event) {
     var message = 'Sure you want to leave?';

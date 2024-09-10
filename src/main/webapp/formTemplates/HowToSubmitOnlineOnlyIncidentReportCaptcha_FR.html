@@ -22,6 +22,59 @@
     </ol>
   </div>
 
+
+	<div class="row">
+		<div class="col-md-12">
+			<div class="form-group">
+				<fieldset class="chkbxrdio-grp">
+					<div class="col-md-12" style="line-height:23px;">
+						<label class="required" for="submission_declare" >
+							<input type="checkbox"
+								name="submission_declare" required
+								id="submission_declare"
+								data-ng-model="submission.declare"
+								onchange="angular.element(document.getElementById('submission_declare')).scope().toggleSingleCheckbox('submission.declare',$(this).prop('checked'))">
+							<span class="field-name ">{{acknowledgeLabel1}}</span><strong class="required"> ({{requiredMsg}})</strong>
+						</label>
+						<label class="required" for="submission_acknowledge" >
+							<input type="checkbox"
+								name="submission_acknowledge" required
+								id="submission_acknowledge"
+								data-ng-model="submission.acknowledge"
+								onchange="angular.element(document.getElementById('submission_acknowledge')).scope().toggleSingleCheckbox('submission.acknowledge',$(this).prop('checked'))">
+							<span class="field-name ">{{acknowledgeLabel2}}</span><strong class="required"> ({{requiredMsg}})</strong>
+						</label>
+						</div>
+					</div>
+				</fieldset>
+			</div>
+		</div>
+	</div>			
+			
+	<div class="row">
+		<div class="col-md-12 form-group">
+			<div class="col-md-6">
+				<label for="submission_signature" class="required">
+				<span class="field-name">{{signatureLabel}}</span>
+						<strong class="required"> ({{requiredMsg}})</strong></label>
+				<input type="text" class="form-control submission_signature" id="submission_signature" required
+					name="submission_signature" data-ng-model="submission.signature">
+			</div>
+		</div>
+	</div>
+	<div class="row">
+		<div class="col-md-12">
+			<div class="col-md-6">
+				<label for="submission_signature_date">
+				<span class="field-name">Date</span></label>
+				<input type="text" class="form-control" id="submission_signature_date" readonly
+					name="submission_signature_date" data-ng-model="submission.signatureDate">
+			</div>
+		</div>
+		<div class="col-md-12"><br></div>
+	</div>
+
+
   <div class="row">
     <div id="submit" class="col-md-6 pull-left">
       <button id="submitRecaptcha" class="g-recaptcha btn btn-primary"
