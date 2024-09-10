@@ -533,6 +533,11 @@ return {
 			$scope.formTitle="Cosmetic Notification Form";
 			$scope.submitTitleInsertVal="How to submit your Cosmetic Notification Form - Section 8";
 			$scope.sectionNumber="- Section 8"; 
+			
+			$scope.acknowledgeLabel1="I hereby declare that all the information I am submitting is, to the best of my knowledge, true, accurate, current, and complete.";
+			$scope.acknowledgeLabel2="I understand that providing false or incomplete information may result in the cosmetic notification form not being processed, which can result in compliance and enforcement actions.";
+			$scope.signatureLabel="Signature (first name and last name)"
+
 			$scope.uploadSideBtnMsg="Cosmetic Notification Form";
 			$scope.howToViewFormHeader="Viewing or editing a previously saved Cosmetic Notification Form";
 			$scope.howToSaveFormHeader="Saving your Cosmetic Notification Form information";
@@ -566,6 +571,11 @@ return {
 			$scope.formTitle="Déclaration de cosmétique - Formulaire";
 			$scope.submitTitleInsertVal="Comment soumettre votre Déclaration de cosmétique - Section 8";
 			$scope.sectionNumber="- Section 8";
+
+			$scope.acknowledgeLabel1="Je déclare par la présente que toutes les informations que je soumets sont, au meilleur de mes connaissances, vraies, exactes, à jour et complètes.";
+			$scope.acknowledgeLabel2="Je comprends que le fait de soumettre des informations fausses ou incomplètes peut faire en sorte que le formulaire de déclaration de cosmétique ne soit pas traité, ce qui peut entraîner des mesures de conformité et d’application de la loi.";
+			$scope.signatureLabel="Signature (first name and last name)";
+
 			$scope.uploadSideBtnMsg="Déclaration de cosmétique";
 			$scope.howToViewFormHeader="Consulter ou modifier les renseignements d\'une Déclaration de cosmétique préalablement sauvegardée";
 			$scope.howToSaveFormHeader="Sauvegarder les renseignements de votre Déclaration de cosmétique";
@@ -3604,6 +3614,8 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 	    								&& scope.formIdentifierVal.indexOf("HCE-ESC") == -1
 	    								&& scope.formIdentifierVal.indexOf("CPS-SPC-0001.08.C") == -1
 	    								&& scope.formIdentifierVal.indexOf("CPS-SPC-0002.08.C") == -1
+	    								&& scope.formIdentifierVal.indexOf("CPS-SPC-0007.08") == -1
+	    								&& scope.formIdentifierVal.indexOf("CPS-SPC-0008.08") == -1
 	    						){
 		    						alert(alertMsg1);
 	    						} else {
@@ -3626,6 +3638,8 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
     								&& scope.formIdentifierVal.indexOf("HCE-ESC") == -1
     								&& scope.formIdentifierVal.indexOf("CPS-SPC-0001.08.C") == -1
     								&& scope.formIdentifierVal.indexOf("CPS-SPC-0002.08.C") == -1
+    								&& scope.formIdentifierVal.indexOf("CPS-SPC-0007.08") == -1
+    								&& scope.formIdentifierVal.indexOf("CPS-SPC-0008.08") == -1
     						){
 								alert(alertMsg2+extra_msg); // error in the above
 								// string(in this case,yes)!
