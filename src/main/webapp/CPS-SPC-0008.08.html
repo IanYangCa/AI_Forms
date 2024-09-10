@@ -792,7 +792,6 @@
 				   		<div class="row">
 				   			<div class="col-md-9 pull-left"> 
 						   		<div class="form-group"><label for="ingredient_ingredientName_{{$index}}" class="required"><span class="field-name">Nom INCI</span> <strong class="required">(obligatoire)</strong></label>
-					    			 <div class="errorMessageClr"> {{ingredient.errorMessage}}</div>
 					    			<input type="text" class="form-control word-wrap hidden-print " id="ingredient_ingredientName_{{$index}}" name="ingredient_ingredientName_{{$index}}" 
 				    				       data-ng-model="ingredient.ingredientName" data-ng-required="ingredient.genericChemicalNameEn == null || ingredient.genericChemicalNameEn == ''" placeholder="Nom INCI"  size="80">
 						    			<div class="panel panel-default visible-print">
