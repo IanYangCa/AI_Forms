@@ -1410,8 +1410,8 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 
 function validateDocumentTypes() {
 	var language = $( "html" ).attr("lang");
-	var msgEn='One or more ingredient is described as restricted on the Cosmetic Ingredient Hotlist . A copy of the label must be attached in Section 6 of the form. The document type to be selected must be “Label – Text” or “Label – Marketplace”';
-	var msgFr="Un ou plusieurs ingrédients sont décrits comme étant restreints sur la Liste critique des ingrédients de cosmétiques. Une copie de l'étiquette doit être jointe à la section 6 du formulaire. Le type de document à sélectionner doit être « Étiquette – Texte » ou « Étiquette – Marché ».";
+	var msgEn='One or more ingredient is described as restricted on the <a href="https://www.canada.ca/en/health-canada/services/consumer-product-safety/cosmetics/cosmetic-ingredient-hotlist-prohibited-restricted-ingredients/hotlist.html" target="_blank">Cosmetic Ingredient Hotlist</a> . A copy of the label must be attached in Section 6 of the form. The document type to be selected must be “Label – Text” or “Label – Marketplace”';
+	var msgFr="Un ou plusieurs ingrédients sont décrits comme étant restreints sur la <a href='https://www.canada.ca/fr/sante-canada/services/securite-produits-consommation/cosmetiques/liste-critique-ingredients-cosmetiques-ingredients-interdits-usage-restreint/liste-critique.html' target='_blank'>Liste critique des ingrédients de cosmétiques</a>. Une copie de l'étiquette doit être jointe à la section 6 du formulaire. Le type de document à sélectionner doit être « Étiquette – Texte » ou « Étiquette – Marché ».";
 	var msg="";
 	if(language=="fr") {
 		msg=msgFr;
@@ -1420,6 +1420,7 @@ function validateDocumentTypes() {
 	}
 	$.validator.addMethod("docTypeRequired", function() {	
 		var checkDoc = false;
+		var language = $( "html" ).attr("lang");
 		angular.forEach($(".searchResult"),function(element){
 			if("Restricted"==element.value || "Restreinte"==element.value){
 				checkDoc = true;
@@ -1428,7 +1429,9 @@ function validateDocumentTypes() {
 		if(checkDoc){
 			checkDoc = false;
 			angular.forEach($(".documentType"),function(element){
-				if(element.value && (element.value == 4 || element.value==5)){
+				if(language == 'fr' && element.value && (element.value == 1 || element.value== 2)){
+					checkDoc = true;
+				} else if(language == 'en' && element.value && (element.value == 4 || element.value==5)){
 					checkDoc = true;
 				}
 			});
@@ -1494,7 +1497,7 @@ function validateConcentrationLimits() {
 	$.validator.addMethod("maxValue100", function() {	
 		var totalSum = 0;
 		var lowerLimits = $('.lowerLimit_validation');
-//		var mayContains = $('.may_contain');
+		var mayContains = $('.may_contain');
 		var exactLimits = $('.limit_validation');
 	
 		let i = 0;
@@ -1502,15 +1505,16 @@ function validateConcentrationLimits() {
 		while (i < lowerLimits.length) {
 			
 			var valueTmpMax="";
-	
-			if(language=="fr")
-			{
-				valueTmpMax=lowerLimits[i].value.replace(/\,/g,".").replace(/\s+/g, '');
-				exactVal=exactLimits[i].value.replace(/\,/g,".").replace(/\s+/g, '');
+			if(!mayContains[i].checked){
+				if(language=="fr") {
+					valueTmpMax=lowerLimits[i].value.replace(/\,/g,".").replace(/\s+/g, '');
+				} else {
+					valueTmpMax=lowerLimits[i].value.replace(/\,/g,"").replace(/\s+/g, '');
+				}
 			}
-			else if(language=="en")
-			{
-				valueTmpMax=lowerLimits[i].value.replace(/\,/g,"").replace(/\s+/g, '');
+			if(language=="fr") {
+				exactVal=exactLimits[i].value.replace(/\,/g,".").replace(/\s+/g, '');
+			} else {
 				exactVal=exactLimits[i].value.replace(/\,/g,"").replace(/\s+/g, '');
 			}
 			totalSum += parseFloat(valueTmpMax) || 0;
