@@ -574,7 +574,8 @@ return {
 
 			$scope.acknowledgeLabel1="Je déclare par la présente que toutes les informations que je soumets sont, au meilleur de mes connaissances, vraies, exactes, à jour et complètes.";
 			$scope.acknowledgeLabel2="Je comprends que le fait de soumettre des informations fausses ou incomplètes peut faire en sorte que le formulaire de déclaration de cosmétique ne soit pas traité, ce qui peut entraîner des mesures de conformité et d’application de la loi.";
-			$scope.signatureLabel="Signature (first name and last name)";
+			$scope.signatureLabel="Signature (prénom et nom)";
+
 
 			$scope.uploadSideBtnMsg="Déclaration de cosmétique";
 			$scope.howToViewFormHeader="Consulter ou modifier les renseignements d\'une Déclaration de cosmétique préalablement sauvegardée";
