@@ -809,8 +809,8 @@
 			            	</div>
 	            	 	</div>
 	            	 	<div class="row">
-				   			<div class="col-md-12 pull-left">
-						    			<label for="ingredient_contain_{{$index}}" style="display:inline-flex;vertical-align: text-top;"><span class="field-name">Opérateur</span>&nbsp;&nbsp;</label>
+				   			<div class="col-md-12">
+						    			<label for="ingredient_contain_{{$index}}" style="display:inline-flex;"><span class="field-name">Opérateur</span>&nbsp;&nbsp;</label>
 							    			 <select class="" id="ingredient_contain_{{$index}}" name="contact_lkpContactContextId_{{$index}}"
 							    					 data-ng-model="ingredient.contain">
 							  						 <option value="false">Commence par</option>
@@ -822,9 +822,9 @@
 							    		<span data-ng-if="ingredient.ingredientList != null && ingredient.ingredientList.length ==0 && showSearchResult">
 							    			non trouvé
 							    		</span>
-						    			<span data-ng-if="ingredient.ingredientList != null && ingredient.ingredientList.length >0" style="vertical-align:text-top">
+						    			<span data-ng-if="ingredient.ingredientList != null && ingredient.ingredientList.length >0">
 				   							 <select id="ingredient_name_{{$index}}" name="ingredient_name_{{$index}}" 
-				    							          size="3" data-ng-model="ingredient.ingredientName" 
+				    							          size="3" data-ng-model="ingredient.ingredientName"  style="vertical-align:text-top"
 			    							          	  onchange="angular.element(document.getElementById('product_industryProductIdentifier')).scope().showSearchResult = false; $(this).toggle()"
 				    							          data-ng-options="name as name for name in ingredient.ingredientList"
 				    							          title="Nom INCI">
