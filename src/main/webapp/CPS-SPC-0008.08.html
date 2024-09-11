@@ -179,7 +179,7 @@
                   			<span class="field-name">Date de la première vente au Canada, réelle ou prévue </span>
                   			<span class="datepicker-format">(<abbr title="Four digits year, dash, two digits month, dash, two digits day">YYYY-MM-DD</abbr>)</span>
                   		</label>  
-                   		<input class="form-control" id="product_retailSaleBeginDate" name="product_retailSaleBeginDate" ng-model="product.retailSaleBeginDate" hcform-datepicker type="date" data-rule-dateISO="true" onkeypress="return noEnter(event)"/>  
+                   		<input class="form-control" id="product_retailSaleBeginDate" name="product_retailSaleBeginDate" ng-model="product.retailSaleBeginDate" hcform-datepicker type="date" data-rule-dateISO="true" onkeypress="return noEnter(event)" min="2024-01-01" max="9999-12-31"/>  
  					</div>  
    
 			</div>
