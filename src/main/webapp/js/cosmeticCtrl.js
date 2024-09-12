@@ -1391,14 +1391,16 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 			var valueTmpMin="";
 			var valueTmpMax="";
 			var exactVal = "";
-				if($scope.ingredients.ingredient[i].mayContain && $scope.ingredients.ingredient[i].mayContain != '1'){
-					valueTmpMax=$scope.ingredients.ingredient[i].lowerlimit;
-				}
-				valueTmpMin=$scope.ingredients.ingredient[i].upperlimit;
-				exactVal=$scope.ingredients.ingredient[i].nominallimit;
+			if($scope.ingredients.ingredient[i].mayContain && $scope.ingredients.ingredient[i].mayContain != '1'){
+				valueTmpMax=$scope.ingredients.ingredient[i].lowerlimit;
+			}
+			valueTmpMin=$scope.ingredients.ingredient[i].upperlimit;
+			exactVal=$scope.ingredients.ingredient[i].nominallimit;
 			totalLowerSum += parseFloat(valueTmpMax) || 0;
 			totalUpperSum += parseFloat(valueTmpMin) || 0;
-			totalLowerSum += parseFloat(exactVal) || 0;
+			if($scope.ingredients.ingredient[i].mayContain && $scope.ingredients.ingredient[i].mayContain != '1'){
+				totalLowerSum += parseFloat(exactVal) || 0;
+			}
 			totalUpperSum += parseFloat(exactVal) || 0;
 		    i++;
 		}
@@ -1507,18 +1509,19 @@ function validateConcentrationLimits() {
 		while (i < lowerLimits.length) {
 			
 			var valueTmpMax="";
+			var exactVal = "";
 			if(!mayContains[i].checked){
 				if(language=="fr") {
 					valueTmpMax=lowerLimits[i].value.replace(/\,/g,".").replace(/\s+/g, '');
 				} else {
 					valueTmpMax=lowerLimits[i].value.replace(/\,/g,"").replace(/\s+/g, '');
 				}
-			}
-			if(language=="fr") {
-				exactVal=exactLimits[i].value.replace(/\,/g,".").replace(/\s+/g, '');
-			} else {
-				exactVal=exactLimits[i].value.replace(/\,/g,"").replace(/\s+/g, '');
-			}
+				if(language=="fr") {
+					exactVal=exactLimits[i].value.replace(/\,/g,".").replace(/\s+/g, '');
+				} else {
+					exactVal=exactLimits[i].value.replace(/\,/g,"").replace(/\s+/g, '');
+				}
+			} 
 			totalSum += parseFloat(valueTmpMax) || 0;
 			totalSum += parseFloat(exactVal) || 0;
 		    i++;
