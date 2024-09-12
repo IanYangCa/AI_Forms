@@ -1546,8 +1546,8 @@ function validateConcentrationLimits() {
 function validateLabelContactInfo(){
 
 	var language = $( "html" ).attr("lang");
-	var notifierCanadaRegidencyMsgEn="Label Contact – At least one of the following fields is required: email, telephone, website or mailing address.";
-	var notifierCanadaRegidencyMsgFr="Coordonnées figurant sur l’étiquette – Au moins un des champs suivants est obligatoire : courriel, numéro de téléphone, site Web ou adresse postale.";
+	var notifierCanadaRegidencyMsgEn="Label Contact – At least one of the following fields is required: email, telephone, website or postal address (consisting of the following fields: address, city, postal code and province).";
+	var notifierCanadaRegidencyMsgFr="Coordonnées figurant sur l’étiquette – Au moins un des champs suivants est obligatoire : courriel, numéro de téléphone, site Web ou adresse postale (composé des champs suivants : adresse, ville, code postal et province)";
 	var notifierCanadaRegidencyMsg="";
 	if(language=="en")
 	{	
@@ -1731,7 +1731,7 @@ function validateLabelContactExists(){
 function validateSignature(){
 	var language = $( "html" ).attr("lang");
 	var minMsgEn="Please ensure that the name entered in the Contact Person field in Section 3 matches the name entered in the Signature field in the Declaration section.";
-	var minMsgFr="Veuillez vous assurer que le nom saisi dans le champ Personne-ressource de la section 1 correspond au nom saisi dans le champ Signature de la section Déclaration.";
+	var minMsgFr="Veuillez vous assurer que le nom inscrit dans le champ « Nom de la Personne-ressource » de la section 3 correspond au nom inscrit dans le champ Signature de la section Déclaration.";
 	
 	var minMsg = "";
 
