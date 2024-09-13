@@ -869,8 +869,8 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 		 {'text':'Leave-on','id':'702029', 'isSelected':false}];
 		 
 	$scope.areaTypeListF=[
-		 {'text':'Rinçage','id':'702030', 'isSelected':false},
-		 {'text':'Sans-rinçage','id':'702029', 'isSelected':false}];
+		 {'text':'Produit à rincer','id':'702030', 'isSelected':false},
+		 {'text':'Produit sans rinçage','id':'702029', 'isSelected':false}];
 	
 	//Note the values in this array are stored in a alphabetical order based on english values
     $scope.areaProducts=[
