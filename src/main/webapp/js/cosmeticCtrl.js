@@ -1365,20 +1365,32 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 		if($scope.ingredients && $scope.ingredients.ingredient.length > 0){
 			if(element == 'range'){
 				if($scope.ingredients.ingredient[index].nominallimit && $scope.ingredients.ingredient[index].nominallimit > 0){
-					$scope.ingredients.ingredient[index].lowerlimit = 0;
-					$scope.ingredients.ingredient[index].upperlimit = 0;
+					$scope.ingredients.ingredient[index].lowerlimit = '';
+					$scope.ingredients.ingredient[index].upperlimit = '';
 					$scope.ingredients.ingredient[index].range = '';
 					return true;
 				} else {
 					return false;
 				}
-			} else {
-				if($scope.ingredients.ingredient[index].lowerlimit && $scope.ingredients.ingredient[index].lowerlimit > 0
-					|| $scope.ingredients.ingredient[index].upperlimit && $scope.ingredients.ingredient[index].upperlimit>0){
-						$scope.ingredients.ingredient[index].nominallimit = 0;
+			} else if(element == 'exact' ){
+				if(!$scope.ingredients.ingredient[index].lowerlimit && !$scope.ingredients.ingredient[index].upperlimit){
 					return false;
-				} else {
+				} else if($scope.ingredients.ingredient[index].lowerlimit && $scope.ingredients.ingredient[index].lowerlimit > 0
+					|| $scope.ingredients.ingredient[index].upperlimit && $scope.ingredients.ingredient[index].upperlimit>0){
+						$scope.ingredients.ingredient[index].nominallimit = '';
 					return true;
+				} else if($scope.ingredients.ingredient[index].nominallimit && $scope.ingredients.ingredient[index].nominallimit > 0){
+					return true;
+				} else {
+					return false;
+				}
+			} else {
+				if(!$scope.ingredients.ingredient[index].nominallimit){
+					return false;
+				} else if($scope.ingredients.ingredient[index].nominallimit > 0){
+					return true;
+				} else {
+					return false;
 				}
 			}
 		}
