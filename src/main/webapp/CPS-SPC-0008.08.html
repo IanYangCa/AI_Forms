@@ -598,7 +598,17 @@
 					  	</div>
 				      	<div class="row">
 					   		<div class="col-md-6 pull-left">     		
-					      		 <div class="form-group"><label for="contact_organizationName_{{$index}}" class="required"><span class="field-name">Nom de l'entreprise (dénomination sociale officielle)</span> <strong class="required">(obligatoire)</strong></label>
+					      		 <div class="form-group" data-ng-show="contact.lkpContactContextId=='51765'"><label for="contact_organizationName_{{$index}}"><span class="field-name">Nom de l'entreprise (dénomination sociale officielle)</span></label>
+					    			  <input type="text" class="form-control word-wrap hidden-print" msd-elastic id="contact_organizationName_{{$index}}" name="contact_organizationName_{{$index}}" 
+					    			         ng-model="contact.organizationName" placeholder="Nom de l'entreprise" size="60" maxlength="60"
+					    			         ng-change="copyText(contact.organizationName, 'contact_organizationName_{{$index}}')">
+					    			  <div class="panel panel-default visible-print">
+                                           <div class="panel-body">
+                                                <p id="contact_organizationName_{{$index}}_txt" class="visible-print">{{contact.organizationName}}</p>                                       
+                                           </div>
+                                      </div>
+					    		</div>
+					      		 <div class="form-group" data-ng-show="contact.lkpContactContextId!='51765'"><label for="contact_organizationName_{{$index}}" class="required"><span class="field-name">Nom de l'entreprise (dénomination sociale officielle)</span> <strong class="required">(obligatoire)</strong></label>
 					    			  <input type="text" class="form-control word-wrap hidden-print" msd-elastic id="contact_organizationName_{{$index}}" name="contact_organizationName_{{$index}}" 
 					    			         ng-model="contact.organizationName" placeholder="Nom de l'entreprise" size="60" maxlength="60" required
 					    			         ng-change="copyText(contact.organizationName, 'contact_organizationName_{{$index}}')">
@@ -722,7 +732,17 @@
 				        </div>
 				   		<div class="row">
 					   		<div class="col-md-6 pull-left">
-					   			<div class="form-group"><label for="contact_personName_{{$index}}" class="required"><span class="field-name">Nom de la personne-ressource (prénom et nom)</span> <strong class="required">(obligatoire)</strong></label>
+					   			<div class="form-group" data-ng-show="contact.lkpContactContextId=='51765'"><label for="contact_personName_{{$index}}"><span class="field-name">Nom de la personne-ressource (prénom et nom)</span></label>
+					                 <input type="text" class="form-control word-wrap hidden-print" msd-elastic id="contact_personName_{{$index}}" name="contact_personName_{{$index}}" 
+					                        ng-model="contact.personName" placeholder="Nom de la personne-ressource" size="60" maxlength="50" 
+					                        ng-change="copyText(contact.personName, 'contact_personName_{{$index}}')">
+					                 <div class="panel panel-default visible-print">
+                              	          <div class="panel-body">
+                                    	       <p id="contact_personName_{{$index}}_txt" class="visible-print">{{contact.personName}}</p>
+                                          </div>
+                              	    </div>
+					           </div>
+					   			<div class="form-group" data-ng-show="contact.lkpContactContextId!='51765'"><label for="contact_personName_{{$index}}" class="required"><span class="field-name">Nom de la personne-ressource (prénom et nom)</span> <strong class="required">(obligatoire)</strong></label>
 					                 <input type="text" class="form-control word-wrap hidden-print" msd-elastic id="contact_personName_{{$index}}" name="contact_personName_{{$index}}" 
 					                        ng-model="contact.personName" placeholder="Nom de la personne-ressource" size="60" maxlength="50" required
 					                        ng-change="copyText(contact.personName, 'contact_personName_{{$index}}')">
