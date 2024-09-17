@@ -1701,8 +1701,8 @@ function validateManufacturerContactExists(){
 function validateLabelContactExists(){
  
 	var language = $( "html" ).attr("lang");
-	var labelContactMissingEn="Please provide the contact information as it appears on the product label.";
-	var labelContactMissingFr="Veuillez fournir les coordonnées figurant sur l’étiquette du produit.";
+	var labelContactMissingEn="Please provide the contact information as it appears on the product label by selecting Label Contact in the field Contact Type.";
+	var labelContactMissingFr="Veuillez fournir les coordonnées figurant sur l’étiquette du produit en sélectionnant Coordonnées figurant sur l’étiquette dans le champ Type de personne-ressource.";
 	var labelContactMissing="";
 	if(language=="en")
 	{	
