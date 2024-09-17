@@ -179,7 +179,7 @@
                   			<span class="field-name">Date de la première vente au Canada, réelle ou prévue </span>
                   			<span class="datepicker-format">(<abbr title="Four digits year, dash, two digits month, dash, two digits day">YYYY-MM-DD</abbr>)</span>
                   		</label>  
-                   		<input class="form-control" id="product_retailSaleBeginDate" name="product_retailSaleBeginDate" ng-model="product.retailSaleBeginDate" hcform-datepicker type="date" data-rule-dateISO="true" onkeypress="return noEnter(event)"/>  
+                   		<input class="form-control" id="product_retailSaleBeginDate" name="product_retailSaleBeginDate" ng-model="product.retailSaleBeginDate" hcform-datepicker type="date" data-rule-dateISO="true" onkeypress="return noEnter(event)" min="2024-01-01" max="9999-12-31"/>  
  					</div>  
    
 			</div>
@@ -777,9 +777,9 @@
 		</div>     
 	  	<div id="ingredient">   		
 	   		  <h2>Ingrédients - Section 5</h2>
-	   			<p>Indiquez un ingrédient par ligne en utilisant la Nomenclature internationale des ingrédients cosmétiques (INCI) dans la mesure du possible. Vous trouverez plus d’information sur les noms INCI sur le site Web du <a href="https://incipedia.personalcarecouncil.org/" target="_blank">Personal Care Products Council</a>. Entrez au moins trois caractères dans le champ Nom INCI, <i>sélectionnez l’opérateur « Commence par » ou « Contient »</i> et cliquez sur le bouton « Trouver le nom INCI ». Sélectionnez l’ingrédient sur la liste qui est présent dans le produit déclaré.</p> 
+	   			<p>Indiquez un ingrédient par ligne en utilisant la Nomenclature internationale des ingrédients cosmétiques (INCI) dans la mesure du possible. Vous trouverez plus d’information sur les noms INCI sur le site Web du <a href="https://incipedia.personalcarecouncil.org/" target="_blank">Personal Care Products Council</a>. Entrez au moins trois caractères dans le champ Nom INCI, sélectionnez l’opérateur « Commence par » ou « Contient » et cliquez sur le bouton « Trouver le nom INCI ». Sélectionnez l’ingrédient sur la liste qui est présent dans le produit déclaré.</p> 
 
-				<p>Un ingrédient qui n’a pas de nom INCI ou qui n’est pas trouvé lors de l’utilisation du bouton « Trouver le nom INCI » doit être entré en utilisant son nom chimique dans le champ « Autre nom chimique ». Vous devez indiquer tous les ingrédients de ce produit déclaré. <i>Conformément au Règlement</i> sur les cosmétiques, la liste complète des ingrédients et leur concentration ou plage de concentration doivent être fournies.  La soumission d’un nom autre qu’un nom INCI peut entraîner des retards dans le traitement de votre déclaration de cosmétique.</p> 
+				<p>Un ingrédient qui n’a pas de nom INCI ou qui n’est pas trouvé lors de l’utilisation du bouton « Trouver le nom INCI » doit être entré en utilisant son nom chimique dans le champ « Autre nom chimique ». Vous devez indiquer tous les ingrédients de ce produit déclaré. Conformément au <i>Règlement sur les cosmétiques</i>, la liste complète des ingrédients et leur concentration ou plage de concentration doivent être fournies.  La soumission d’un nom autre qu’un nom INCI peut entraîner des retards dans le traitement de votre déclaration de cosmétique.</p> 
 
 				<p>Après avoir entré le nom de l’ingrédient, cliquez sur le bouton « Rechercher l’ingrédient » pour valider l’ingrédient. Le statut de l’ingrédient apparaîtra dans le champ « Résultat de la recherche ». Toute condition qui s’applique à l’ingrédient apparaîtra dans le champ « Condition d’utilisation ». Si le statut de l’ingrédient est « Inconnu » ou « Non trouvé », vérifiez l’orthographe, la ponctuation et les espaces supplémentaires.</p> 
 
@@ -794,7 +794,7 @@
 				   			<div class="col-md-9 pull-left"> 
 						   		<div class="form-group"><label for="ingredient_ingredientName_{{$index}}" class="required"><span class="field-name">Nom INCI</span> <strong class="required">(obligatoire)</strong></label>
 					    			<input type="text" class="form-control word-wrap hidden-print " id="ingredient_ingredientName_{{$index}}" name="ingredient_ingredientName_{{$index}}" 
-				    				       data-ng-model="ingredient.ingredientName" data-ng-required="ingredient.genericChemicalNameEn == null || ingredient.genericChemicalNameEn == ''" placeholder="Nom INCI"  size="80">
+				    				       data-ng-model="ingredient.ingredientName" data-ng-required="ingredient.genericChemicalNameFr == null || ingredient.genericChemicalNameFr == ''" placeholder="Nom INCI"  size="80">
 						    			<div class="panel panel-default visible-print">
                               	       	     <div class="panel-body">
                                     	         <p id="ingredient_ingredientName_{{$index}}_txt" class="visible-print">{{ingredient.ingredientName}}</p>
@@ -809,7 +809,7 @@
 			            	</div>
 	            	 	</div>
 	            	 	<div class="row">
-				   			<div class="col-md-12 pull-left">
+				   			<div class="col-md-12">
 						    			<label for="ingredient_contain_{{$index}}" style="display:inline-flex;"><span class="field-name">Opérateur</span>&nbsp;&nbsp;</label>
 							    			 <select class="" id="ingredient_contain_{{$index}}" name="contact_lkpContactContextId_{{$index}}"
 							    					 data-ng-model="ingredient.contain">
@@ -822,9 +822,9 @@
 							    		<span data-ng-if="ingredient.ingredientList != null && ingredient.ingredientList.length ==0 && showSearchResult">
 							    			non trouvé
 							    		</span>
-						    			<span data-ng-if="ingredient.ingredientList != null && ingredient.ingredientList.length >0" style="vertical-align:text-top">
+						    			<span data-ng-if="ingredient.ingredientList != null && ingredient.ingredientList.length >0">
 				   							 <select id="ingredient_name_{{$index}}" name="ingredient_name_{{$index}}" 
-				    							          size="3" data-ng-model="ingredient.ingredientName" 
+				    							          size="3" data-ng-model="ingredient.ingredientName"  style="vertical-align:text-top"
 			    							          	  onchange="angular.element(document.getElementById('product_industryProductIdentifier')).scope().showSearchResult = false; $(this).toggle()"
 				    							          data-ng-options="name as name for name in ingredient.ingredientList"
 				    							          title="Nom INCI">
@@ -852,6 +852,7 @@
 									<div class="form-group"><label for="ingredient_mayContain"><span class="field-name">Peut contenir</span></label>
 											<input type="checkbox" id="ingredient_mayContain" name="ingredient_mayContain" 
 											ng-model="ingredient.mayContain" ng-true-value="'1'" ng-false-value="'0'"  class="may_contain" 
+											data-ng-change="updateLowerUpperlimit()"
 											title="Peut contenir : Cochez si l'ingrédient est variable. - Pour obtenir de plus amples renseignements sur les ingrédients variables, consultez le Guide de rédaction des formules de déclaration des cosmétiques"/>
 									</div>
 									  		

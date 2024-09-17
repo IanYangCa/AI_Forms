@@ -869,8 +869,8 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 		 {'text':'Leave-on','id':'702029', 'isSelected':false}];
 		 
 	$scope.areaTypeListF=[
-		 {'text':'Rinçage','id':'702030', 'isSelected':false},
-		 {'text':'Sans-rinçage','id':'702029', 'isSelected':false}];
+		 {'text':'Produit à rincer','id':'702030', 'isSelected':false},
+		 {'text':'Produit sans rinçage','id':'702029', 'isSelected':false}];
 	
 	//Note the values in this array are stored in a alphabetical order based on english values
     $scope.areaProducts=[
@@ -1391,14 +1391,16 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 			var valueTmpMin="";
 			var valueTmpMax="";
 			var exactVal = "";
-				if($scope.ingredients.ingredient[i].mayContain && $scope.ingredients.ingredient[i].mayContain != '1'){
-					valueTmpMax=$scope.ingredients.ingredient[i].lowerlimit;
-				}
-				valueTmpMin=$scope.ingredients.ingredient[i].upperlimit;
-				exactVal=$scope.ingredients.ingredient[i].nominallimit;
+			if($scope.ingredients.ingredient[i].mayContain && $scope.ingredients.ingredient[i].mayContain != '1'){
+				valueTmpMax=$scope.ingredients.ingredient[i].lowerlimit;
+			}
+			valueTmpMin=$scope.ingredients.ingredient[i].upperlimit;
+			exactVal=$scope.ingredients.ingredient[i].nominallimit;
 			totalLowerSum += parseFloat(valueTmpMax) || 0;
 			totalUpperSum += parseFloat(valueTmpMin) || 0;
-			totalLowerSum += parseFloat(exactVal) || 0;
+			if($scope.ingredients.ingredient[i].mayContain && $scope.ingredients.ingredient[i].mayContain != '1'){
+				totalLowerSum += parseFloat(exactVal) || 0;
+			}
 			totalUpperSum += parseFloat(exactVal) || 0;
 		    i++;
 		}
@@ -1507,18 +1509,19 @@ function validateConcentrationLimits() {
 		while (i < lowerLimits.length) {
 			
 			var valueTmpMax="";
+			var exactVal = "";
 			if(!mayContains[i].checked){
 				if(language=="fr") {
 					valueTmpMax=lowerLimits[i].value.replace(/\,/g,".").replace(/\s+/g, '');
 				} else {
 					valueTmpMax=lowerLimits[i].value.replace(/\,/g,"").replace(/\s+/g, '');
 				}
-			}
-			if(language=="fr") {
-				exactVal=exactLimits[i].value.replace(/\,/g,".").replace(/\s+/g, '');
-			} else {
-				exactVal=exactLimits[i].value.replace(/\,/g,"").replace(/\s+/g, '');
-			}
+				if(language=="fr") {
+					exactVal=exactLimits[i].value.replace(/\,/g,".").replace(/\s+/g, '');
+				} else {
+					exactVal=exactLimits[i].value.replace(/\,/g,"").replace(/\s+/g, '');
+				}
+			} 
 			totalSum += parseFloat(valueTmpMax) || 0;
 			totalSum += parseFloat(exactVal) || 0;
 		    i++;
@@ -1546,8 +1549,8 @@ function validateConcentrationLimits() {
 function validateLabelContactInfo(){
 
 	var language = $( "html" ).attr("lang");
-	var notifierCanadaRegidencyMsgEn="Label Contact – At least one of the following fields is required: email, telephone, website or mailing address.";
-	var notifierCanadaRegidencyMsgFr="Coordonnées figurant sur l’étiquette – Au moins un des champs suivants est obligatoire : courriel, numéro de téléphone, site Web ou adresse postale.";
+	var notifierCanadaRegidencyMsgEn="Label Contact – At least one of the following fields is required: email, telephone, website or postal address (consisting of the following fields: address, city, postal code and province).";
+	var notifierCanadaRegidencyMsgFr="Coordonnées figurant sur l’étiquette – Au moins un des champs suivants est obligatoire : courriel, numéro de téléphone, site Web ou adresse postale (composé des champs suivants : adresse, ville, code postal et province)";
 	var notifierCanadaRegidencyMsg="";
 	if(language=="en")
 	{	
@@ -1566,18 +1569,6 @@ function validateLabelContactInfo(){
 
 		if ($("#contact_lkpContactContextId_"+id)[0].selectedOptions[0].text == 'Label Contact' ||
 				$("#contact_lkpContactContextId_"+id)[0].selectedOptions[0].text == 'Coordonnées figurant sur l’étiquette'){ //  label contact type
-	
-
-
-//			var addressString = $("#contact_address_"+id)[0].value.trim();
-//			var citytring = $("#contact_city_"+id)[0].value.trim();
-//			var psotalCodeString = $("#contact_postalCode_"+id)[0].value.trim();
-//			var countryString = $("#contact_lstCountry_"+id)[0].value.trim();
-//			var otherCountryString = $("#contact_otherCountry_"+id)[0].value.trim();
-
-//			var provinceString = $("#contact_lstProvinces_"+id)[0].value.trim();
-//			var stateString = $("#contact_lstState_"+id)[0].value.trim();
-//			var regionString = $("#contact_region_"+id)[0].value.trim();
 
 			var emailString   = $("#contact_email_"+id)[0].value.trim();
 			var phoneString   = $("#contact_telephoneNumber_"+id)[0].value.trim();
@@ -1743,7 +1734,7 @@ function validateLabelContactExists(){
 function validateSignature(){
 	var language = $( "html" ).attr("lang");
 	var minMsgEn="Please ensure that the name entered in the Contact Person field in Section 3 matches the name entered in the Signature field in the Declaration section.";
-	var minMsgFr="Veuillez vous assurer que le nom saisi dans le champ Personne-ressource de la section 1 correspond au nom saisi dans le champ Signature de la section Déclaration.";
+	var minMsgFr="Veuillez vous assurer que le nom inscrit dans le champ « Nom de la Personne-ressource » de la section 3 correspond au nom inscrit dans le champ Signature de la section Déclaration.";
 	
 	var minMsg = "";
 

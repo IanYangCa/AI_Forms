@@ -121,7 +121,7 @@
 						<div data-ng-show="report.lkpPurposeId=='545622'"><span>You have previously submitted a cosmetic notification for the product and you need to change some of the information (for example, changes to product brand and name, contact information or ingredient list/formula). You will need to include the cosmetic number to your form before submitting it, if available.</span></div>
 						<div data-ng-show="report.lkpPurposeId=='545625'"><span>You have previously notified this product but wish to advise Health Canada that you have stopped selling the product on the Canadian market. You will need to include the cosmetic number to your form before submitting it, if available.</span></div>
 					</div>
-				</div>.
+				</div>
 			</div>
    	<div id="product">
    			<h2>Product - Section 2</h2>
@@ -173,7 +173,7 @@
                   			<span class="field-name">Date of first sale in Canada, actual or predicted </span>
                   			<span class="datepicker-format">(<abbr title="Four digits year, dash, two digits month, dash, two digits day">YYYY-MM-DD</abbr>)</span>
                   		</label>  
-                   		<input class="form-control" id="product_retailSaleBeginDate" name="product_retailSaleBeginDate" data-ng-model="product.retailSaleBeginDate" hcform-datepicker type="date" data-rule-dateISO="true" onkeypress="return noEnter(event)"/>  
+                   		<input class="form-control" id="product_retailSaleBeginDate" name="product_retailSaleBeginDate" data-ng-model="product.retailSaleBeginDate" type="date" data-rule-dateISO="true" onkeypress="return noEnter(event)" min="2024-01-01" max="9999-12-31"/>  
  					</div>  
    
 			</div>
@@ -757,7 +757,7 @@
    	</div>     
    	<div id="ingredient">   		
    		  <h2>Product Ingredients - Section 5</h2>
-			<p>Enter one ingredient per line using the International Nomenclature of Cosmetic Ingredients (INCI) where possible. More information on INCI names can be found on the <a href="https://incipedia.personalcarecouncil.org/" target="_blank">Personal Care Products Council</a> website. Enter at least 3 characters in the INCI Name field, <i>select the operator “Begins With” or “Contains”</i> and click on the button “Find INCI Name”. Select the ingredient contained in the notified product from the list.</p> 
+			<p>Enter one ingredient per line using the International Nomenclature of Cosmetic Ingredients (INCI) where possible. More information on INCI names can be found on the <a href="https://incipedia.personalcarecouncil.org/" target="_blank">Personal Care Products Council</a> website. Enter at least 3 characters in the INCI Name field, select the operator “Begins With” or “Contains” and click on the button “Find INCI Name”. Select the ingredient contained in the notified product from the list.</p> 
 
 			<p>An ingredient that has no INCI name or that is not found when using the “Find INCI Name” button must be entered using its chemical name in the field “Other Chemical Name”. You must indicate all ingredients of this notified product.  As per the <i>Cosmetic Regulations</i>, the complete list of ingredients and their concentration or concentration ranges must be provided. Submitting a non-INCI name may cause delays in processing your cosmetic notification.</p> 
 
@@ -792,7 +792,7 @@
             	 	</div>
             	 	<!-- angular.element(document.getElementById('product_industryProductIdentifier')).scope(). -->
             	 	<div class="row">
-			   			<div class="col-md-12 pull-left">
+			   			<div class="col-md-12">
 					    			<label for="ingredient_contain_{{$index}}" style="display:inline-flex;"><span class="field-name">Operator</span>&nbsp;&nbsp;</label>
 						    			 <select class=" id="ingredient_contain_{{$index}}" name="ingredient_contain_{{$index}}"
 						    					 data-ng-model="ingredient.contain" 
@@ -807,9 +807,9 @@
 						    		<span data-ng-if="ingredient.ingredientList != null && ingredient.ingredientList.length ==0 && showSearchResult">
 						    			Not Found
 						    		</span>
-						    		<span data-ng-if="ingredient.ingredientList != null && ingredient.ingredientList.length >0" style="vertical-align:text-top">
+						    		<span data-ng-if="ingredient.ingredientList != null && ingredient.ingredientList.length >0">
 			   							 <select id="ingredient_name_{{$index}}" name="ingredient_name_{{$index}}"
-			    							          size="3" data-ng-model="ingredient.ingredientName" 
+			    							          size="3" data-ng-model="ingredient.ingredientName"  style="vertical-align:text-top"
 			    							          onchange="angular.element(document.getElementById('product_industryProductIdentifier')).scope().showSearchResult = false; $(this).toggle()"
 			    							          data-ng-options="name as name for name in ingredient.ingredientList"
 			    							          title="INCI Names"">
@@ -840,7 +840,7 @@
 								<div class="form-group"><label for="ingredient_mayContain_{{$index}}"><span class="field-name">May Contain</span></label>
 										<input type="checkbox" id="ingredient_mayContain_{{$index}}" class="may_contain" name="ingredient_mayContain_{{$index}}" 
 										data-ng-model="ingredient.mayContain" data-ng-true-value="'1'" data-ng-false-value="'0'" 
-										title="May Contain: Ingredient is variable"/>
+										title="May Contain: Ingredient is variable"  data-ng-change="updateLowerUpperlimit()"/>
 								</div>								  		
 						</div>
 					</div>
