@@ -1646,8 +1646,8 @@ function validateNotifierCountry(){
 function validateManufacturerContactExists(){
  
 	var language = $( "html" ).attr("lang");
-	var manufacturerContactMissingEn="Please provide the information on the manufacturer.";
-	var manufacturerContactMissingFr="Veuillez fournir les renseignements sur le fabricant.";
+	var manufacturerContactMissingEn="Please provide the information on the manufacturer by selecting Manufacturer in the field Contact Type.";
+	var manufacturerContactMissingFr="Veuillez fournir les informations sur le fabricant en sélectionnant Fabricant dans le champ Type de contact.";
 	var manufacturerContactMissing="";
 	if(language=="en")
 	{	
