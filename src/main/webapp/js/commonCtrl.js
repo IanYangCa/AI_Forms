@@ -535,7 +535,7 @@ return {
 			$scope.sectionNumber="- Section 8"; 
 			
 			$scope.acknowledgeLabel1="I hereby declare that all the information I am submitting is, to the best of my knowledge, true, accurate, current, and complete.";
-			$scope.acknowledgeLabel2="I understand that providing false or incomplete information may result in the cosmetic notification form not being processed, which can result in compliance and enforcement actions.";
+			$scope.acknowledgeLabel2="I understand that providing false or incomplete information may result in the Cosmetic Notification Form not being processed, which can result in compliance and enforcement actions.";
 			$scope.signatureLabel="Signature (first name and last name)"
 
 			$scope.uploadSideBtnMsg="Cosmetic Notification Form";
