@@ -646,18 +646,18 @@ if(angular.element('#uuid').length) {
 		{"id": "700047", "name": "Label - Amended HPR (English)"},
 		{"id": "700048", "name": "Label - Amended HPR (French)"},
 		{"id": "700049", "name": "Label - Former HPR (Bilingual)"},
-		{"id": "700100", "name": "Label - Former HPR (English)"},
-		{"id": "700101", "name": "Label - Former HPR (French)"},
-		{"id": "700102", "name": "Letter - HPR Classification Review Letter"},
-		{"id": "700103", "name": "Letter – Warning Letter"},
-		{"id": "700104", "name": "Other Documents"},
-		{"id": "700105", "name": "Product Composition"},
-		{"id": "700106", "name": "Product SDS - Amended HPR (Bilingual)"},
-		{"id": "700107", "name": "Product SDS - Amended HPR (English)"},
-		{"id": "700108", "name": "Product SDS - Amended HPR (French)"},
-		{"id": "700109", "name": "Product SDS - Former HPR (Bilingual)"},
-		{"id": "700110", "name": "Product SDS - Former HPR (English)"},
-		{"id": "700111", "name": "Product SDS - Former HPR (French)"}
+		{"id": "701000", "name": "Label - Former HPR (English)"},
+		{"id": "701001", "name": "Label - Former HPR (French)"},
+		{"id": "701002", "name": "Letter - HPR Classification Review Letter"},
+		{"id": "701003", "name": "Letter – Warning Letter"},
+		{"id": "701004", "name": "Other Documents"},
+		{"id": "701005", "name": "Product Composition"},
+		{"id": "701006", "name": "Product SDS - Amended HPR (Bilingual)"},
+		{"id": "701007", "name": "Product SDS - Amended HPR (English)"},
+		{"id": "701008", "name": "Product SDS - Amended HPR (French)"},
+		{"id": "701009", "name": "Product SDS - Former HPR (Bilingual)"},
+		{"id": "701010", "name": "Product SDS - Former HPR (English)"},
+		{"id": "701011", "name": "Product SDS - Former HPR (French)"}
 	];
 
 	$scope.lstDocumentTypesWHMBInspectionF = [
