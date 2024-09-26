@@ -894,7 +894,7 @@
 													name="claim_exemptionSubjectId_{{$parent.$index}}" required
 													id="claim_exemptionSubjectId_{{$parent.$index}}_{{$index}}" 
 													data-ng-model="exemptionSubject[$parent.$index].isSelected"
-													data-ng-disabled="exemptionSubject.contactType != 0 && 574752 != submitter.lkpContactContextId"
+													data-ng-disabled="exemptionSubject.contactType != 0 && 574752 != submitter.lkpClaimTypeId"
 													data-ng-click="toggleCheckboxes(exemptionSubject, $parent.$index, 'subjectClaimExemptions.lkpCaseCategoryId')"
 													data-ng-checked="claim.subjectClaimExemptions.lkpCaseCategoryId.indexOf(exemptionSubject.id) > -1"
 													/>
