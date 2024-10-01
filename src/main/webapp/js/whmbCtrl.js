@@ -1883,6 +1883,9 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 
 		    $scope.submitForm = function($event) {
 		   	 	$("#hcform").data("validator").settings.submitHandler = function () {
+					if($scope.submission.isThirdParty == '1502'){
+						$scope.agent = {};
+					}
 		   	 		$scope.exportModel();
 		   	 	};
 		    };
