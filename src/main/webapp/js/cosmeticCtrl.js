@@ -269,6 +269,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 	    			}
 	    			
 	    			//new
+					$scope.updateLowerUpperlimit();
 	    			angular.element('#uuid').remove();
 	    			$scope.isAutoFill=false;
 	    			angular.element('#report_lkpReportTypeId').focus();
