@@ -900,14 +900,17 @@
 							</div>
 					    </div>
 					    <div class="row">
-					        <div class="col-md-9 pull-left">				    	    		
+					        <div class="col-md-8 pull-left">				    	    		
 							     <div class="form-group"><label for="ingredient_exactlimit_{{$index}}" class="required"><span class="field-name">Concentration exacte % (nombre entre 0 et 100, format : 99 ou 99.999999)</span> <strong class="required">(required)</strong></label>
 								      <input class="form-control ingredLimit_validation limit_validation" type="text" id="ingredient_exactlimit_{{$index}}" 
 								      name="ingredient_exactlimit_{{$index}}" data-ng-model="ingredient.nominallimit"  
 								      data-ng-readonly="showHideLabel('exact', $index)" data-ng-required="! showHideLabel('exact', $index)"
 								      data-ng-change="resetRangeDropDownMenu(ingredient)" placeholder="Concentration exacte %" required size="30" onkeypress="return noEnter(event)"/>
 			   				     </div>
-			   				</div>				    	
+			   				</div>
+					        <div class="col-md-4 pull-right">
+								<button type="button" data-ng-disabled="isAutoFill" class="btn btn-lg btn-danger pull-right" data-ng-click="resetConcentrations(ingredient)">Réinitialiser les concentrations</button>
+							</div>
 					    </div>
 	            	 	<div class="row">
 					   		<div class="col-md-6 pull-left">  
