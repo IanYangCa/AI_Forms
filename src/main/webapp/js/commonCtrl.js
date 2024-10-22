@@ -162,7 +162,7 @@ return {
 		    $scope.alertMsg2_post = "";
 		    $scope.alertMsg3 = 'Warning: You clicked on "Upload Information". An ' + $scope.uploadSideBtnMsg + ' Information file must be selected before you attempt to upload one. <br><br>Please select a file using the "Browse" button.';
 		    $scope.title="Title";
-			$scope.howToSaveFormMsgMain2='We also recommend that you save a readable copy of your form (e.g. “Print to PDF” from the webpage) should you wish to share the ' + formList['CPS-SPC-0003.08'].formName + ' with third parties.';
+			$scope.howToSaveFormMsgMain2='We also recommend that you save a readable copy of your form (e.g. "Print to PDF" from the webpage) should you wish to share the ' + formList['CPS-SPC-0003.08'].formName + ' with third parties.';
 
 		}
 		else if(language=="fr")
@@ -234,7 +234,7 @@ return {
 		    $scope.alertMsg2_post = "";
 		    $scope.alertMsg3 = 'Warning: You clicked on "Upload Information". An ' + $scope.uploadSideBtnMsg + ' Information file must be selected before you attempt to upload one. <br><br>Please select a file using the "Browse" button.';
 		    $scope.title="Title";
-			$scope.howToSaveFormMsgMain2='We also recommend that you save a readable copy of your form (e.g. “Print to PDF” from the webpage) should you wish to share the ' + formList['CPS-SPC-0001.08'].formName + ' with third parties.';
+			$scope.howToSaveFormMsgMain2='We also recommend that you save a readable copy of your form (e.g. "Print to PDF" from the webpage) should you wish to share the ' + formList['CPS-SPC-0001.08'].formName + ' with third parties.';
 		}
 		else if(language=="fr")
 		{
@@ -384,7 +384,7 @@ return {
 			$scope.documentAttachBullet2Trans='Click on the "Browse"/"Choose Files" button to select one or many documents.';
 			$scope.documentAttachBullet3Trans='Select a document type from the drop-down list for each document.';
 			$scope.documentAttachBullet4Trans='Give each document a title that appropriately describes its content.';
-			$scope.howToSaveFormMsgMain2='We also recommend that you save a readable copy of your form (e.g. “Print to PDF” from the webpage) should you wish to share the ' + formList['HCT-TSC-0001.08'].formName + ' with third parties.';
+			$scope.howToSaveFormMsgMain2='We also recommend that you save a readable copy of your form (e.g. "Print to PDF" from the webpage) should you wish to share the ' + formList['HCT-TSC-0001.08'].formName + ' with third parties.';
 		}
 		else if(language=="fr")
 		{
@@ -475,7 +475,7 @@ angular.module('commonCtrl').directive('setTextEnq', function (commonCtrlMessage
 				$scope.documentAttachBullet2Trans='Click on the "Browse"/"Choose Files" button to select one or many documents.';
 				$scope.documentAttachBullet3Trans='Give each document a title and select a document type from the drop-down list.';
 				$scope.documentBoxTitle = 'Document';
-			$scope.howToSaveFormMsgMain2='We also recommend that you save a readable copy of your form (e.g. “Print to PDF” from the webpage) should you wish to share the ' + formList['HCE-ESC-0001.08'].formName + ' with third parties.';
+			$scope.howToSaveFormMsgMain2='We also recommend that you save a readable copy of your form (e.g. "Print to PDF" from the webpage) should you wish to share the ' + formList['HCE-ESC-0001.08'].formName + ' with third parties.';
 			}
 			else if(language=="fr")
 			{
@@ -560,10 +560,10 @@ return {
 		    $scope.alertMsg2_post = "";
 		    $scope.alertMsg3 = 'Warning: You clicked on "Upload Information". A ' + $scope.uploadSideBtnMsg + ' Information file must be selected before you attempt to upload one. <br><br>Please select a file using the "Browse" button.';
 		    $scope.title="Title";
-			$scope.howToSaveFormMsgMain2='We also recommend that you save a readable copy of your form (e.g. “Print to PDF” from the webpage) should you wish to share the ' + formList['CPS-SPC-0007.08'].formName + ' with third parties.';
+			$scope.howToSaveFormMsgMain2='We also recommend that you save a readable copy of your form (e.g. "Print to PDF" from the webpage) should you wish to share the ' + formList['CPS-SPC-0007.08'].formName + ' with third parties.';
 		    $scope.howToSaveFormMsgMain1 = "<b>You must save a copy of your form in the .HCXS file format (default). You will need this copy in order to submit an amendment or to discontinue the sale of the product to comply with the relevant regulatory requirements. The .HCXS file is proprietary to Health Canada intended to save the information inputted into the form, not the actual form itself, and cannot be accessed outside the form. The .HCXS files can only be viewed by uploading them into Section 9 of a blank form.</b>";
 		    $scope.howToSaveFormMsgMain2 = "Please note that if you do not save a copy of the .HCXS file, you will be required to manually re-enter the information when submitting an amendment or a discontinuation of sale for the product.";
-		    $scope.howToSaveFormMsgMain3 = "Health Canada recommends you save a PDF version of your form (e.g. \“Print to PDF\” from the webpage) as this format will allow you to recall and see the information as it was entered into the form without having to access the information again via the online form. In addition, should you wish, you could share the PDF version of the form with third parties.";
+		    $scope.howToSaveFormMsgMain3 = 'Health Canada recommends you save a PDF version of your form (e.g. "Print to PDF" from the webpage) as this format will allow you to recall and see the information as it was entered into the form without having to access the information again via the online form. In addition, should you wish, you could share the PDF version of the form with third parties.';
 		    $scope.howToSaveFormMsgMain4 = "As you must use the Case and Submission number(s) when communicating with Health Canada about your file, it is a good idea to include either of them/one of them in the file name when saving your form.";
 		}
 		else if(language=="fr")
@@ -644,7 +644,7 @@ return {
 		    $scope.alertMsg2_post = "";
 		    $scope.alertMsg3 = 'Warning: You clicked on "Upload Information". An ' + $scope.uploadSideBtnMsg + ' Information file must be selected before you attempt to upload one. <br><br>Please select a file using the "Browse" button.';
 		    $scope.title="Title";
-			$scope.howToSaveFormMsgMain2='We also recommend that you save a readable copy of your form (e.g. “Print to PDF” from the webpage) should you wish to share the ' + formList['CPS-SPC-0009.08'].formName + ' with third parties.';
+			$scope.howToSaveFormMsgMain2='We also recommend that you save a readable copy of your form (e.g. "Print to PDF" from the webpage) should you wish to share the ' + formList['CPS-SPC-0009.08'].formName + ' with third parties.';
 			
 		}
 		else if(language=="fr")
@@ -726,7 +726,7 @@ return {
 		    $scope.title="Title";
 			$scope.documentAttachBullet1Food='Click on the "Browse"/"Choose Files" button to select one or many documents.';
 			$scope.documentAttachBullet2Food='Give each document a title.';
-			$scope.howToSaveFormMsgMain2='We also recommend that you save a readable copy of your form (e.g. “Print to PDF” from the webpage) should you wish to share the ' + formList['FD-DA-0001.08'].formName + ' with third parties.';
+			$scope.howToSaveFormMsgMain2='We also recommend that you save a readable copy of your form (e.g. "Print to PDF" from the webpage) should you wish to share the ' + formList['FD-DA-0001.08'].formName + ' with third parties.';
 		}
 		else if(language=="fr")
 		{
@@ -809,7 +809,7 @@ return {
 		    $scope.alertMsg3 = 'Warning: You clicked on "Upload Information". A ' + $scope.uploadSideBtnMsg + ' Information file must be selected before you attempt to upload one. <br><br>Please select a file using the "Browse" button.';
 		    $scope.alertMsg6= "Warning: You uploaded a Medical Device Incident Report Form previously sent to Health Canada. The Submission Type has been changed automatically to \"Update\".";
 		    $scope.title="Title";
-			$scope.howToSaveFormMsgMain2='We also recommend that you save a readable copy of your form (e.g. “Print to PDF” from the webpage) should you wish to share the ' + formList['MD-IM-0001.08'].formName + ' with third parties.';
+			$scope.howToSaveFormMsgMain2='We also recommend that you save a readable copy of your form (e.g. "Print to PDF" from the webpage) should you wish to share the ' + formList['MD-IM-0001.08'].formName + ' with third parties.';
 		}
 		else if(language=="fr")
 		{
@@ -968,7 +968,7 @@ return {
 		    $scope.alertMsg3 = 'Warning: You clicked on "Upload Information". A ' + $scope.uploadSideBtnMsg + ' Information file must be selected before you attempt to upload one. <br><br>Please select a file using the "Browse" button.';
 		    $scope.alertMsg6= $scope.alertMsg1;
 		    $scope.title="Title";
-			$scope.howToSaveFormMsgMain2='We also recommend that you save a readable copy of your form (e.g. “Print to PDF” from the webpage) should you wish to share the ' + formList['MD-IM-0005.08'].formName + ' with third parties.';
+			$scope.howToSaveFormMsgMain2='We also recommend that you save a readable copy of your form (e.g. "Print to PDF" from the webpage) should you wish to share the ' + formList['MD-IM-0005.08'].formName + ' with third parties.';
 		}
 		else if(language=="fr")
 		{
@@ -1061,7 +1061,7 @@ return {
 		    $scope.claimDuplicationMsg = 'Warning: At least one document you attempted to attach is a duplicate of a document already attached to your online form. See warning for details.';
 		    $scope.claimFileUploadSuccessMsg = 'Confirmation: Document(s) attached successfully to the form. Please select document type(s) and enter a title(s).';
 		    $scope.fileUploadSuccessMsg = 'Confirmation: Document(s) attached successfully to the form. Please select document type(s) and enter a title(s).';
-			$scope.howToSaveFormMsgMain2='We also recommend that you save a readable copy of your form (e.g. “Print to PDF” from the webpage) should you wish to share the ' + formList['HPP-PPD-0001.08'].formName + ' with third parties.';
+			$scope.howToSaveFormMsgMain2='We also recommend that you save a readable copy of your form (e.g. "Print to PDF" from the webpage) should you wish to share the ' + formList['HPP-PPD-0001.08'].formName + ' with third parties.';
 		}
 		else if(language=="fr")
 		{
@@ -2626,6 +2626,30 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 					arrayLength = sections.length;
 					for (var i = 0; i < arrayLength; i++) {		
 						formData[sections[i]] = angular.copy(scope[sections[i]]);
+						var trimObj = formData[sections[i]];
+						for(var prop in trimObj){
+							    if (Object.prototype.hasOwnProperty.call(trimObj, prop)) {
+									console.log(sections[i] + ": " + prop);
+									if(typeof trimObj[prop] == "string"){
+										console.log("value: " + trimObj[prop]);
+										console.log("length: " + trimObj[prop].length);
+										trimObj[prop] = trimObj[prop].trim();
+										console.log("value: " + trimObj[prop].length);
+									} else if(Array.isArray(trimObj[prop])){
+										angular.forEach(trimObj[prop], function(item){
+											for(var p in item){
+												console.log("Array: " + p);
+												if(typeof item[p] == "string"){
+													console.log("value: " + item[p]);
+													console.log("length: " + item[p].length);
+													item[p] = item[p].trim();
+													console.log("value: " + item[p].length);
+												}
+											}
+										})
+									}
+								}
+						}
 						if(sections[i]=="incident")
 						{
 							if(sections[i].affectedPersons!=undefined && sections[i].affectedPersons!=null)
@@ -3787,7 +3811,7 @@ angular.module('commonCtrl').factory('commonCtrlMessages', function () {
 	
 	howToSaveFormMsgMain_en:'Before you exit the form, please note:',
 	howToSaveFormMsgMain1_en:'You must save a copy of your form in the .HCXS file format (default). You will need this copy in order to submit an amendment or to discontinue the sale of the product. Please note that .HCXS files can only be viewed by uploading them into Section 9 of a blank form – they cannot be opened/accessed outside the form.',
-	howToSaveFormMsgMain2_en:'We also recommend that you save a readable copy of your form (e.g. “Print to PDF” from the webpage) should you wish to share the Cosmetic Notification Form with third parties.',
+	howToSaveFormMsgMain2_en:'We also recommend that you save a readable copy of your form (e.g. "Print to PDF" from the webpage) should you wish to share the Cosmetic Notification Form with third parties.',
 	howToSaveFormMsgMain3_en:'As you must use the Case and Submission number(s) when communicating with Health Canada about your file, it is a good idea to include either of them/one of them in the file name when saving your form.',
 	howToSaveFormMsg_en: 'Please use the following button to save the form data.',
 	howToSaveFormMsg1_en:'For PC users: Right click on ',
@@ -4818,7 +4842,7 @@ function createCustomAlert(txt) {
 	var BUTTON_TEXT_NO = "okay";	
 	if(d.getElementById("dialoxBox")) return;
 
-	mObj = d.getElementsByTagName("body")[0].appendChild(d.createElement("div"));
+	mObj = d.getElementsByTagName("main")[0].appendChild(d.createElement("div"));
 	mObj.id = "dialoxBox";
 	mObj.style.height = d.documentElement.scrollHeight + "px";
 	alertObj = mObj.appendChild(d.createElement("div"));
@@ -4890,7 +4914,7 @@ alertObj.style.display = "block";
 };
 
 function removeCustomAlert() {
-	document.getElementsByTagName("body")[0].removeChild(document.getElementById("dialoxBox")); 
+	document.getElementsByTagName("main")[0].removeChild(document.getElementById("dialoxBox")); 
 };
 
 function getArbitraryProperty(target, propertyName) {
