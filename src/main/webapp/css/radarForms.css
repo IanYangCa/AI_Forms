@@ -29,9 +29,9 @@ fieldset.checkboxFieldset div label {
 
 #boxMsg {
 	position: relative;
-	width: 600px;
+	width: auto;
 	min-height: 100px;
-	margin-top: 50px;
+	margin: 50px auto;
 	border: 1px solid #666;
 	background-color: #fff;
 	background-repeat: no-repeat;

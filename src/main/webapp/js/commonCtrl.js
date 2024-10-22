@@ -2446,6 +2446,9 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 			checkMimeType:function(filename,fileExtensionList)
 			{	
 				var isMatch=false;
+				if(scope.formIdentifierVal.indexOf("CPS-SPC-0007.08") > -1 || scope.formIdentifierVal.indexOf("CPS-SPC-0008.08") > -1){
+					isMatch=true;
+				}
 				angular.forEach(fileExtensionList, function(value, key) 
 				{
 			  		if(filename!='')
@@ -2456,8 +2459,12 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 				  		$(extArr).each(function()
 				  		{				  			
 				  			if(filenameExt.toUpperCase()==(this))
-				  			{	  			
-							return isMatch=true;
+				  			{
+								if(scope.formIdentifierVal.indexOf("CPS-SPC-0007.08") > -1 || scope.formIdentifierVal.indexOf("CPS-SPC-0008.08") > -1){
+									return isMatch = true;
+								} else {
+									return isMatch=false;
+								}
 				  			}
 				  		});
 			  		}
@@ -3895,8 +3902,8 @@ angular.module('commonCtrl').factory('commonCtrlArrays', function () {
     {'ext': 'JGZ,KGB, LBR,LHA,LQR,LZ,LZH,LZM,LZMA,LZO,LZX,MINT,MPKG,MZP,NAR,NSIS,OB$,PACKAGE,PAQ7,PAQ8'}, 
     {'ext': 'PAR2,PARTIMG,PEA,PI$,PIM,PIT,PIZ,PKG,PROPDESC,PTH,PUP,PWA,PZIP,QDA,QL$,RAR,RK,RNC,RPM,RTE'}, 
     {'ext': 'RZ,RZS,S7Z,SBU,SEA,SEG1,SEN,SFARK,SHAR,SIS,SISX,SIT,SITX,SQX,TAF,TAR,TAR.GZ,TBZ2,TGZ,TLZ'}, 
-    {'ext': 'TLZMA,UC2,UHA,UU,VOL,VSI,WBA,WIM,WOT,XEF,XEZ,XMCDZ,XPI,Z,ZO1,ZIP,ZIPX,ZOO,ZPI,ZZ,_B,BAT,EXE,SH}'
-    	 }]
+    {'ext': 'TLZMA,UC2,UHA,UU,VOL,VSI,WBA,WIM,WOT,XEF,XEZ,XMCDZ,XPI,Z,ZO1,ZIP,ZIPX,ZOO,ZPI,ZZ,_B,BAT,EXE,SH'}
+    	 ]
 
 	};
 });
@@ -4854,13 +4861,13 @@ d = document;
 
 if(d.getElementById("dialoxBox")) return;
 
-mObj = d.getElementsByTagName("body")[0].appendChild(d.createElement("div"));
+mObj = d.getElementsByTagName("main")[0].appendChild(d.createElement("div"));
 mObj.id = "dialoxBox";
 mObj.style.height = d.documentElement.scrollHeight + "px";
 alertObj = mObj.appendChild(d.createElement("div"));
 alertObj.id = "boxMsg";
 if(d.all && !window.opera) alertObj.style.top = document.documentElement.scrollTop + "px";
-alertObj.style.left = (d.documentElement.scrollWidth - alertObj.offsetWidth)/2 + "px";
+alertObj.style.left = "auto";
 alertObj.style.visiblity="visible";
 h1 = alertObj.appendChild(d.createElement("h1"));
 h1.appendChild(d.createTextNode(TITLE));
