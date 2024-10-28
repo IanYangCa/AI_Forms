@@ -849,7 +849,7 @@
 						    		</span>
 						    		<span data-ng-if="ingredient.ingredientList != null && ingredient.ingredientList.length >0">
 			   							 <select id="ingredient_name_{{$index}}" name="ingredient_name_{{$index}}"
-			    							          size="3" data-ng-model="ingredient.ingredientName"  style="vertical-align:text-top"
+			    							          size="10" data-ng-model="ingredient.ingredientName"  style="vertical-align:text-top"
 			    							          onchange="angular.element(document.getElementById('product_industryProductIdentifier')).scope().showSearchResult = false; $(this).toggle()"
 			    							          data-ng-options="name as name for name in ingredient.ingredientList"
 			    							          title="INCI Names"">
