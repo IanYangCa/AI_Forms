@@ -215,10 +215,10 @@
 		   			<div class="panel-body">
 		   			    <div class="row">
 	   						<div class="col-sm-10">	   				 	   				 		
-				   		         <div class="form-group"><label for="otherProduct_name_{{$index}}"><span class="field-name">Autre nom</span></label>					
-			    				      <textarea class="form-control word-wrap hidden-print" data-msd-elastic id="otherProduct_name_{{$index}}" name="otherProduct_name" 
+				   		         <div class="form-group"><label for="otherProduct_name_{{$index}}" data-ng-class="{'required':$index>0}"><span class="field-name">Autre nom</span><strong class="required" data-ng-if="$index>0">(obligatoire)</strong></label>					
+			    				      <textarea class="form-control word-wrap hidden-print" data-msd-elastic id="otherProduct_name_{{$index}}" name="otherProduct_name_{{$index}}" 
 			    				              data-ng-model="otherProduct.name" placeholder="Autre nom" rows="1" cols="100" maxlength="100"
-			    				              data-ng-change="copyText(otherProduct.name, 'otherProduct_name_{{$index}}')">
+			    				              data-ng-change="copyText(otherProduct.name, 'otherProduct_name_{{$index}}')"  data-ng-required="$index>0">
 			    				      </textarea>
 			    				      <div class="panel panel-default visible-print">
                                           <div class="panel-body">
