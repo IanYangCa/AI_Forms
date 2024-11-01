@@ -2173,7 +2173,7 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 								isMatchReject=true;
 							};
 							//Check for mimetype 
-							isMatch = commonCtrlMethods.checkMimeType(filename,fileExtensionList);
+							isMatch = commonCtrlMethods.checkMimeType(scope, filename,fileExtensionList);
 							errorMessage=mimeTypeNotAcceptMsg;
 							if(isMatch)
 							{
@@ -2443,7 +2443,7 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 				return isMatch;
 			},
 			//Check for mimetype based on existing list of not accepted mime types
-			checkMimeType:function(filename,fileExtensionList)
+			checkMimeType:function(scope, filename,fileExtensionList)
 			{	
 				var isMatch=false;
 				if(scope.formIdentifierVal.indexOf("CPS-SPC-0007.08") > -1 || scope.formIdentifierVal.indexOf("CPS-SPC-0008.08") > -1){
@@ -2461,9 +2461,9 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 				  			if(filenameExt.toUpperCase()==(this))
 				  			{
 								if(scope.formIdentifierVal.indexOf("CPS-SPC-0007.08") > -1 || scope.formIdentifierVal.indexOf("CPS-SPC-0008.08") > -1){
-									return isMatch = true;
+									return isMatch = false;
 								} else {
-									return isMatch=false;
+									return isMatch=true;
 								}
 				  			}
 				  		});
