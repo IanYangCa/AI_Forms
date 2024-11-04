@@ -1,7 +1,8 @@
 <!DOCTYPE html>
 <!--[if lt IE 9]><html class="no-js lt-ie9" lang="en" dir="ltr"><![endif]-->
-<!--[if gt IE 8]><!--><html class="no-js" lang="fr" dir="ltr" ng-app="hcFormApp"><!--<![endif]-->
+<!--[if gt IE 8]><!--><html class="no-js" lang="fr" dir="ltr" data-ng-app="hcFormApp"><!--<![endif]-->
 	<head>
+		<meta charset="UTF-8">
 		<!-- Global site tag (gtag.js) -Début des scripts Google Analytics -->
 		<script async src="https://www.googletagmanager.com/gtag/js?id=UA-127043734-1"></script>
 		<script>
@@ -12,10 +13,11 @@
 		</script>
 		<!-- Fin des scripts Google Analytics -->
 			
-		<meta charset="utf-8">
 		<meta http-equiv="Content-Security-Policy" content="default-src 'self' *.canada.ca healthycanadians.gc.ca canadiaensensante.gc.ca
 			*.hc-sc.gc.ca
 			cdn.jsdelivr.net
+			www.gstatic.com
+			10.224.4.20:*
 			code.jquery.com ajax.googleapis.com google.com
 			www.google.com
 			assets.adobedtm.com
@@ -53,7 +55,7 @@
 		</script>
 	</head>
 
-<body vocab="http://schema.org/" typeof="WebPage" id="hcFormCtrl" ng-controller="hcFormCtrl">
+<body vocab="http://schema.org/" typeof="WebPage" id="hcFormCtrl" data-ng-controller="hcFormCtrl">
 <div id="def-top">
 			<!-- Write closure fall-back static file -->
 			<!-- /ROOT/etc/designs/canada/cdts/gcweb/v4_0_39/cdts/static/top-en.html -->
@@ -84,16 +86,16 @@
 <div id="version">
 	 <div class="row">
 	   		<div class="pull-right">
-	   			<input type="text" id="form_environnement" value="{{formEnvironment}}" size="10" ng-readonly="true" style="{{formEnvironmentstyleColor}}"><br>
+	   			<input type="text" id="form_environnement" value="{{formEnvironment}}" size="10" data-ng-readonly="true" style="{{formEnvironmentstyleColor}}"><br>
 	   		</div>
 	 </div>
 </div>	 
 <main role="main" property="mainContentOfPage" class="container">
   <h1 property="name" id="wb-cont">Déclaration de cosmétique - Formulaire</h1>
 
- <div class="wb-frmvld" common-message-display set-text-cos>
-  <form role="form" name="hcform" action="#" method="post" id="hcform" ng-controller="hcFormCtrl" enctype="multipart/form-data" accept-charset="UTF-8" autocomplete="off"
-  	      novalidate ng-submit="submitForm($event)">
+ <div class="wb-frmvld" data-common-message-display data-set-text-cos>
+  <form role="form" name="hcform" action="#" method="post" id="hcform" data-ng-controller="hcFormCtrl" enctype="multipart/form-data" accept-charset="UTF-8" autocomplete="off"
+  	      novalidate data-ng-submit="submitForm($event)">
   	<p>Conformément aux articles 30 et 31 du <a href="https://laws-lois.justice.gc.ca/fra/reglements/C.R.C.%2C_ch._869/TexteComplet.html" target="_blank">Règlement sur les cosmétiques</a> pris en vertu de la <a href="https://laws-lois.justice.gc.ca/fra/lois/f-27/TexteComplet.html" target="_blank">Loi sur les aliments et drogues,</a> les fabricants et les importateurs canadiens de cosmétiques doivent informer Santé Canada dans les 10 jours suivant la première vente du produit cosmétique au Canada.</p>
    	
    	<p>La <a href="https://laws-lois.justice.gc.ca/fra/lois/f-27/TexteComplet.html"target="_blank">Loi sur les aliments et drogues</a> définit ainsi les cosmétiques: « substances ou mélanges de substances fabriqués, vendus ou présentés comme pouvant servir à embellir, purifier ou modifier le teint, la peau, les cheveux ou les dents, y compris les désodorisants et les parfums ». Cette définition englobe:</p>
@@ -863,7 +865,7 @@
 							    		</span>
 						    			<span data-ng-if="ingredient.ingredientList != null && ingredient.ingredientList.length >0">
 				   							 <select id="ingredient_name_{{$index}}" name="ingredient_name_{{$index}}" 
-				    							          size="3" data-ng-model="ingredient.ingredientName"  style="vertical-align:text-top"
+				    							          size="10" data-ng-model="ingredient.ingredientName"  style="vertical-align:text-top"
 			    							          	  onchange="angular.element(document.getElementById('product_industryProductIdentifier')).scope().showSearchResult = false; $(this).toggle()"
 				    							          data-ng-options="name as name for name in ingredient.ingredientList"
 				    							          title="Nom INCI">
@@ -905,7 +907,10 @@
 								      data-ng-readonly="showHideLabel('exact', $index)" data-ng-required="! showHideLabel('exact', $index)"
 								      data-ng-change="resetRangeDropDownMenu(ingredient)" placeholder="Concentration exacte %" required size="30" onkeypress="return noEnter(event)"/>
 			   				     </div>
-			   				</div>				    	
+			   				</div>
+					        <div class="col-md-4 pull-right">
+								<button type="button" data-ng-disabled="isAutoFill" class="btn btn-lg btn-danger pull-right" data-ng-click="resetConcentrations(ingredient)">Réinitialiser les concentrations</button>
+							</div>
 					    </div>
 	            	 	<div class="row">
 					   		<div class="col-md-6 pull-left">  

@@ -2,6 +2,7 @@
 <!--[if lt IE 9]><html class="no-js lt-ie9" lang="en" dir="ltr"><![endif]-->
 <!--[if gt IE 8]><!--><html class="no-js" lang="en" dir="ltr" data-ng-app="hcFormApp"><!--<![endif]-->
 	<head>
+		<meta charset="UTF-8">
 		<!-- Global site tag (gtag.js) -Début des scripts Google Analytics -->
 		<script async src="https://www.googletagmanager.com/gtag/js?id=UA-127043734-1"></script>
 		<script>
@@ -12,16 +13,15 @@
 		</script>
 		<!-- Fin des scripts Google Analytics -->
 			
-		<meta charset="utf-8">
 		<meta http-equiv="Content-Security-Policy" content="default-src 'self' *.canada.ca healthycanadians.gc.ca canadiaensensante.gc.ca
 			*.hc-sc.gc.ca
 			cdn.jsdelivr.net
 			www.gstatic.com
+			10.224.4.20:*
 			code.jquery.com ajax.googleapis.com google.com
 			www.google.com
 			assets.adobedtm.com
-			www.google-analytics.com
-			ssl.google-analytics.com
+			*.google-analytics.com
 			www.googletagmanager.com
 			*.googleapis.com fonts.gstatic.com use.fontawesome.com 'unsafe-eval' 'unsafe-inline'">
 		<!-- Web Experience Toolkit (WET) / Boîte à outils de l'expérience Web (BOEW) wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licence-fr.html -->
@@ -91,9 +91,9 @@
 </div>	
 <main role="main" property="mainContentOfPage" class="container">
   <h1 property="name" id="wb-cont">Cosmetic Notification Form</h1>
-   	<div class="wb-frmvld" common-message-display set-text-cos>
-  	<form role="form" name="hcform" action="#" method="post" id="hcform" ng-controller="hcFormCtrl" enctype="multipart/form-data" accept-charset="UTF-8" autocomplete="off"
-  		  novalidate ng-submit="submitForm($event)">
+   	<div class="wb-frmvld" data-common-message-display data-set-text-cos>
+  	<form role="form" name="hcform" action="#" method="post" id="hcform" data-ng-controller="hcFormCtrl" enctype="multipart/form-data" accept-charset="UTF-8" autocomplete="off"
+  		  novalidate data-ng-submit="submitForm($event)">
   	  		<p>Pursuant to sections 30 and 31 of the <a href="https://laws-lois.justice.gc.ca/eng/regulations/c.r.c.,_c._869/FullText.html" target="_blank">Cosmetic Regulations</a> under the <a href="https://laws-lois.justice.gc.ca/eng/acts/f-27/FullText.html" target="_blank">Food and Drugs Act,</a> manufacturers and Canadian importers of cosmetics must notify Health Canada within 10 days after they first sell the cosmetic product in Canada.</p>
    			<p>Under the <a href="https://laws-lois.justice.gc.ca/eng/acts/f-27/FullText.html" target="_blank">Food and Drugs Act,</a> a cosmetic includes "any substance or mixture of substances, manufactured, sold or represented for use in cleansing, improving or altering the complexion, skin, hair or teeth and includes deodorants and perfumes." This includes:</p>
 				<ul>
@@ -141,12 +141,12 @@
 		   			<div class="form-group"><label for="product_productBrandName" class="required"><span class="field-name">Primary Product Brand and Name (as it appears on the product label) </span> <strong class="required">(required)</strong></label>
 	    				<div>
 			                The primary product brand and name is the Product Line (if applicable) - Product Name. 
-			                For example, if a product called “Gentle Lavender Shampoo” is marketed by a company called "Cosmetic Brand," 
+			                For example, if a product called "Gentle Lavender Shampoo" is marketed by a company called "Cosmetic Brand," 
 			                the primary brand and name of the product would be "Cosmetic Brand - Gentle Lavender Shampoo". 
 			                Product names such as "Shampoo" are not enough to identify the product.
 			            </div>
 		    			
-		    			<input type="text" class="form-control word-wrap hidden-print" msd-elastic id="product_productBrandName" name="product_productBrandName" data-ng-model="product.productBrandName" required 
+		    			<input type="text" class="form-control word-wrap hidden-print" data-msd-elastic id="product_productBrandName" name="product_productBrandName" data-ng-model="product.productBrandName" required 
 		    			          placeholder="Primary Product Brand and Name" size="100" maxlength="100" data-ng-change="copyText(product.productBrandName, 'product_productBrandName')">
 		    			</input>
 		    			<div class="panel panel-default visible-print">
@@ -163,7 +163,7 @@
 			                such as a formula code used by contract manufacturers. This field is not intended to communicate 
 			                with Health Canada.
 			            </div>
-		    			 <textarea class="form-control word-wrap hidden-print" msd-elastic id="product_industryProductIdentifier" name="product_industryProductIdentifier" data-ng-model="product.industryProductIdentifier" 
+		    			 <textarea class="form-control word-wrap hidden-print" data-msd-elastic id="product_industryProductIdentifier" name="product_industryProductIdentifier" data-ng-model="product.industryProductIdentifier" 
 		    			           placeholder="Notifier's Reference" rows="1" maxlength="100" data-ng-change="copyText(product.industryProductIdentifier, 'product_industryProductIdentifier')">
 		    			 </textarea>
 		    			 <div class="panel panel-default visible-print">
@@ -198,14 +198,14 @@
 		        </p>
 		    </div>
 			<div id="otherProductName">
-	    		<div class="panel panel-primary" data-ng-repeat="otherProduct in product.otherProducts.otherProduct track by $index" on-finish-render-other-product-names>	
+	    		<div class="panel panel-primary" data-ng-repeat="otherProduct in product.otherProducts.otherProduct track by $index" data-on-finish-render-other-product-names>	
 		   			<div class="panel-heading"><h4 class="panel-title">Other Name {{$index + 1}} </h4></div>
 		   			<div class="panel-body">	   				 	   				 		
 				   		<div class="row">
 	   						<div class="col-sm-10">
-				   		        <div class="form-group"><label for="otherProduct_name"><span class="field-name">Other Name</span></label>					
-			    			        <textarea class="form-control word-wrap hidden-print" msd-elastic id="otherProduct_name_{{$index}}" name="otherProduct_name" data-ng-model="otherProduct.name" 
-			    			                 placeholder="Other Name" rows="1" cols="100" maxlength="100" data-ng-change="copyText(otherProduct.name, 'otherProduct_name_{{$index}}')">
+				   		        <div class="form-group"><label for="otherProduct_name_{{$index}}" data-ng-class="{'required':$index>0}"><span class="field-name">Other Name</span><strong class="required" data-ng-if="$index>0">(required)</strong></label>					
+			    			        <textarea class="form-control word-wrap hidden-print" data-msd-elastic id="otherProduct_name_{{$index}}" name="otherProduct_name_{{$index}}" data-ng-model="otherProduct.name" 
+			    			                 placeholder="Other Name" rows="1" cols="100" maxlength="100" data-ng-change="copyText(otherProduct.name, 'otherProduct_name_{{$index}}')" data-ng-required="$index>0">
 			    			        </textarea>    
 			    			        <div class="panel panel-default visible-print">
                                          <div class="panel-body">
@@ -797,15 +797,15 @@
    	</div>     
    	<div id="ingredient">   		
    		  <h2>Product Ingredients - Section 5</h2>
-			<p>Enter one ingredient per line using the International Nomenclature of Cosmetic Ingredients (INCI) where possible. More information on INCI names can be found on the <a href="https://incipedia.personalcarecouncil.org/" target="_blank">Personal Care Products Council</a> website. Enter at least 3 characters in the INCI Name field, select the operator “Begins With” or “Contains” and click on the button “Find INCI Name”. Select the ingredient contained in the notified product from the list.</p> 
+			<p>Enter one ingredient per line using the International Nomenclature of Cosmetic Ingredients (INCI) where possible. More information on INCI names can be found on the <a href="https://incipedia.personalcarecouncil.org/" target="_blank">Personal Care Products Council</a> website. Enter at least 3 characters in the INCI Name field, select the operator "Begins With" or "Contains" and click on the button "Find INCI Name". Select the ingredient contained in the notified product from the list.</p> 
 
-			<p>An ingredient that has no INCI name or that is not found when using the “Find INCI Name” button must be entered using its chemical name in the field “Other Chemical Name”. You must indicate all ingredients of this notified product.  As per the <i>Cosmetic Regulations</i>, the complete list of ingredients and their concentration or concentration ranges must be provided. Submitting a non-INCI name may cause delays in processing your cosmetic notification.</p> 
+			<p>An ingredient that has no INCI name or that is not found when using the "Find INCI Name" button must be entered using its chemical name in the field "Other Chemical Name". You must indicate all ingredients of this notified product.  As per the <i>Cosmetic Regulations</i>, the complete list of ingredients and their concentration or concentration ranges must be provided. Submitting a non-INCI name may cause delays in processing your cosmetic notification.</p> 
 
-			<p>After you have entered the ingredient name, click the “Search Ingredient” button to validate the ingredient. The status of the ingredient will appear in the “Search Result” field. Any condition that applies to the ingredient will appear in the “Condition of Use” field. If the status of the ingredient is “Unknown” or “Not found” check for spelling, punctuation errors, and extra spaces. </p>  
+			<p>After you have entered the ingredient name, click the "Search Ingredient" button to validate the ingredient. The status of the ingredient will appear in the "Search Result" field. Any condition that applies to the ingredient will appear in the "Condition of Use" field. If the status of the ingredient is "Unknown" or "Not found" check for spelling, punctuation errors, and extra spaces. </p>  
 
-			<p>If entering the exact concentration, enter the concentration in the “Exact concentration” field. You may also select a range code from the drop-down list and the lower and upper concentrations will be automatically entered. </p>  
+			<p>If entering the exact concentration, enter the concentration in the "Exact concentration" field. You may also select a range code from the drop-down list and the lower and upper concentrations will be automatically entered. </p>  
 
-			<p>Check “May Contain” only if the ingredient is variable. It should not be selected for all ingredients.</p>
+			<p>Check "May Contain" only if the ingredient is variable. It should not be selected for all ingredients.</p>
 					
 			<div class="panel panel-primary" data-ng-repeat="ingredient in ingredients.ingredient track by $index" on-finish-render-ingredients>
 	   			<div class="panel-heading"><h3 class="panel-title">Ingredient {{$index + 1}}</h3></div>
@@ -849,7 +849,7 @@
 						    		</span>
 						    		<span data-ng-if="ingredient.ingredientList != null && ingredient.ingredientList.length >0">
 			   							 <select id="ingredient_name_{{$index}}" name="ingredient_name_{{$index}}"
-			    							          size="3" data-ng-model="ingredient.ingredientName"  style="vertical-align:text-top"
+			    							          size="10" data-ng-model="ingredient.ingredientName"  style="vertical-align:text-top"
 			    							          onchange="angular.element(document.getElementById('product_industryProductIdentifier')).scope().showSearchResult = false; $(this).toggle()"
 			    							          data-ng-options="name as name for name in ingredient.ingredientList"
 			    							          title="INCI Names"">
@@ -892,7 +892,10 @@
 							      data-ng-required="! showHideLabel('exact', $index)" data-ng-readonly="showHideLabel('exact', $index) "
 							      data-ng-change="resetRangeDropDownMenu(ingredient)" placeholder="Exact Concentration %" />
 		   				     </div>
-		   				</div>				    	
+		   				</div>
+				        <div class="col-md-4 pull-right">
+							<button type="button" data-ng-disabled="isAutoFill" class="btn btn-lg btn-danger pull-right" data-ng-click="resetConcentrations(ingredient)">Reset Concentrations</button>
+						</div>
 				    </div>
             	 	<div class="row">
 				   		<div class="col-md-6 pull-left">  
@@ -1043,7 +1046,7 @@ $(".wb-frmvld").on("wb-ready.wb-frmvld", function (event) {
 	//validateNotifierCountry();
 	validateLabelContactExists();
 	validateManufacturerContactExists();
-	validateDocumentTypes();
+	//validateDocumentTypes();
 	validateSignature();
 });
 $(document).ready(function(){

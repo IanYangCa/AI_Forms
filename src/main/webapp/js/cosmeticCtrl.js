@@ -317,10 +317,19 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 		{
 			ingredient.lowerlimit=parseFloat(ingredientVar.lower);
 			ingredient.upperlimit=parseFloat(ingredientVar.upper);
+		} else {
+			ingredient.lowerlimit='';
+			ingredient.upperlimit='';
 		}
 		$scope.updateLowerUpperlimit();
 	}
-
+	$scope.resetConcentrations = function(ingredient){
+		ingredient.lowerlimit = '';
+		ingredient.upperlimit = '';
+		ingredient.nominallimit = '';
+		ingredient.range = '';
+		$scope.updateLowerUpperlimit();
+	}
 	$scope.setHiddenValues = function(report, submission)
 	{	
 		//Discontinue
