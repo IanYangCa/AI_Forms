@@ -905,7 +905,7 @@
 								      <input class="form-control ingredLimit_validation limit_validation" type="text" id="ingredient_exactlimit_{{$index}}" 
 								      name="ingredient_exactlimit_{{$index}}" data-ng-model="ingredient.nominallimit"  
 								      data-ng-readonly="showHideLabel('exact', $index)" data-ng-required="! showHideLabel('exact', $index)"
-								      data-ng-change="resetRangeDropDownMenu(ingredient)" placeholder="Concentration exacte %" required size="30" onkeypress="return noEnter(event)"/>
+								      data-ng-change="updateLowerUpperlimit()" placeholder="Concentration exacte %" required size="30" onkeypress="return noEnter(event)"/>
 			   				     </div>
 			   				</div>
 					        <div class="col-md-4 pull-right">
@@ -931,7 +931,7 @@
 					    			<input class="form-control ingredLimit_validation lowerLimit_validation" type="text" id="ingredient_lowerlimit_{{$index}}" name="ingredient_lowerlimit_{{$index}}"   
 					    			       ng-model="ingredient.lowerlimit"
 									       data-ng-readonly="showHideLabel('lower', $index)" data-ng-required="! showHideLabel('lower', $index)"
-					    			       ng-change="resetRangeDropDownMenu(ingredient)" placeholder="Concentration inférieure %" required size="30" onkeypress="return noEnter(event)"/>
+					    			       ng-keypress="resetRangeDropDownMenu(ingredient)" placeholder="Concentration inférieure %" required size="30" onkeypress="return noEnter(event)"/>
 			   					</div>				    		    		
 					    	</div>
 					    </div>
@@ -941,7 +941,7 @@
 					    		      <input class="form-control ingredLimit_validation upperLimit_validation" type="text" id="ingredient_upperlimit_{{$index}}" name="ingredient_upperlimit_{{$index}}"
 					    		             ng-model="ingredient.upperlimit"
 									       	 data-ng-readonly="showHideLabel('upper', $index)" data-ng-required="! showHideLabel('upper', $index)"
-					    		             ng-change="resetRangeDropDownMenu(ingredient)" placeholder="Concentration supérieure %" required size="30" onkeypress="return noEnter(event)"/>
+					    		             ng-keypress="resetRangeDropDownMenu(ingredient)" placeholder="Concentration supérieure %" required size="30" onkeypress="return noEnter(event)"/>
 			   					</div>
 					    	</div>
 					    </div>					   
@@ -1062,7 +1062,7 @@ $(".wb-frmvld").on("wb-ready.wb-frmvld", function (event) {
 //	validateNotifierCountry();
 	validateLabelContactExists();
 	validateManufacturerContactExists();
-	validateDocumentTypes();
+	//validateDocumentTypes();
 	validateSignature();
 });
 $(document).ready(function(){

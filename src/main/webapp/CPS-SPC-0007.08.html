@@ -890,7 +890,7 @@
 							      <input class="form-control ingredLimit_validation limit_validation" type="text" id="ingredient_exactlimit_{{$index}}" 
 							      name="ingredient_exactlimit_{{$index}}" data-ng-model="ingredient.nominallimit" 
 							      data-ng-required="! showHideLabel('exact', $index)" data-ng-readonly="showHideLabel('exact', $index) "
-							      data-ng-change="resetRangeDropDownMenu(ingredient)" placeholder="Exact Concentration %" />
+							      data-ng-change="updateLowerUpperlimit()" placeholder="Exact Concentration %" />
 		   				     </div>
 		   				</div>
 				        <div class="col-md-4 pull-right">
@@ -900,6 +900,7 @@
             	 	<div class="row">
 				   		<div class="col-md-6 pull-left">  
 							 <div class="form-group" on-Model-Update="ngModelUpdate"><label for="ingredient_range_{{$index}}"><span class="field-name">Range Code</span></label>
+							 	<input type="hidden" data-ng-model="ingredient.range" value="{{ingredient.range}}" >
     							  <select class="form-control" id="ingredient_range_{{$index}}" name="ingredient_range_{{$index}}"
     							          data-ng-model="ingredient.range" data-ng-disabled="showHideLabel('range',$index)"
     							          data-ng-change="rangeChange(ingredient,ingredient.range)"
@@ -916,7 +917,7 @@
 							      <input class="form-control ingredLimit_validation lowerLimit_validation" type="text" id="ingredient_lowerlimit_{{$index}}" 
 							      name="ingredient_lowerlimit_{{$index}}" data-ng-model="ingredient.lowerlimit" 
 							      data-ng-required="! showHideLabel('lower', $index)" data-ng-readonly="showHideLabel('lower', $index) "
-							      data-ng-change="resetRangeDropDownMenu(ingredient)" placeholder="Lower Concentration %" required size="30" onkeypress="return noEnter(event)"/>
+							      data-ng-keypress="resetRangeDropDownMenu(ingredient)" placeholder="Lower Concentration %" required size="30" onkeypress="return noEnter(event)"/>
 		   				     </div>
 		   				</div>				    	
 				    </div>
@@ -926,7 +927,7 @@
 								<input class="form-control ingredLimit_validation upperLimit_validation" type="text" id="ingredient_upperlimit_{{$index}}" 
 								name="ingredient_upperlimit_{{$index}}" data-ng-model="ingredient.upperlimit" 
 							    data-ng-required="! showHideLabel('upper', $index)" data-ng-readonly="showHideLabel('upper', $index) "
-								data-ng-change="resetRangeDropDownMenu(ingredient)" placeholder="Upper Concentration %" required size="30" onkeypress="return noEnter(event)"/>
+								data-ng-keypress="resetRangeDropDownMenu(ingredient)" placeholder="Upper Concentration %" required size="30" onkeypress="return noEnter(event)"/>
 		   					</div>
 				    	</div>
 				    </div>				  
