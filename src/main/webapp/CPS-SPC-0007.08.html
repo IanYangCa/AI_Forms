@@ -763,7 +763,7 @@
 				    <div class="row">
 				    	<div class="col-md-6 pull-left">  
 							 <div class="form-group"><label for="contact_email_{{$index}}"><span class="field-name">Email</span></label>
-		                          <textarea class="form-control word-wrap hidden-print emailValidation" data-msd-elastic id="contact_email_{{$index}}" name="contact_email_{{$index}}" 
+		                          <textarea class="form-control word-wrap hidden-print emailValidationRequired" data-msd-elastic id="contact_email_{{$index}}" name="contact_email_{{$index}}" 
                                             data-ng-model="contact.email" placeholder="email@example.com" rows="1" cols="60" maxlength="50" 
                                             data-ng-change="copyText(contact.email, 'contact_email_{{$index}}')">
                                   </textarea>
