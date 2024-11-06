@@ -110,7 +110,7 @@
    	<div class="report">   	 	
    	 		<h2>Notification Type - Section 1</h2>	   	 	
    	  		<div class="row">
-   				<div class="col-md-6 pull-left">
+   				<div class="col-md-6">
     		 		<div class="form-group"><label for="report_lkpPurposeId" class="required"><span class="field-name">Notification Type</span> <strong class="required">(required)</strong></label>
     							  <select class="form-control" id="report_lkpPurposeId" name="report_lkpPurposeId" data-ng-model="report.lkpPurposeId" data-ng-change="setHiddenValues(report,submission)" required>
     							  	<option value="">Select Notification Type</option>
@@ -118,7 +118,7 @@
 								  </select>
 					</div>
 				</div>		
-				<div class="col-md-6 pull-right">
+				<div class="col-md-6">
 					<div class="form-group" data-ng-show="report.lkpPurposeId==545622 || report.lkpPurposeId==545625"><label for="report_regulatoryIdentifier"><span class="field-name"><span title="A Cosmetic Number is a 8-digit unique identifier assigned by Health Canada. Once the cosmetic notification is processed, a Cosmetic Number will be assigned and sent to the notifier via email. If you have not yet received the Cosmetic Number for this product, the field on the form for amendment or discontinuation can be left blank and the number will be added by a Health Canada Officer.">Cosmetic Number</span></label>
             			<input class="form-control" id="report_regulatoryIdentifier" name="report_regulatoryIdentifier" data-ng-model="report.regulatoryIdentifier" type="text"
             				placeholder="ex.00002654" data-rule-digits="true" maxlength="8" onkeypress="return noEnter(event)"/>
@@ -126,7 +126,7 @@
    				</div>
      		</div>	  
      		<div class="row" data-ng-show="report.lkpPurposeId"> 
-				<div class="col-md-12 pull-left">
+				<div class="col-md-12">
 					<div class="form-group">
 						<div data-ng-show="report.lkpPurposeId=='545626'"><span>This is the first time you are submitting a cosmetic notification for this product.</span></div>
 						<div data-ng-show="report.lkpPurposeId=='545622'"><span>You have previously submitted a cosmetic notification for the product and you need to change some of the information (for example, changes to product brand and name, contact information or ingredient list/formula). You will need to include the cosmetic number to your form before submitting it, if available.</span></div>
@@ -485,7 +485,7 @@
 	        </div>
       	</div>
 	    <div class="row">
-		   	 <div class="col-md-6 pull-left">	
+		   	 <div class="col-md-6 left">	
 		   			 <div class="form-group"><label for="submitter_personName" class="required"><span class="field-name">Contact Person (first name and last name)</span> <strong class="required">(required)</strong></label>
 		                  <input class="form-control word-wrap hidden-print" data-msd-elastic id="submitter_personName" name="submitter_personName" 
 		                         data-ng-model="submitter.personName" placeholder="Contact Person" size="60" maxlength="50" required
@@ -497,7 +497,7 @@
                           </div>
 		             </div>		            
 			 </div>
-			 <div class="col-md-6 pull-right"> 	
+			 <div class="col-md-6"> 	
 					<div class="form-group"><label for="submitter_titleWithinOrganization"><span class="field-name">Position</span></label>
                          <textarea class="form-control word-wrap hidden-print" data-msd-elastic id="submitter_titleWithinOrganization" name="submitter_titleWithinOrganization" 
                                 data-ng-model="submitter.titleWithinOrganization" placeholder="Position" rows="1" cols="60" maxlength="50"
@@ -512,7 +512,7 @@
 		    </div>
 		</div>
 		<div class="row">
-		   	 <div class="col-md-6 left">
+		   	 <div class="col-md-6">
                 	<div class="form-group"><label for="submitter_email" class="required"><span class="field-name">Email</span> <strong class="required">(required)</strong></label>
                          <input type="email" class="form-control word-wrap hidden-print emailValidationRequired" data-msd-elastic id="submitter_email" name="submitter_email" 
                                  data-ng-model="submitter.email" required placeholder="email@example.com" size="60" maxlength="50"
@@ -525,22 +525,31 @@
                          </div>
                 	</div>
              </div>
-             <div class="col-md-6 pull-right">
+             <div class="col-md-6">
                 	<div class="form-group"><label for="submitter_telephoneNumber" class="required"><span class="field-name">Telephone (including area code)</span> <strong class="required">(required)</strong></label>
                          <input class="form-control" type="tel" id="submitter_telephoneNumber" name="submitter_telephoneNumber" data-ng-model="submitter.telephoneNumber" required placeholder="Telephone" maxlength="50" size="70" onkeypress="return noEnter(event)"/>
                 	</div>
         	 </div>
 		</div>
 		<div class="row">
-		   		<div class="col-md-6 pull-left">
+		   		<div class="col-md-6">
 		    		<div class="form-group"><label for="submitter_faxNumber"><span class="field-name">Fax (including area code)</span> </label>
                                 <input class="form-control" type="tel" id="submitter_faxNumber" name="submitter_faxNumber" data-ng-model="submitter.faxNumber" placeholder="Fax" maxlength="50" size="70" onkeypress="return noEnter(event)"/>
+               	 	</div>	    		
+		    	</div>	    	
+		   		<div class="col-md-6">
+		    		<div class="form-group"><label for="form_languageId"><span class="field-name">Preferred Language of Correspondence</span> </label>
+                            <select class="form-control" id="form_languageId" name="form_languageId" data-ng-model="form.formLang" 
+                                    default="512051">
+								<option ng-repeat="obj in lstLanguage" data-ng-selected="512051 == obj.id" value="{{obj.id}}">{{obj.name}}</option>
+                            </select>
+
                	 	</div>	    		
 		    	</div>	    	
 		</div>
    	</div>
  	<div class="contact"> 
-    		<h2>Manufacturing and Label Contact - Section 4</h2>
+    		<h2>Manufacturing, importing and label contact - Section 4</h2>
     		<div>
     			<p>You must enter the contact information for the following (as applicable): </p>
     				<ul>
@@ -574,10 +583,10 @@
 	   					</div>
 	   				</div>
 		    		<div class="row">
-				   		<div class="col-md-6 pull-left">							
+				   		<div class="col-md-6 ">							
 									<input type="checkbox" id="contact_sameAsNotifier_{{$index}}"  name="contact_sameAsNotifier_{{$index}}" data-ng-model="contact.sameAsNotifier" data-ng-change="sameNotifierChange($index,submitter,contact)" ><label for="contact_sameAsNotifier_{{$index}}" >&#160;&#160;Same as Notifier</label>
 						</div>
-						<div class="col-md-6 pull-right"> 
+						<div class="col-md-6 "> 
 							<div class="form-group"><label for="contact_lkpContactContextId_{{$index}}" class="required"><span class="field-name">Contact Type</span> <strong class="required">(required)</strong></label>
 				    			 <select class="form-control contactType_validation" id="contact_lkpContactContextId_{{$index}}" name="contact_lkpContactContextId_{{$index}}"
 				    					 data-ng-model="contact.lkpContactContextId"
@@ -588,7 +597,7 @@
 					    </div>
 				  	</div>
 			      	<div class="row">
-			            <div class="col-md-6 pull-left">
+			            <div class="col-md-6 ">
 			                <div class="form-group" data-ng-if="contact.lkpContactContextId=='51765'"><label for="contact_organizationName_{{$index}}"><span class="field-name">Business Name (full legal name)</span> </label>
 			                      <input type="text" class="form-control word-wrap hidden-print" data-msd-elastic id="contact_organizationName_{{$index}}" name="contact_organizationName_{{$index}}" 
 			                              data-ng-model="contact.organizationName" placeholder="Business Name" size="60" maxlength="60" 
@@ -610,7 +619,7 @@
                                   </div>	
 			                </div>
 			            </div>
-			            <div class="col-md-6 pull-right">
+			            <div class="col-md-6 ">
 			                <div class="form-group"><label for="contact_address_{{$index}}"><span class="field-name">Address (number and street)</span></label>
 			                     <textarea class="form-control word-wrap hidden-print" data-msd-elastic id="contact_address_{{$index}}" name="contact_address_{{$index}}" 
 			                            data-ng-model="contact.address" placeholder="Address" rows="1" cols="60" maxlength="100"
@@ -625,7 +634,7 @@
 			            </div>
           		   	</div>
 			       	<div class="row">
-			            <div class="col-md-6 pull-left">
+			            <div class="col-md-6 ">
 			                <div class="form-group"><label for="contact_city_{{$index}}"><span class="field-name">City</span></label>
 			                     <textarea class="form-control word-wrap hidden-print" data-msd-elastic id="contact_city_{{$index}}" name="contact_city_{{$index}}" 
 			                            data-ng-model="contact.city" placeholder="City" rows="1" cols="60" maxlength="50"
@@ -638,14 +647,14 @@
                          		 </div>
 			                </div>
 			            </div>
-			            <div class="col-md-6 pull-right">
+			            <div class="col-md-6 ">
 			                <div class="form-group"><label for="contact_postalCode_{{$index}}"><span class="field-name">Postal Code</span></label>
 			                     <input class="form-control" type="text" id="contact_postalCode_{{$index}}" name="contact_postalCode_{{$index}}" data-ng-model="contact.postalCode" placeholder="Postal Code" maxlength="10" onkeypress="return noEnter(event)"/>
 			                </div>
 			            </div>
 		       		</div>
         			<div class="row">
-			            <div class="col-md-6 pull-left">
+			            <div class="col-md-6 ">
 			                <div class="form-group"><label for="contact_lstCountry_{{$index}}"><span class="field-name">Country</span></label>
 			                     <select class="form-control" id="contact_lstCountry_{{$index}}" name="contact_lstCountry_{{$index}}"
 			                             data-ng-model="contact.lstCountry"
@@ -656,7 +665,7 @@
 			                     </select>
 			                </div>
 			            </div>
-			            <div class="col-md-6 pull-right">
+			            <div class="col-md-6 ">
 			                <div class="form-group">
 			                     <div data-ng-show="contact.lstCountry=='Other'"><label for="contact_otherCountry_{{$index}}"><span class="field-name">Other Country</span></label>
 			                          <textarea class="form-control word-wrap hidden-print" data-msd-elastic id="contact_otherCountry_{{$index}}" name="contact_otherCountry_{{$index}}" data-ng-model="contact.otherCountry" 
@@ -674,7 +683,7 @@
 			            </div>
         			</div>
 					<div class="row">
-			            <div class="col-md-6 pull-left">
+			            <div class="col-md-6 ">
 			                 <div class="form-group">
 			                    <div data-ng-show="contact.lstCountry=='Canada'"><label for="contact_lstProvince_{{$index}}"><span class="field-name">Province</span></label>
 			                            <select class="form-control" id="contact_lstProvince_{{$index}}" name="contact_lstProvinces_{{$index}}"
@@ -706,7 +715,7 @@
 			                    </div>                    
 			               </div>
 			            </div>
-			            <div class="col-md-6 pull-right">
+			            <div class="col-md-6 ">
 			                 <div class="form-group"><label for="contact_website_{{$index}}"><span class="field-name">Website</span></label>
 			                      <textarea class="form-control word-wrap hidden-print" data-msd-elastic id="contact_website_{{$index}}" name="contact_website_{{$index}}" 
 			                             data-ng-model="contact.website" placeholder="Website" rows="1" cols="60" maxlength="50"
@@ -721,7 +730,7 @@
 			            </div>
 		         	</div>
 			   		<div class="row">
-				   		<div class="col-md-6 pull-left">				   			 
+				   		<div class="col-md-6">				   			 
 				             <div class="form-group" data-ng-if="contact.lkpContactContextId=='51765'"><label for="contact_personName_{{$index}}"><span class="field-name">Contact Person (first name and last name)</span></label>
 				                  <input type="text" class="form-control word-wrap hidden-print" data-msd-elastic id="contact_personName_{{$index}}" name="contact_personName_{{$index}}" 
 				                         data-ng-model="contact.personName" placeholder="Contact Person" size="60" maxlength="50" 
@@ -745,7 +754,7 @@
                               	 </div>
                          	 </div>				            
 						</div>
-						<div class="col-md-6 pull-right"> 	
+						<div class="col-md-6"> 	
 							<div class="form-group"><label for="contact_titleWithinOrganization_{{$index}}"><span class="field-name">Position</span></label>
 		                         <textarea class="form-control word-wrap hidden-print" data-msd-elastic id="contact_titleWithinOrganization_{{$index}}" 
 		                                name="contact_titleWithinOrganization_{{$index}}" data-ng-model="contact.titleWithinOrganization" placeholder="Position" 
@@ -761,9 +770,9 @@
 				    	</div>
 				    </div>
 				    <div class="row">
-				    	<div class="col-md-6 pull-left">  
+				    	<div class="col-md-6">  
 							 <div class="form-group"><label for="contact_email_{{$index}}"><span class="field-name">Email</span></label>
-		                          <textarea class="form-control word-wrap hidden-print emailValidationRequired" data-msd-elastic id="contact_email_{{$index}}" name="contact_email_{{$index}}" 
+		                          <textarea class="form-control word-wrap hidden-print emailValidation" data-msd-elastic id="contact_email_{{$index}}" name="contact_email_{{$index}}" 
                                             data-ng-model="contact.email" placeholder="email@example.com" rows="1" cols="60" maxlength="50" 
                                             data-ng-change="copyText(contact.email, 'contact_email_{{$index}}')">
                                   </textarea>
@@ -774,14 +783,14 @@
                                   </div>
 		                	  </div>
 				    	</div>
-				    	<div class="col-md-6 pull-right">	    		
+				    	<div class="col-md-6">	    		
 							<div class="form-group"><label for="contact_telephoneNumber_{{$index}}"><span class="field-name">Telephone (including area code)</span></label>
 		                         <input class="form-control"  type="tel" id="contact_telephoneNumber_{{$index}}"  name="contact_telephoneNumber_{{$index}}" data-ng-model="contact.telephoneNumber" placeholder="Telephone" maxlength="50" size="70" onkeypress="return noEnter(event)"/>
 		                	</div>
 				    	</div>
 				    </div>
 				    <div class="row">
-				   		<div class="col-md-6 pull-left">
+				   		<div class="col-md-6">
 				    		<div class="form-group"><label for="contact_faxNumber_{{$index}}"><span class="field-name">Fax (including area code)</span></label>
 		                         <input class="form-control" type="tel" id="contact_faxNumber_{{$index}}" name="contact_faxNumber_{{$index}}" data-ng-model="contact.faxNumber" placeholder="Fax" maxlength="50" size="70" onkeypress="return noEnter(event)"/>
 		               	 	</div>
@@ -811,7 +820,7 @@
 	   			<div class="panel-heading"><h3 class="panel-title">Ingredient {{$index + 1}}</h3></div>
 	   			<div class="panel-body">
 			   		<div class="row">
-			   			<div class="col-md-9 pull-left"> 
+			   			<div class="col-md-9 "> 
 					   		<div class="form-group">
 					   			<label for="ingredient_ingredientName_{{$index}}" class="required"><span class="field-name">INCI Name</span> 
 					   			<strong class="required">(required)</strong></label>
@@ -860,7 +869,7 @@
 			   		</div> 
             	 	
 			   		<div class="row">
-			   			<div class="col-md-9 pull-left"> 
+			   			<div class="col-md-9 "> 
 					   		<div class="form-group">
 					   			<label for="ingredient_otherChemicalName_{{$index}}" class="required"><span class="field-name">Other Chemical Name</span> 
 					   			<strong class="required">(required)</strong></label>
@@ -876,7 +885,7 @@
 				    	</div>
             	 	</div>
             	 	<div class="row">
-				    	<div class="col-md-6 pull-left">
+				    	<div class="col-md-6 ">
 								<div class="form-group"><label for="ingredient_mayContain_{{$index}}"><span class="field-name">May Contain</span></label>
 										<input type="checkbox" id="ingredient_mayContain_{{$index}}" class="may_contain" name="ingredient_mayContain_{{$index}}" 
 										data-ng-model="ingredient.mayContain" data-ng-true-value="'1'" data-ng-false-value="'0'" 
@@ -885,7 +894,7 @@
 						</div>
 					</div>
 				    <div class="row">
-				        <div class="col-md-8 pull-left">				    	    		
+				        <div class="col-md-8 ">				    	    		
 						     <div class="form-group"><label for="ingredient_exactlimit_{{$index}}" class="required"><span class="field-name">Exact Concentration % (number between 0 and 100, format: 99 or 99.999999)</span> <strong class="required">(required)</strong></label>
 							      <input class="form-control ingredLimit_validation limit_validation" type="text" id="ingredient_exactlimit_{{$index}}" 
 							      name="ingredient_exactlimit_{{$index}}" data-ng-model="ingredient.nominallimit" 
@@ -898,7 +907,7 @@
 						</div>
 				    </div>
             	 	<div class="row">
-				   		<div class="col-md-6 pull-left">  
+				   		<div class="col-md-6 ">  
 							 <div class="form-group" data-on-Model-Update="ngModelUpdate"><label for="ingredient_range_{{$index}}"><span class="field-name">Range Code</span></label>
     							  <select class="form-control" id="ingredient_range_{{$index}}" name="ingredient_range_{{$index}}"
     							          data-ng-model="ingredient.range" data-ng-disabled="showHideLabel('range',$index)"
@@ -911,7 +920,7 @@
 					 	</div>
 					</div>					
 				    <div class="row">
-				        <div class="col-md-9 pull-left">				    	    		
+				        <div class="col-md-9 ">				    	    		
 						     <div class="form-group"><label for="ingredient_lowerlimit_{{$index}}" class="required"><span class="field-name">Lower Concentration % (number between 0 and 100, format: 99 or 99.999999)</span> <strong class="required">(required)</strong></label>
 							      <input class="form-control ingredLimit_validation lowerLimit_validation" type="text" id="ingredient_lowerlimit_{{$index}}" 
 							      name="ingredient_lowerlimit_{{$index}}" data-ng-model="ingredient.lowerlimit" 
@@ -921,7 +930,7 @@
 		   				</div>				    	
 				    </div>
 				    <div class="row">
-				   		<div class="col-md-9 pull-left">
+				   		<div class="col-md-9 ">
 							 <div class="form-group"><label for="ingredient_upperlimit_{{$index}}" class="required"><span class="field-name">Upper Concentration % (number between 0 and 100, format: 99 or 99.999999)</span> <strong class="required">(required)</strong></label>
 								<input class="form-control ingredLimit_validation upperLimit_validation" type="text" id="ingredient_upperlimit_{{$index}}" 
 								name="ingredient_upperlimit_{{$index}}" data-ng-model="ingredient.upperlimit" 
@@ -931,7 +940,7 @@
 				    	</div>
 				    </div>				  
 					 <div class="row">
-				    	<div class="col-md-6 pull-left">
+				    	<div class="col-md-6 ">
 						    <div class="form-group"><label for="ingredient_lkpIngredientValidationIdStr_{{$index}}"><span class="field-name">Search Result</span></label>
 						    	 <input class="form-control searchResult" type="text" id="ingredient_lkpIngredientValidationIdStr_{{$index}}" name="ingredient_lkpIngredientValidationIdStr_{{$index}}" data-ng-model="ingredient.lkpIngredientValidationIdStr" size="70" readonly="readonly" onkeypress="return noEnter(event)"/>
 					    	</div>
@@ -1042,6 +1051,7 @@
 $(".wb-frmvld").on("wb-ready.wb-frmvld", function (event) {
 	  var language = $( "html" ).attr("lang");
 	validateEmail('emailValidationRequired', language);
+	validateEmail('emailValidation', language);
 	validateNumberDecimalsIngredLimit('ingredLimit_validation',language);
 	//validateNotifierCountry();
 	validateLabelContactExists();
