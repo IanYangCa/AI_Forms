@@ -134,7 +134,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 	    $scope.caseNoTemp=mapLstNo["caseNo"];
 	    $scope.formIdTemp=mapLstNo["formId"];
 	    $scope.fileExtensionList = [
-			{'ext': 'JPG,JPEG,PPT,PPTX,XLS,XLSX,MP4,MOV,DOC,DOCX,BMP,TIFF,HTML,TXT,PDF,CSV,ODT,AVI,WAV,M4A,MP3'}
+			{'ext': 'JPG,JPEG,PPT,PPTX,XLS,XLSX,MP4,MOV,DOC,DOCX,BMP,TIFF,HTML,TXT,PDF,CSV,ODT,AVI,WAV,M4A,MP3,PNG,MSG'}
 		];
 
 
@@ -320,9 +320,6 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 		{
 			ingredient.lowerlimit=parseFloat(ingredientVar.lower);
 			ingredient.upperlimit=parseFloat(ingredientVar.upper);
-		} else {
-			ingredient.lowerlimit='';
-			ingredient.upperlimit='';
 		}
 		$scope.updateLowerUpperlimit();
 	}
