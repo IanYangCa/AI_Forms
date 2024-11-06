@@ -1384,6 +1384,7 @@ angular.module('commonCtrl').directive('commonMessageDisplay', function() {
 					$scope.lstStates=commonCtrlDropDownListValues.lstStates;
 					$scope.lstSubmitOptions=commonCtrlDropDownListValues.lstSubmitOptions;
 					$scope.lstAgeRange=commonCtrlDropDownListValues.lstAgeRange;
+					$scope.lstLanguage=commonCtrlDropDownListValues.lstLanguage;
 					$scope.selectDocumentType="Select Document type";
 				
 					 // CONFIRM BOX MESSAGES
@@ -1497,6 +1498,7 @@ angular.module('commonCtrl').directive('commonMessageDisplay', function() {
 					$scope.lstStatesF=commonCtrlDropDownListValues.lstStatesF;  
 					$scope.lstSubmitOptionsF=commonCtrlDropDownListValues.lstSubmitOptionsF;
 					$scope.lstAgeRangeF=commonCtrlDropDownListValues.lstAgeRangeF;
+					$scope.lstLanguageF=commonCtrlDropDownListValues.lstLanguageF;
 					$scope.docTypeReminderMsgF = commonCtrlLabels.docTypeReminderMsg_fr;
 					$scope.selectDocumentType="Sélectionnez un type de document";
 					
@@ -1950,6 +1952,14 @@ angular.module('commonCtrl').factory('commonCtrlDropDownListValues', function ()
 	   lstAgeRangeF:[
 	   {"id": "1", "name": "2 ans et moins"},                
 	   {"id": "2", "name": "Plus de 2 ans"}
+	   ],
+	   lstLanguage: [
+	   {"id": "512051", "name": "English"},                
+	   {"id": "512052", "name": "French"}
+	    ], 
+	   lstLanguageF:[
+	   {"id": "512051", "name": "Anglais"},                
+	   {"id": "512052", "name": "Français"}
 	   ],
 	   lstEngFraCa: [
 		   {"en": "Alberta",                   "fr": "Alberta"},                
