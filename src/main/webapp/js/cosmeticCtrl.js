@@ -1405,6 +1405,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 	$scope.updateLowerUpperlimit = function(){
 		var totalLowerSum = 0;
 		var totalUpperSum = 0;
+		var PRECISION = 1000000;
 		var i = 0;
 		while (i < $scope.ingredients.ingredient.length) {
 			var valueTmpMin="";
@@ -1415,16 +1416,16 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 			}
 			valueTmpMin=$scope.ingredients.ingredient[i].upperlimit;
 			exactVal=$scope.ingredients.ingredient[i].nominallimit;
-			totalLowerSum += parseFloat(valueTmpMax) || 0;
-			totalUpperSum += parseFloat(valueTmpMin) || 0;
+			totalLowerSum += parseInt(valueTmpMax*PRECISION) || 0;
+			totalUpperSum += parseInt(valueTmpMin*PRECISION) || 0;
 			if($scope.ingredients.ingredient[i].mayContain && $scope.ingredients.ingredient[i].mayContain != '1'){
-				totalLowerSum += parseFloat(exactVal) || 0;
+				totalLowerSum += parseInt(exactVal*PRECISION) || 0;
 			}
-			totalUpperSum += parseFloat(exactVal) || 0;
+			totalUpperSum += parseInt(exactVal*PRECISION) || 0;
 		    i++;
 		}
-		$('.limitLowerErrorValidation').val(totalLowerSum);
-		$('.limitUpperErrorValidation').val(totalUpperSum);
+		$('.limitLowerErrorValidation').val(totalLowerSum/PRECISION);
+		$('.limitUpperErrorValidation').val(totalUpperSum/PRECISION);
 	}
 
     //----------------------------END OF IMPORT/EXPORT FUNCTIONS---------------------------------------------------------------------------
