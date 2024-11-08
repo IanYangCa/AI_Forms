@@ -779,7 +779,15 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
     	 var index = this.map['index'];
          $scope.ingredients.ingredient[index].ingredientList = data;
          if(!$scope.showSearchResult && data.length > 0){
-	         jQuery('#ingredient_name_'+index).toggle();
+			var el = document.getElementById('ingredient_name_'+index);
+			if(el){
+				var show = window.getComputedStyle(el);
+				if(show.display === 'none'){
+					jQuery('#ingredient_name_'+index).toggle();
+				}
+			} else {
+				jQuery('#ingredient_name_'+index).toggle();
+			}
 		 }
          $scope.showSearchResult = true;
          $scope.$apply();

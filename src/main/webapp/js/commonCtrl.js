@@ -3499,7 +3499,9 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 	                                			}
 	                                		});
 	                                	}
-	                                }
+	                                } else if(key.indexOf("ingredientList") !=  -1){
+										value=null;
+									}
 
 	                                return value;
 	                            });
@@ -3524,7 +3526,7 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 
                         scope.$apply(function () {
                         	//processing load data from file cause problem
-                        	if(jsonDoc.claims != undefined && jsonDoc.claims != null){
+                        	if(jsonDoc && jsonDoc.claims != undefined && jsonDoc.claims != null){
                         		jsonDoc.claims.claim.forEach(
                         				function(item){
                         					if(item.assignCaseNo && item.assignCaseNo !=''){

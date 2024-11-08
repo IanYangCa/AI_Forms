@@ -261,7 +261,39 @@
                         </div>	
 		   			</div>
 		   		</div>
-		   	</div>		
+		   	</div>
+       		<div class="row">
+	   			<div class="col-sm-10"> 
+	    			<div class="form-group"><label for="product_directionsOfUse"><span class="field-name">Mode d’emploi (tel qu’il apparaît sur l’étiquette)</span></label><br>
+		   				<div id="characterRemaining"><small>Caractères restants : <span>{{2000-product.directionsOfUse.length}}</span></small></div>
+		    			<textarea class="form-control word-wrap hidden-print" data-msd-elastic id="product_directionsOfUse" name="product_directionsOfUse" 
+		    				        data-ng-model="product.directionsOfUse" data-ng-trim="false" placeholder="Mode d’emploi"
+		    				         rows="5" cols="150" maxlength="750" data-ng-change="copyText(product.directionsOfUse, 'product_directionsOfUse')">
+		    			</textarea>
+		   			    <div class="panel panel-default visible-print">
+                             <div class="panel-body">
+                                  <p id="product_directionsOfUse_txt" class="visible-print">{{product.directionsOfUse}}</p>                                       
+                             </div>
+                         </div>	
+		   			</div>
+		   		 </div>
+		   	</div>
+       		<div class="row">
+	   			<div class="col-sm-10"> 
+	    			<div class="form-group"><label for="product_warningStatements"><span class="field-name">Mises en garde et précautions (telles qu’elles apparaissent sur l’étiquette) </span></label><br>
+		   				<div id="characterRemaining"><small>Caractères restants : <span>{{2000-product.warningStatements.length}}</span></small></div>
+		    			<textarea class="form-control word-wrap hidden-print" data-msd-elastic id="product_warningStatements" name="product_warningStatements" 
+		    				        data-ng-model="product.warningStatements" data-ng-trim="false" placeholder="Mises en garde et précautions "
+		    				         rows="5" cols="150" maxlength="750" data-ng-change="copyText(product.warningStatements, 'product_warningStatements')">
+		    			</textarea>
+		   			    <div class="panel panel-default visible-print">
+                             <div class="panel-body">
+                                  <p id="product_warningStatements_txt" class="visible-print">{{product.warningStatements}}</p>                                       
+                             </div>
+                         </div>	
+		   			</div>
+		   		 </div>
+		   	</div>
  			<div id="areafuncform">
 	    		<br>
 	    		<p>Les quatre sections ci-dessous contiennent plusieurs cases à cocher. Identifiez si le cosmétique est considéré comme sans rinçage ou à rincer. Veuillez également choisir la case la plus appropriée pour chaque section : Zone d'application, Fonction du produit et Forme du produit. Choisissez toutes les cases qui s’appliquent. </p>
@@ -878,6 +910,7 @@
 				   							 <select id="ingredient_name_{{$index}}" name="ingredient_name_{{$index}}" 
 				    							          size="10" data-ng-model="ingredient.ingredientName"  style="vertical-align:text-top"
 			    							          	  onchange="angular.element(document.getElementById('product_industryProductIdentifier')).scope().showSearchResult = false; $(this).toggle()"
+			    							          	  onclick="angular.element(document.getElementById('product_industryProductIdentifier')).scope().showSearchResult = false; $(this).toggle()"
 				    							          data-ng-options="name as name for name in ingredient.ingredientList"
 				    							          title="Nom INCI">
 				    							 <option value="">Sélectionnez l’ingrédient</option>
@@ -916,7 +949,7 @@
 								      <input class="form-control ingredLimit_validation limit_validation" type="text" id="ingredient_exactlimit_{{$index}}" 
 								      name="ingredient_exactlimit_{{$index}}" data-ng-model="ingredient.nominallimit"  
 								      data-ng-readonly="showHideLabel('exact', $index)" data-ng-required="! showHideLabel('exact', $index)"
-								      data-ng-change="resetRangeDropDownMenu(ingredient)" placeholder="Concentration exacte %" required size="30" onkeypress="return noEnter(event)"/>
+								      data-ng-change="updateLowerUpperlimit()" placeholder="Concentration exacte %" required size="30" onkeypress="return noEnter(event)"/>
 			   				     </div>
 			   				</div>
 					        <div class="col-md-4 pull-right">
@@ -942,7 +975,7 @@
 					    			<input class="form-control ingredLimit_validation lowerLimit_validation" type="text" id="ingredient_lowerlimit_{{$index}}" name="ingredient_lowerlimit_{{$index}}"   
 					    			       data-ng-model="ingredient.lowerlimit"
 									       data-ng-readonly="showHideLabel('lower', $index)" data-ng-required="! showHideLabel('lower', $index)"
-					    			       data-ng-change="resetRangeDropDownMenu(ingredient)" placeholder="Concentration inférieure %" required size="30" onkeypress="return noEnter(event)"/>
+					    			       data-ng-keypress="resetRangeDropDownMenu(ingredient)" placeholder="Concentration inférieure %" required size="30" onkeypress="return noEnter(event)"/>
 			   					</div>				    		    		
 					    	</div>
 					    </div>
@@ -952,7 +985,7 @@
 					    		      <input class="form-control ingredLimit_validation upperLimit_validation" type="text" id="ingredient_upperlimit_{{$index}}" name="ingredient_upperlimit_{{$index}}"
 					    		             data-ng-model="ingredient.upperlimit"
 									       	 data-ng-readonly="showHideLabel('upper', $index)" data-ng-required="! showHideLabel('upper', $index)"
-					    		             data-ng-change="resetRangeDropDownMenu(ingredient)" placeholder="Concentration supérieure %" required size="30" onkeypress="return noEnter(event)"/>
+					    		             data-ng-keypress="resetRangeDropDownMenu(ingredient)" placeholder="Concentration supérieure %" required size="30" onkeypress="return noEnter(event)"/>
 			   					</div>
 					    	</div>
 					    </div>					   

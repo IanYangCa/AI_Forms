@@ -163,9 +163,8 @@
 			                such as a formula code used by contract manufacturers. This field is not intended to communicate 
 			                with Health Canada.
 			            </div>
-		    			 <textarea class="form-control word-wrap hidden-print" data-msd-elastic id="product_industryProductIdentifier" name="product_industryProductIdentifier" data-ng-model="product.industryProductIdentifier" 
-		    			           placeholder="Notifier's Reference" rows="1" maxlength="100" data-ng-change="copyText(product.industryProductIdentifier, 'product_industryProductIdentifier')">
-		    			 </textarea>
+		    			 <input type="text"  class="form-control word-wrap hidden-print" data-msd-elastic id="product_industryProductIdentifier" name="product_industryProductIdentifier" data-ng-model="product.industryProductIdentifier" 
+		    			           placeholder="Notifier's Reference" size="100" maxlength="100" data-ng-change="copyText(product.industryProductIdentifier, 'product_industryProductIdentifier')">
 		    			 <div class="panel panel-default visible-print">
                               <div class="panel-body">
                                    <p id="product_industryProductIdentifier_txt" class="visible-print">{{product.industryProductIdentifier}}</p>
@@ -248,7 +247,39 @@
                          </div>	
 		   			</div>
 		   		 </div>
-		   	</div>		
+		   	</div>
+       		<div class="row">
+	   			<div class="col-sm-10"> 
+	    			<div class="form-group"><label for="product_directionsOfUse"><span class="field-name">Directions of Use (as they appear on the label)</span></label><br>
+		   				<div id="characterRemaining"><small>Characters remaining: <span>{{2000-product.directionsOfUse.length}}</span></small></div>
+		    			<textarea class="form-control word-wrap hidden-print" data-msd-elastic id="product_directionsOfUse" name="product_directionsOfUse" 
+		    				        data-ng-model="product.directionsOfUse" data-ng-trim="false" placeholder="Directions of Use"
+		    				         rows="5" cols="150" maxlength="750" data-ng-change="copyText(product.directionsOfUse, 'product_directionsOfUse')">
+		    			</textarea>
+		   			    <div class="panel panel-default visible-print">
+                             <div class="panel-body">
+                                  <p id="product_directionsOfUse_txt" class="visible-print">{{product.directionsOfUse}}</p>                                       
+                             </div>
+                         </div>	
+		   			</div>
+		   		 </div>
+		   	</div>
+       		<div class="row">
+	   			<div class="col-sm-10"> 
+	    			<div class="form-group"><label for="product_warningStatements"><span class="field-name">Warning/Cautionary Statements (as they appear on the label) (Leave blank if not applicable)</span></label><br>
+		   				<div id="characterRemaining"><small>Characters remaining: <span>{{2000-product.warningStatements.length}}</span></small></div>
+		    			<textarea class="form-control word-wrap hidden-print" data-msd-elastic id="product_warningStatements" name="product_warningStatements" 
+		    				        data-ng-model="product.warningStatements" data-ng-trim="false" placeholder="Warning/Cautionary Statements"
+		    				         rows="5" cols="150" maxlength="750" data-ng-change="copyText(product.warningStatements, 'product_warningStatements')">
+		    			</textarea>
+		   			    <div class="panel panel-default visible-print">
+                             <div class="panel-body">
+                                  <p id="product_warningStatements_txt" class="visible-print">{{product.warningStatements}}</p>                                       
+                             </div>
+                         </div>	
+		   			</div>
+		   		 </div>
+		   	</div>
       		<div id="areafuncform">   
 	    		<br>
 	    		<p>The four sections below have multiple check boxes. Identify whether the cosmetic is considered leave-on or rinse-off. You must also choose the most appropriate check box for each section: Area of Application, Function of Product and Form of Product. Choose all boxes that apply. 
@@ -289,66 +320,63 @@
 		        </div>
 		        
 				<div class="row">	 
-					<div class="col-lg-4 col-md-6">
+					<div class="col-md-12">
 		    			<fieldset class="checkboxFieldset">							
-	                        <legend class="required"><span class="field-name">Area of Application </span> <strong class="required">(required)</strong></legend>	                        
-							<div data-ng-repeat ="areaProduct in areaProducts" data-ng-if="$index<areaProducts.length/2" >
-								<input type="checkbox" name="product_area_lkpProductCategoryId" data-ng-model="areaProduct.isSelected"  id="product_area_lkpProductCategoryId_{{$index}}" required="required"/>
-								<label for="product_area_lkpProductCategoryId_{{$index}}" data-format-txt-to-html-area-product class="alignCheckboxLabel"></label>
-							</div>
-						</fieldset>
-					</div>
-					<div class="col-lg-4 col-md-6">
-		    			<fieldset class="checkboxFieldset">
-							<legend>&nbsp;</legend>
-							<div data-ng-repeat ="areaProduct in areaProducts" data-ng-if="$index>=areaProducts.length/2" >
-								<input type="checkbox" name="product_area_lkpProductCategoryId" data-ng-model="areaProduct.isSelected"  id="product_area_lkpProductCategoryId_{{$index}}" />
-								<label for="product_area_lkpProductCategoryId_{{$index}}" data-format-txt-to-html-area-product class="alignCheckboxLabel"></label>
-							</div>
+	                        <legend class="required"><span class="field-name">Area of Application </span> <strong class="required">(required)</strong></legend>
+                        	<div class="col-md-6">
+								<div data-ng-repeat ="areaProduct in areaProducts" data-ng-if="$index<areaProducts.length/2" >
+									<input type="checkbox" name="product_area_lkpProductCategoryId" data-ng-model="areaProduct.isSelected"  id="product_area_lkpProductCategoryId_{{$index}}" required="required"/>
+									<label for="product_area_lkpProductCategoryId_{{$index}}" data-format-txt-to-html-area-product class="alignCheckboxLabel"></label>
+								</div>
+                        	</div>
+                        	<div class="col-md-6">
+								<div data-ng-repeat ="areaProduct in areaProducts" data-ng-if="$index>=areaProducts.length/2" >
+									<input type="checkbox" name="product_area_lkpProductCategoryId" data-ng-model="areaProduct.isSelected"  id="product_area_lkpProductCategoryId_{{$index}}" />
+									<label for="product_area_lkpProductCategoryId_{{$index}}" data-format-txt-to-html-area-product class="alignCheckboxLabel"></label>
+								</div>
+                        	</div>
 						</fieldset>
 					</div>
          		</div>
          		<br>          		
            		<div class="row">
-	                <div class="col-lg-4 col-md-6">
+	                <div class="col-md-12">
 	                    <fieldset class="checkboxFieldset">	                        
-	                        <legend class="required"><span class="field-name">Function of Product </span> <strong class="required">(required)</strong></legend>	                        
-	                        <div  data-ng-repeat ="functionProduct in functionProducts" data-ng-if="$index<functionProducts.length/2" >
-	                            <input type="checkbox" name="product_prdctFunction_lkpProductCategoryId" data-ng-model="functionProduct.isSelected" id="product_prdctFunction_lkpProductCategoryId_{{$index}}" required="required"/>
-	                            <label class="alignCheckboxLabel" for="product_prdctFunction_lkpProductCategoryId_{{$index}}" data-format-txt-to-html-function-product></label>
+	                        <legend class="required"><span class="field-name">Function of Product </span> <strong class="required">(required)</strong></legend>
+	                        <div class="col-md-6">
+		                        <div  data-ng-repeat ="functionProduct in functionProducts" data-ng-if="$index<functionProducts.length/2" >
+		                            <input type="checkbox" name="product_prdctFunction_lkpProductCategoryId" data-ng-model="functionProduct.isSelected" id="product_prdctFunction_lkpProductCategoryId_{{$index}}" required="required"/>
+		                            <label class="alignCheckboxLabel" for="product_prdctFunction_lkpProductCategoryId_{{$index}}" data-format-txt-to-html-function-product></label>
+		                        </div>
+	                        </div>
+	                        <div class="col-md-6">
+								<div  data-ng-repeat ="functionProduct in functionProducts" data-ng-if="$index>=functionProducts.length/2" >
+									<input type="checkbox" name="product_prdctFunction_lkpProductCategoryId" data-ng-model="functionProduct.isSelected" id="product_prdctFunction_lkpProductCategoryId_{{$index}}"  />
+									<label class="alignCheckboxLabel" for="product_prdctFunction_lkpProductCategoryId_{{$index}}" data-format-txt-to-html-function-product></label>
+								</div>
 	                        </div>
 	                    </fieldset>
 	                </div>
-	                <div class="col-lg-4 col-md-6">
-						<fieldset class="checkboxFieldset">
-							<legend>&nbsp;</legend>
-							<div  data-ng-repeat ="functionProduct in functionProducts" data-ng-if="$index>=functionProducts.length/2" >
-								<input type="checkbox" name="product_prdctFunction_lkpProductCategoryId" data-ng-model="functionProduct.isSelected" id="product_prdctFunction_lkpProductCategoryId_{{$index}}"  />
-								<label class="alignCheckboxLabel" for="product_prdctFunction_lkpProductCategoryId_{{$index}}" data-format-txt-to-html-function-product></label>
-							</div>
-						</fieldset>
-				    </div>
 			   </div>
 			   <br> 
 			   <div class="row">  
-	                <div class="col-lg-4 col-md-6">
+	                <div class="col-md-12">
 	                    <fieldset class="checkboxFieldset">	                        
-	                        <legend class="required"><span class="field-name">Form of Product </span> <strong class="required">(required)</strong></legend>	                        
-	                        <div data-ng-repeat ="formProduct in formProducts" data-ng-if="$index<formProducts.length/2" >
-	                            <input type="checkbox" name="product_prdctForm_lkpProductCategoryId" data-ng-model="formProduct.isSelected" id="product_prdctForm_lkpProductCategoryId_{{$index}}" required="required"/>
-	                            <label  class="alignCheckboxLabel" for="product_prdctForm_lkpProductCategoryId_{{$index}}" data-format-txt-to-html-form-product ></label>
+	                        <legend class="required"><span class="field-name">Form of Product </span> <strong class="required">(required)</strong></legend>
+	                        <div class="col-md-6">
+		                        <div data-ng-repeat ="formProduct in formProducts" data-ng-if="$index<formProducts.length/2" >
+		                            <input type="checkbox" name="product_prdctForm_lkpProductCategoryId" data-ng-model="formProduct.isSelected" id="product_prdctForm_lkpProductCategoryId_{{$index}}" required="required"/>
+		                            <label  class="alignCheckboxLabel" for="product_prdctForm_lkpProductCategoryId_{{$index}}" data-format-txt-to-html-form-product ></label>
+		                        </div>
+	                        </div>
+	                        <div class="col-md-6">
+		                        <div data-ng-repeat ="formProduct in formProducts" data-ng-if="$index>=formProducts.length/2" >
+		                            <input type="checkbox" name="product_prdctForm_lkpProductCategoryId" data-ng-model="formProduct.isSelected" id="product_prdctForm_lkpProductCategoryId_{{$index}}"/>
+		                            <label class="alignCheckboxLabel" for="product_prdctForm_lkpProductCategoryId_{{$index}}" data-format-txt-to-html-form-product ></label>
+		                        </div>
 	                        </div>
 	                    </fieldset>	
 	                </div>
-	                <div class="col-lg-4 col-md-6">
-	                    <fieldset class="checkboxFieldset">
-	                        <legend>&nbsp;</legend>
-	                        <div data-ng-repeat ="formProduct in formProducts" data-ng-if="$index>=formProducts.length/2" >
-	                            <input type="checkbox" name="product_prdctForm_lkpProductCategoryId" data-ng-model="formProduct.isSelected" id="product_prdctForm_lkpProductCategoryId_{{$index}}"/>
-	                            <label class="alignCheckboxLabel" for="product_prdctForm_lkpProductCategoryId_{{$index}}" data-format-txt-to-html-form-product ></label>
-	                        </div>
-	                    </fieldset>	
-	               </div>
            	</div>		
        </div>   			
    	</div>   
@@ -860,6 +888,7 @@
 			   							 <select id="ingredient_name_{{$index}}" name="ingredient_name_{{$index}}"
 			    							          size="10" data-ng-model="ingredient.ingredientName"  style="vertical-align:text-top"
 			    							          onchange="angular.element(document.getElementById('product_industryProductIdentifier')).scope().showSearchResult = false; $(this).toggle()"
+				    							      onclick="angular.element(document.getElementById('product_industryProductIdentifier')).scope().showSearchResult = false; $(this).toggle()"
 			    							          data-ng-options="name as name for name in ingredient.ingredientList"
 			    							          title="INCI Names"">
 			    							 <option value="">Select ingredient</option>
@@ -899,7 +928,7 @@
 							      <input class="form-control ingredLimit_validation limit_validation" type="text" id="ingredient_exactlimit_{{$index}}" 
 							      name="ingredient_exactlimit_{{$index}}" data-ng-model="ingredient.nominallimit" 
 							      data-ng-required="! showHideLabel('exact', $index)" data-ng-readonly="showHideLabel('exact', $index) "
-							      data-ng-change="resetRangeDropDownMenu(ingredient)" placeholder="Exact Concentration %" />
+							      data-ng-change="updateLowerUpperlimit()" placeholder="Exact Concentration %" />
 		   				     </div>
 		   				</div>
 				        <div class="col-md-4 pull-right">
@@ -912,10 +941,11 @@
     							  <select class="form-control" id="ingredient_range_{{$index}}" name="ingredient_range_{{$index}}"
     							          data-ng-model="ingredient.range" data-ng-disabled="showHideLabel('range',$index)"
     							          data-ng-change="rangeChange(ingredient,ingredient.range)"
-    							          data-ng-options="obj.id as obj.name for obj in lstRange"
     							          title="Range Code: If you select a range code from the list, the lower and upper limits will be automatically populated">
     							  	<option value="">Select Range Code</option>
+    							  	<option  data-ng-repeat="obj in lstRange" data-ng-value="obj.id" data-ng-selected="obj.id == ingredient.range">{{obj.name}}</option>
 								  </select>
+<!--     							          data-ng-options="obj.id as obj.name for obj in lstRange" -->
 							</div>
 					 	</div>
 					</div>					
@@ -925,7 +955,7 @@
 							      <input class="form-control ingredLimit_validation lowerLimit_validation" type="text" id="ingredient_lowerlimit_{{$index}}" 
 							      name="ingredient_lowerlimit_{{$index}}" data-ng-model="ingredient.lowerlimit" 
 							      data-ng-required="! showHideLabel('lower', $index)" data-ng-readonly="showHideLabel('lower', $index) "
-							      data-ng-change="resetRangeDropDownMenu(ingredient)" placeholder="Lower Concentration %" required size="30" onkeypress="return noEnter(event)"/>
+							      data-ng-keypress="resetRangeDropDownMenu(ingredient)" placeholder="Lower Concentration %" required size="30" onkeypress="return noEnter(event)"/>
 		   				     </div>
 		   				</div>				    	
 				    </div>
@@ -935,7 +965,7 @@
 								<input class="form-control ingredLimit_validation upperLimit_validation" type="text" id="ingredient_upperlimit_{{$index}}" 
 								name="ingredient_upperlimit_{{$index}}" data-ng-model="ingredient.upperlimit" 
 							    data-ng-required="! showHideLabel('upper', $index)" data-ng-readonly="showHideLabel('upper', $index) "
-								data-ng-change="resetRangeDropDownMenu(ingredient)" placeholder="Upper Concentration %" required size="30" onkeypress="return noEnter(event)"/>
+								data-ng-keypress="resetRangeDropDownMenu(ingredient)" placeholder="Upper Concentration %" required size="30" onkeypress="return noEnter(event)"/>
 		   					</div>
 				    	</div>
 				    </div>				  
