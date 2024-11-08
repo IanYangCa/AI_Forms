@@ -3458,7 +3458,9 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 	                                			}
 	                                		});
 	                                	}
-	                                }
+	                                } else if(key.indexOf("ingredientList") !=  -1){
+										value=null;
+									}
 
 	                                return value;
 	                            });

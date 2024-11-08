@@ -851,6 +851,7 @@
 			   							 <select id="ingredient_name_{{$index}}" name="ingredient_name_{{$index}}"
 			    							          size="10" data-ng-model="ingredient.ingredientName"  style="vertical-align:text-top"
 			    							          onchange="angular.element(document.getElementById('product_industryProductIdentifier')).scope().showSearchResult = false; $(this).toggle()"
+				    							      onclick="angular.element(document.getElementById('product_industryProductIdentifier')).scope().showSearchResult = false; $(this).toggle()"
 			    							          data-ng-options="name as name for name in ingredient.ingredientList"
 			    							          title="INCI Names"">
 			    							 <option value="">Select ingredient</option>
