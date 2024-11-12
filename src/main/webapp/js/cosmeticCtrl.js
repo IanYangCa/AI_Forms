@@ -1420,7 +1420,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 			var valueTmpMin="";
 			var valueTmpMax="";
 			var exactVal = "";
-			if($scope.ingredients.ingredient[i].mayContain && $scope.ingredients.ingredient[i].mayContain != '1'){
+			if($scope.ingredients.ingredient[i].mayContain && ( $scope.ingredients.ingredient[i].mayContain != '1' || $scope.ingredients.ingredient[i].mayContain != 1)){
 				valueTmpMax=$scope.ingredients.ingredient[i].lowerlimit;
 			}
 			valueTmpMin=$scope.ingredients.ingredient[i].upperlimit;
