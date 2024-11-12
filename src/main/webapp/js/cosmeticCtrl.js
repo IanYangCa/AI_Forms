@@ -553,6 +553,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
       			angular.element("#ingredient_ingredientName_" + index).focus();
 			});
       	}
+		$scope.updateLowerUpperlimit();
     };
     
     $scope.$on('ngRepeatFinishedIngredients', function(event, args) {
