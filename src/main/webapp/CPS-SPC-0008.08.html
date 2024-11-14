@@ -228,7 +228,7 @@
 			    		         </div>
 			    		     </div>
 			    		</div>
-			    		<div data-ng-show="{{product.otherProducts.otherProduct.length > 1}}">
+			    		<div data-ng-show="showDelOtherProductBtn()">
 			    			<button type="button" data-ng-disabled="isAutoFill" class="btn btn-lg btn-danger pull-right" data-confirm-click="deleteOtherProduct($index)" data-ng-confirm-box="{{deleteOtherProductMsgF}}:{{$index + 1}}">Enlever nom # {{$index + 1}}</button>
 			    		</div>
 				   	</div>			   	
@@ -851,7 +851,7 @@
 						    	</div>		    		
 					    	</div>	
 					   	</div>
-				    	<div data-ng-show="{{contacts.contact.length > 1}}"><button type="button" data-ng-disabled="isAutoFill" class="btn btn-lg btn-danger pull-right" data-confirm-click="deleteContact($index)" data-ng-confirm-box="{{deleteContactMsgF}}:{{$index + 1}}">Enlever personne-ressource # {{$index + 1}}</button>       	 	           	 	
+				    	<div data-ng-show="showDelContactBtn()"><button type="button" data-ng-disabled="isAutoFill" class="btn btn-lg btn-danger pull-right" data-confirm-click="deleteContact($index)" data-ng-confirm-box="{{deleteContactMsgF}}:{{$index + 1}}">Enlever personne-ressource # {{$index + 1}}</button>       	 	           	 	
 	            	 	</div>			    	
 				    </div>
 				</div> 	
@@ -1011,7 +1011,7 @@
 						    	</div>
 						    </div>					   			    					    
 					    </div>
-			    		<div data-ng-show="{{ingredients.ingredient.length > 1}}"><button type="button" data-ng-disabled="isAutoFill" class="btn btn-lg btn-danger pull-right" data-confirm-click="deleteIngredient($index)" data-ng-confirm-box="{{deleteIngredientMsgF}}:{{$index + 1}}">Enlever ingredient # {{$index + 1}}
+			    		<div data-ng-show="showDelIngredientBtn()"><button type="button" data-ng-disabled="isAutoFill" class="btn btn-lg btn-danger pull-right" data-confirm-click="deleteIngredient($index)" data-ng-confirm-box="{{deleteIngredientMsgF}}:{{$index + 1}}">Enlever ingredient # {{$index + 1}}
 	            	 	</button></div>
 				   	</div>			   	
 				 </div>

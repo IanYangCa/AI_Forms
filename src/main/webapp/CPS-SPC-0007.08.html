@@ -214,14 +214,14 @@
 			    		         </div>
 			    		     </div>
 			    		</div>
-			    		<div data-ng-show="{{product.otherProducts.otherProduct.length > 1}}">
+			    		<div data-ng-show="showDelOtherProductNameBtn()" id="other_product_name_{{$index}}">
 			    			<button type="button" data-ng-disabled="isAutoFill" class="btn btn-lg btn-danger pull-right" data-confirm-click="deleteOtherProduct($index)" data-ng-confirm-box="{{deleteOtherProductMsg}}:{{$index + 1}}">Remove Name # {{$index + 1}}</button>
 			    		</div>
 				   	</div>			   	
 				</div>
 				<div >
 		   			<div class="row" data-ng-show="product.otherProducts.otherProduct.length < 150">
-	        			<button type="button" data-ng-disabled="isAutoFill" id="otherProduct_addAnotherName" class="btn btn-lg btn-primary pull-left" data-ng-click="addOtherProduct()">Add Another Name</button>           			  			
+	        			<button type="button" data-ng-disabled="isAutoFill" id="otherProduct_addAnotherName" class="btn btn-lg btn-primary pull-left" data-ng-click="addOtherProduct()" >Add Another Name</button>           			  			
 	        		</div>
 	       		</div>
 	       		<br> 
@@ -824,12 +824,12 @@
 		               	 	</div>
 				    	</div>
 			    	</div>
-			    	<div data-ng-show="{{contacts.contact.length > 1}}"><button type="button" data-ng-disabled="isAutoFill" class="btn btn-lg btn-danger pull-right" data-confirm-click="deleteContact($index)" data-ng-confirm-box="{{deleteContactMsg}}:{{$index + 1}}">Remove Contact # {{$index + 1}}</button>
+			    	<div data-ng-show="showDelContactBtn()" id="contact_remove_{{$index}}"><button type="button" data-ng-disabled="isAutoFill" class="btn btn-lg btn-danger pull-right" data-confirm-click="deleteContact($index)" data-ng-confirm-box="{{deleteContactMsg}}:{{$index + 1}}">Remove Contact # {{$index + 1}}</button>
             	 	</div>			    	
 			    </div>
 			</div> 	
 			<div class="row" data-ng-show="contacts.contact.length < 150">
-        			<button type="button" data-ng-disabled="isAutoFill" id="contact_addContact" class="btn btn-lg btn-primary pull-left" data-ng-click="addContact()">Add Contact</button>           			  			
+        			<button type="button" data-ng-disabled="isAutoFill" id="contact_addContact" class="btn btn-lg btn-primary pull-left" data-ng-click="addContact()" >Add Contact</button>           			  			
         	</div>        	
    	</div>     
    	<div id="ingredient">   		
@@ -991,7 +991,7 @@
 					    	</div>
 					    </div>				    					    
 				    </div>
-		    		<div data-ng-show="{{ingredients.ingredient.length > 1}}"><button type="button" data-ng-disabled="isAutoFill" class="btn btn-lg btn-danger pull-right" data-confirm-click="deleteIngredient($index)" data-ng-confirm-box="{{deleteIngredientMsg}}:{{$index + 1}}">Remove Ingredient # {{$index + 1}}
+		    		<div data-ng-show="showDelIngredientBtn()" id="ingredient_remove_{{index}}"><button type="button" data-ng-disabled="isAutoFill" class="btn btn-lg btn-danger pull-right" data-confirm-click="deleteIngredient($index)" data-ng-confirm-box="{{deleteIngredientMsg}}:{{$index + 1}}">Remove Ingredient # {{$index + 1}}
             	 		</button></div>
 			   	</div>			   	
 			</div>
@@ -1015,7 +1015,7 @@
 					</div>
 				</div>
 	   			<div class="row" data-ng-show="ingredients.ingredient.length < 150">
-        			<button type="button" data-ng-disabled="isAutoFill" id="ingredient_addIngredient" class="btn btn-lg btn-primary pull-left" data-ng-click="addIngredient()">Add Ingredient</button>
+        			<button type="button" data-ng-disabled="isAutoFill" id="ingredient_addIngredient" class="btn btn-lg btn-primary pull-left" data-ng-click="addIngredient()" >Add Ingredient</button>
         		</div>
        		</div>
    	</div>       

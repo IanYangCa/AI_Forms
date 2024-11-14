@@ -460,6 +460,9 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 			});
       	}
 	};
+	$scope.showDelOtherProductNameBtn = function(){
+		return $scope.product.otherProducts.otherProduct.length > 1;
+	}
 	
 	$scope.$on('ngRepeatFinishedOtherProductNames', function(event, args) {
     	// Set focus on the first element of the newly added other product name block.
@@ -496,6 +499,9 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 			});
       	}
 	};
+	$scope.showDelContactBtn = function(){
+		return $scope.contacts.contact.length > 1;
+	}
 	
 	$scope.$on('ngRepeatFinishedContacts', function(event, args) {
     	// Set focus on the first element of the newly added contact block.
@@ -558,7 +564,9 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
       	}
 		$scope.updateLowerUpperlimit();
     };
-    
+    $scope.showDelIngredientBtn = function(){
+		return $scope.ingredients.ingredient.length > 1;
+	}
     $scope.$on('ngRepeatFinishedIngredients', function(event, args) {
     	// Set focus on the first element of the newly added ingredient block.
     	// Note: args[0] is the current index ng repeat (ingredient).
