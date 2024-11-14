@@ -1271,14 +1271,19 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
     var languageId;     	 	
      	if (language == "en")
      	{ 
+     		languageId = 512051;
      		formIdentifier="CPS-SPC-0007.08";
      		instructions = "To View this form please visit https://healthycanadians.gc.ca/apps/radar/CPS-SPC-0007.08.html and go to the final section to load the form.";
   	 	} 
      	else
      	{  
+     		languageId = 512052;
      		formIdentifier="CPS-SPC-0008.08";
      		instructions = "Pour consulter ce formulaire, veuillez visiter https://canadiensensante.gc.ca/apps/radar/CPS-SPC-0008.08.html et allez à la dernière section pour charger le formulaire.";
   	 	} 
+	 if(!$scope.form.formLang){
+     	$scope.form.formLang = languageId;
+     }
      $scope.form.instructions=instructions;
      $scope.form.formIdentifier=formIdentifier;
    	 $scope.submission.prgrmId=1;

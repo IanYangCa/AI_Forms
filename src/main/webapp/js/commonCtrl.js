@@ -3636,6 +3636,13 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 							} else if(scope.formIdentifierVal.indexOf("CPS-SPC-0007")!= -1
 									|| scope.formIdentifierVal.indexOf("CPS-SPC-0008")!= -1){
 										scope.updateLowerUpperlimit();
+								if(!jsonDoc.form.formLang){
+									if(language == 'fr'){
+										scope.form.formLang= 512052;
+									} else {
+										scope.form.formLang= 512051;
+									}
+								}
 							}
 						});
 
