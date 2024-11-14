@@ -2048,7 +2048,7 @@ function validateClaimDocType(){
 	var MsgFr="La fiche de données de sécurité et/ou l’étiquette en français et en anglais – Ce champ est obligatoire.";
 	var msgLst = {
 			'0':{'val':0,'rel':'1,2', 'msgEn':'Component SDS (Bilingual)', 'msgFr':'FDS du composant (bilingue)'},
-			'1':{'val':0,'rel':'1', 'msgEn':'Component SDS (French)', 'msgFr':'FDS du composant (français)'},
+			'1':{'val':0,'rel':'2', 'msgEn':'Component SDS (French)', 'msgFr':'FDS du composant (français)'},
 		   '2':{'val':0,'rel':'1', 'msgEn':'Component SDS (English)', 'msgFr':'FDS du composant (anglais)'},
 		   '3':{'val':0,'rel':'4,5', 'msgEn':'Label - Amended HPR (Bilingual)', 'msgFr':'Étiquette - RPD modifié (bilingue)'},
 		   '4':{'val':0,'rel':'5', 'msgEn':'Label - Amended HPR (French)', 'msgFr':'Étiquette - RPD modifié (français)'},
