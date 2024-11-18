@@ -860,7 +860,8 @@
 	        	</div>
 		</div>     
 	  	<div id="ingredient">   		
-	   		  <h2>Ingrédients - Section 5</h2>
+	   		  <label for="section5"><h2><span class="field-name">Ingrédients - Section 5</span></h2></label>
+	   		  <input  type="text" style="visibility:hidden;" id="section5" data-ng-model="ingredientDuplicated" class="validateIngredientDuplicatedErr">
 	   			<p>Indiquez un ingrédient par ligne en utilisant la Nomenclature internationale des ingrédients cosmétiques (INCI) dans la mesure du possible. Vous trouverez plus d’information sur les noms INCI sur le site Web du <a href="https://incipedia.personalcarecouncil.org/" target="_blank">Personal Care Products Council</a>. Entrez au moins trois caractères dans le champ Nom INCI, sélectionnez l’opérateur « Commence par » ou « Contient » et cliquez sur le bouton « Trouver le nom INCI ». Sélectionnez l’ingrédient sur la liste qui est présent dans le produit déclaré.</p> 
 
 				<p>Un ingrédient qui n’a pas de nom INCI ou qui n’est pas trouvé lors de l’utilisation du bouton « Trouver le nom INCI » doit être entré en utilisant son nom chimique dans le champ « Autre nom chimique ». Vous devez indiquer tous les ingrédients de ce produit déclaré. Conformément au <i>Règlement sur les cosmétiques</i>, la liste complète des ingrédients et leur concentration ou plage de concentration doivent être fournies.  La soumission d’un nom autre qu’un nom INCI peut entraîner des retards dans le traitement de votre déclaration de cosmétique.</p> 
@@ -877,7 +878,7 @@
 				   		<div class="row">
 				   			<div class="col-md-9 "> 
 						   		<div class="form-group"><label for="ingredient_ingredientName_{{$index}}" class="required"><span class="field-name">Nom INCI</span> <strong class="required">(obligatoire)</strong></label>
-					    			<input type="text" class="form-control word-wrap hidden-print " id="ingredient_ingredientName_{{$index}}" name="ingredient_ingredientName_{{$index}}" 
+					    			<input type="text" class="form-control word-wrap hidden-print validateIngredientDuplicated" id="ingredient_ingredientName_{{$index}}" name="ingredient_ingredientName_{{$index}}" 
 				    				       data-ng-model="ingredient.ingredientName" data-ng-required="ingredient.genericChemicalNameFr == null || ingredient.genericChemicalNameFr == ''" placeholder="Nom INCI"  size="80">
 						    			<div class="panel panel-default visible-print">
                               	       	     <div class="panel-body">
@@ -921,7 +922,7 @@
 				   		<div class="row">
 				   			<div class="col-md-9 "> 
 						   		<div class="form-group"><label for="ingredient_otherChemicalName_{{$index}}" class="required"><span class="field-name"> Autre nom chimique</span> <strong class="required">(obligatoire)</strong></label>
-					    				<input type="text" class="form-control word-wrap hidden-print" data-msd-elastic id="ingredient_otherChemicalName_{{$index}}" name="ingredient_otherChemicalName_{{$index}}" 
+					    				<input type="text" class="form-control word-wrap hidden-print validateIngredientDuplicated" data-msd-elastic id="ingredient_otherChemicalName_{{$index}}" name="ingredient_otherChemicalName_{{$index}}" 
 					    				       data-ng-model="ingredient.genericChemicalNameFr" data-ng-required="ingredient.ingredientName == ''" placeholder="Nom de l'ingrédient" size="100" maxlength="2000"
 					    				       data-ng-change="copyText(ingredient.genericChemicalNameFr, 'ingredient_ingredientName_{{$index}}')">
 						    			<div class="panel panel-default visible-print">
@@ -1114,6 +1115,7 @@ $(document).ready(function(){
 	$('#submitForm').on("click",function(event){
 		validateConcentrationLimits();
 		validateLabelContactInfo();
+		validateIngredientDuplicated();
 	});
 });
 </script>

@@ -136,6 +136,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 	    $scope.fileExtensionList = [
 			{'ext': 'JPG,JPEG,PPT,PPTX,XLS,XLSX,MP4,MOV,DOC,DOCX,BMP,TIFF,HTML,TXT,PDF,CSV,ODT,AVI,WAV,M4A,MP3,PNG,MSG'}
 		];
+		$scope.validateIngredientDuplicated="";
 
 
 
@@ -1799,6 +1800,38 @@ function validateSignature(){
 
 }
 
+function validateIngredientDuplicated(){
+	var language = $( "html" ).attr("lang");
+	var minMsgEn="You have entered duplicate ingredients in Product Ingredients - Section 5.";
+	var minMsgFr="Vous avez saisi des ingrédients en double dans la section Ingrédients - Section 5.";
+	
+	var minMsg = "";
+
+	if(language=="en") { minMsg = minMsgEn; } else if(language=="fr") { minMsg = minMsgFr; }
+	
+	$.validator.addMethod("searchDuplicated", function(value, element) {
+		var ingredients = $('.validateIngredientDuplicated');
+		var duplicated = [];
+		var ingrdnts = [];
+		ingredients.each(function(index, element){
+			var value = $(element).val();
+			if(value != ''){
+				if(ingrdnts.indexOf(value) > -1){
+					duplicated.push(value);
+				} else {
+					ingrdnts.push(value);
+				}
+			}
+		});
+    	return duplicated.length < 1;
+	}, minMsg);
+	$(".validateIngredientDuplicatedErr").each(function () {
+		$(this).rules('add', {				
+			searchDuplicated: true,					
+		});
+	});
+
+}
 
 window.onbeforeunload = function (event) {
     var message = 'Sure you want to leave?';

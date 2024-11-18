@@ -833,8 +833,8 @@
         	</div>        	
    	</div>     
    	<div id="ingredient">   		
-   		  <label for="section5"><h2>Product Ingredients - Section 5</h2></label>
-   		  <input type="hide" id="section5" value="" class="validateIngredientDuplicated">
+   		  <label for="section5"><h2><span class="field-name">Product Ingredients - Section 5</span></h2></label>
+   		  <input  type="text" style="visibility:hidden;" id="section5" data-ng-model="ingredientDuplicated" class="validateIngredientDuplicatedErr">
 			<p>Enter one ingredient per line using the International Nomenclature of Cosmetic Ingredients (INCI) where possible. More information on INCI names can be found on the <a href="https://incipedia.personalcarecouncil.org/" target="_blank">Personal Care Products Council</a> website. Enter at least 3 characters in the INCI Name field, select the operator "Begins With" or "Contains" and click on the button "Find INCI Name". Select the ingredient contained in the notified product from the list.</p> 
 
 			<p>An ingredient that has no INCI name or that is not found when using the "Find INCI Name" button must be entered using its chemical name in the field "Other Chemical Name". You must indicate all ingredients of this notified product.  As per the <i>Cosmetic Regulations</i>, the complete list of ingredients and their concentration or concentration ranges must be provided. Submitting a non-INCI name may cause delays in processing your cosmetic notification.</p> 
@@ -853,7 +853,7 @@
 					   		<div class="form-group">
 					   			<label for="ingredient_ingredientName_{{$index}}" class="required"><span class="field-name">INCI Name</span> 
 					   			<strong class="required">(required)</strong></label>
-					    			<input type="text" class="form-control word-wrap hidden-print " id="ingredient_ingredientName_{{$index}}" name="ingredient_ingredientName_{{$index}}" 
+					    			<input type="text" class="form-control word-wrap hidden-print validateIngredientDuplicated" id="ingredient_ingredientName_{{$index}}" name="ingredient_ingredientName_{{$index}}" 
 				    				       data-ng-model="ingredient.ingredientName" data-ng-required="ingredient.genericChemicalNameEn == null || ingredient.genericChemicalNameEn == ''" placeholder="INCI Name"  size="80">
 					    			<div class="panel panel-default visible-print">
                               	       	<div class="panel-body">
@@ -903,7 +903,7 @@
 					   		<div class="form-group">
 					   			<label for="ingredient_otherChemicalName_{{$index}}" class="required"><span class="field-name">Other Chemical Name</span> 
 					   			<strong class="required">(required)</strong></label>
-				    				<input type="text" class="form-control word-wrap hidden-print " data-msd-elastic id="ingredient_otherChemicalName_{{$index}}" name="ingredient_otherChemicalName_{{$index}}" 
+				    				<input type="text" class="form-control word-wrap hidden-print validateIngredientDuplicated" data-msd-elastic id="ingredient_otherChemicalName_{{$index}}" name="ingredient_otherChemicalName_{{$index}}" 
 				    				       data-ng-model="ingredient.genericChemicalNameEn" data-ng-required="ingredient.ingredientName == ''" placeholder="Other Chemical Name" size="150" maxlength="256"
 				    				       data-ng-change="copyText(ingredient.genericChemicalNameEn, 'ingredient_otherChemicalName_{{$index}}')">
 					    			<div class="panel panel-default visible-print">
@@ -1088,6 +1088,7 @@ $(".wb-frmvld").on("wb-ready.wb-frmvld", function (event) {
 	validateLabelContactExists();
 	validateManufacturerContactExists();
 	//validateDocumentTypes();
+
 	validateSignature();
 });
 $(document).ready(function(){
@@ -1095,6 +1096,7 @@ $(document).ready(function(){
 	$('#submitForm').on("click",function(event){
 		validateConcentrationLimits();
 		validateLabelContactInfo();
+		validateIngredientDuplicated();
 	});
 });
 </script>
