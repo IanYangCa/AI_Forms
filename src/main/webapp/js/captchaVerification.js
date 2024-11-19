@@ -1,6 +1,6 @@
 let lang = "EN";
 
-const MIN_SCORE_THRESHOLD = 0.1;
+var MIN_SCORE_THRESHOLD = 0.3;
 
 function onSubmit(token, form_lang) {
 	if (form_lang == "FR") {
