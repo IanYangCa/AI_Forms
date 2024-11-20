@@ -835,7 +835,7 @@
             	 	<div class="row">
 			   			<div class="col-md-12">
 					    			<label for="ingredient_contain_{{$index}}" style="display:inline-flex;"><span class="field-name">Operator</span>&nbsp;&nbsp;</label>
-						    			 <select class=" id="ingredient_contain_{{$index}}" name="ingredient_contain_{{$index}}"
+						    			 <select id="ingredient_contain_{{$index}}" name="ingredient_contain_{{$index}}"
 						    					 data-ng-model="ingredient.contain" 
 						    					 onchange="angular.element(document.getElementById('product_industryProductIdentifier')).scope().operatorChange(this)">
 						  						 <option value="false" label="Begins With">Begins With</option>
