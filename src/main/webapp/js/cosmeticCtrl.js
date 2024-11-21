@@ -1401,14 +1401,19 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 					return false;
 				}
 			} else {
-				if(!$scope.ingredients.ingredient[index].nominallimit){
+				if($scope.report.lkpPurposeId == 545625){
+					return false;
+				} else {
+					return true;
+				}
+/*				if(!$scope.ingredients.ingredient[index].nominallimit){
 					return false;
 				} else if($scope.ingredients.ingredient[index].nominallimit > 0){
 					return true;
 				} else {
-					return false;
+					return true;
 				}
-			}
+*/			}
 		}
 	}
 	$scope.updateLowerUpperlimit = function(){
