@@ -133,10 +133,6 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 	    var mapLstNo =commonCtrlMethods.retrieveCaseNoAndSubmissionNo();
 	    $scope.caseNoTemp=mapLstNo["caseNo"];
 	    $scope.formIdTemp=mapLstNo["formId"];
-	    $scope.fileExtensionList = [
-			{'ext': 'JPG,JPEG,PPT,PPTX,XLS,XLSX,MP4,MOV,DOC,DOCX,BMP,TIFF,HTML,TXT,PDF,CSV,ODT,AVI,WAV,M4A,MP3,PNG,MSG'}
-		];
-		$scope.validateIngredientDuplicated="";
 
 
 
@@ -321,14 +317,14 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 		{
 			ingredient.lowerlimit=parseFloat(ingredientVar.lower);
 			ingredient.upperlimit=parseFloat(ingredientVar.upper);
-		}
+		} 
 		$scope.updateLowerUpperlimit();
 	}
 	$scope.resetConcentrations = function(ingredient){
+		ingredient.range = '';
 		ingredient.lowerlimit = '';
 		ingredient.upperlimit = '';
 		ingredient.nominallimit = '';
-		ingredient.range = '';
 		$scope.updateLowerUpperlimit();
 	}
 	$scope.setHiddenValues = function(report, submission)
@@ -461,9 +457,6 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 			});
       	}
 	};
-	$scope.showDelOtherProductNameBtn = function(){
-		return $scope.product.otherProducts.otherProduct.length > 1;
-	}
 	
 	$scope.$on('ngRepeatFinishedOtherProductNames', function(event, args) {
     	// Set focus on the first element of the newly added other product name block.
@@ -500,9 +493,6 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 			});
       	}
 	};
-	$scope.showDelContactBtn = function(){
-		return $scope.contacts.contact.length > 1;
-	}
 	
 	$scope.$on('ngRepeatFinishedContacts', function(event, args) {
     	// Set focus on the first element of the newly added contact block.
@@ -565,9 +555,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
       	}
 		$scope.updateLowerUpperlimit();
     };
-    $scope.showDelIngredientBtn = function(){
-		return $scope.ingredients.ingredient.length > 1;
-	}
+    
     $scope.$on('ngRepeatFinishedIngredients', function(event, args) {
     	// Set focus on the first element of the newly added ingredient block.
     	// Note: args[0] is the current index ng repeat (ingredient).
@@ -839,16 +827,6 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
     		 		});	
     	return lkpIdVal;
     },
-
-	$scope.toggleSingleCheckbox = function(element, value){
-		var eles = element.split('.');
-		if (value){
-			commonCtrlMethods.populateObjectPropertyByValue(true,element, $scope);
-		} else {
-			commonCtrlMethods.populateObjectPropertyByValue(false,element, $scope);
-		}
-	}
-
     
     //Reset the ingredient range menu  back to select range code if the values in the upper and/or lower limit text boxes are do not match
     //the selected value shown in the ingredient range code menu
@@ -1290,11 +1268,9 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
      		formIdentifier="CPS-SPC-0008.08";
      		instructions = "Pour consulter ce formulaire, veuillez visiter https://canadiensensante.gc.ca/apps/radar/CPS-SPC-0008.08.html et allez à la dernière section pour charger le formulaire.";
   	 	} 
-	 if(!$scope.form.formLang){
-     	$scope.form.formLang = languageId;
-     }
      $scope.form.instructions=instructions;
      $scope.form.formIdentifier=formIdentifier;
+   	 $scope.form.formLang=languageId;
    	 $scope.submission.prgrmId=1;
    	 $scope.submission.lkpCaseTypeId=51609;
    	 $scope.submission.subjectDefId=1;
@@ -1415,12 +1391,10 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 					return false;
 				}
 			} else {
-				if(!$scope.ingredients.ingredient[index].nominallimit){
+				if($scope.report.lkpPurposeId == 545625){
 					return false;
-				} else if($scope.ingredients.ingredient[index].nominallimit > 0){
-					return true;
 				} else {
-					return false;
+					return true;
 				}
 			}
 		}
@@ -1612,12 +1586,13 @@ function validateLabelContactInfo(){
 
 		if ($("#contact_lkpContactContextId_"+id)[0].selectedOptions[0].text == 'Label Contact' ||
 				$("#contact_lkpContactContextId_"+id)[0].selectedOptions[0].text == 'Coordonnées figurant sur l’étiquette'){ //  label contact type
-
+	
+			var addressString = $("#contact_address_"+id)[0].value.trim();
 			var emailString   = $("#contact_email_"+id)[0].value.trim();
 			var phoneString   = $("#contact_telephoneNumber_"+id)[0].value.trim();
 			var websiteString = $("#contact_website_"+id)[0].value.trim();
-	
-			if( !hasFullPostalAddress(id) 
+
+			if( addressString == "" 
 					&& emailString == "" 
 					&& phoneString == "" 
 					&& websiteString == ""){
@@ -1800,38 +1775,6 @@ function validateSignature(){
 
 }
 
-function validateIngredientDuplicated(){
-	var language = $( "html" ).attr("lang");
-	var minMsgEn="You have entered duplicate ingredients in Product Ingredients - Section 5.";
-	var minMsgFr="Vous avez saisi des ingrédients en double dans la section Ingrédients - Section 5.";
-	
-	var minMsg = "";
-
-	if(language=="en") { minMsg = minMsgEn; } else if(language=="fr") { minMsg = minMsgFr; }
-	
-	$.validator.addMethod("searchDuplicated", function(value, element) {
-		var ingredients = $('.validateIngredientDuplicated');
-		var duplicated = [];
-		var ingrdnts = [];
-		ingredients.each(function(index, element){
-			var value = $(element).val();
-			if(value != ''){
-				if(ingrdnts.indexOf(value) > -1){
-					duplicated.push(value);
-				} else {
-					ingrdnts.push(value);
-				}
-			}
-		});
-    	return duplicated.length < 1;
-	}, minMsg);
-	$(".validateIngredientDuplicatedErr").each(function () {
-		$(this).rules('add', {				
-			searchDuplicated: true,					
-		});
-	});
-
-}
 
 window.onbeforeunload = function (event) {
     var message = 'Sure you want to leave?';
