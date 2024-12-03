@@ -255,7 +255,7 @@
 		   				<div id="characterRemaining"><small>Characters remaining: <span>{{2000-product.directionsOfUse.length}}</span></small></div>
 		    			<textarea class="form-control word-wrap hidden-print" data-msd-elastic id="product_directionsOfUse" name="product_directionsOfUse" 
 		    				        data-ng-model="product.directionsOfUse" data-ng-trim="false" placeholder="Directions of Use"
-		    				         rows="5" cols="150" maxlength="750" data-ng-change="copyText(product.directionsOfUse, 'product_directionsOfUse')">
+		    				         rows="5" cols="150" maxlength="2000" data-ng-change="copyText(product.directionsOfUse, 'product_directionsOfUse')">
 		    			</textarea>
 		   			    <div class="panel panel-default visible-print">
                              <div class="panel-body">
@@ -271,7 +271,7 @@
 		   				<div id="characterRemaining"><small>Characters remaining: <span>{{2000-product.warningStatements.length}}</span></small></div>
 		    			<textarea class="form-control word-wrap hidden-print" data-msd-elastic id="product_warningStatements" name="product_warningStatements" 
 		    				        data-ng-model="product.warningStatements" data-ng-trim="false" placeholder="Warning/Cautionary Statements"
-		    				         rows="5" cols="150" maxlength="750" data-ng-change="copyText(product.warningStatements, 'product_warningStatements')">
+		    				         rows="5" cols="150" maxlength="2000" data-ng-change="copyText(product.warningStatements, 'product_warningStatements')">
 		    			</textarea>
 		   			    <div class="panel panel-default visible-print">
                              <div class="panel-body">
