@@ -3783,7 +3783,7 @@ angular.module('commonCtrl').factory('commonCtrlMessages', function () {
 	return{
 		duplicationContentMsg_en : 'Warning: At least one document you attempted to attach is a duplicate of a document already attached to your online form. The filename is different but the content is the same. The document(s) was(were) not attached.',
 		duplicationMsg_en : 'Warning: At least one document you attempted to attach is a duplicate of a document already attached to your online form. The document(s) was(were) not attached.',
-		mimeTypeNotAcceptMsg_en : 'Warning: At least one document you attempted to attach has a format that we do not accept. The document(s) was(were) not attached.',
+		mimeTypeNotAcceptMsg_en : 'The file format is not accepted. Refer to the list of acceptable file format.',
 		totalFileSizeMaxExceedMsg_en : 'Warning: The cumulative total size of the documents attached to the online submission is above 70Mb.',
 		singleFileSizeMaxExceedMsg_en :'Warning: At least one document you attempted to attach has a file size greater than 70 Mb. The document(s) was(were) not attached.',
 		fileNameLengthExceedMsg_en : 'Warning: At least one document you attempted to attach has a file name (File name and file extension) that is more than 128 characters. The document(s) was(were) not attached.',
@@ -3794,7 +3794,7 @@ angular.module('commonCtrl').factory('commonCtrlMessages', function () {
 
 		duplicationContentMsg_fr : "Avertissement : Au moins un document que vous avez tenté d\'ajouter est un double d\'un document déjà ajouté au formulaire en ligne. Bien que le nom du fichier soit différent le contenu est identique. Le(s) document(s) n\'a(ont) pas été ajouté(s).",
 		duplicationMsg_fr : "Avertissement : Au moins un document que vous avez tenté d\'ajouter est un double d\'un document déjà ajouté au formulaire en ligne. Le(s) document(s) n\'a(ont) pas été ajouté(s).",
-		mimeTypeNotAcceptMsg_fr : 'Avertissement : Au moins un document que vous avez tenté d\'ajouter a un format qui n\'est pas accepté. Le(s) document(s) n\'a(ont) pas été ajouté(s).',
+		mimeTypeNotAcceptMsg_fr : 'Le format de fichiers n’est pas acceptés. Consultez la liste des formats de fichiers acceptables.',
 		totalFileSizeMaxExceedMsg_fr : 'Avertissement : Le cummulatif de la taille des fichiers ajoutés au formulaire en ligne dépasse les 70 Mo.',
 		singleFileSizeMaxExceedMsg_fr :'Avertissement : Au moins un document que vous avez tenté d\'ajouter a une taille plus de 70 Mo. Le(s) document(s) n\'a(ont) pas été ajouté(s).',
 		fileNameLengthExceedMsg_fr : 'Avertissement : Au moins un document que vous avez tenté d\'ajouter a un nom de fichier (nom et extension de fichier) qui dépasse 128 caractères. Le(s) document(s) n\'a(ont) pas été ajouté(s).',
