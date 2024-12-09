@@ -578,29 +578,33 @@
 		</div>
    	</div>
  	<div class="contact"> 
-    		<h2>Manufacturing, importing and label contact - Section 4</h2>
+    		<h2>Manufacturing, Importing, Label and Other Contact - Section 4</h2>
     		<div>
     			<p>You must enter the contact information for the following (as applicable): </p>
     				<ul>
 						<li>the manufacturer (as defined in the Regulations); </li>
-						<li>the importer; and  </li>
-						<li>the person who manufactured or formulated the cosmetic</li>
+						<li>the importer; and the person who manufactured or formulated the cosmetic.</li>
 					</ul>
-				<p>You must also enter the contact information for consumers as it appears on the label as "Label Contact". </p>
+				<p>You must also enter the contact information for consumers as it appears on the label as “Label Contact”. </p>
 				<p>Check the "Same as Notifier" box if applicable.</p>
 				<p>Refer to the <a href="https://www.canada.ca/en/health-canada/services/consumer-product-safety/cosmetics/notification-cosmetics/guidance-document-complete-cosmetic-notification-form.html" target="_blank">Guide for Cosmetic Notifications</a> for further guidance.</p>
-				<p>Click on the "Add Contact" button to add the contact information for any additional contacts, such as manufacturers, formulators or third-party manufacturers. Click on the "Remove Contact" button to remove a contact.</p>
+				<p>Click on the “Add Contact” button to add the contact information for any additional contacts such as manufacturers, formulators or third-party manufacturers. Note that the contact type for the “Formulator or Third Party Manufacturer” must be included whenever applicable and will be required if you are an importer.</p>
+				<p>Click on the “Remove Contact” button to remove a contact.</p>
 
     		</div>
     		<!-- This area is for contact type message -->
 			<label for="labelContactTypeMsg" ></label>
 			<label for="manufacturerContactTypeMsg" ></label>
+			<label for="formulatorContactTypeMsg" ></label>
 				<input type="text" style="visibility:hidden;" class="labelContactTypeMsg" value="invalidContactType"
 					name="labelContactTypeMsg" readonly
 					id="labelContactTypeMsg"/>
 				<input type="text" style="visibility:hidden;" class="manufacturerContactTypeMsg" value="manufacturerContactTypeMsg"
 					name="manufacturerContactTypeMsg" readonly
 					id="manufacturerContactTypeMsg"/>
+				<input type="text" style="visibility:hidden;" class="formulatorContactTypeMsg" value="formulatorContactTypeMsg"
+					name="formulatorContactTypeMsg" readonly
+					id="formulatorContactTypeMsg"/>
 
     		<div class="panel panel-primary" data-ng-repeat="contact in contacts.contact track by $index" data-on-finish-render-contacts>
 	   			<div class="panel-heading"><h3 class="panel-title">Contact {{$index + 1}} </h3></div>
@@ -617,7 +621,7 @@
 						</div>
 						<div class="col-md-6 "> 
 							<div class="form-group"><label for="contact_lkpContactContextId_{{$index}}" class="required"><span class="field-name">Contact Type</span> <strong class="required">(required)</strong></label>
-				    			 <select class="form-control contactType_validation" id="contact_lkpContactContextId_{{$index}}" name="contact_lkpContactContextId_{{$index}}"
+				    			 <select class="form-control contactType_validation contact_type" id="contact_lkpContactContextId_{{$index}}" name="contact_lkpContactContextId_{{$index}}"
 				    					 data-ng-model="contact.lkpContactContextId"
 				    					 data-ng-options="obj.id as obj.name for obj in lstContactTypes_cn" required>
 				  						 <option value="">Select Contact Type</option>
@@ -685,7 +689,7 @@
         			<div class="row">
 			            <div class="col-md-6 ">
 			                <div class="form-group"><label for="contact_lstCountry_{{$index}}"><span class="field-name">Country</span></label>
-			                     <select class="form-control" id="contact_lstCountry_{{$index}}" name="contact_lstCountry_{{$index}}"
+			                     <select class="form-control contact_country" id="contact_lstCountry_{{$index}}" name="contact_lstCountry_{{$index}}"
 			                             data-ng-model="contact.lstCountry"
 			                             data-ng-change="populateObjectPropertyNgRepeatSection('contacts.contact',$index,'country',contact.lstCountry);
 			                                      resetCountryRelatedFieldsNgRepeatSection('contacts.contact',$index,'otherCountry.lstProvince.lstState.region.provinceRegion');"
@@ -1094,12 +1098,12 @@ $(".wb-frmvld").on("wb-ready.wb-frmvld", function (event) {
 	validateEmail('emailValidationRequired', language);
 	validateEmail('emailValidation', language);
 	validateNumberDecimalsIngredLimit('ingredLimit_validation',language);
-	//validateNotifierCountry();
 	validateLabelContactExists();
 	validateManufacturerContactExists();
+	validateFormulatorContactExists();
 	//validateDocumentTypes();
-
 	validateSignature();
+	validateContactCountry();
 });
 $(document).ready(function(){
 	var language = $( "html" ).attr("lang");
