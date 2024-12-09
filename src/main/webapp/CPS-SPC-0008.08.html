@@ -603,29 +603,32 @@
 				</div>
 	   	</div>
 	   	<div class="contact">    	
-	      	    <h2>Fabricant, importateur et coordonnées figurant sur l’étiquette - Section 4</h2>
+	      	    <h2>Fabricant, importateur, coordonnées figurant sur l’étiquette et autre personne-ressource - Section 4</h2>
 	    		<div>
 	    			<p>Vous devez fournir les renseignements concernant les personne-ressource suivantes (selon le cas) :</p>
     				<ul>
-						<li>le fabricant (tel que défini dans les Règlements);</li>
-						<li>l’importateur; et</li>
-						<li>la personne ayant fabriquée ou formulée le cosmétique. </li>
+						<li>le fabricant (tel que défini dans le Règlement);</li>
+						<li>l’importateur; et la personne ayant fabriquée ou formulée le cosmétique.</li>
 					</ul>
 					<p>Vous devez aussi fournir les coordonnées figurant sur l’étiquette comme « coordonnées figurant sur l’étiquette ».</p>
 					<p>Cliquez sur « Même que le déclarant » lorsque cela s’applique.</p>
 					<p>Consultez les <a href="https://www.canada.ca/fr/sante-canada/services/securite-produits-consommation/cosmetiques/declaration-produits-cosmetiques/document-reference-comment-remplir-formulaire-declaration-cosmetiques.html" target="_blank">Guide des déclarations cométiques</a> pour des renseignements supplémentaires.</p>
-					<p>Cliquez sur le bouton « Ajouter une personne-ressource » pour ajouter des fabricants supplémentaires, des personnes qui ont préparé la formule ou des fabricants tiers.</p>
-					<p>Cliquez sur le bouton « Enlever personne-ressource » pour enlever une personne-ressource</p>
+					<p>Cliquez sur le bouton « Ajouter une personne-ressource » pour ajouter des personnes-ressources supplémentaires, telles que des fabricants, des personnes qui ont préparé la formule ou des fabricants tiers. Veuillez noter que le Type de personne-ressource « Personne qui a formulé le cosmétique ou un fabricant tiers » doit être indiqué lorsque cela s’applique et sera exigé si vous êtes un importateur.</p>
+					<p>Cliquez sur le bouton « Enlever personne-ressource » pour enlever une personne-ressource.</p>
 	    		</div>
 	    		<!-- This area is for contact type message -->
 				<label for="labelContactTypeMsg" ></label>
 				<label for="manufacturerContactTypeMsg" ></label>
+				<label for="formulatorContactTypeMsg" ></label>
 				<input type="text" style="visibility:hidden;" class="labelContactTypeMsg" value="invalidContactType"
 					name="labelContactTypeMsg" readonly
 					id="labelContactTypeMsg"/>
 				<input type="text" style="visibility:hidden;" class="manufacturerContactTypeMsg" value="manufacturerContactTypeMsg"
 					name="manufacturerContactTypeMsg" readonly
 					id="manufacturerContactTypeMsg"/>
+				<input type="text" style="visibility:hidden;" class="formulatorContactTypeMsg" value="formulatorContactTypeMsg"
+					name="formulatorContactTypeMsg" readonly
+					id="formulatorContactTypeMsg"/>
 
 	
 	    		<div class="panel panel-primary" data-ng-repeat="contact in contacts.contact track by $index" data-on-finish-render-contacts>
@@ -1115,11 +1118,12 @@ $(".wb-frmvld").on("wb-ready.wb-frmvld", function (event) {
 	validateEmail('emailValidationRequired', language);
 	validateEmail('emailValidation', language);
 	validateNumberDecimalsIngredLimit('ingredLimit_validation',language);
-//	validateNotifierCountry();
 	validateLabelContactExists();
 	validateManufacturerContactExists();
+	validateFormulatorContactExists();
 	//validateDocumentTypes();
 	validateSignature();
+	validateContactCountry();
 });
 $(document).ready(function(){
 	var language = $( "html" ).attr("lang");

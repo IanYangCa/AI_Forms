@@ -1105,6 +1105,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
     
     $scope.lstContactTypes_cn= [
         {"id": "51764", "name": "Agent"},
+	    {"id": "717002", "name": "Formulator or Third Party Manufacturer"},
         {"id": "51765", "name": "Label Contact"},
         {"id": "51749", "name": "Importer"},                
         {"id": "51751", "name": "Manufacturer"}
@@ -1114,7 +1115,8 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
         {"id": "51764", "name": "Agente"},                    
         {"id": "51765", "name": "Coordonnées figurant sur l’étiquette"},                    
 	    {"id": "51751", "name": "Fabricant"},
-	    {"id": "51749", "name": "Importateur"}   
+	    {"id": "51749", "name": "Importateur"},
+	    {"id": "717002", "name": "Personne qui a formulé le cosmétique ou un fabricant tiers"}
     ];
  
     $scope.lstDocumentTypesCosme= [                     
@@ -1644,11 +1646,11 @@ function validateLabelContactInfo(){
 	} 
 }
 
-function validateNotifierCountry(){
+function validateContactCountry(){
 
 	var language = $( "html" ).attr("lang");
-	var notifierCanadaRegidencyMsgEn="The notifier must be located in Canada.";
-	var notifierCanadaRegidencyMsgFr="Le déclarant doit être situé au Canada.";
+	var notifierCanadaRegidencyMsgEn="The manufacturer or an importer entered in Section 4 must be located in Canada.";
+	var notifierCanadaRegidencyMsgFr="Le fabricant ou un importateur indiqué à la section 4 doit être situé au Canada. ";
 	var notifierCanadaRegidencyMsg="";
 	if(language=="en")
 	{	
@@ -1659,38 +1661,47 @@ function validateNotifierCountry(){
 		notifierCanadaRegidencyMsg = notifierCanadaRegidencyMsgFr;
 	}		
 
-	$.validator.addMethod("notifierContactVerification", function(value, element) {	
+	$.validator.addMethod("contactCountryVerification", function(value, element) {	
  
-		var submitterCountry = $('.submitter_country');
+		var contactTypeList = $('.contact_type');
+		var contactCountryListt = $('.contact_country');
+		var candianManufacturerOrImporterExists = false;
+		var manufacturerOrImporterExists = false;
 
 		let i = 0;
 
-		while (i < submitterCountry.length){
-			var selectedCountry = submitterCountry[i];
- 		
-			if(selectedCountry.selectedOptions[0].text == 'Canada'){
-				return true;
+		while (i < contactTypeList.length){
+			var selectedContactType = contactTypeList[i];
+ 			var selectedCountryType = contactCountryListt[i]
+			var contactType = selectedContactType.selectedOptions[0].text;
+			var countryType = selectedCountryType.selectedOptions[0].text;
+
+			if(contactType == "Manufacturer" || contactType == "Fabricant"
+				|| contactType == "Importer" || contactType =="Importateur"){
+				manufacturerOrImporterExists = true;
+				if(countryType == 'Canada'){
+					candianManufacturerOrImporterExists = true;
+				}
 			}
 			i++;
 		}
-		return false;
+		return !manufacturerOrImporterExists || candianManufacturerOrImporterExists;
  
 	}, notifierCanadaRegidencyMsg);
  
-	
-	$(".submitter_country").each(function () {
+
+	$(".contact_country").each(function () {
 		$(this).rules('add', {				
-			notifierContactVerification:true,
+			contactCountryVerification:true,
 		});
 	}); 
 }
 
-
 function validateManufacturerContactExists(){
  
 	var language = $( "html" ).attr("lang");
-	var manufacturerContactMissingEn="Please provide the information on the manufacturer by selecting Manufacturer in the field Contact Type.";
-	var manufacturerContactMissingFr="Veuillez fournir les informations sur le fabricant en sélectionnant Fabricant dans le champ Type de contact.";
+	var manufacturerContactMissingEn="Please provide the information on the manufacturer or the importer by selecting “Manufacturer” or “Importer” in the field Contact Type. If Importer is selected, you must also enter the information for the Formulator or third party manufacturer by selecting “Formulator or Third Party Manufacturer” in the field Contact Type.";
+	var manufacturerContactMissingFr="Veuillez fournir les informations sur le fabricant ou l’importateur en sélectionnant « Fabricant » ou « Importateur » dans le champ Type de personne-ressource. Si l’importateur est sélectionné, vous devez également entrer les informations sur la personne qui a formulé le cosmétique ou un fabricant tiers en sélectionnant le type de personne-ressource « Personne qui a formulé le cosmétique ou un fabricant tiers ».";
 	var manufacturerContactMissing="";
 	if(language=="en")
 	{	
@@ -1711,7 +1722,9 @@ function validateManufacturerContactExists(){
 		while (i < contactList.length){
 			var contact = contactList[i];
 			if (contact.selectedOptions[0].text == 'Manufacturer' ||
-					contact.selectedOptions[0].text == 'Fabricant'){ //  Manufacturer contact type
+					contact.selectedOptions[0].text == 'Fabricant' ||
+					contact.selectedOptions[0].text == 'Importer' ||
+					contact.selectedOptions[0].text == 'Importateur'){ 
 				manufacturerContactCounter ++;
 			}
 			i++
@@ -1728,6 +1741,68 @@ function validateManufacturerContactExists(){
 		});
 	}); 
 }
+
+
+
+function validateFormulatorContactExists(){
+ 
+	var language = $( "html" ).attr("lang");
+	var formulatorContactMissingEn="Please add another contact and provide the information for the Formulator or third party manufacturer. Select “Formulator or Third Party Manufacturer” in the field Contact Type.";
+	var formulatorContactMissingFr="Veuillez ajouter une autre personne-resource et fournir les informations sur la personne qui a formulé le cosmétique ou un fabricant tiers. Sélectionnez le type de personne-ressource « Personne qui a formulé le cosmétique ou un fabricant tiers ».";
+	var formulatorContactMissing="";
+	if(language=="en")
+	{	
+		formulatorContactMissing=formulatorContactMissingEn;
+	}
+	else if(language=="fr")
+	{
+		formulatorContactMissing=formulatorContactMissingFr;
+	}		
+
+	$.validator.addMethod("formulatorContactVerification", function(value, element) {	
+ 
+		var contactList = $('.contactType_validation');
+		var importerContactCounter = 0;
+ 		var formulatorContactCounter = 0;
+
+		let i = 0;
+ 
+		while (i < contactList.length){
+			var contact = contactList[i];
+			if (contact.selectedOptions[0].text == 'Importer' ||
+					contact.selectedOptions[0].text == 'Importateur'){ //  Manufacturer contact type
+				importerContactCounter ++;
+			}
+			i++;
+		}
+ 
+		if( importerContactCounter >= 1){
+			let j = 0;
+			while (j < contactList.length){
+				var contact = contactList[j];
+				if (contact.selectedOptions[0].text == 'Formulator or Third Party Manufacturer' ||
+						contact.selectedOptions[0].text == 'Personne qui a formulé le cosmétique ou un fabricant tiers'){ //  Manufacturer contact type
+					formulatorContactCounter ++;
+				}
+				j++;
+			}
+		}
+
+		var formulatorExistsOrNotRequired = importerContactCounter == 0 
+			|| (importerContactCounter > 0 && formulatorContactCounter > 0 );
+ 		return formulatorExistsOrNotRequired;
+
+	}, formulatorContactMissing);
+ 
+
+
+	$(".formulatorContactTypeMsg").each(function () {
+		$(this).rules('add', {				
+			formulatorContactVerification:true,
+		});
+	}); 
+
+ }
 
 function validateLabelContactExists(){
  
