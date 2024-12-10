@@ -1539,7 +1539,7 @@ function validateConcentrationLimits() {
 		}
 		totalSum = totalSum.toFixed(6);
 		$('.limitUpperErrorValidation').val(totalSum);
-		return totalSum >= 100 && notificationType == '545625'; 
+		return totalSum >= 100 || notificationType == '545625'; 
 	}, minMsg);
 	
 	$.validator.addMethod("maxValue100", function() {	
