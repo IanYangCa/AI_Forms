@@ -133,9 +133,6 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 	    var mapLstNo =commonCtrlMethods.retrieveCaseNoAndSubmissionNo();
 	    $scope.caseNoTemp=mapLstNo["caseNo"];
 	    $scope.formIdTemp=mapLstNo["formId"];
-	    $scope.fileExtensionList = [
-			{'ext': 'JPG,JPEG,PPT,PPTX,XLS,XLSX,MP4,MOV,DOC,DOCX,BMP,TIFF,HTML,TXT,PDF,CSV,ODT,AVI,WAV,M4A,MP3,PNG,MSG'}
-		];
 		$scope.validateIngredientDuplicated="";
 
 

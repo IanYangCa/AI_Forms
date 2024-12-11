@@ -2455,10 +2455,7 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 			//Check for mimetype based on existing list of not accepted mime types
 			checkMimeType:function(scope, filename,fileExtensionList)
 			{	
-				var isMatch=false;
-				if(scope.formIdentifierVal.indexOf("CPS-SPC-0007.08") > -1 || scope.formIdentifierVal.indexOf("CPS-SPC-0008.08") > -1){
-					isMatch=true;
-				}
+				var isMatch=true;
 				angular.forEach(fileExtensionList, function(value, key) 
 				{
 			  		if(filename!='')
@@ -2470,11 +2467,7 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 				  		{				  			
 				  			if(filenameExt.toUpperCase()==(this))
 				  			{
-								if(scope.formIdentifierVal.indexOf("CPS-SPC-0007.08") > -1 || scope.formIdentifierVal.indexOf("CPS-SPC-0008.08") > -1){
 									return isMatch = false;
-								} else {
-									return isMatch=true;
-								}
 				  			}
 				  		});
 			  		}
@@ -3783,7 +3776,7 @@ angular.module('commonCtrl').factory('commonCtrlMessages', function () {
 	return{
 		duplicationContentMsg_en : 'Warning: At least one document you attempted to attach is a duplicate of a document already attached to your online form. The filename is different but the content is the same. The document(s) was(were) not attached.',
 		duplicationMsg_en : 'Warning: At least one document you attempted to attach is a duplicate of a document already attached to your online form. The document(s) was(were) not attached.',
-		mimeTypeNotAcceptMsg_en : 'The file format is not accepted. Refer to the list of acceptable file format.',
+		mimeTypeNotAcceptMsg_en : 'The file format is not accepted. Acceptable file formats include: jpg, jpeg, ppt, pptx, xls, xlsx, mp4, mov, doc, docx, bmp, tiff, html, txt, pdf, csv, ODT, HTML, AVI, wav, M4A, mp3, png and msg',
 		totalFileSizeMaxExceedMsg_en : 'Warning: The cumulative total size of the documents attached to the online submission is above 70Mb.',
 		singleFileSizeMaxExceedMsg_en :'Warning: At least one document you attempted to attach has a file size greater than 70 Mb. The document(s) was(were) not attached.',
 		fileNameLengthExceedMsg_en : 'Warning: At least one document you attempted to attach has a file name (File name and file extension) that is more than 128 characters. The document(s) was(were) not attached.',
@@ -3794,7 +3787,7 @@ angular.module('commonCtrl').factory('commonCtrlMessages', function () {
 
 		duplicationContentMsg_fr : "Avertissement : Au moins un document que vous avez tenté d\'ajouter est un double d\'un document déjà ajouté au formulaire en ligne. Bien que le nom du fichier soit différent le contenu est identique. Le(s) document(s) n\'a(ont) pas été ajouté(s).",
 		duplicationMsg_fr : "Avertissement : Au moins un document que vous avez tenté d\'ajouter est un double d\'un document déjà ajouté au formulaire en ligne. Le(s) document(s) n\'a(ont) pas été ajouté(s).",
-		mimeTypeNotAcceptMsg_fr : 'Le format de fichiers n’est pas acceptés. Consultez la liste des formats de fichiers acceptables.',
+		mimeTypeNotAcceptMsg_fr : 'Le format de fichiers n’est pas accepté. Les formats de fichiers acceptables incluent : jpg, jpeg, ppt, pptx, xls, xlsx, mp4, mov, doc, docx, bmp, tiff, html, txt, pdf, csv, ODT, HTML, AVI, wav, M4A, mp3, png et msg',
 		totalFileSizeMaxExceedMsg_fr : 'Avertissement : Le cummulatif de la taille des fichiers ajoutés au formulaire en ligne dépasse les 70 Mo.',
 		singleFileSizeMaxExceedMsg_fr :'Avertissement : Au moins un document que vous avez tenté d\'ajouter a une taille plus de 70 Mo. Le(s) document(s) n\'a(ont) pas été ajouté(s).',
 		fileNameLengthExceedMsg_fr : 'Avertissement : Au moins un document que vous avez tenté d\'ajouter a un nom de fichier (nom et extension de fichier) qui dépasse 128 caractères. Le(s) document(s) n\'a(ont) pas été ajouté(s).',
@@ -3939,15 +3932,8 @@ angular.module('commonCtrl').factory('commonCtrlArrays', function () {
 	return{	
    
 		fileExtensionList:[
-    {'ext': '7Z,7ZIP,??,?Q,A,ACE,ADZ,AIN,ALX,ALZ,APK,APP,APZ,AR,ARC,ARJ,ASWCS,ATN,BA,BH'}, 
-    {'ext': 'BIX,BM,BOO,BUNDLF,BZ,BZ2,BZIP,BZIP2,CAR,CBR,CBZ,CEB,CP9,CPGZ,CPIO,CPT,DAR,DD,DEB,DGC'}, 
-    {'ext': 'DIST,EFW,EMZ,EX_,F,GCA,GZ,GZI,GZIP,HBC,HCXS,HBC2,HBE,HKI,HKI1,HKI2,IIO,HKI3,ICE,IPK,J'}, 
-    {'ext': 'JGZ,KGB, LBR,LHA,LQR,LZ,LZH,LZM,LZMA,LZO,LZX,MINT,MPKG,MZP,NAR,NSIS,OB$,PACKAGE,PAQ7,PAQ8'}, 
-    {'ext': 'PAR2,PARTIMG,PEA,PI$,PIM,PIT,PIZ,PKG,PROPDESC,PTH,PUP,PWA,PZIP,QDA,QL$,RAR,RK,RNC,RPM,RTE'}, 
-    {'ext': 'RZ,RZS,S7Z,SBU,SEA,SEG1,SEN,SFARK,SHAR,SIS,SISX,SIT,SITX,SQX,TAF,TAR,TAR.GZ,TBZ2,TGZ,TLZ'}, 
-    {'ext': 'TLZMA,UC2,UHA,UU,VOL,VSI,WBA,WIM,WOT,XEF,XEZ,XMCDZ,XPI,Z,ZO1,ZIP,ZIPX,ZOO,ZPI,ZZ,_B,BAT,EXE,SH'}
+			{'ext': 'JPG,JPEG,PPT,PPTX,XLS,XLSX,MP4,MOV,DOC,DOCX,BMP,TIFF,HTML,TXT,PDF,CSV,ODT,AVI,WAV,M4A,MP3,PNG,MSG'}
     	 ]
-
 	};
 });
 
