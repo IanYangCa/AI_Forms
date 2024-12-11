@@ -620,6 +620,7 @@
 				<label for="labelContactTypeMsg" ></label>
 				<label for="manufacturerContactTypeMsg" ></label>
 				<label for="formulatorContactTypeMsg" ></label>
+				<label for="invalidCountryMsg" ></label>
 				<input type="text" style="visibility:hidden;" class="labelContactTypeMsg" value="invalidContactType"
 					name="labelContactTypeMsg" readonly
 					id="labelContactTypeMsg"/>
@@ -629,6 +630,9 @@
 				<input type="text" style="visibility:hidden;" class="formulatorContactTypeMsg" value="formulatorContactTypeMsg"
 					name="formulatorContactTypeMsg" readonly
 					id="formulatorContactTypeMsg"/>
+				<input type="text" style="visibility:hidden;" class="invalidCountryMsg" value="invalidCountryMsg"
+					name="invalidCountryMsg" readonly
+					id="invalidCountryMsg"/>
 
 	
 	    		<div class="panel panel-primary" data-ng-repeat="contact in contacts.contact track by $index" data-on-finish-render-contacts>
@@ -646,11 +650,10 @@
 							</div>
 							<div class="col-md-6 "> 
 								<div class="form-group"><label for="contact_lkpContactContextId_{{$index}}" class="required"> <span class="field-name">Type de personne-ressource</span> <strong class="required">(obligatoire)</strong></label>
-					    			<select class="form-control contactType_validation" id="contact_lkpContactContextId_{{$index}}" name="contact_lkpContactContextId_{{$index}}"
+					    			<select class="form-control contactType_validation contact_type" id="contact_lkpContactContextId_{{$index}}" name="contact_lkpContactContextId_{{$index}}"
 					    					data-ng-model="contact.lkpContactContextId"
 					    					data-ng-options="obj.id as obj.name for obj in lstContactTypesF_cn" required>
 					  						<option value="">Sélectionnez un type de personne-ressource</option>
-					  						<option value="51764">Agente</option>
 									</select>
 								</div>
 						    </div>
@@ -716,7 +719,7 @@
 		 				<div class="row">
 				            <div class="col-md-6 ">
 				                <div class="form-group"><label for="contact_lstCountry_{{$index}}"><span class="field-name">Pays</span></label>
-				                     <select class="form-control" id="contact_lstCountry_{{$index}}" name="contact_lstCountry_{{$index}}"
+				                     <select class="form-control contact_country" id="contact_lstCountry_{{$index}}" name="contact_lstCountry_{{$index}}"
 				                              data-ng-model="contact.lstCountry" 
 				                              data-ng-change="populateObjectPropertyNgRepeatSection('contacts.contact',$index,'country',contact.lstCountry);
 				                                         resetCountryRelatedFieldsNgRepeatSection('contacts.contact',$index,'otherCountry.lstProvince.lstState.region.provinceRegion');"

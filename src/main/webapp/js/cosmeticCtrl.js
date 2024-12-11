@@ -1687,7 +1687,7 @@ function validateContactCountry(){
 	}, notifierCanadaRegidencyMsg);
  
 
-	$(".contact_country").each(function () {
+	$(".invalidCountryMsg").each(function () {
 		$(this).rules('add', {				
 			contactCountryVerification:true,
 		});
