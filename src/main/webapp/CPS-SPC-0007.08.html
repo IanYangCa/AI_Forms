@@ -596,6 +596,7 @@
 			<label for="labelContactTypeMsg" ></label>
 			<label for="manufacturerContactTypeMsg" ></label>
 			<label for="formulatorContactTypeMsg" ></label>
+			<label for="invalidCountryMsg" ></label>
 				<input type="text" style="visibility:hidden;" class="labelContactTypeMsg" value="invalidContactType"
 					name="labelContactTypeMsg" readonly
 					id="labelContactTypeMsg"/>
@@ -605,6 +606,9 @@
 				<input type="text" style="visibility:hidden;" class="formulatorContactTypeMsg" value="formulatorContactTypeMsg"
 					name="formulatorContactTypeMsg" readonly
 					id="formulatorContactTypeMsg"/>
+				<input type="text" style="visibility:hidden;" class="invalidCountryMsg" value="invalidCountryMsg"
+					name="invalidCountryMsg" readonly
+					id="invalidCountryMsg"/>
 
     		<div class="panel panel-primary" data-ng-repeat="contact in contacts.contact track by $index" data-on-finish-render-contacts>
 	   			<div class="panel-heading"><h3 class="panel-title">Contact {{$index + 1}} </h3></div>
