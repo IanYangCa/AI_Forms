@@ -2632,21 +2632,13 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 						var trimObj = formData[sections[i]];
 						for(var prop in trimObj){
 							    if (Object.prototype.hasOwnProperty.call(trimObj, prop)) {
-									console.log(sections[i] + ": " + prop);
 									if(typeof trimObj[prop] == "string"){
-										console.log("value: " + trimObj[prop]);
-										console.log("length: " + trimObj[prop].length);
 										trimObj[prop] = trimObj[prop].trim();
-										console.log("value: " + trimObj[prop].length);
 									} else if(Array.isArray(trimObj[prop])){
 										angular.forEach(trimObj[prop], function(item){
 											for(var p in item){
-												console.log("Array: " + p);
 												if(typeof item[p] == "string"){
-													console.log("value: " + item[p]);
-													console.log("length: " + item[p].length);
 													item[p] = item[p].trim();
-													console.log("value: " + item[p].length);
 												}
 											}
 										})
