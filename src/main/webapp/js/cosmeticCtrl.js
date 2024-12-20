@@ -1660,6 +1660,13 @@ function validateContactCountry(){
 
 	$.validator.addMethod("contactCountryVerification", function(value, element) {	
  
+		var notificationType = $('#report_lkpPurposeId').val();	
+
+		// if notification type is discontinue sale by-pass validation
+		if(notificationType == '545625'){
+			return true;
+		}
+
 		var contactTypeList = $('.contact_type');
 		var contactCountryListt = $('.contact_country');
 		var candianManufacturerOrImporterExists = false;
@@ -1711,6 +1718,13 @@ function validateManufacturerContactExists(){
  
 	$.validator.addMethod("manufacturerContactVerification", function(value, element) {	
  
+		var notificationType = $('#report_lkpPurposeId').val();	
+
+		// if notification type is discontinue sale by-pass validation
+		if(notificationType == '545625'){
+			return true;
+		}
+
 		var contactList = $('.contactType_validation');
 		var manufacturerContactCounter = 0;
  
@@ -1758,6 +1772,13 @@ function validateFormulatorContactExists(){
 
 	$.validator.addMethod("formulatorContactVerification", function(value, element) {	
  
+		var notificationType = $('#report_lkpPurposeId').val();	
+
+		// if notification type is discontinue sale by-pass validation
+		if(notificationType == '545625'){
+			return true;
+		}
+
 		var contactList = $('.contactType_validation');
 		var importerContactCounter = 0;
  		var formulatorContactCounter = 0;
@@ -1819,6 +1840,13 @@ function validateLabelContactExists(){
  
 	$.validator.addMethod("lableContactVerification", function(value, element) {	
  
+		var notificationType = $('#report_lkpPurposeId').val();	
+
+		// if notification type is discontinue sale by-pass validation
+		if(notificationType == '545625'){
+			return true;
+		}
+
 		var contactList = $('.contactType_validation');
 		var labelContactCounter = 0;
  
