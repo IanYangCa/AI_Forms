@@ -952,12 +952,17 @@
 									<button type="button" data-ng-disabled="isAutoFill" class="btn btn-lg btn-danger pull-right" data-ng-click="resetConcentrations(ingredient)">Reset Concentrations</button>
 								</div>
 						    </div>
+					   		<div class="row">
+					   			<div class="col-md-9 ">
+					   				<b>OR</b> 
+					   			</div>
+					   		</div>
 		            	 	<div class="row">
 						   		<div class="col-md-6 ">  
-									 <div class="form-group" data-on-Model-Update="ngModelUpdate"><label for="ingredient_range_{{$index}}"><span class="field-name">Range Code</span></label>
+									 <div class="form-group" data-on-Model-Update="ngModelUpdate"><label for="ingredient_range_{{$index}}" class="required"><span class="field-name">Range Code <strong class="required">(required)</strong></span></label>
 		    							  <select class="form-control" id="ingredient_range_{{$index}}" name="ingredient_range_{{$index}}"
 		    							          data-ng-model="ingredient.range" data-ng-disabled="showHideLabel('range',$index)"
-		    							          data-ng-change="rangeChange(ingredient,ingredient.range)"
+		    							          data-ng-change="rangeChange(ingredient,ingredient.range)" data-ng-required="ingredient.nominallimit == null || ingredient.nominallimit == ''"
 		    							          title="Range Code: If you select a range code from the list, the lower and upper limits will be automatically populated">
 		    							  	<option value="">Select Range Code</option>
 		    							  	<option  data-ng-repeat="obj in lstRange" data-ng-value="obj.id" data-ng-selected="obj.id == ingredient.range">{{obj.name}}</option>
@@ -968,21 +973,21 @@
 							</div>					
 						    <div class="row">
 						        <div class="col-md-9 ">				    	    		
-								     <div class="form-group"><label for="ingredient_lowerlimit_{{$index}}" class="required"><span class="field-name">Lower Concentration % (number between 0 and 100, format: 99 or 99.999999)</span> <strong class="required">(required)</strong></label>
+								     <div class="form-group"><label for="ingredient_lowerlimit_{{$index}}"><span class="field-name">Lower Concentration % (number between 0 and 100, format: 99 or 99.999999)</span></label>
 									      <input class="form-control ingredLimit_validation lowerLimit_validation" type="text" id="ingredient_lowerlimit_{{$index}}" 
 									      name="ingredient_lowerlimit_{{$index}}" data-ng-model="ingredient.lowerlimit" 
-									      data-ng-required="! showHideLabel('lower', $index)" data-ng-readonly="showHideLabel('lower', $index) "
-									      data-ng-keypress="resetRangeDropDownMenu(ingredient)" placeholder="Lower Concentration %" required size="30" onkeypress="return noEnter(event)"/>
+									      data-ng-readonly="showHideLabel('lower', $index) "
+									      data-ng-keypress="resetRangeDropDownMenu(ingredient)" placeholder="Lower Concentration %" size="30" onkeypress="return noEnter(event)"/>
 				   				     </div>
 				   				</div>				    	
 						    </div>
 						    <div class="row">
 						   		<div class="col-md-9 ">
-									 <div class="form-group"><label for="ingredient_upperlimit_{{$index}}" class="required"><span class="field-name">Upper Concentration % (number between 0 and 100, format: 99 or 99.999999)</span> <strong class="required">(required)</strong></label>
+									 <div class="form-group"><label for="ingredient_upperlimit_{{$index}}" class="required"><span class="field-name">Upper Concentration % (number between 0 and 100, format: 99 or 99.999999)</span></label>
 										<input class="form-control ingredLimit_validation upperLimit_validation" type="text" id="ingredient_upperlimit_{{$index}}" 
 										name="ingredient_upperlimit_{{$index}}" data-ng-model="ingredient.upperlimit" 
-									    data-ng-required="! showHideLabel('upper', $index)" data-ng-readonly="showHideLabel('upper', $index) "
-										data-ng-keypress="resetRangeDropDownMenu(ingredient)" placeholder="Upper Concentration %" required size="30" onkeypress="return noEnter(event)"/>
+									    data-ng-readonly="showHideLabel('upper', $index) "
+										data-ng-keypress="resetRangeDropDownMenu(ingredient)" placeholder="Upper Concentration %" size="30" onkeypress="return noEnter(event)"/>
 				   					</div>
 						    	</div>
 						    </div>				  

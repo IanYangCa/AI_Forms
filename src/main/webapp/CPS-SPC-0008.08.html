@@ -925,11 +925,11 @@
 										</span>
 				   			</div>
 				   		</div> 
-			   		<div class="row">
-			   			<div class="col-md-9 ">
-			   				<b>OU</b> 
-			   			</div>
-			   		</div>
+				   		<div class="row">
+				   			<div class="col-md-9 ">
+				   				<b>OU</b> 
+				   			</div>
+				   		</div>
 				   		<div class="row">
 				   			<div class="col-md-9 "> 
 						   		<div class="form-group"><label for="ingredient_otherChemicalName_{{$index}}" class="required"><span class="field-name"> Autre nom chimique</span> <strong class="required">(obligatoire)</strong></label>
@@ -971,12 +971,17 @@
 										<button type="button" data-ng-disabled="isAutoFill" class="btn btn-lg btn-danger pull-right" data-ng-click="resetConcentrations(ingredient)">Réinitialiser les concentrations</button>
 									</div>
 							    </div>
+						   		<div class="row">
+						   			<div class="col-md-9 ">
+						   				<b>OU</b> 
+						   			</div>
+						   		</div>
 			            	 	<div class="row">
 							   		<div class="col-md-6 ">  
-										 <div class="form-group" data-on-Model-Update="ngModelUpdate"><label for="ingredient_range_{{$index}}"><span class="field-name">Code de plage</span></label>
+										 <div class="form-group" data-on-Model-Update="ngModelUpdate"><label for="ingredient_range_{{$index}}" class="required"><span class="field-name">Code de plage</span> <strong class="required">(obligatoire)</strong></label>
 			    							  <select class="form-control" id="ingredient_range_{{$index}}" name="ingredient_range_{{$index}}"
 			    							          data-ng-model="ingredient.range" data-ng-disabled="showHideLabel('range',$index)"
-			    							          data-ng-change="rangeChange(ingredient,ingredient.range)"
+			    							          data-ng-change="rangeChange(ingredient,ingredient.range)" data-ng-required="ingredient.nominallimit == null || ingredient.nominallimit == ''"
 			    							          data-ng-options="obj.id as obj.name for obj in lstRangeF"
 			    							          title="Code de plage : Si vous sélectionnez un code de plage de la liste, le niveau inférieur et le niveau supérieur seront automatiquement inscrits">
 			    							  	<option value="">Sélectionnez un code de plage</option>
@@ -986,21 +991,21 @@
 							    </div>	
 							    <div class="row">
 							    	<div class="col-md-9 ">	    		
-										<div class="form-group"><label for="ingredient_lowerlimit_{{$index}}" class="required"><span class="field-name">Concentration inférieure % (nombre entre 0 et 100, format : 99 ou 99.999999)</span> <strong class="required">(obligatoire)</strong></label>
+										<div class="form-group"><label for="ingredient_lowerlimit_{{$index}}"><span class="field-name">Concentration inférieure % (nombre entre 0 et 100, format : 99 ou 99.999999)</span></label>
 							    			<input class="form-control ingredLimit_validation lowerLimit_validation" type="text" id="ingredient_lowerlimit_{{$index}}" name="ingredient_lowerlimit_{{$index}}"   
 							    			       data-ng-model="ingredient.lowerlimit"
-											       data-ng-readonly="showHideLabel('lower', $index)" data-ng-required="! showHideLabel('lower', $index)"
-							    			       data-ng-keypress="resetRangeDropDownMenu(ingredient)" placeholder="Concentration inférieure %" required size="30" onkeypress="return noEnter(event)"/>
+											       data-ng-readonly="showHideLabel('lower', $index)"
+							    			       data-ng-keypress="resetRangeDropDownMenu(ingredient)" placeholder="Concentration inférieure %" size="30" onkeypress="return noEnter(event)"/>
 					   					</div>				    		    		
 							    	</div>
 							    </div>
 							    <div class="row">
 							   		<div class="col-md-9 ">  
-										 <div class="form-group"><label for="ingredient_upperlimit_{{$index}}" class="required"><span class="field-name">Concentration supérieure % (nombre entre 0 et 100, format : 99 ou 99.999999)</span> <strong class="required">(obligatoire)</strong></label>
+										 <div class="form-group"><label for="ingredient_upperlimit_{{$index}}"><span class="field-name">Concentration supérieure % (nombre entre 0 et 100, format : 99 ou 99.999999)</span></label>
 							    		      <input class="form-control ingredLimit_validation upperLimit_validation" type="text" id="ingredient_upperlimit_{{$index}}" name="ingredient_upperlimit_{{$index}}"
 							    		             data-ng-model="ingredient.upperlimit"
-											       	 data-ng-readonly="showHideLabel('upper', $index)" data-ng-required="! showHideLabel('upper', $index)"
-							    		             data-ng-keypress="resetRangeDropDownMenu(ingredient)" placeholder="Concentration supérieure %" required size="30" onkeypress="return noEnter(event)"/>
+											       	 data-ng-readonly="showHideLabel('upper', $index)"
+							    		             data-ng-keypress="resetRangeDropDownMenu(ingredient)" placeholder="Concentration supérieure %" size="30" onkeypress="return noEnter(event)"/>
 					   					</div>
 							    	</div>
 							    </div>					   
