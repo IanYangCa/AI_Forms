@@ -1903,7 +1903,7 @@ function validateSignature(){
 function validateIngredientDuplicated(){
 	var language = $( "html" ).attr("lang");
 	var minMsgEn="You have entered the same ingredient more than once in Product Ingredients - Section 5.";
-	var minMsgFr="Vous avez saisi même ingrédient plus d’une fois la section Ingrédients - Section 5.";
+	var minMsgFr="Vous avez saisi le même ingrédient plus d’une fois dans la section Ingrédients - Section 5.";
 	
 	var minMsg = "";
 
