@@ -4206,7 +4206,7 @@ function validateEmail(groupClassName, language) {
 			$("." + groupClassName).each(function () {
 				$(this).rules('add', {
 					required:false,					
-					emailFormat:/^[^-.@]+([.-][^-.@]+)*@[^-.@]+([.-][^-.@]+)*$/
+					emailFormat:/^[^\s@]+@([^\s@.,]+\.)+[^\s@.,]{2,}$/
 				});
 			});		
 	}
@@ -4216,7 +4216,7 @@ function validateEmail(groupClassName, language) {
 			$("." + groupClassName).each(function () {
 				$(this).rules('add', {
 					required:true,					
-					emailFormat:/^[^-.@]+([.-][^-.@]+)*@[^-.@]+([.-][^-.@]+)*$/
+					emailFormat:/^[^\s@]+@([^\s@.,]+\.)+[^\s@.,]{2,}$/
 				});
 			});		
 	}
