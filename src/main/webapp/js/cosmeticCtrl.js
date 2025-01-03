@@ -1915,11 +1915,16 @@ function validateIngredientDuplicated(){
 		var ingrdnts = [];
 		ingredients.each(function(index, element){
 			var value = $(element).val();
-			if(value != ''){
-				if(ingrdnts.indexOf(value) > -1){
-					duplicated.push(value);
-				} else {
-					ingrdnts.push(value);
+			var id =  $(element)[0].id;
+			var ndx = id.substring(id.lastIndexOf('_')+1);
+			var mayCntn = $("#ingredient_mayContain_"+ndx)[0].checked;
+			if(!mayCntn){
+				if(value != ''){
+					if(ingrdnts.indexOf(value) > -1){
+						duplicated.push(value);
+					} else {
+						ingrdnts.push(value);
+					}
 				}
 			}
 		});
