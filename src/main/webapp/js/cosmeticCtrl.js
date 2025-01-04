@@ -1588,6 +1588,65 @@ function validateConcentrationLimits() {
 }
 
 
+
+function validateManufacturerContactInfo(){
+
+	var language = $( "html" ).attr("lang");
+
+	var contactFullAddressMissingMsgEn="The full postal address consisting of the address, city, province, postal code and country is required. ";
+	var contactFullAddressMissingMsgFr="L'adresse postale complète composée de l'adresse, de la ville, de la province, du code postal et du pays est requise.";
+	var contactFullAddressMissingMsg="";
+
+
+	if(language=="en")
+	{	
+		contactFullAddressMissingMsg = contactFullAddressMissingMsgEn;
+	}
+	else if(language=="fr")
+	{
+		contactFullAddressMissingMsg = contactFullAddressMissingMsgFr;
+	}		
+
+	$.validator.addMethod("contactAddressVerification", function(value, element) {	
+
+		var elementId = element.id;
+
+		var id = elementId.split('_')[1];
+
+		if ($("#contact_lkpContactContextId_"+id)[0].selectedOptions[0].text == 'Manufacturer' ||
+			$("#contact_lkpContactContextId_"+id)[0].selectedOptions[0].text == 'Fabricant' ||
+			$("#contact_lkpContactContextId_"+id)[0].selectedOptions[0].text == 'Importer' ||
+			$("#contact_lkpContactContextId_"+id)[0].selectedOptions[0].text == 'Importateur'){ //  Manufacturer/Importer
+
+			var emailString   = $("#contact_email_"+id)[0].value.trim();
+			var phoneString   = $("#contact_telephoneNumber_"+id)[0].value.trim();
+			var websiteString = $("#contact_website_"+id)[0].value.trim();
+			var contactCountry = $("#contact_lstCountry_"+id)[0].selectedOptions[0].text;
+	
+			if( contactCountry == 'Canada' && !hasFullPostalAddress(id)){
+				return false;
+			}
+
+		}
+
+		return true;
+
+	}, contactFullAddressMissingMsg);
+
+	var labelContactMsgList = $('.labelContactMsg');
+	let i = 0;
+
+	while (i< labelContactMsgList.length){
+
+		$(".labelContactMsg").each(function () {
+			$(this).rules('add', {				
+				contactAddressVerification:true,
+			});
+		});
+		i++
+	} 
+}
+
 function validateLabelContactInfo(){
 
 	var language = $( "html" ).attr("lang");
