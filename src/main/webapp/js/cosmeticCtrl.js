@@ -1509,6 +1509,12 @@ function validateConcentrationLimits() {
 			
 	$.validator.addMethod("minValue100", function() {
 		var notificationType = $('#report_lkpPurposeId').val();	
+
+		// if notification type is discontinue sale by-pass validation
+		if(notificationType == '545625'){
+			return true;
+		}
+
 		var totalSum = 0;
 		var upperLimits = $('.upperLimit_validation');
 		var exactLimits = $('.limit_validation');
@@ -1536,11 +1542,17 @@ function validateConcentrationLimits() {
 		}
 		totalSum = totalSum.toFixed(6);
 		$('.limitUpperErrorValidation').val(totalSum);
-		return totalSum >= 100 || notificationType == '545625'; 
+		return totalSum >= 100 ; 
 	}, minMsg);
 	
 	$.validator.addMethod("maxValue100", function() {	
 		var notificationType = $('#report_lkpPurposeId').val();	
+
+		// if notification type is discontinue sale by-pass validation
+		if(notificationType == '545625'){
+			return true;
+		}
+
 		var totalSum = 0;
 		var lowerLimits = $('.lowerLimit_validation');
 		var mayContains = $('.may_contain');
@@ -1571,7 +1583,7 @@ function validateConcentrationLimits() {
 		
 		totalSum = totalSum.toFixed(6);
 		$('.limitLowerErrorValidation').val(totalSum);
-		return totalSum <= 100 || notificationType == '545625' ; 
+		return totalSum <= 100 ; 
 	}, maxMsg);
 				
 					
