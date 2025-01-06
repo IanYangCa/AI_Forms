@@ -1108,7 +1108,6 @@ $(".wb-frmvld").on("wb-ready.wb-frmvld", function (event) {
 	validateEmail('emailValidation', language);
 	validateNumberDecimalsIngredLimit('ingredLimit_validation',language);
 	validateLabelContactExists();
-	validateManufacturerContactInfo();
 	validateManufacturerContactExists();
 	validateFormulatorContactExists();
 	//validateDocumentTypes();
@@ -1120,6 +1119,7 @@ $(document).ready(function(){
 	$('#submitForm').on("click",function(event){
 		validateConcentrationLimits();
 		validateLabelContactInfo();
+		validateManufacturerContactInfo();
 		validateIngredientDuplicated();
 	});
 });
