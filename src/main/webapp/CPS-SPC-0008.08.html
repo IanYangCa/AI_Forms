@@ -946,8 +946,8 @@
 	            	 	</div>
 	            	 	<div class="row">	
 					    	<div class="col-md-6 ">				    		
-									<div class="form-group"><label for="ingredient_mayContain"><span class="field-name">Peut contenir</span></label>
-											<input type="checkbox" id="ingredient_mayContain" name="ingredient_mayContain" 
+									<div class="form-group"><label for="ingredient_mayContain_{{$index}}"><span class="field-name">Peut contenir</span></label>
+											<input type="checkbox" id="ingredient_mayContain_{{$index}}" name="ingredient_mayContain" 
 											data-ng-model="ingredient.mayContain" data-ng-true-value="'1'" data-ng-false-value="'0'"  class="may_contain" 
 											data-ng-change="updateLowerUpperlimit()"
 											title="Peut contenir : Cochez si l'ingrédient est variable. - Pour obtenir de plus amples renseignements sur les ingrédients variables, consultez le Guide de rédaction des formules de déclaration des cosmétiques"/>
