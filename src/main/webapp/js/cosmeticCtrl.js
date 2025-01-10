@@ -458,7 +458,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 			});
       	}
 	};
-	$scope.showDelOtherProductNameBtn = function(){
+	$scope.hasMultipleProductName = function(){
 		return $scope.product.otherProducts.otherProduct.length > 1;
 	}
 	
@@ -1391,6 +1391,9 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
     };
     
     $scope.showHideLabel = function(element, index){
+		if($scope.report.lkpPurposeId == 545625){
+			return false;
+		}
 		if($scope.ingredients && $scope.ingredients.ingredient.length > 0){
 			if(element == 'range'){
 				if($scope.ingredients.ingredient[index].nominallimit && $scope.ingredients.ingredient[index].nominallimit > 0){
@@ -1413,13 +1416,9 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 				} else {
 					return false;
 				}
-			} else {
-				if($scope.report.lkpPurposeId == 545625){
-					return false;
-				} else {
-					return true;
-				}
 			}
+
+			return true;
 		}
 	}
 	$scope.updateLowerUpperlimit = function(){
