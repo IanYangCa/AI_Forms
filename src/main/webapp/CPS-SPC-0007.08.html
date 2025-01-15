@@ -204,9 +204,12 @@
 				   		<div class="row">
 	   						<div class="col-sm-10">
 				   		        <div class="form-group">
-				   		       		<label for="otherProduct_name_{{$index}}" data-ng-class="{'required':hasMultipleProductName()}">
+				   		       		<label for="otherProduct_name_{{$index}}" class="required" data-ng-if="hasMultipleProductName()">
 					   		        	<span class="field-name">Other Name</span> 
-				   		        		<strong data-ng-if="hasMultipleProductName()" class="required">(required)</strong>
+				   		        		<strong class="required">(required)</strong>
+				   		        	</label>					
+				   		       		<label for="otherProduct_name_{{$index}}" data-ng-if="!hasMultipleProductName()">
+					   		        	<span class="field-name">Other Name</span> 
 				   		        	</label>					
 			    			        <textarea class="form-control word-wrap hidden-print" data-msd-elastic id="otherProduct_name_{{$index}}" name="otherProduct_name_{{$index}}" data-ng-model="otherProduct.name" 
 			    			                 placeholder="Other Name" rows="1" cols="100" maxlength="100" data-ng-change="copyText(otherProduct.name, 'otherProduct_name_{{$index}}')" data-ng-required="hasMultipleProductName()">
@@ -294,12 +297,15 @@
     	 		<div class="row">
 					 <div class="col-lg-12 col-md-16">
 			            <fieldset class="checkboxFieldset">    
-			                <legend class="required">
+			                <legend class="required" data-ng-if="!isDiscontinueSale()">
 			                    <span class="field-name">Type of Product</span>
 			                    <strong class="required">(required)</strong>
 			                </legend>                                                                
+			                <legend data-ng-if="isDiscontinueSale()">
+			                    <span class="field-name">Type of Product</span>
+			                </legend>                                                                
 			                <div data-ng-repeat="areaType in areaTypeList">
-			                  <div data-ng-if="report.lkpPurposeId != 545625">
+			                  <div data-ng-if="!isDiscontinueSale()">
 							  <label for="product_type_lkpProductTypeId_{{$index}}" data-format-txt-to-html-area-type class="alignCheckboxLabel">                   
 							    <input type="radio" required
 							           data-ng-model="product.lkpProductTypeId" 
@@ -309,7 +315,7 @@
 							           data-ng-value="{{areaType.id}}" >	
 							  </label>
 							  </div>
-			                  <div data-ng-if="report.lkpPurposeId == 545625">
+			                  <div data-ng-if="isDiscontinueSale()">
 							  <label for="product_type_lkpProductTypeId_{{$index}}" data-format-txt-to-html-area-type class="alignCheckboxLabel">                   
 							    <input type="radio"
 							           data-ng-model="product.lkpProductTypeId" 
@@ -327,16 +333,22 @@
 				<div class="row">	 
 					<div class="col-md-12">
 		    			<fieldset class="checkboxFieldset">							
-	                        <legend class="required"><span class="field-name">Area of Application </span> <strong class="required">(required)</strong></legend>
+	                        <legend class="required" data-ng-if="!isDiscontinueSale()">
+	                        	<span class="field-name">Area of Application </span>
+	                        	<strong class="required">(required)</strong>
+                        	</legend>
+	                        <legend  data-ng-if="isDiscontinueSale()">
+	                        	<span class="field-name">Area of Application </span>
+                        	</legend>
                         	<div class="col-md-6">
 								<div data-ng-repeat ="areaProduct in areaProducts" data-ng-if="$index<areaProducts.length/2" >
-									<input type="checkbox" name="product_area_lkpProductCategoryId" data-ng-model="areaProduct.isSelected"  id="product_area_lkpProductCategoryId_{{$index}}" data-ng-required="report.lkpPurposeId != 545625"/>
+									<input type="checkbox" name="product_area_lkpProductCategoryId" data-ng-model="areaProduct.isSelected"  id="product_area_lkpProductCategoryId_{{$index}}" data-ng-required="!isDiscontinueSale()"/>
 									<label for="product_area_lkpProductCategoryId_{{$index}}" data-format-txt-to-html-area-product class="alignCheckboxLabel"></label>
 								</div>
                         	</div>
                         	<div class="col-md-6">
 								<div data-ng-repeat ="areaProduct in areaProducts" data-ng-if="$index>=areaProducts.length/2" >
-									<input type="checkbox" name="product_area_lkpProductCategoryId" data-ng-model="areaProduct.isSelected"  id="product_area_lkpProductCategoryId_{{$index}}" data-ng-required="report.lkpPurposeId != 545625"/>
+									<input type="checkbox" name="product_area_lkpProductCategoryId" data-ng-model="areaProduct.isSelected"  id="product_area_lkpProductCategoryId_{{$index}}" data-ng-required="!isDiscontinueSale()"/>
 									<label for="product_area_lkpProductCategoryId_{{$index}}" data-format-txt-to-html-area-product class="alignCheckboxLabel"></label>
 								</div>
                         	</div>
@@ -347,16 +359,22 @@
            		<div class="row">
 	                <div class="col-md-12">
 	                    <fieldset class="checkboxFieldset">	                        
-	                        <legend class="required"><span class="field-name">Function of Product </span> <strong class="required">(required)</strong></legend>
+	                        <legend class="required" data-ng-if="!isDiscontinueSale()">
+	                        	<span class="field-name">Function of Product </span>
+	                        	<strong class="required">(required)</strong>
+	                        </legend>
+	                        <legend data-ng-if="isDiscontinueSale()">
+	                        	<span class="field-name">Function of Product </span>
+	                        </legend>
 	                        <div class="col-md-6">
 		                        <div  data-ng-repeat ="functionProduct in functionProducts" data-ng-if="$index<functionProducts.length/2" >
-		                            <input type="checkbox" name="product_prdctFunction_lkpProductCategoryId" data-ng-model="functionProduct.isSelected" id="product_prdctFunction_lkpProductCategoryId_{{$index}}" data-ng-required="report.lkpPurposeId != 545625"/>
+		                            <input type="checkbox" name="product_prdctFunction_lkpProductCategoryId" data-ng-model="functionProduct.isSelected" id="product_prdctFunction_lkpProductCategoryId_{{$index}}" data-ng-required="!isDiscontinueSale()"/>
 		                            <label class="alignCheckboxLabel" for="product_prdctFunction_lkpProductCategoryId_{{$index}}" data-format-txt-to-html-function-product></label>
 		                        </div>
 	                        </div>
 	                        <div class="col-md-6">
 								<div  data-ng-repeat ="functionProduct in functionProducts" data-ng-if="$index>=functionProducts.length/2" >
-									<input type="checkbox" name="product_prdctFunction_lkpProductCategoryId" data-ng-model="functionProduct.isSelected" id="product_prdctFunction_lkpProductCategoryId_{{$index}}" data-ng-required="report.lkpPurposeId != 545625" />
+									<input type="checkbox" name="product_prdctFunction_lkpProductCategoryId" data-ng-model="functionProduct.isSelected" id="product_prdctFunction_lkpProductCategoryId_{{$index}}" data-ng-required="!isDiscontinueSale()" />
 									<label class="alignCheckboxLabel" for="product_prdctFunction_lkpProductCategoryId_{{$index}}" data-format-txt-to-html-function-product></label>
 								</div>
 	                        </div>
@@ -367,16 +385,22 @@
 			   <div class="row">  
 	                <div class="col-md-12">
 	                    <fieldset class="checkboxFieldset">	                        
-	                        <legend class="required"><span class="field-name">Form of Product </span> <strong class="required">(required)</strong></legend>
+	                        <legend class="required" data-ng-if="!isDiscontinueSale()">
+	                        	<span class="field-name">Form of Product </span>
+	                        	<strong class="required">(required)</strong>
+                        	</legend>
+	                        <legend data-ng-if="isDiscontinueSale()">
+	                        	<span class="field-name">Form of Product </span>
+                        	</legend>
 	                        <div class="col-md-6">
 		                        <div data-ng-repeat ="formProduct in formProducts" data-ng-if="$index<formProducts.length/2" >
-		                            <input type="checkbox" name="product_prdctForm_lkpProductCategoryId" data-ng-model="formProduct.isSelected" id="product_prdctForm_lkpProductCategoryId_{{$index}}" data-ng-required="report.lkpPurposeId != 545625"/>
+		                            <input type="checkbox" name="product_prdctForm_lkpProductCategoryId" data-ng-model="formProduct.isSelected" id="product_prdctForm_lkpProductCategoryId_{{$index}}" data-ng-required="!isDiscontinueSale()"/>
 		                            <label  class="alignCheckboxLabel" for="product_prdctForm_lkpProductCategoryId_{{$index}}" data-format-txt-to-html-form-product ></label>
 		                        </div>
 	                        </div>
 	                        <div class="col-md-6">
 		                        <div data-ng-repeat ="formProduct in formProducts" data-ng-if="$index>=formProducts.length/2" >
-		                            <input type="checkbox" name="product_prdctForm_lkpProductCategoryId" data-ng-model="formProduct.isSelected" id="product_prdctForm_lkpProductCategoryId_{{$index}}" data-ng-required="report.lkpPurposeId != 545625"/>
+		                            <input type="checkbox" name="product_prdctForm_lkpProductCategoryId" data-ng-model="formProduct.isSelected" id="product_prdctForm_lkpProductCategoryId_{{$index}}" data-ng-required="!isDiscontinueSale()"/>
 		                            <label class="alignCheckboxLabel" for="product_prdctForm_lkpProductCategoryId_{{$index}}" data-format-txt-to-html-form-product ></label>
 		                        </div>
 	                        </div>
