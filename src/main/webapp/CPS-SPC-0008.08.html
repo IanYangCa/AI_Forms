@@ -888,7 +888,11 @@
 		   			<div class="panel-body">	   				 	   				 		
 				   		<div class="row">
 				   			<div class="col-md-9 "> 
-						   		<div class="form-group"><label for="ingredient_ingredientName_{{$index}}" class="required"><span class="field-name">Nom INCI</span> <strong class="required">(obligatoire)</strong></label>
+						   		<div class="form-group">
+						   			<label for="ingredient_ingredientName_{{$index}}" class="required">
+						   				<span class="field-name">Nom INCI</span> 
+						   				<strong class="required">(obligatoire)</strong>
+					   				</label>
 					    			<input type="text" class="form-control word-wrap hidden-print validateIngredientDuplicated" id="ingredient_ingredientName_{{$index}}" name="ingredient_ingredientName_{{$index}}" 
 				    				       data-ng-model="ingredient.ingredientName" data-ng-required="ingredient.genericChemicalNameFr == null || ingredient.genericChemicalNameFr == ''" placeholder="Nom INCI"  size="80">
 						    			<div class="panel panel-default visible-print">
@@ -936,7 +940,11 @@
 				   		</div>
 				   		<div class="row">
 				   			<div class="col-md-9 "> 
-						   		<div class="form-group"><label for="ingredient_otherChemicalName_{{$index}}" class="required"><span class="field-name"> Autre nom chimique</span> <strong class="required">(obligatoire)</strong></label>
+						   		<div class="form-group">
+						   			<label for="ingredient_otherChemicalName_{{$index}}" class="required">
+							   			<span class="field-name"> Autre nom chimique</span>
+							   			<strong class="required">(obligatoire)</strong>
+						   			</label>
 					    				<input type="text" class="form-control word-wrap hidden-print validateIngredientDuplicated" data-msd-elastic id="ingredient_otherChemicalName_{{$index}}" name="ingredient_otherChemicalName_{{$index}}" 
 					    				       data-ng-model="ingredient.genericChemicalNameFr" data-ng-required="ingredient.ingredientName == ''" placeholder="Nom de l'ingrédient" size="100" maxlength="2000"
 					    				       data-ng-change="copyText(ingredient.genericChemicalNameFr, 'ingredient_ingredientName_{{$index}}')">
@@ -964,10 +972,18 @@
 							<div class="panel-body">
 							    <div class="row">
 							        <div class="col-md-8 ">				    	    		
-									     <div class="form-group"><label for="ingredient_exactlimit_{{$index}}" class="required"><span class="field-name">Concentration exacte % (nombre entre 0 et 100, format : 99 ou 99.999999)</span> <strong class="required">(obligatoire)</strong></label>
+									     <div class="form-group">
+									     <label for="ingredient_exactlimit_{{$index}}" class="required" data-ng-if="!isDiscontinueSale()">
+										     <span class="field-name">Concentration exacte % (nombre entre 0 et 100, format : 99 ou 99.999999)</span>
+										     <strong class="required">(obligatoire)</strong>
+										 </label>
+								     	<label for="ingredient_exactlimit_{{$index}}" data-ng-if="isDiscontinueSale()">
+								     		<span class="field-name">Concentration exacte % (nombre entre 0 et 100, format : 99 ou 99.999999)</span>
+							     		</label>
 										      <input class="form-control ingredLimit_validation limit_validation" type="text" id="ingredient_exactlimit_{{$index}}" 
 										      name="ingredient_exactlimit_{{$index}}" data-ng-model="ingredient.nominallimit"  
-										      data-ng-readonly="showHideLabel('exact', $index)" data-ng-required="! showHideLabel('exact', $index)"
+										      data-ng-readonly="showHideLabel('exact', $index)" 
+										      data-ng-required="! showHideLabel('exact', $index) && !isDiscontinueSale()"
 										      data-ng-change="updateLowerUpperlimit()" placeholder="Concentration exacte %" required size="30" onkeypress="return noEnter(event)"/>
 					   				     </div>
 					   				</div>
@@ -982,10 +998,18 @@
 						   		</div>
 			            	 	<div class="row">
 							   		<div class="col-md-6 ">  
-										 <div class="form-group" data-on-Model-Update="ngModelUpdate"><label for="ingredient_range_{{$index}}" class="required"><span class="field-name">Code de plage</span> <strong class="required">(obligatoire)</strong></label>
+										 <div class="form-group" data-on-Model-Update="ngModelUpdate">
+											 <label for="ingredient_range_{{$index}}" class="required" data-ng-if="!isDiscontinueSale()">
+												 <span class="field-name">Code de plage</span>
+												 <strong class="required">(obligatoire)</strong>
+											 </label>
+											 <label for="ingredient_range_{{$index}}"  data-ng-if="isDiscontinueSale()">
+												 <span class="field-name">Code de plage</span>
+											 </label>
 			    							  <select class="form-control" id="ingredient_range_{{$index}}" name="ingredient_range_{{$index}}"
 			    							          data-ng-model="ingredient.range" data-ng-disabled="showHideLabel('range',$index)"
-			    							          data-ng-change="rangeChange(ingredient,ingredient.range)" data-ng-required="ingredient.nominallimit == null || ingredient.nominallimit == ''"
+			    							          data-ng-change="rangeChange(ingredient,ingredient.range)" 
+			    							          data-ng-required="(ingredient.nominallimit == null || ingredient.nominallimit == '') && !isDiscontinueSale()"
 			    							          data-ng-options="obj.id as obj.name for obj in lstRangeF"
 			    							          title="Code de plage : Si vous sélectionnez un code de plage de la liste, le niveau inférieur et le niveau supérieur seront automatiquement inscrits">
 			    							  	<option value="">Sélectionnez un code de plage</option>

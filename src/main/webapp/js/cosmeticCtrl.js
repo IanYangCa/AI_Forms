@@ -854,6 +854,15 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
     	ingredient.range="";
     	$scope.updateLowerUpperlimit();
     }
+
+	$scope.isDiscontinueSale = function(){
+		if($scope.report.lkpPurposeId == 545625){
+			return true;
+		}
+		return false;
+	}
+	
+	
     //----------------------------END OF INGREDIENT---------------------------------------------------------------------------
 	
     // CONFIRM BOX MESSAGES
