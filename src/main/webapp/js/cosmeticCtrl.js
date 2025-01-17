@@ -1979,6 +1979,7 @@ function validateSignature(){
 
 }
 
+
 function validateIngredientDuplicated(){
 	var language = $( "html" ).attr("lang");
 	var minMsgEn="You have entered the same ingredient more than once in Product Ingredients - Section 5.";
@@ -1989,33 +1990,43 @@ function validateIngredientDuplicated(){
 	if(language=="en") { minMsg = minMsgEn; } else if(language=="fr") { minMsg = minMsgFr; }
 	
 	$.validator.addMethod("searchDuplicated", function(value, element) {
+
+		var value = $(element).val();
+		var id = $(element)[0].id;
+		var ndx = id.substring(id.lastIndexOf('_')+1);
+		var mayCntn = $("#ingredient_mayContain_"+ndx)[0].checked;
+
+		if (value == '' || mayCntn){
+			return true;
+		}
+		
 		var ingredients = $('.validateIngredientDuplicated');
 		var duplicated = [];
-		var ingrdnts = [];
-		ingredients.each(function(index, element){
-			var value = $(element).val();
-			var id =  $(element)[0].id;
-			var ndx = id.substring(id.lastIndexOf('_')+1);
-			var mayCntn = $("#ingredient_mayContain_"+ndx)[0].checked;
-			if(!mayCntn){
-				if(value != ''){
-					if(ingrdnts.indexOf(value) > -1){
-						duplicated.push(value);
-					} else {
-						ingrdnts.push(value);
-					}
+		var ingredientList = [];
+
+		for (var i = 0 ; i < ingredients.length ; i++){
+			var ingredientElement = ingredients[i];
+			var ingredientId =  ingredientElement.id;
+			var ingredientNdx = ingredientId.substring(ingredientId.lastIndexOf('_')+1);
+			if(ingredientNdx != ndx){
+				var ingredientValue = ingredientElement.value;
+				var mayCntn = $("#ingredient_mayContain_"+ingredientNdx)[0].checked;
+				if(!mayCntn && ingredientValue == value){
+					return false;
 				}
 			}
-		});
-    	return duplicated.length < 1;
+		}
+		
+    	return true;
 	}, minMsg);
-	$(".validateIngredientDuplicatedErr").each(function () {
+	$('.validateIngredientDuplicated').each(function () {
 		$(this).rules('add', {				
 			searchDuplicated: true,					
 		});
 	});
 
 }
+
 
 window.onbeforeunload = function (event) {
     var message = 'Sure you want to leave?';
