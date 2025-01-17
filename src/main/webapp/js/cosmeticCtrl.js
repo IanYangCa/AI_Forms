@@ -2011,7 +2011,7 @@ function validateIngredientDuplicated(){
 			if(ingredientNdx != ndx){
 				var ingredientValue = ingredientElement.value;
 				var mayCntn = $("#ingredient_mayContain_"+ingredientNdx)[0].checked;
-				if(!mayCntn && ingredientValue == value){
+				if(!mayCntn && ingredientValue.toUpperCase() == value.toUpperCase()){
 					return false;
 				}
 			}
