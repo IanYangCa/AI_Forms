@@ -1981,6 +1981,7 @@ function validateSignature(){
 
 
 function validateIngredientDuplicated(){
+
 	var language = $( "html" ).attr("lang");
 	var minMsgEn="You have entered the same ingredient more than once in Product Ingredients - Section 5.";
 	var minMsgFr="Vous avez saisi le même ingrédient plus d’une fois dans la section Ingrédients - Section 5.";
@@ -1990,6 +1991,13 @@ function validateIngredientDuplicated(){
 	if(language=="en") { minMsg = minMsgEn; } else if(language=="fr") { minMsg = minMsgFr; }
 	
 	$.validator.addMethod("searchDuplicated", function(value, element) {
+
+		var notificationType = $('#report_lkpPurposeId').val();	
+	
+		// if notification type is discontinue sale by-pass validation
+		if(notificationType == '545625'){
+			return true;
+		}
 
 		var value = $(element).val();
 		var id = $(element)[0].id;
