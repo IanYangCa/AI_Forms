@@ -802,7 +802,7 @@
 										value="{{obj.id}}" data-ng-required="!product.haveMoreProdInfo3">&nbsp;{{obj.name}}
 								</label>
 								</div>
-								<div class="radio" data-ng-repeat="obj in lstReleaseInfo" data-ng-if="isAutoFill">
+								<div class="radio" data-ng-repeat="obj in lstReleaseInfoF" data-ng-if="isAutoFill">
 								<label for="product_haveMoreProdInfo3_{{$index}}" data-ng-if="product.haveMoreProdInfo3 == obj.id">
 									<input type="radio" data-ng-model="product.haveMoreProdInfo3"
 										name="product_haveMoreProdInfo3" id="product_haveMoreProdInfo3_{{$index}}"
@@ -1075,7 +1075,7 @@
 									value="{{obj.id}}" data-ng-required="!product.haveMoreProdInfo2">&nbsp;{{obj.name}}
 							</label>
 							</div>
-							<div class="radio" data-ng-repeat="obj in lstReleaseInfo" data-ng-if="isAutoFill">
+							<div class="radio" data-ng-repeat="obj in lstReleaseInfoF" data-ng-if="isAutoFill">
 							<label for="product_haveMoreProdInfo2_{{$index}}" data-ng-if="product.haveMoreProdInfo2 == obj.id">
 								<input type="radio" data-ng-model="product.haveMoreProdInfo2" 
 									name="product_haveMoreProdInfo2" id="product_haveMoreProdInfo2_{{$index}}"
@@ -1523,7 +1523,7 @@
 											{{item.name}}
 										</label> 
 									</div>
-									<div class="radio" data-ng-repeat="item in lstReleaseInfo" data-ng-if="isAutoFill">
+									<div class="radio" data-ng-repeat="item in lstReleaseInfoF" data-ng-if="isAutoFill">
 										<label for="submitter_lkpPersonalInfoReleaseId_{{$index}}" data-ng-if="submitter.lkpPersonalInfoReleaseId==item.id">
 											<input type="radio" required="required" data-ng-model="submitter.lkpPersonalInfoReleaseId"
 											id="submitter_lkpPersonalInfoReleaseId_{{$index}}" name="submitter_lkpPersonalInfoReleaseId"
