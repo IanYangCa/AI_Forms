@@ -1294,7 +1294,7 @@
 											value="{{obj.id}}">&nbsp;{{obj.name}}
 									</label>
 								</div>
-								<div class="radio" data-ng-repeat="obj in lstIncidentReportedTo" data-ng-if="isAutoFill">
+								<div class="radio" data-ng-repeat="obj in lstIncidentReportedToF" data-ng-if="isAutoFill">
 									<label for="admin_lkpReportedIncidentId_{{$index}}" data-ng-if="admin.lkpReportedIncidentId == obj.id">
 										<input type="radio" data-ng-model="admin.lkpReportedIncidentId" 
 											name="admin_lkpReportedIncidentId" id="admin_lkpReportedIncidentId_{{$index}}"
