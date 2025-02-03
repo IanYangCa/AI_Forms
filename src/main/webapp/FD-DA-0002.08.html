@@ -106,7 +106,7 @@
                             </select></div>
                 </div>
                 <div class="col-md-6 pull-right">
-                    <div class="form-group"><label for="submission_lkpCaseSubtypeId" class="required"><span class="field-name">Sous-type d'aliment </span> <strong class="required">(obligatoire)</strong></label> 
+                    <div class="form-group"><label for="submission_lkpCaseSubtypeId" class="required"><span class="field-name">Sous-type de produit</span> <strong class="required">(obligatoire)</strong></label> 
                           <div ng-show="submission.lkpCaseTypeId==NULL">
                             <select class="form-control" id="submission_lkpCaseSubtypeId" name="submission_lkpCaseSubtypeId" ng-model="submission.lkpCaseSubtypeId" required>
                                 <option value="">Sélectionnez le sous-type de produit</option>
@@ -180,7 +180,7 @@
            </div>        
            <div class="row">
                 <div class="col-md-6 pull-left">
-                    <div class="form-group"><label for="submitter_organizationName" class="required"><span class="field-name">Nom de l'entreprise (dénomination sociale officielle)</span><strong class="required">(obligatoire)</strong></label> 
+                    <div class="form-group"><label for="submitter_organizationName" class="required"><span class="field-name">Nom de l'entreprise (dénomination sociale officielle)</span> <strong class="required">(obligatoire)</strong></label> 
                          <textarea class="form-control word-wrap hidden-print" msd-elastic id="submitter_organizationName" name="submitter_organizationName" ng-model="submitter.organizationName"  required 
                                    placeholder="Nom de l'entreprise" rows="1" cols="60" maxlength="60" ng-change="copyText(submitter.organizationName, 'submitter_organizationName')">
                          </textarea>

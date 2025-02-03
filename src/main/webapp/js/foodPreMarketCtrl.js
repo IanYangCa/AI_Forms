@@ -188,6 +188,8 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
     $scope.uuidTemp=tempMap["uuid"];
 	$scope.formIdTemp=tempMap["formId"];
 	$scope.trackIdTemp=tempMap["trackId"];
+	$scope.repeatSections = [];
+
 	//new
 	if(angular.element('#uuid').length)
 	{
@@ -198,18 +200,12 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 	    			    newDate = new Date(value);
 	             	                    var convertedDate = new Date(newDate.getUTCFullYear(), newDate.getUTCMonth(), newDate.getUTCDate());
 	                                	value=convertedDate;
-	    			  }
-	    			  else if(value!=null && key.indexOf("lkp")!=-1)
-				     {
-
-	    				  if(value==0 || value=="0")
-	    				  	    				  {
-	    				  	    					  value=null;
-	    				  	    				  }
-	    				  	    				  else
-	    				  	    				  {
-				       	value=value.toString();
-				     }
+	    			  } else if(value!=null && key.indexOf("lkp")!=-1) {
+	    				  if(value==0 || value=="0") {
+  	    					  value=null;
+  	    				  } else {
+				       		value=value.toString();
+				     	  }
 				     }
 	    			 return value;
 	    		});//end of parse
@@ -227,8 +223,8 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 		}
 	//----------------------------START FOOD LIST---------------------------------------------------------------------------
     $scope.lstFoodTypes = [
-        {"id": "527061", "name": "Food Additives"},                
-        {"id": "707003", "name": "Food Packaging Material"},
+        {"id": "527061", "name": "Food Additives"},
+//        {"id": "707003", "name": "Food Packaging Material"},
         {"id": "570851", "name": "Human Milk Fortifier"},
         {"id": "531125", "name": "Infant Formula"},
         {"id": "550600", "name": "New Infant Formula Ingredient"},
@@ -243,7 +239,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
         {"id": "570851", "name": "Fortifiant pour lait humain"},
         {"id": "550600", "name": "Ingrédient nouveau dans une préparation pour nourrisson"},
         {"id": "669961", "name": "Initiative de transparence"},
-        {"id": "707003", "name": "Matériau d’emballage alimentaire"},
+//        {"id": "707003", "name": "Matériau d’emballage alimentaire"},
         {"id": "531124", "name": "Nouveaux aliments"},
         {"id": "531125", "name": "Préparations pour nourrissons"}
     ];
@@ -277,15 +273,15 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
     $scope.lstFdSubTypesNovelFd = [
         {"id": "531128", "name": "New Novel Food"},
         {"id": "531127", "name": "Novel Process"},
-        {"id": "671953", "name": "GMO-Retransformant"},
-        {"id": "531126", "name": "Genetically Modified Organism (GMO)"}
+        {"id": "531126", "name": "Genetically Modified Organism (GMO)"},
+		{"id": "671953", "name": "GMO-Retransformant"}
     ]; 
 	                                           
     $scope.lstFdSubTypesNovelFdF = [
         {"id": "531128", "name": "Produit nouveau"},                        
         {"id": "531127", "name": "Processus pour produits nouveaux"},
-        {"id": "671953", "name": "OGM-Retransformant"},
-        {"id": "531126", "name": "Organisme génétiquement modifié (OGM)"}
+        {"id": "531126", "name": "Organisme génétiquement modifié (OGM)"},
+		{"id": "671953", "name": "OGM-Retransformant"}
     ];
     
     $scope.lstFdSubTypesSupplement = [
@@ -311,13 +307,13 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
         {"id": "690002", "name": "New Manufacturing Facility"}
 	]
     $scope.lstFdSubTypesMilkF = [
-        {"id": "691005", "name": "Nouvelle fortifiant pour lait human"},                
+        {"id": "691005", "name": "Nouvelle fortifiant pour lait humain"},                
         {"id": "691006", "name": "Changement majeur"},                
         {"id": "691007", "name": "Changement mineur"},                
         {"id": "690002", "name": "Nouvelle installation de fabrication"}
 	];
     $scope.lstFdSubTypesTransparent = [
-        {"id": "669962", "name": "Gene-edited plant product"}
+        {"id": "669962", "name": "Gene-Edited Plant Product"}
 		];
     $scope.lstFdSubTypesTransparentF = [
         {"id": "669962", "name": "Produit végétal issu de l’édition génique"}
@@ -362,6 +358,170 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
         {"id": "531067", "name": "Réponse à une déficience"},                
         {"id": "531068", "name": "Soumission"}
     ];
+    $scope.lstPkgSubstrates = [
+		{"id": "707028", "name": "Ionomers"},
+		{"id": "707029", "name": "Others"},
+		{"id": "707030", "name": "Papers"},
+		{"id": "707031", "name": "Polyamides"},
+		{"id": "707034", "name": "Polycarbonates"},
+		{"id": "707032", "name": "Poly(ethylene-vinyl acetates)"},
+		{"id": "707033", "name": "Poly(ethylenes-vinyl alcohol)"},
+		{"id": "707035", "name": "Polyethylenes"},
+		{"id": "707036", "name": "Polypropylenes"},
+		{"id": "707037", "name": "Polystyrenes"},
+		{"id": "707038", "name": "Polyvinyl Alcohols"},
+		{"id": "707039", "name": "Polyvinyl Chlorides"},
+		{"id": "707040", "name": "Polyvinylidene Chlorides"}
+	];
+    $scope.lstPkgSubstratesF = [
+		{"id": "707028", "name": "Ionomères"},                                 
+		{"id": "707029", "name": "Autre"},
+		{"id": "707030", "name": "Papiers"},                                 
+		{"id": "707031", "name": "Polyadmides"},
+		{"id": "707034", "name": "Poly(éthylène-acétates de vinyle)"},                                 
+		{"id": "707032", "name": "Poly(éthylènes-alcool vinylique)"},
+		{"id": "707033", "name": "Polycarbonates"},                                 
+		{"id": "707035", "name": "Polyéthylènes"},
+		{"id": "707036", "name": "Polypropylènes"},                                 
+		{"id": "707037", "name": "Polystyrènes"},
+		{"id": "707038", "name": "Alcools polyvinyliques"},                                 
+		{"id": "707039", "name": "Chlorures de polyvinyle"},
+		{"id": "707040", "name": "Chlorures de polyvinylidène"},
+	];
+	$scope.lstPkgTechnicalEffects = [
+		{"id": "707041", "name": "Antifog"},
+		{"id": "707042", "name": "Antimicrobial"},
+		{"id": "707043", "name": "Antislip"},
+		{"id": "707044", "name": "Antistatic"},
+		{"id": "707045", "name": "Catalyzer or Photoinitator"},
+		{"id": "707046", "name": "Filler"},
+		{"id": "707047", "name": "Impact Modifier"},
+		{"id": "707048", "name": "Nucleating"},
+		{"id": "707049", "name": "Other"},
+		{"id": "708000", "name": "Pigment"},
+		{"id": "708001", "name": "Plasticizer"},
+		{"id": "708002", "name": "Processing Aid"},
+		{"id": "708003", "name": "Release or Lubricant"},
+		{"id": "708004", "name": "Stabilizer"},
+		{"id": "708005", "name": "Ultraviolet Absorber"}
+	];
+	$scope.lstPkgTechnicalEffectsF = [
+		{"id": "707041", "name": "Anti-buée"},
+		{"id": "707042", "name": "Antimicrobien"},
+		{"id": "707043", "name": "Antidérapant"},
+		{"id": "707044", "name": "Antistatique"},
+		{"id": "707045", "name": "Catalyseur ou photoinitiateur"},
+		{"id": "707046", "name": "Charge"},
+		{"id": "707047", "name": "Modificateur d'impact"},
+		{"id": "707048", "name": "Nucléation"},
+		{"id": "707049", "name": "Autre"},
+		{"id": "708000", "name": "Pigment"},
+		{"id": "708001", "name": "Plastifiant"},
+		{"id": "708002", "name": "Agent technologiques"},            
+		{"id": "708003", "name": "Agent de démoulage ou lubrifiant"},
+		{"id": "708004", "name": "Stabilisateur"},                   
+		{"id": "708005", "name": "Absorbeur d'ultraviolets"}        
+	];
+	$scope.lstPkgTypeOfFoods = [
+		{"id": "708019", "name": "Acidic"},
+		{"id": "708020", "name": "Alcoholic"},
+		{"id": "708021", "name": "Aqueous"},
+		{"id": "708022", "name": "Fatty"},
+		{"id": "708023", "name": "Infant Formula"},
+		{"id": "708024", "name": "Novel Food"},
+		{"id": "708025", "name": "Special Dietary Use"}
+	];
+	$scope.lstPkgTypeOfFoodsF = [
+		{"id": "708019", "name": "Acide"},
+		{"id": "708020", "name": "Alcoolique"},
+		{"id": "708021", "name": "Aqueux"},
+		{"id": "708022", "name": "Gras"},
+		{"id": "708023", "name": "Les préparations pour nourrissons"},
+		{"id": "708024", "name": "Nouvel aliment"},
+		{"id": "708025", "name": "Usage diététique spécial"}       
+	];
+	$scope.lstPkgConditions = [
+		{"id": "707015", "name": "Ambient Temperatures and Below"},
+		{"id": "707016", "name": "Frozen Storage"},
+		{"id": "707017", "name": "Holding Food During Cooking"},
+		{"id": "707018", "name": "Hot Fill Temperatures up to 66ºC"},
+		{"id": "707019", "name": "Hot Fill Over 66ºC"},
+		{"id": "707020", "name": "Irradiation"},
+		{"id": "707021", "name": "Other"},
+		{"id": "707022", "name": "Refrigerated Temperature Conditions"},
+		{"id": "707023", "name": "Temperatures up to 65.5ºC"},
+		{"id": "707024", "name": "Temperatures up to 100ºC"},
+		{"id": "707025", "name": "Temperatures up to 121ºC"},
+		{"id": "707026", "name": "Temperatures Above 121ºC"}
+	];
+	$scope.lstPkgConditionsF = [
+		{"id": "707015", "name": "Températures ambiantes et inférieures"},
+		{"id": "707016", "name": "Entreposage congelé"},
+		{"id": "707017", "name": "Maintient les aliments pendant la cuisson"},
+		{"id": "707018", "name": "Températures de remplissage à chaud jusqu'à 66ºC"},
+		{"id": "707019", "name": "Remplissage à chaud à plus de 66ºC"},
+		{"id": "707020", "name": "Irradiation"},
+		{"id": "707021", "name": "Autre"},
+		{"id": "707022", "name": "Conditions de température réfrigérée"},
+		{"id": "707023", "name": "Températures jusqu'à 65,5ºC"},                     
+		{"id": "707024", "name": "Températures jusqu'à 100ºC"},                      
+		{"id": "707025", "name": "Températures jusqu'à 121ºC"},                      
+		{"id": "707026", "name": "Températures supérieures à 121ºC"}                
+	];
+	$scope.lstPkgContains = [
+		{"id": "707027", "name": "Nanomaterial"}
+	];
+	$scope.lstPkgContainsF = [
+		{"id": "707027", "name": "Nanomatériau"}
+	];
+	$scope.lstTypeOfMaterial = [
+		{"id": "708026", "name": "Glass"},
+		{"id": "708027", "name": "Metal"},
+		{"id": "708028", "name": "Nanomaterial"},
+		{"id": "708029", "name": "Other"},
+		{"id": "708030", "name": "Paper or Paperboard"},
+		{"id": "708031", "name": "Plastic"},
+		{"id": "708032", "name": "Recycled Material"}
+	];
+	$scope.lstTypeOfMaterialF = [
+		{"id": "708026", "name": "Verre"},
+		{"id": "708027", "name": "Métal"},
+		{"id": "708028", "name": "Nanomatériau"},
+		{"id": "708029", "name": "Autre"},
+		{"id": "708030", "name": "Papier ou carton"},
+		{"id": "708031", "name": "Plastique"},
+		{"id": "708032", "name": "Matériaux recyclés"}
+	];
+	$scope.lstTypeOfFinishedFormulated = [
+		{"id": "708006", "name": "Adhesive"},
+		{"id": "708007", "name": "Casing"},
+		{"id": "708008", "name": "Coating"},
+		{"id": "708009", "name": "Colour Concentrate or Masterbatch"},
+		{"id": "708010", "name": "Container"},
+		{"id": "708011", "name": "Film"},
+		{"id": "708012", "name": "Gloves"},
+		{"id": "708013", "name": "Laminated Material"},
+		{"id": "708014", "name": "Netting"},
+		{"id": "708015", "name": "Other"},
+		{"id": "708016", "name": "Polymer or Resin"},
+		{"id": "708017", "name": "Printing Ink"},
+		{"id": "708018", "name": "Repeated Use"},
+	];
+	$scope.lstTypeOfFinishedFormulatedF = [
+		{"id": "708006", "name": "Adhésif"},
+		{"id": "708007", "name": "Boyau"},
+		{"id": "708008", "name": "Revêtement"},
+		{"id": "708009", "name": "Masterbach concentré de couleur"},
+		{"id": "708010", "name": "Contenant"},
+		{"id": "708011", "name": "Pellicule"},
+		{"id": "708012", "name": "Gants"},
+		{"id": "708013", "name": "Matériel Laminé"},
+		{"id": "708014", "name": "Filet"},
+		{"id": "708015", "name": "Autre"},                          
+		{"id": "708016", "name": "Polymère ou résine"},             
+		{"id": "708017", "name": "Encre d’imprimerie"},             
+		{"id": "708018", "name": "Usage répété"},                   
+	];
     //----------------------------END OF LIST----------------------------------------------------------------------------------------
     
 	//----------------------------START OF DOCUMENTS---------------------------------------------------------------------------
@@ -503,6 +663,8 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 	$scope.report={}; 
 	$scope.submitter={};
 	$scope.petitioner={};
+	$scope.ingredients = {};
+	$scope.ingredients.ingredient = [{}];
 	//END OF SUBMISSION AND FORM
     
     // START OF CONFIRM BOX MESSAGES
@@ -518,6 +680,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
             				 'petitioner',  
             				 'contacts',           
             				 'product',
+            				 'ingredients',
             				 'documents',
             				 'admin'];
 
@@ -532,21 +695,188 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
     $scope.nameSpace="http://www.hc-sc.gc.ca/schema/FD-DA-0001.08";
 
     $scope.formDataChange = function() {
-    	var language = $("html").attr("lang");    	
-   	 	var reportPurposeObject;
-   	 	$scope.saveHiddenFieldValues();
+    	var language = $("html").attr("lang");
+		var SubstratesObject;
+		var TechnicalEffectsObject;
+		var FoodsObject;
+		var ConditionsObject;
+		var ContainsObject;
+		var MaterialObject;
+		var FinishedObject;
+		 
+		if(language=="en")
+		{
+		 	SubstratesObject=$scope.lstPkgSubstrates;
+			TechnicalEffectsObject=$scope.lstPkgTechnicalEffects;    		 
+		 	FoodsObject=$scope.lstPkgTypeOfFoods;
+			ConditionsObject=$scope.lstPkgConditions;
+			ContainsObject=$scope.lstPkgContains;
+			MaterialObject=$scope.lstTypeOfMaterial;
+			FinishedObject=$scope.lstTypeOfFinishedFormulated;
+		}
+		else if(language="fr")    	 {
+			SubstratesObject=$scope.lstPkgSubstratesF;
+			TechnicalEffectsObject=$scope.lstPkgTechnicalEffectsF;    		 
+			FoodsObject=$scope.lstPkgTypeOfFoodsF;
+			ConditionsObject=$scope.lstPkgConditionsF;
+			ContainsObject=$scope.lstPkgContainsF;
+			MaterialObject=$scope.lstTypeOfMaterialF;
+			FinishedObject=$scope.lstTypeOfFinishedFormulatedF;
+		}
+		if(! $scope.product.pkgSubstrates) $scope.product.pkgSubstrates = {};
+		$scope.product.pkgSubstrates.lkpCategoryId=[];
+		if(!$scope.product.pkgTechnicalEffects ) $scope.product.pkgTechnicalEffects = {};
+		$scope.product.pkgTechnicalEffects.lkpCategoryId=[];
+		if(!$scope.product.pkgTypeOfFoods ) $scope.product.pkgTypeOfFoods = {};
+		$scope.product.pkgTypeOfFoods.lkpCategoryId=[];
+		if(!$scope.product.pkgContains) $scope.product.pkgContains = {};
+		$scope.product.pkgContains.lkpCategoryId=[];
+		if(!$scope.product.pkgConditions) $scope.product.pkgConditions = {};
+		$scope.product.pkgConditions.lkpCategoryId=[];
+		if(!$scope.product.typeOfMaterial) $scope.product.typeOfMaterial = {};
+		$scope.product.typeOfMaterial.lkpCategoryId=[];
+		if(!$scope.product.typeOfFinishedFormulated) $scope.product.typeOfFinishedFormulated = {};
+		$scope.product.typeOfFinishedFormulated.lkpCategoryId=[];
+
+		$scope.addCategoryForXml(SubstratesObject,$scope.product.pkgSubstrates.lkpCategoryId);
+		$scope.addCategoryForXml(TechnicalEffectsObject,$scope.product.pkgTechnicalEffects.lkpCategoryId);
+		$scope.addCategoryForXml(FoodsObject,$scope.product.pkgTypeOfFoods.lkpCategoryId);
+		$scope.addCategoryForXml(ConditionsObject,$scope.product.pkgConditions.lkpCategoryId);
+		$scope.addCategoryForXml(ContainsObject,$scope.product.pkgContains.lkpCategoryId);
+		$scope.addCategoryForXml(MaterialObject,$scope.product.typeOfMaterial.lkpCategoryId);
+		$scope.addCategoryForXml(FinishedObject,$scope.product.typeOfFinishedFormulated.lkpCategoryId);
+
+		$scope.saveHiddenFieldValues();
    	 	commonCtrlMethods.updateFormSaveUrlNOTIEBrowser($scope.exportSections,
 	    									$scope.exportExclusions,
 	    									$scope.nameSpace, $scope)
     };
     $scope.formDataChangeIEBrowserOnly = function() {
     	var language = $( "html" ).attr("lang");
-    
+		var SubstratesObject;
+		var TechnicalEffectsObject;
+		var FoodsObject;
+		var ConditionsObject;
+		var ContainsObject;
+		var MaterialObject;
+		var FinishedObject;
+		 
+		if(language=="en")
+		{
+		 	SubstratesObject=$scope.lstPkgSubstrates;
+			TechnicalEffectsObject=$scope.lstPkgTechnicalEffects;    		 
+		 	FoodsObject=$scope.lstPkgTypeOfFoods;
+			ConditionsObject=$scope.lstPkgConditions;
+			ContainsObject=$scope.lstPkgContains;
+			MaterialObject=$scope.lstTypeOfMaterial;
+			FinishedObject=$scope.lstTypeOfFinishedFormulated;
+		}
+		else if(language="fr")    	 {
+			SubstratesObject=$scope.lstPkgSubstratesF;
+			TechnicalEffectsObject=$scope.lstPkgTechnicalEffectsF;    		 
+			FoodsObject=$scope.lstPkgTypeOfFoodsF;
+			ConditionsObject=$scope.lstPkgConditionsF;
+			ContainsObject=$scope.lstPkgContainsF;
+			MaterialObject=$scope.lstTypeOfMaterialF;
+			FinishedObject=$scope.lstTypeOfFinishedFormulatedF;
+		}
+		$scope.product.pkgSubstrates.lkpCategoryId=[];
+		$scope.product.pkgTechnicalEffects.lkpCategoryId=[];
+		$scope.product.pkgTypeOfFoods.lkpCategoryId=[];
+		$scope.product.pkgConditions.lkpCategoryId=[];
+		$scope.product.pkgContains.lkpCategoryId=[];
+		$scope.product.typeOfMaterial.lkpCategoryId=[];
+		$scope.product.typeOfFinishedFormulated.lkpCategoryId=[];
+
+		$scope.addCategoryForXml(SubstratesObject,$scope.product.pkgSubstrates.lkpCategoryId);
+		$scope.addCategoryForXml(TechnicalEffectsObject,$scope.product.pkgTechnicalEffects.lkpCategoryId);
+		$scope.addCategoryForXml(FoodsObject,$scope.product.pkgTypeOfFoods.lkpCategoryId);
+		$scope.addCategoryForXml(ConditionsObject,$scope.product.pkgConditions.lkpCategoryId);
+		$scope.addCategoryForXml(ContainsObject,$scope.product.pkgContains.lkpCategoryId);
+		$scope.addCategoryForXml(MaterialObject,$scope.product.typeOfMaterial.lkpCategoryId);
+		$scope.addCategoryForXml(FinishedObject,$scope.product.typeOfFinishedFormulated.lkpCategoryId);
+
     	$scope.saveHiddenFieldValues();
 	    commonCtrlMethods.updateFormSaveUrlIEBrowserOnly($scope.exportSections,
 	    									$scope.exportExclusions,
 	    									$scope.nameSpace, $scope)
     };
+	$scope.callback = function(){
+		var language = $( "html" ).attr("lang");
+		var SubstratesObject;
+		var TechnicalEffectsObject;
+		var FoodsObject;
+		var ConditionsObject;
+		var ContainsObject;
+		var MaterialObject;
+		var FinishedObject;
+		 
+		if(language=="en")
+		{
+		 	SubstratesObject=$scope.lstPkgSubstrates;
+			TechnicalEffectsObject=$scope.lstPkgTechnicalEffects;    		 
+		 	FoodsObject=$scope.lstPkgTypeOfFoods;
+			ConditionsObject=$scope.lstPkgConditions;
+			ContainsObject=$scope.lstPkgContains;
+			MaterialObject=$scope.lstTypeOfMaterial;
+			FinishedObject=$scope.lstTypeOfFinishedFormulated;
+		}
+		else if(language="fr")    	 {
+			SubstratesObject=$scope.lstPkgSubstratesF;
+			TechnicalEffectsObject=$scope.lstPkgTechnicalEffectsF;    		 
+			FoodsObject=$scope.lstPkgTypeOfFoodsF;
+			ConditionsObject=$scope.lstPkgConditionsF;
+			ContainsObject=$scope.lstPkgContainsF;
+			MaterialObject=$scope.lstTypeOfMaterialF;
+			FinishedObject=$scope.lstTypeOfFinishedFormulatedF;
+		}
+//		$scope.product.pkgSubstrates.lkpCategoryId=[];
+//		$scope.product.pkgTechnicalEffects.lkpCategoryId=[];
+//		$scope.product.pkgTypeOfFoods.lkpCategoryId=[];
+//		$scope.product.pkgConditions.lkpCategoryId=[];
+//		$scope.product.pkgContains.lkpCategoryId=[];
+//		$scope.product.typeOfMaterial.lkpCategoryId=[];
+//		$scope.product.typeOfFinishedFormulated.lkpCategoryId=[];
+
+		$scope.setDropdownChecked(SubstratesObject, $scope.product.pkgSubstrates);
+		$scope.setDropdownChecked(TechnicalEffectsObject, $scope.product.pkgTechnicalEffects);
+		$scope.setDropdownChecked(FoodsObject, $scope.product.pkgTypeOfFoods);
+		$scope.setDropdownChecked(ConditionsObject, $scope.product.pkgConditions);
+		$scope.setDropdownChecked(ContainsObject, $scope.product.pkgContains);
+		$scope.setDropdownChecked(FinishedObject, $scope.product.typeOfFinishedFormulated);
+		$scope.setDropdownChecked(MaterialObject, $scope.product.typeOfMaterial);
+	}
+	$scope.setDropdownChecked = function(dropdownLst, obj){
+		if(! obj){
+			return ;
+		}
+		var categoryIds = obj["lkpCategoryId"];
+		if(! categoryIds){
+			return ;
+		}
+		angular.forEach(dropdownLst, function(item){
+			if(categoryIds.indexOf(item.id) != -1){
+				item.isSelected = true;
+			}
+		});
+		obj["lkpCategoryId"] = categoryIds.split(",");
+		
+	}
+	$scope.addCategoryForXml = function(object,productObjectCat)
+	{	 	 
+	 	$scope.addCategory(object,productObjectCat);
+	}
+
+	$scope.addCategory=function(object,productObjectCat)
+	{
+	    	 angular.forEach(object, function(value, key) 
+	 		{
+	 		    if(value.isSelected)
+	 		    {	
+	 		    	productObjectCat.push(value.id);
+	 		    }
+	 		});	
+	}
     $scope.saveAndOrShowDoc=function(href,filename)
     {
     	return commonCtrlMethods.saveAndOrShowDocumentFireFoxChrome(href);
@@ -603,7 +933,59 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
    	 		$scope.exportModel();
    	 	};
     };
+    $scope.reportTypeChange = function (){
+		if($scope.submission.lkpCaseTypeId == 707003){
+			DocumentMainTitle = 'Documents - Section 6';
+			submitTitleInsertVal = $scope.language == 'fr'?"":"How to Submit the Online Application Form - Section 7";
+			saveViewMainTitle1 = $scope.language == 'fr'?"":"How to Save the Online Application Form - Section 8";
+			saveViewMainTitle2 = $scope.language == 'fr'?"":"How to View/Edit a Saved Online Application Form - Section 9";
+		} else {
+			DocumentMainTitle = 'Documents - Section 4';
+			submitTitleInsertVal = $scope.language == 'fr'?"":"How to Submit the Online Application Form - Section 5";
+			saveViewMainTitle1 = $scope.language == 'fr'?"":"How to Save the Online Application Form - Section 6";
+			saveViewMainTitle2 = $scope.language == 'fr'?"":"How to View/Edit a Saved Online Application Form - Section 7";
+		}
+		$('#DocumentsTitle').html(DocumentMainTitle);
+		$('#submitTitleInsertVal').html(submitTitleInsertVal);
+		$('#saveViewMainTitle1').html(saveViewMainTitle1);
+		$('#saveViewMainTitle2').html(saveViewMainTitle2);
+	}
+    $scope.addIngredient = function () {
+       $scope.ingredients.ingredient.push({'lkpIngredientValidationId':'520068', 'mayContain': '0'});
+    };
+    $scope.deleteIngredient = function (index) {
+    	$scope.ingredients.ingredient.splice(index, 1);
+    	
+        var currentSize = $scope.ingredients.ingredient.length;
+      	
+      	// Set focus to the first element of the next ingredient block.
+      	// If there is no next block, set focus on the "Add ingredient" button.
+      	if (index == currentSize) {
+      		angular.element("#ingredient_addIngredient").focus();
+      	} else {
+      		$timeout(function () {
+      			angular.element("#ingredient_ingredientName_" + index).focus();
+			});
+      	}
+    };
     //----------------------------END OF IMPORT/EXPORT FUNCTIONS---------------------------------------------------------------------------
+  	$scope.toggleCheckboxes = function (items, index, names) {
+  		var list = $scope[items];
+  		var vars = names.split('.');
+  		if ( vars.length > 0){
+			var v =commonCtrlMethods.getLowestLevelObjectProperty($scope,names);
+  			if(v == null || typeof(v) == 'undefined'){
+				commonCtrlMethods.setLowestLevelObjectProperty($scope,names,[]);
+				v =commonCtrlMethods.getLowestLevelObjectProperty($scope,names);
+			}
+			var p = v.indexOf(list[index].id);
+			if(p > -1){
+				v.split(p,1);
+			} else {
+				v.push(list[index].id);
+			}
+  		}
+    };
 }]);
 
 function validateTotalNumberDocuments(groupClassName,errorMessage) {
