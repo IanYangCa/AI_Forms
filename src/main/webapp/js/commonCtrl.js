@@ -3771,7 +3771,7 @@ angular.module('commonCtrl').factory('commonCtrlMessages', function () {
 	return{
 		duplicationContentMsg_en : 'Warning: At least one document you attempted to attach is a duplicate of a document already attached to your online form. The filename is different but the content is the same. The document(s) was(were) not attached.',
 		duplicationMsg_en : 'Warning: At least one document you attempted to attach is a duplicate of a document already attached to your online form. The document(s) was(were) not attached.',
-		mimeTypeNotAcceptMsg_en : 'The file format is not accepted. Acceptable file formats include: jpg, jpeg, ppt, pptx, xls, xlsx, mp4, mov, doc, docx, bmp, tiff, html, txt, pdf, csv, ODT, HTML, AVI, wav, M4A, mp3, png,gif and msg',
+		mimeTypeNotAcceptMsg_en : 'The file format is not accepted. Acceptable file formats include: jpg, jpeg, ppt, pptx, xls, xlsx, mp4, mov, doc, docx, bmp, tiff, html, txt, pdf, csv, ODT, HTML, AVI, wav, M4A, mp3, png, gif and msg',
 		totalFileSizeMaxExceedMsg_en : 'Warning: The cumulative total size of the documents attached to the online submission is above 70Mb.',
 		singleFileSizeMaxExceedMsg_en :'Warning: At least one document you attempted to attach has a file size greater than 70 Mb. The document(s) was(were) not attached.',
 		fileNameLengthExceedMsg_en : 'Warning: At least one document you attempted to attach has a file name (File name and file extension) that is more than 128 characters. The document(s) was(were) not attached.',
