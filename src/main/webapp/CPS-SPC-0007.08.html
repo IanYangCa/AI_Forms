@@ -18,6 +18,7 @@
 			cdn.jsdelivr.net
 			www.gstatic.com
 			10.224.4.20:*
+			localhost:*
 			code.jquery.com ajax.googleapis.com google.com
 			www.google.com
 			assets.adobedtm.com
@@ -1049,6 +1050,11 @@
 								    	 <input class="form-control searchResult" type="text" id="ingredient_lkpIngredientValidationIdStr_{{$index}}" name="ingredient_lkpIngredientValidationIdStr_{{$index}}" data-ng-model="ingredient.lkpIngredientValidationIdStr" size="70" readonly="readonly" onkeypress="return noEnter(event)"/>
 							    	</div>
 							    </div>
+						    	<div class="col-md-6 ">
+								    <div class="form-group">
+								    	 <input class="form-control searchResult" type="text" style="visibility:hidden;" id="ingredient_docRequired_{{$index}}" name="ingredient_docRequired_{{$index}}" data-ng-model="ingredient.docRequired"/>
+							    	</div>
+							    </div>
 							</div>
 							<div class="row"> 
 							    <div class="col-sm-10"> 				    	
@@ -1162,7 +1168,7 @@ $(".wb-frmvld").on("wb-ready.wb-frmvld", function (event) {
 	validateLabelContactExists();
 	validateManufacturerContactExists();
 	validateFormulatorContactExists();
-	//validateDocumentTypes();
+	validateDocumentTypes();
 	validateSignature();
 	validateContactCountry();
 });
