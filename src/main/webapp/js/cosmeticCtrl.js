@@ -356,24 +356,45 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 	{
 		if(contact.sameAsNotifier)
 		{
-			contact.lkpContactContextId=submitter.lkpContactContextId;			
-			contact.organizationName=submitter.organizationName;
-			contact.address=submitter.address;
-			contact.city=submitter.city;
-			contact.postalCode=submitter.postalCode;
-			contact.lstCountry=submitter.lstCountry;
-			contact.otherCountry=submitter.otherCountry;
-			contact.country=submitter.country;
-			contact.lstProvince=submitter.lstProvince;
-			contact.lstState=submitter.lstState;
-			contact.region=submitter.region;
-			contact.provinceRegion=submitter.provinceRegion;
-			contact.website=submitter.website;
-			contact.personName=submitter.personName;
-			contact.titleWithinOrganization=submitter.titleWithinOrganization;
-			contact.email=submitter.email;
-			contact.telephoneNumber=submitter.telephoneNumber;
-			contact.faxNumber=submitter.faxNumber;
+			if(index = 0){
+				contact.lkpContactContextId=submitter.lkpContactContextId;			
+				contact.organizationName=submitter.organizationName;
+				contact.address=submitter.address;
+				contact.city=submitter.city;
+				contact.postalCode=submitter.postalCode;
+				contact.lstCountry=submitter.lstCountry;
+				contact.otherCountry=submitter.otherCountry;
+				contact.country=submitter.country;
+				contact.lstProvince=submitter.lstProvince;
+				contact.lstState=submitter.lstState;
+				contact.region=submitter.region;
+				contact.provinceRegion=submitter.provinceRegion;
+				contact.website=submitter.website;
+				contact.personName=submitter.personName;
+				contact.titleWithinOrganization=submitter.titleWithinOrganization;
+				contact.email=submitter.email;
+				contact.telephoneNumber=submitter.telephoneNumber;
+				contact.faxNumber=submitter.faxNumber;
+			} else {
+				contact.lkpContactContextId=$scope.contacts.contact[0].lkpContactContextId;			
+				contact.organizationName=$scope.contacts.contact[0].organizationName;
+				contact.address=$scope.contacts.contact[0].address;
+				contact.city=$scope.contacts.contact[0].city;
+				contact.postalCode=$scope.contacts.contact[0].postalCode;
+				contact.lstCountry=$scope.contacts.contact[0].lstCountry;
+				contact.otherCountry=$scope.contacts.contact[0].otherCountry;
+				contact.country=$scope.contacts.contact[0].country;
+				contact.lstProvince=$scope.contacts.contact[0].lstProvince;
+				contact.lstState=$scope.contacts.contact[0].lstState;
+				contact.region=$scope.contacts.contact[0].region;
+				contact.provinceRegion=$scope.contacts.contact[0].provinceRegion;
+				contact.website=$scope.contacts.contact[0].website;
+				contact.personName=$scope.contacts.contact[0].personName;
+				contact.titleWithinOrganization=$scope.contacts.contact[0].titleWithinOrganization;
+				contact.email=$scope.contacts.contact[0].email;
+				contact.telephoneNumber=$scope.contacts.contact[0].telephoneNumber;
+				contact.faxNumber=$scope.contacts.contact[0].faxNumber;
+			}
 		}
 		else
 		{
