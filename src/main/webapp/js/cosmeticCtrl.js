@@ -721,6 +721,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
     		    	lkpIngredId = $scope.mapStringToId(conditionType,lkpIngredientValidationIds,value);
     		    		value.lkpIngredientValidationId=lkpIngredId;
     		    		//value.lkpIngredientValidationIdStr=conditionType;
+						value.docRequired =data.conditions[0].docRequired;
     		    		value.registryConditionIdentE =data.conditions[0].id;
     		    		value.registryConditionIdentF = data.conditions[0].id;
     		    		value.conditionTextE=data.conditions[0].textEn;//conditionTextE;
@@ -1125,6 +1126,9 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 	    {"id": "717002", "name": "Personne qui a formulé le cosmétique ou un fabricant tiers"}
     ];
  
+	// !!!! IMPORTANT !!! 
+	// If you make changes to this list, make sure you update validateDocumentTypes() 
+	// so that the index is updated accodingly as well ! 
     $scope.lstDocumentTypesCosme= [                     
      {"id": "52023", "name": "Correspondence"},
      {"id": "52030", "name": "Evidence of Safety"},
@@ -1137,6 +1141,9 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
      {"id": "52089", "name": "Other Documents"}
     ];
                                                    
+	// !!!! IMPORTANT !!! 
+	// If you make changes to this list, make sure you update validateDocumentTypes() 
+	// so that the index is updated accodingly as well ! 
     $scope.lstDocumentTypesCosmeF= [
 	 {"id": "52023", "name": "Correspondance"},
 	 {"id": "52060", "name": "Étiquette - Marché"},                
@@ -1465,6 +1472,8 @@ function validateDocumentTypes() {
 	var msgEn='One or more ingredient is described as restricted on the <a href="https://www.canada.ca/en/health-canada/services/consumer-product-safety/cosmetics/cosmetic-ingredient-hotlist-prohibited-restricted-ingredients/hotlist.html" target="_blank">Cosmetic Ingredient Hotlist</a> . A copy of the label must be attached in Section 6 of the form. The document type to be selected must be “Label – Text” or “Label – Marketplace”';
 	var msgFr="Un ou plusieurs ingrédients sont décrits comme étant restreints sur la <a href='https://www.canada.ca/fr/sante-canada/services/securite-produits-consommation/cosmetiques/liste-critique-ingredients-cosmetiques-ingredients-interdits-usage-restreint/liste-critique.html' target='_blank'>Liste critique des ingrédients de cosmétiques</a>. Une copie de l'étiquette doit être jointe à la section 6 du formulaire. Le type de document à sélectionner doit être « Étiquette – Texte » ou « Étiquette – Marché ».";
 	var msg="";
+
+	var searchResult = $(".searchResult")
 	if(language=="fr") {
 		msg=msgFr;
 	} else {
@@ -1473,8 +1482,8 @@ function validateDocumentTypes() {
 	$.validator.addMethod("docTypeRequired", function() {	
 		var checkDoc = false;
 		var language = $( "html" ).attr("lang");
-		angular.forEach($(".searchResult"),function(element){
-			if("Restricted"==element.value || "Restreinte"==element.value){
+		angular.forEach(searchResult,function(element){
+			if("Restricted"==element.value || "Restreinte"==element.value || "DocRequired"==element.value){
 				checkDoc = true;
 			}
 		});
