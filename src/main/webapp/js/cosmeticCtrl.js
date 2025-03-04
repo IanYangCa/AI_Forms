@@ -354,9 +354,10 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 
 	$scope.sameNotifierChange=function(index,submitter,contact)
 	{
-		if(contact.sameAsNotifier)
+		if(contact.sameAsNotifier || contact.sameAs)
 		{
-			if(index = 0){
+			if(index == 0){
+				contact.sameAs = false;
 				contact.lkpContactContextId=submitter.lkpContactContextId;			
 				contact.organizationName=submitter.organizationName;
 				contact.address=submitter.address;
@@ -376,6 +377,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 				contact.telephoneNumber=submitter.telephoneNumber;
 				contact.faxNumber=submitter.faxNumber;
 			} else {
+				contact.sameAsNotifier = false;
 				contact.lkpContactContextId=$scope.contacts.contact[0].lkpContactContextId;			
 				contact.organizationName=$scope.contacts.contact[0].organizationName;
 				contact.address=$scope.contacts.contact[0].address;
