@@ -648,8 +648,10 @@
 	   					</div>
 	   				</div>
 		    		<div class="row">
-				   		<div class="col-md-6 ">							
-									<input type="checkbox" id="contact_sameAsNotifier_{{$index}}"  name="contact_sameAsNotifier_{{$index}}" data-ng-model="contact.sameAsNotifier" data-ng-change="sameNotifierChange($index,submitter,contact)" ><label for="contact_sameAsNotifier_{{$index}}" >&#160;&#160;Same as Notifier</label>
+				   		<div class="col-md-6 ">						
+							<input type="checkbox" id="contact_sameAsNotifier_{{$index}}"  name="contact_sameAsNotifier_{{$index}}" data-ng-model="contact.sameAsNotifier" data-ng-change="sameNotifierChange(0,submitter,contact)" ><label for="contact_sameAsNotifier_{{$index}}" >&#160;&#160;Same as Notifier</label><span data-ng-if="$index > 0"> or </span>
+							<br>		
+							<span data-ng-if="$index > 0"><input type="checkbox" id="contact_sameAs_{{$index}}"  name="contact_sameAs_{{$index}}" data-ng-model="contact.sameAs" data-ng-change="sameContactChange($index,submitter,contact)" ><label for="contact_sameAsNotifier_{{$index}}" >&#160;&#160;Same as</label></span>
 						</div>
 						<div class="col-md-6 "> 
 							<div class="form-group"><label for="contact_lkpContactContextId_{{$index}}" class="required"><span class="field-name">Contact Type</span> <strong class="required">(required)</strong></label>
