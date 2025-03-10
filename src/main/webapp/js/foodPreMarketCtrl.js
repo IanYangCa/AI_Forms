@@ -224,7 +224,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 	//----------------------------START FOOD LIST---------------------------------------------------------------------------
     $scope.lstFoodTypes = [
         {"id": "527061", "name": "Food Additives"},
-//        {"id": "707003", "name": "Food Packaging Material"},
+        {"id": "707003", "name": "Food Packaging Material"},
         {"id": "570851", "name": "Human Milk Fortifier"},
         {"id": "531125", "name": "Infant Formula"},
         {"id": "550600", "name": "New Infant Formula Ingredient"},
@@ -239,7 +239,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
         {"id": "570851", "name": "Fortifiant pour lait humain"},
         {"id": "550600", "name": "Ingrédient nouveau dans une préparation pour nourrisson"},
         {"id": "669961", "name": "Initiative de transparence"},
-//        {"id": "707003", "name": "Matériau d’emballage alimentaire"},
+        {"id": "707003", "name": "Matériau d’emballage alimentaire"},
         {"id": "531124", "name": "Nouveaux aliments"},
         {"id": "531125", "name": "Préparations pour nourrissons"}
     ];
@@ -360,7 +360,6 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
     ];
     $scope.lstPkgSubstrates = [
 		{"id": "707028", "name": "Ionomers"},
-		{"id": "707029", "name": "Others"},
 		{"id": "707030", "name": "Papers"},
 		{"id": "707031", "name": "Polyamides"},
 		{"id": "707034", "name": "Polycarbonates"},
@@ -371,11 +370,11 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 		{"id": "707037", "name": "Polystyrenes"},
 		{"id": "707038", "name": "Polyvinyl Alcohols"},
 		{"id": "707039", "name": "Polyvinyl Chlorides"},
-		{"id": "707040", "name": "Polyvinylidene Chlorides"}
+		{"id": "707040", "name": "Polyvinylidene Chlorides"},
+		{"id": "707029", "name": "Others"}
 	];
     $scope.lstPkgSubstratesF = [
 		{"id": "707028", "name": "Ionomères"},                                 
-		{"id": "707029", "name": "Autre"},
 		{"id": "707030", "name": "Papiers"},                                 
 		{"id": "707031", "name": "Polyadmides"},
 		{"id": "707034", "name": "Poly(éthylène-acétates de vinyle)"},                                 
@@ -387,6 +386,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 		{"id": "707038", "name": "Alcools polyvinyliques"},                                 
 		{"id": "707039", "name": "Chlorures de polyvinyle"},
 		{"id": "707040", "name": "Chlorures de polyvinylidène"},
+		{"id": "707029", "name": "Autre"}
 	];
 	$scope.lstPkgTechnicalEffects = [
 		{"id": "707041", "name": "Antifog"},
@@ -397,13 +397,13 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 		{"id": "707046", "name": "Filler"},
 		{"id": "707047", "name": "Impact Modifier"},
 		{"id": "707048", "name": "Nucleating"},
-		{"id": "707049", "name": "Other"},
 		{"id": "708000", "name": "Pigment"},
 		{"id": "708001", "name": "Plasticizer"},
 		{"id": "708002", "name": "Processing Aid"},
 		{"id": "708003", "name": "Release or Lubricant"},
 		{"id": "708004", "name": "Stabilizer"},
-		{"id": "708005", "name": "Ultraviolet Absorber"}
+		{"id": "708005", "name": "Ultraviolet Absorber"},
+		{"id": "707049", "name": "Other"}
 	];
 	$scope.lstPkgTechnicalEffectsF = [
 		{"id": "707041", "name": "Anti-buée"},
@@ -414,13 +414,13 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 		{"id": "707046", "name": "Charge"},
 		{"id": "707047", "name": "Modificateur d'impact"},
 		{"id": "707048", "name": "Nucléation"},
-		{"id": "707049", "name": "Autre"},
 		{"id": "708000", "name": "Pigment"},
 		{"id": "708001", "name": "Plastifiant"},
 		{"id": "708002", "name": "Agent technologiques"},            
 		{"id": "708003", "name": "Agent de démoulage ou lubrifiant"},
 		{"id": "708004", "name": "Stabilisateur"},                   
-		{"id": "708005", "name": "Absorbeur d'ultraviolets"}        
+		{"id": "708005", "name": "Absorbeur d'ultraviolets"},        
+		{"id": "707049", "name": "Autre"}
 	];
 	$scope.lstPkgTypeOfFoods = [
 		{"id": "708019", "name": "Acidic"},
@@ -447,12 +447,12 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 		{"id": "707018", "name": "Hot Fill Temperatures up to 66ºC"},
 		{"id": "707019", "name": "Hot Fill Over 66ºC"},
 		{"id": "707020", "name": "Irradiation"},
-		{"id": "707021", "name": "Other"},
 		{"id": "707022", "name": "Refrigerated Temperature Conditions"},
 		{"id": "707023", "name": "Temperatures up to 65.5ºC"},
 		{"id": "707024", "name": "Temperatures up to 100ºC"},
 		{"id": "707025", "name": "Temperatures up to 121ºC"},
-		{"id": "707026", "name": "Temperatures Above 121ºC"}
+		{"id": "707026", "name": "Temperatures Above 121ºC"},
+		{"id": "707021", "name": "Other"}
 	];
 	$scope.lstPkgConditionsF = [
 		{"id": "707015", "name": "Températures ambiantes et inférieures"},
@@ -461,12 +461,12 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 		{"id": "707018", "name": "Températures de remplissage à chaud jusqu'à 66ºC"},
 		{"id": "707019", "name": "Remplissage à chaud à plus de 66ºC"},
 		{"id": "707020", "name": "Irradiation"},
-		{"id": "707021", "name": "Autre"},
 		{"id": "707022", "name": "Conditions de température réfrigérée"},
 		{"id": "707023", "name": "Températures jusqu'à 65,5ºC"},                     
 		{"id": "707024", "name": "Températures jusqu'à 100ºC"},                      
 		{"id": "707025", "name": "Températures jusqu'à 121ºC"},                      
-		{"id": "707026", "name": "Températures supérieures à 121ºC"}                
+		{"id": "707026", "name": "Températures supérieures à 121ºC"},                
+		{"id": "707021", "name": "Autre"}
 	];
 	$scope.lstPkgContains = [
 		{"id": "707027", "name": "Nanomaterial"}
@@ -478,19 +478,19 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 		{"id": "708026", "name": "Glass"},
 		{"id": "708027", "name": "Metal"},
 		{"id": "708028", "name": "Nanomaterial"},
-		{"id": "708029", "name": "Other"},
 		{"id": "708030", "name": "Paper or Paperboard"},
 		{"id": "708031", "name": "Plastic"},
-		{"id": "708032", "name": "Recycled Material"}
+		{"id": "708032", "name": "Recycled Material"},
+		{"id": "708029", "name": "Other"}
 	];
 	$scope.lstTypeOfMaterialF = [
 		{"id": "708026", "name": "Verre"},
 		{"id": "708027", "name": "Métal"},
 		{"id": "708028", "name": "Nanomatériau"},
-		{"id": "708029", "name": "Autre"},
 		{"id": "708030", "name": "Papier ou carton"},
 		{"id": "708031", "name": "Plastique"},
-		{"id": "708032", "name": "Matériaux recyclés"}
+		{"id": "708032", "name": "Matériaux recyclés"},
+		{"id": "708029", "name": "Autre"}
 	];
 	$scope.lstTypeOfFinishedFormulated = [
 		{"id": "708006", "name": "Adhesive"},
@@ -502,10 +502,10 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 		{"id": "708012", "name": "Gloves"},
 		{"id": "708013", "name": "Laminated Material"},
 		{"id": "708014", "name": "Netting"},
-		{"id": "708015", "name": "Other"},
 		{"id": "708016", "name": "Polymer or Resin"},
 		{"id": "708017", "name": "Printing Ink"},
 		{"id": "708018", "name": "Repeated Use"},
+		{"id": "708015", "name": "Other"}
 	];
 	$scope.lstTypeOfFinishedFormulatedF = [
 		{"id": "708006", "name": "Adhésif"},
@@ -517,10 +517,10 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 		{"id": "708012", "name": "Gants"},
 		{"id": "708013", "name": "Matériel Laminé"},
 		{"id": "708014", "name": "Filet"},
-		{"id": "708015", "name": "Autre"},                          
 		{"id": "708016", "name": "Polymère ou résine"},             
 		{"id": "708017", "name": "Encre d’imprimerie"},             
 		{"id": "708018", "name": "Usage répété"},                   
+		{"id": "708015", "name": "Autre"}                          
 	];
     //----------------------------END OF LIST----------------------------------------------------------------------------------------
     
@@ -934,16 +934,17 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
    	 	};
     };
     $scope.reportTypeChange = function (){
+		var language = $("html").attr("lang");
 		if($scope.submission.lkpCaseTypeId == 707003){
 			DocumentMainTitle = 'Documents - Section 6';
-			submitTitleInsertVal = $scope.language == 'fr'?"":"How to Submit the Online Application Form - Section 7";
-			saveViewMainTitle1 = $scope.language == 'fr'?"":"How to Save the Online Application Form - Section 8";
-			saveViewMainTitle2 = $scope.language == 'fr'?"":"How to View/Edit a Saved Online Application Form - Section 9";
+			submitTitleInsertVal = language == 'fr'?"Comment soumettre le formulaire d’application en ligne - Section 7":"How to Submit the Online Application Form - Section 7";
+			saveViewMainTitle1 = language == 'fr'?"Comment sauvegarder le formulaire d’application en ligne - Section 8":"How to Save the Online Application Form - Section 8";
+			saveViewMainTitle2 = language == 'fr'?"Comment visionner/modifier le formulaire d’application en ligne - Section 9":"How to View/Edit a Saved Online Application Form - Section 9";
 		} else {
 			DocumentMainTitle = 'Documents - Section 4';
-			submitTitleInsertVal = $scope.language == 'fr'?"":"How to Submit the Online Application Form - Section 5";
-			saveViewMainTitle1 = $scope.language == 'fr'?"":"How to Save the Online Application Form - Section 6";
-			saveViewMainTitle2 = $scope.language == 'fr'?"":"How to View/Edit a Saved Online Application Form - Section 7";
+			submitTitleInsertVal = language == 'fr'?"Comment soumettre le formulaire d’application en ligne - Section 5":"How to Submit the Online Application Form - Section 5";
+			saveViewMainTitle1 = language == 'fr'?"Comment sauvegarder le formulaire d’application en ligne - Section 6":"How to Save the Online Application Form - Section 6";
+			saveViewMainTitle2 = language == 'fr'?"Comment visionner/modifier le formulaire d’application en ligne - Section 7":"How to View/Edit a Saved Online Application Form - Section 7";
 		}
 		$('#DocumentsTitle').html(DocumentMainTitle);
 		$('#submitTitleInsertVal').html(submitTitleInsertVal);

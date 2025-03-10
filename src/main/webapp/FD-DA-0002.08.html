@@ -100,7 +100,9 @@
             <div class="row">
                 <div class="col-md-6 pull-left">
                     <div class="form-group"><label for="submission_lkpCaseTypeId" class="required"><span class="field-name">Type de produit </span> <strong class="required">(obligatoire)</strong></label> 
-                            <select class="form-control" check-food-type id="submission_lkpCaseTypeId" name="submission_lkpCaseTypeId" ng-model="submission.lkpCaseTypeId" required>
+                            <select class="form-control" check-food-type id="submission_lkpCaseTypeId" name="submission_lkpCaseTypeId" 
+                            	data-ng-change="reportTypeChange()"
+                            	data-ng-model="submission.lkpCaseTypeId" required>
                                 <option value="">Sélectionner le type de produit</option>
                                 <option ng-repeat="obj in lstFoodTypesF" value="{{obj.id}}">{{obj.name}}</option>
                             </select></div>
@@ -763,11 +765,11 @@
          </div>
          <div class="row">	     	
 		    <div class="col-sm-10"> 
-                 <div class="form-group"><label for="product_productDescription" class="required"><span class="field-name">Veuillez fournir des renseignements additionnels concernant votre produit ou substance. Par exemple, le but d'utilisation ou une description sommaire de votre demande.</span> <strong class="required">(obligatoire)</strong></label><br> 
+                 <div class="form-group"><label for="product_productDescription" class="required"><span class="field-name">Veuillez fournir une description de votre produit ou substance. Par exemple, le but d'utilisation ou une description sommaire de votre demande.</span> <strong class="required">(obligatoire)</strong></label><br> 
                        <div id="characterRemaining"><small>Caractères restants : <span>{{2000-product.productDescription.length}}</span></small></div>
                        <textarea class="form-control word-wrap hidden-print" msd-elastic id="product_productDescription" name="product_productDescription" 
                                 ng-model="product.productDescription" ng-trim="false" required 
-                                placeholder="Renseignements additionnels concernant votre produit ou substance" rows="5" cols="100" maxlength="2000"
+                                placeholder="Renseignements concernant votre produit ou substance" rows="5" cols="100" maxlength="2000"
                                 ng-change="copyText(product.productDescription, 'product_productDescription')">
                        </textarea>
                        <div class="panel panel-default visible-print">
@@ -778,7 +780,209 @@
                  </div>
             </div>
          </div>
-    </div>     
+    </div>
+    
+    <div id="SubstanceCharacteristics" data-ng-if="submission.lkpCaseTypeId == 707003 && submission.lkpCaseSubtypeId == 707006">
+       <h2>Caractéristiques du produit - Section 4</h2>
+       <div class="row">
+	      <div class="col-sm-12">
+   			<fieldset class="checkboxFieldset">							
+				<legend>Substrat</legend>																	
+				<div data-ng-repeat ="item in lstPkgSubstratesF" class="col-sm-6">
+					<input type="checkbox" name="product_pkgSubstrates" data-ng-model="item.isSelected"  
+					 data-ng-checked="product.pkgSubstrates.lkpCategoryId.indexOf(item.id) > -1"
+					id="pkgSubstrate_{{$index}}" value="{{item.id}}"/>
+					<label for="pkgSubstrate_{{$index}}" format-txt-to-html-substrate-product class="alignCheckboxLabel">{{item.name}}</label>
+<!-- 					 data-ng-click="toggleCheckboxes('lstPkgSubstrates', $index, 'product.pkgSubstrates.lkpCategoryId')" -->
+				</div>
+			</fieldset>
+	      </div>
+	   </div>
+       <div class="row">
+	      <div class="col-sm-12">
+   			<fieldset class="checkboxFieldset">							
+				<legend>Effet technique</legend>																	
+				<div data-ng-repeat ="item in lstPkgTechnicalEffectsF" class="col-sm-6">
+					<input type="checkbox" name="product_pkgTechnicalEffects" data-ng-model="item.isSelected"  
+					id="pkgTechnicalEffect_{{$index}}" value="{{item.id}}" />
+					<label for="pkgTechnicalEffect_{{$index}}" format-txt-to-html-substrate-product class="alignCheckboxLabel">{{item.name}}</label>
+<!-- 					 data-ng-checked="product.pkgTechnicalEffects.lkpCategoryId.indexOf(item.id) > -1"
+
+ 					 data-ng-click="toggleCheckboxes('lstPkgTechnicalEffects', $index, 'product.pkgTechnicalEffects.lkpCategoryId')" -->
+				</div>
+			</fieldset>
+	      </div>
+	   </div>
+       <div class="row">
+	      <div class="col-sm-12">
+   			<fieldset class="checkboxFieldset">							
+				<legend>Type d'aliment</legend>																	
+				<div data-ng-repeat ="item in lstPkgTypeOfFoodsF" class="col-sm-6">
+					<input type="checkbox" name="product_pkgTypeOfFoods" data-ng-model="item.isSelected"  
+					id="pkgTypeOfFood_{{$index}}" value="{{item.id}}"/>
+					<label for="pkgTypeOfFood_{{$index}}" format-txt-to-html-substrate-product class="alignCheckboxLabel">{{item.name}}</label>
+<!-- 					 data-ng-checked="product.pkgTypeOfFoods.lkpCategoryId.indexOf(item.id) > -1"
+					 data-ng-click="toggleCheckboxes('lstPkgTypeOfFoods', $index, 'product.pkgTypeOfFoods.lkpCategoryId')" -->
+				</div>
+			</fieldset>
+	      </div>
+	   </div>
+       <div class="row">
+	      <div class="col-sm-12">
+   			<fieldset class="checkboxFieldset">							
+				<legend>Conditions d'utilisation</legend>																	
+				<div data-ng-repeat ="item in lstPkgConditionsF" class="col-sm-6">
+					<input type="checkbox" name="product_pkgConditions" data-ng-model="item.isSelected"  
+					id="pkgCondition_{{$index}}" value="{{item.id}}"/>
+					<label for="pkgCondition_{{$index}}" format-txt-to-html-substrate-product class="alignCheckboxLabel">{{item.name}}</label>
+<!-- 					 data-ng-checked="product.pkgConditions.lkpCategoryId.indexOf(item.id) > -1"
+					 data-ng-click="toggleCheckboxes('lstPkgConditions', $index, 'product.pkgConditions.lkpCategoryId')" -->
+				</div>
+			</fieldset>
+	      </div>
+	   </div>
+       <div class="row">
+	      <div class="col-sm-12">
+   			<fieldset class="checkboxFieldset">							
+				<legend>Contient</legend>																	
+				<div data-ng-repeat ="item in lstPkgContainsF" class="col-sm-6">
+					<input type="checkbox" name="product_pkgContains" data-ng-model="item.isSelected"  
+					id="pkgContain_{{$index}}" value="{{item.id}}"/>
+					<label for="pkgContain_{{$index}}" format-txt-to-html-substrate-product class="alignCheckboxLabel">{{item.name}}</label>
+<!--					 data-ng-checked="product.pkgContains.lkpCategoryId.indexOf(item.id) > -1"
+ 					 data-ng-click="toggleCheckboxes('lstPkgContains', $index, 'product.pkgContains.lkpCategoryId')" -->
+				</div>
+			</fieldset>
+	      </div>
+	   </div>
+    </div>
+
+	<div id="productCharacteristics"  data-ng-if="submission.lkpCaseTypeId == 707003 && submission.lkpCaseSubtypeId != 707006">
+       <h2>Caractéristiques des substances – Section 4</h2>
+       <div class="row">
+	      <div class="col-sm-12">
+   			<fieldset class="checkboxFieldset">							
+				<legend>Type de matériel</legend>																	
+				<div data-ng-repeat ="item in lstTypeOfMaterialF" class="col-sm-6">
+					<input type="checkbox" name="product_typeOfMaterial" data-ng-model="item.isSelected"  
+					id="typeOfMaterial_{{$index}}" value="{{item.id}}"/>
+					<label for="typeOfMaterial_{{$index}}" format-txt-to-html-substrate-product class="alignCheckboxLabel">{{item.name}}</label>
+<!-- 					 data-ng-checked="product.typeOfMaterial.lkpCategoryId.indexOf(item.id) > -1"  -->
+				</div>
+			</fieldset>
+	      </div>
+	   </div>
+       <div class="row">
+	      <div class="col-sm-12">
+   			<fieldset class="checkboxFieldset">							
+				<legend>Type de produit fini ou formulé</legend>																	
+				<div data-ng-repeat ="item in lstTypeOfFinishedFormulatedF" class="col-sm-6">
+					<input type="checkbox" name="product_typeOfFinishedFormulated" data-ng-model="item.isSelected" 
+					 id="typeOfFinishedFormulated_{{$index}}" value="{{item.id}}"/>
+					<label for="typeOfFinishedFormulated_{{$index}}" format-txt-to-html-substrate-product class="alignCheckboxLabel">{{item.name}}</label>
+<!--					 data-ng-checked="product.typeOfFinishedFormulated.lkpCategoryId.indexOf(item.id) > -1"
+ 					 data-ng-click="toggleCheckboxes('lstTypeOfFinishedFormulated', $index, 'product.typeOfFinishedFormulated.lkpCategoryId')" -->
+				</div>
+			</fieldset>
+	      </div>
+	   </div>
+       <div class="row">
+	      <div class="col-sm-12">
+   			<fieldset class="checkboxFieldset">							
+				<legend>Type d'aliment</legend>																	
+				<div data-ng-repeat ="item in lstPkgTypeOfFoodsF" class="col-sm-6">
+					<input type="checkbox" name="product_pkgTypeOfFoods" data-ng-model="item.isSelected" 
+					 id="pkgTypeOfFood_{{$index}}" value="{{item.id}}"/>
+					<label for="pkgTypeOfFood_{{$index}}" format-txt-to-html-substrate-product class="alignCheckboxLabel">{{item.name}}</label>
+<!--					 data-ng-checked="product.pkgTypeOfFoods.lkpCategoryId.indexOf(item.id) > -1"
+ 					 data-ng-click="toggleCheckboxes('lstPkgTypeOfFoods', $index, 'product.pkgTypeOfFoods.lkpCategoryId')" -->
+				</div>
+			</fieldset>
+	      </div>
+	   </div>
+       <div class="row">
+	      <div class="col-sm-12">
+   			<fieldset class="checkboxFieldset">							
+				<legend>Conditions d'utilisation</legend>																	
+				<div data-ng-repeat ="item in lstPkgConditionsF" class="col-sm-6">
+					<input type="checkbox" name="product_pkgConditions" data-ng-model="item.isSelected" 
+					id="pkgCondition_{{$index}}" value="{{item.id}}"/>
+					<label for="pkgCondition_{{$index}}" format-txt-to-html-substrate-product class="alignCheckboxLabel">{{item.name}}</label>
+<!-- 					 data-ng-checked="product.pkgConditions.lkpCategoryId.indexOf(item.id) > -1"
+data-ng-click="toggleCheckboxes('lstPkgConditions', $index, 'product.pkgConditions.lkpCategoryId')" -->
+				</div>
+			</fieldset>
+	      </div>
+	   </div>
+	</div>
+	
+	<div id="productCharacteristics"  data-ng-if="submission.lkpCaseTypeId == 707003 ">
+       <h2>Ingrédients du produit  – Section 5</h2>
+       <p>
+Entrez un ingrédient par ligne en utilisant le nom commercial, la nomenclature de l'Union internationale de chimie pure et appliquée (IUPAC) ou le numéro du Chemical Abstracts Service (CAS). Veuillez vérifier l'orthographe, la ponctuation et les espaces supplémentaires. Si vous saisissez la concentration exacte, saisissez la même valeur dans les champs « % de concentration inférieure » et « % de concentration supérieure ». Cochez « Peut contenir » si l'ingrédient est variable. 
+      </p>
+       <div class="panel panel-primary" data-ng-repeat="ingredient in ingredients.ingredient track by $index" on-finish-render-ingredients>
+	   		<div class="panel-heading"><h3 class="panel-title">Ingredient {{$index + 1}}</h3></div>
+	   		<div class="panel-body">
+		   		<div class="row">
+		   			<div class="col-md-9 form-group pull-left">
+			   			<label for="ingredient_ingredientName_{{$index}}" class="required"><span class="field-name">Nom ou numéro CAS</span> 
+			   			<strong class="required">(obligatoire)</strong></label>
+	    				<textarea class="form-control word-wrap hidden-print " msd-elastic id="ingredient_ingredientName_{{$index}}" name="ingredient_ingredientName_{{$index}}" 
+	    				       data-ng-model="ingredient.ingredientName" data-ng-required="ingredient.otherChemicalName == ''" placeholder="Ingredient Name or CAS Number" rows="1" cols="150" maxlength="2000"
+	    				       data-ng-change="copyText(ingredient.ingredientName, 'ingredient_ingredientName_{{$index}}')">
+		    			</textarea>
+		   			</div>
+		   		</div>
+		   		<div class="row">
+		   			<div class="col-md-9 form-group pull-left">
+			   			<label for="ingredient_ingredientName_{{$index}}" class="required"><span class="field-name">Nom du fournisseur</span> 
+			   			<strong class="required">(obligatoire)</strong></label>
+	    				<textarea class="form-control word-wrap hidden-print " msd-elastic id="ingredient_supplierName_{{$index}}" name="ingredient_supplierName_{{$index}}" 
+	    				       data-ng-model="ingredient.supplierName"  placeholder="Supplier Name" rows="1" cols="150" maxlength="2000"
+	    				       data-ng-change="copyText(ingredient.supplierName, 'ingredient_supplierName_{{$index}}')">
+		    			</textarea>
+		   			</div>
+		   		</div>
+           	 	<div class="row">
+			    	<div class="col-md-9 pull-left">
+						<div class="form-group"><label for="ingredient_mayContain_{{$index}}"><span class="field-name">Peut contenir</span></label>
+								<input type="checkbox" id="ingredient_mayContain_{{$index}}" class="may_contain" name="ingredient_mayContain_{{$index}}" 
+								data-ng-model="ingredient.mayContain" data-ng-true-value="'1'" data-ng-false-value="'0'" 
+								title="May Contain: Ingredient is variable"/>
+						</div>								  		
+					</div>
+				</div>
+			    <div class="row">
+			        <div class="col-md-9 pull-left">				    	    		
+					     <div class="form-group"><label for="ingredient_lowerlimit_{{$index}}" class="required"><span class="field-name">Concentration inférieure % (nombre entre 0 et 100, format : 99 ou 99.999999)</span> <strong class="required">(required)</strong></label>
+						      <input class="form-control ingredLimit_validation lowerLimit_validation" type="text" id="ingredient_lowerlimit_{{$index}}" 
+						      name="ingredient_lowerlimit_{{$index}}" data-ng-model="ingredient.lowerlimit" data-ng-disabled="showHideLabel('range',$index)"
+						      data-ng-change="resetRangeDropDownMenu(ingredient)" placeholder="Lower Concentration %" required size="30" onkeypress="return noEnter(event)"/>
+	   				     </div>
+	   				</div>				    	
+			    </div>
+			    <div class="row">
+			   		<div class="col-md-9 pull-left">
+						 <div class="form-group"><label for="ingredient_upperlimit_{{$index}}" class="required"><span class="field-name">Concentration supérieure % (nombre entre 0 et 100, format : 99 ou 99.999999)</span> <strong class="required">(required)</strong></label>
+							<input class="form-control ingredLimit_validation upperLimit_validation" type="text" id="ingredient_upperlimit_{{$index}}" 
+							name="ingredient_upperlimit_{{$index}}" data-ng-model="ingredient.upperlimit" data-ng-disabled="showHideLabel('range', $index)"
+							data-ng-change="resetRangeDropDownMenu(ingredient)" placeholder="Upper Concentration %" required size="30" onkeypress="return noEnter(event)"/>
+	   					</div>
+			    	</div>
+			    </div>				  
+		   	</div>
+	   		<div data-ng-show="{{ingredients.ingredient.length > 1}}"><button type="button" data-ng-disabled="isAutoFill" 
+	   			class="btn btn-lg btn-danger pull-right" confirm-click="deleteIngredient($index)" data-ng-confirm-box="{{deleteIngredientMsg}}:{{$index + 1}}">Enlever ingrédient # {{$index + 1}}
+	         	 		</button>
+	        </div>
+		</div> 
+		<div class="row" data-ng-show="ingredients.ingredient.length < 150">
+   			<button type="button" data-ng-disabled="isAutoFill" id="ingredient_addIngredient" class="btn btn-lg btn-primary pull-left" data-ng-click="addIngredient()">Ajouter un ingrédient</button>
+   		</div>
+		
+	</div>	
+
     <div id="document">
   		<div common-documents-main-food></div>
   	</div>

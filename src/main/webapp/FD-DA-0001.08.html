@@ -789,10 +789,10 @@
         </div>
         <div class="row">	     	
 		    <div class="col-sm-10"> 
-                <div class="form-group"><label for="product_productDescription" class="required"><span class="field-name">Provide additional information regarding your product / substance. For example, the purpose of use or a summary description of your application.</span> <strong class="required">(required)</strong></label><br>
+                <div class="form-group"><label for="product_productDescription" class="required"><span class="field-name">Provide a description of your product / substance. For example, the purpose of use or a summary description of your application.</span> <strong class="required">(required)</strong></label><br>
                      <div id="characterRemaining"><small>Characters remaining: <span>{{2000-product.productDescription.length}}</span></small></div>
                      <textarea class="form-control word-wrap hidden-print" msd-elastic id="product_productDescription" name="product_productDescription" 
-                           data-ng-model="product.productDescription" data-ng-trim="false" required placeholder="Additional information regarding your product / substance" 
+                           data-ng-model="product.productDescription" data-ng-trim="false" required placeholder="Information regarding your product / substance" 
                            rows="5" cols="100" maxlength="2000" data-ng-change="copyText(product.productDescription, 'product_productDescription')">
                      </textarea>
                      <div class="panel panel-default visible-print">
@@ -952,7 +952,7 @@ Enter one ingredient per line using the trade name, the International Union of P
 			   			<label for="ingredient_ingredientName_{{$index}}" class="required"><span class="field-name">Name or CAS Number</span> 
 			   			<strong class="required">(required)</strong></label>
 	    				<textarea class="form-control word-wrap hidden-print " msd-elastic id="ingredient_ingredientName_{{$index}}" name="ingredient_ingredientName_{{$index}}" 
-	    				       data-ng-model="ingredient.ingredientName" data-ng-required="ingredient.otherChemicalName == ''" placeholder="Ingredient Name" rows="1" cols="150" maxlength="2000"
+	    				       data-ng-model="ingredient.ingredientName" data-ng-required="ingredient.otherChemicalName == ''" placeholder="Ingredient Name or CAS Number" rows="1" cols="150" maxlength="2000"
 	    				       data-ng-change="copyText(ingredient.ingredientName, 'ingredient_ingredientName_{{$index}}')">
 		    			</textarea>
 		   			</div>
@@ -962,7 +962,7 @@ Enter one ingredient per line using the trade name, the International Union of P
 			   			<label for="ingredient_ingredientName_{{$index}}" class="required"><span class="field-name">Supplier Name</span> 
 			   			<strong class="required">(required)</strong></label>
 	    				<textarea class="form-control word-wrap hidden-print " msd-elastic id="ingredient_supplierName_{{$index}}" name="ingredient_supplierName_{{$index}}" 
-	    				       data-ng-model="ingredient.supplierName"  placeholder="Ingredient Name" rows="1" cols="150" maxlength="2000"
+	    				       data-ng-model="ingredient.supplierName"  placeholder="Supplier Name" rows="1" cols="150" maxlength="2000"
 	    				       data-ng-change="copyText(ingredient.supplierName, 'ingredient_supplierName_{{$index}}')">
 		    			</textarea>
 		   			</div>
