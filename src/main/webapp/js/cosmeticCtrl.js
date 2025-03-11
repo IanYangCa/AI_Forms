@@ -377,8 +377,12 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 				contact.telephoneNumber=submitter.telephoneNumber;
 				contact.faxNumber=submitter.faxNumber;
 			} else {
+				var sameAsNode = document.getElementById("sameAs_" + index);
+				var selected = document.getElementById("contact_lkpContactContextId_0");
+				var text = selected.options[selected.selectedIndex].text;
+				sameAsNode.innerHTML = text;
 				contact.sameAsNotifier = false;
-				contact.lkpContactContextId=$scope.contacts.contact[0].lkpContactContextId;			
+//				contact.lkpContactContextId=$scope.contacts.contact[0].lkpContactContextId;			
 				contact.organizationName=$scope.contacts.contact[0].organizationName;
 				contact.address=$scope.contacts.contact[0].address;
 				contact.city=$scope.contacts.contact[0].city;
@@ -1228,7 +1232,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
        	                 {'name':'otherCountry'},{'name':'lstProvince'},{'name':'lstState'},{'name':'hiddenProvinceRegion'},{'name':'region'}]},
        	                 {'section': 'contacts.contact', 'fields': [{'name':'lstCountry'}, {'name':'sameAsNotifier'},
        	                 {'name':'otherCountry'},{'name':'lstProvince'},{'name':'lstState'},{'name':'hiddenProvinceRegion'},{'name':'region'}]},
-       	                 {'section': 'ingredients.ingredient', 'fields': [{'name':'lkpIngredientValidationIdStr'},{'name':'range'},{'name':'errorMessage'},{'name':'contain'},{'name':'ingredientList'}]}, 
+       	                 {'section': 'ingredients.ingredient', 'fields': [{'name':'lkpIngredientValidationIdStr'},{'name':'errorMessage'},{'name':'contain'},{'name':'ingredientList'}]}, 
        	                 {'section': 'form', 'fields': [{'name': 'instructions'}, {'name': 'assignCaseNo'}, {'name': 'submissionNo'},{'name':'formEnvironment'}]},
        	                 {'section': 'documents.document', 'fields': [{'name': 'fileDataUrl'},{'name':'fileSize'}]}];
        	                    
