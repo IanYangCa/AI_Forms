@@ -1148,7 +1148,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
     $scope.lstContactTypesF_cn= [		
         {"id": "51764", "name": "l'agent"},                    
         {"id": "51765", "name": "létiquette contact"},                    
-	    {"id": "51751", "name": " le fabricant"},
+	    {"id": "51751", "name": "le fabricant"},
 	    {"id": "51749", "name": "l'importateur"},
 	    {"id": "717002", "name": "le personne que a formulé le cosmétique ou un fabricant"}
     ];
