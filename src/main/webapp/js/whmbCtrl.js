@@ -1585,7 +1585,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 							$scope.submission.totalFee += $scope.feeTable[1].value[1][scale] * 10;
 							$scope.submission.totalFee += $scope.feeTable[1].value[2][scale] * ($scope.submission.totalRefile - 25);
 						} else {
-							$scope.submission.totalFee += $scope.feeTable[1].value[0][scale] * ($scope.submission.totalRefile - 15);
+							$scope.submission.totalFee += $scope.feeTable[1].value[1][scale] * ($scope.submission.totalRefile - 15);
 						}
 					} else {
 						$scope.submission.totalFee += $scope.feeTable[1].value[0][scale] * $scope.submission.totalRefile
