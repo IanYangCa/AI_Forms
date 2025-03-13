@@ -1471,6 +1471,7 @@ angular.module('commonCtrl').directive('commonMessageDisplay', function() {
 					$scope.fileUploadButtonText = "Browse...";
 					$scope.selectProgramText= "Select Document Type";
 					$scope.chooseFileUpload="Choose File";
+					$scope.fileNameErrorMsg = commonCtrlMessages.fileNameErrorMsg_en;
 
 				}
 				else if (language=='fr')
@@ -1485,6 +1486,7 @@ angular.module('commonCtrl').directive('commonMessageDisplay', function() {
 					$scope.singleFileSizeMaxExceedMsg=commonCtrlMessages.singleFileSizeMaxExceedMsg_fr;
 					$scope.fileNameLengthExceedMsg=commonCtrlMessages.fileNameLengthExceedMsg_fr;
 					$scope.fileUploadSuccessMsg=commonCtrlMessages.fileUploadSuccessMsg_fr;
+					$scope.fileNameErrorMsg = commonCtrlMessages.fileNameErrorMsg_fr;
 					
 					$scope.numFileUploadMsg=commonCtrlLabels.numFileUploadMsg_fr;
 					$scope.totalFileSizeUploadMsg=commonCtrlLabels.totalFileSizeUploadMsg_fr;
@@ -2160,7 +2162,19 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 							var fileUnit=scope.fileUnit;
 							
 
-							//Check for filename length
+							//Check for filename special characters
+							isMatch =commonCtrlMethods.checkFileName(filename);
+							errorMessage=scope.fileNameErrorMsg;
+							totalFileSizeVal=totalFileSizeVal+size;
+							if(isMatch)
+							{
+								//stores a list of file error messages
+								fileCheckingError.push({'errorMessage':errorMessage+ " ("+filename+")"});
+								totalFileSizeVal=totalFileSizeVal-size;
+								isMatchReject=true;
+							};						
+
+														//Check for filename length
 							isMatch =commonCtrlMethods.checkFileNameLength(filename);
 							errorMessage=fileNameLengthExceedMsg;
 							totalFileSizeVal=totalFileSizeVal+size;
@@ -2413,6 +2427,16 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 		    	
 			},
 
+			//Check file has : * ? <>
+			checkFileName:function(filename)
+			{
+				var isMatch=false;
+
+				if(filename && filename.length > 0) {
+				    return isMatch=filename.search(/[*?<>:\/\|]/)>-1;
+				}
+				return isMatch;
+			},			
 			checkFileNameLength:function(filename)
 			{
 				var isMatch=false;
@@ -3777,6 +3801,7 @@ angular.module('commonCtrl').factory('commonCtrlMessages', function () {
 		fileNameLengthExceedMsg_en : 'Warning: At least one document you attempted to attach has a file name (File name and file extension) that is more than 128 characters. The document(s) was(were) not attached.',
 		fileUploadSuccessMsg_en:'Confirmation: The document(s) selected was(were) attached successfully to the form.',
 		fileUploadFailed_en: 'Warning: The selected document(s) failed to attach to the form. See warning on form for details.',
+		fileNameErrorMsg_en: "File name is not allowed these character(s) (, ), :, /, |, *, ?.",
 	
 		fileUploadFailed_fr: "Avertissement : Le(s) document(s) sélectionné(s) n'a (ont) pas été joint(s) au formulaire. Voir l’avertissement sur le formulaire pour les détails.",
 
@@ -3787,6 +3812,7 @@ angular.module('commonCtrl').factory('commonCtrlMessages', function () {
 		singleFileSizeMaxExceedMsg_fr :'Avertissement : Au moins un document que vous avez tenté d\'ajouter a une taille plus de 70 Mo. Le(s) document(s) n\'a(ont) pas été ajouté(s).',
 		fileNameLengthExceedMsg_fr : 'Avertissement : Au moins un document que vous avez tenté d\'ajouter a un nom de fichier (nom et extension de fichier) qui dépasse 128 caractères. Le(s) document(s) n\'a(ont) pas été ajouté(s).',
 		fileUploadSuccessMsg_fr:'Confirmation: Le(s) document(s) sélectionné(s) a(ont) été ajouté(s) avec succès au formulaire en ligne.',
+		fileNameErrorMsg_fr: "File name is not allowed these character(s)  (, ), :, *, ?, /, |. ",
 	
 	caseAndSbmssnNoMsgIncidentForms_en:'The Case Number and Submission Number are assigned by Health Canada when you submit the form.',	
 	caseAndSbmssnNoMsgIncidentForms_fr:'Le Numéro de cas et le Numéro de soumission sont attribués par Santé Canada quand vous soumettez le formulaire en ligne.',	
@@ -4842,9 +4868,11 @@ function createCustomAlert(txt) {
 	var BUTTON_TEXT_NO = "okay";	
 	if(d.getElementById("dialoxBox")) return;
 	const viewportHeight = window.innerHeight || document.documentElement.clientHeight || document.body.clientHeight;
+	const viewportWidth = window.innerWidth || document.documentElement.clientWidth || document.body.clientWidth;
 
 
 	const desiredHeight = Math.min(viewportHeight * 0.4, 300); // Limit to 400px max
+	const desiredWidth  = Math.min(viewportWidth * 0.4, 450);
 	mObj = d.getElementsByTagName("main")[0].appendChild(d.createElement("div"));
 	mObj.id = "dialoxBox";
 	mObj.style.height = desiredHeight + "px";
@@ -4853,7 +4881,7 @@ function createCustomAlert(txt) {
 
 
 	if(d.all && !window.opera) alertObj.style.top = document.documentElement.scrollTop + "px";
-	//alertObj.style.left = (desiredWidth - alertObj.offsetWidth)/2 + "px";
+	alertObj.style.left = (desiredWidth - alertObj.offsetWidth)/2 + "px";
 	alertObj.style.visiblity="visible";
 	h1 = alertObj.appendChild(d.createElement("h1"));
 	h1.appendChild(d.createTextNode(TITLE));
