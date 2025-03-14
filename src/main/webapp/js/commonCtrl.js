@@ -2145,6 +2145,7 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 				var totalFileSizeVal=totalFileSize.size;
 				var	isFileRejected=false;
 				var isMatchReject=false;
+				var rejectedFiles = [];
 				if (files && files.length) 
 				{ 		      	    
 					//store list of rejcted files
@@ -2169,7 +2170,8 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 							if(isMatch)
 							{
 								//stores a list of file error messages
-								fileCheckingError.push({'errorMessage':errorMessage+ " ("+filename+")"});
+								fileCheckingError.push({'errorMessage':errorMessage+ " ( "+filename+" )"});
+								rejectedFiles.push(filename);
 								totalFileSizeVal=totalFileSizeVal-size;
 								isMatchReject=true;
 							};						
@@ -2181,7 +2183,8 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 							if(isMatch)
 							{
 								//stores a list of file error messages
-								fileCheckingError.push({'errorMessage':errorMessage+ " ("+filename+")"});
+								fileCheckingError.push({'errorMessage':errorMessage+ " ( "+filename+" )"});
+								rejectedFiles.push(filename);
 								totalFileSizeVal=totalFileSizeVal-size;
 								isMatchReject=true;
 							};						
@@ -2192,7 +2195,8 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 							if(isMatch)
 							{
 								//stores a list of file error messages
-								fileCheckingError.push({'errorMessage':errorMessage+ " ("+filename+")"});
+								fileCheckingError.push({'errorMessage':errorMessage+ " ( "+filename+" )"});
+								rejectedFiles.push(filename);
 								totalFileSizeVal=totalFileSizeVal-size;
 								isMatchReject=true;
 							};
@@ -2202,7 +2206,8 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 							if(isMatch)
 							{
 								//stores a list of file error messages
-								fileCheckingError.push({'errorMessage':errorMessage+ " ("+filename+")"});
+								fileCheckingError.push({'errorMessage':errorMessage+ " ( "+filename+" )"});
+								rejectedFiles.push(filename);
 								totalFileSizeVal=totalFileSizeVal-size;
 								isMatchReject=true;
 							}
@@ -2211,14 +2216,16 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 							if(isSizeMaxExceed==1)
 							{
 								//stores a list of file error messages
-								fileCheckingError.push({'errorMessage':singleFileSizeMaxExceedMsg+ " ("+filename+")\n"});
+								fileCheckingError.push({'errorMessage':singleFileSizeMaxExceedMsg+ " ( "+filename+" )\n"});
+								rejectedFiles.push(filename);
 								totalFileSizeVal=totalFileSizeVal-size;
 								isMatchReject=true;
 							}
 							else if(isSizeMaxExceed==2)
 							{
 								//stores a list of file error messages
-								fileCheckingError.push({'errorMessage':totalFileSizeMaxExceedMsg + " ("+filename+")"});
+								fileCheckingError.push({'errorMessage':totalFileSizeMaxExceedMsg + " ( "+filename+" )"});
+								rejectedFiles.push(filename);
 								totalFileSizeVal=totalFileSizeVal-size;
 								isMatchReject=true;
 								
@@ -2232,7 +2239,7 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 							//end of file check							
 							reader=null;
 					});
-				    if(isMatchReject)
+				    if(isMatchReject && files.length <= rejectedFiles.length )
 		        	{	
 		        		scope.$apply(function () {filesRejected;});		
 		        		fileSuccessMessage.successMessage="";
@@ -2253,17 +2260,19 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 				    	$(files).each(function () {	 
 				    		var reader = new FileReader();
 				    		var filename=this.name;
-				    		var size = this.size;
-				    		var fileUnit=scope.fileUnit;
-							//Use fileReader to load the file and store into documents array
-							var preDocumentsNumber = documents.length;
-							var isFileRejected = commonCtrlMethods.processFile(commonCtrlMethods,reader,filename,size,documents,duplicationMsg,fileCheckingError,totalFileSize,fileSuccessMessage,
-									fileUploadSuccessMsg,filesRejected,scope,fileUnit,isMatchReject,totalFileSizeVal);
-							if(isFileRejected){
-								
-							} else {
-								reader.readAsDataURL(this); 
-								reader=null;
+							if(rejectedFiles.indexOf(filename) < 0){
+								var size = this.size;
+								var fileUnit=scope.fileUnit;
+								//Use fileReader to load the file and store into documents array
+								//var preDocumentsNumber = documents.length;
+								var isFileRejected = commonCtrlMethods.processFile(commonCtrlMethods,reader,filename,size,documents,duplicationMsg,fileCheckingError,totalFileSize,fileSuccessMessage,
+										fileUploadSuccessMsg,filesRejected,scope,fileUnit,isMatchReject,totalFileSizeVal);
+								if(isFileRejected){
+									
+								} else {
+									reader.readAsDataURL(this); 
+									reader=null;
+								}
 							}
 						});
 				    	
