@@ -743,6 +743,7 @@
     
     <div id="product">
        <h2>Substance ou produit - Section 3</h2>
+       <p>Cochez toutes les cases qui s'appliquent à votre produit d'emballage alimentaire</p>
        <div class="row">	     	
 		    <div class="col-sm-10"> 
                  <div class="form-group"><div ng-show="product.lkpProductTypeId==1"><label for="product_productBrandName" class="required"><span class="field-name">Nom du produit </span> <strong class="required">(obligatoire)</strong></label><br></div>
@@ -783,7 +784,8 @@
     </div>
     
     <div id="SubstanceCharacteristics" data-ng-if="submission.lkpCaseTypeId == 707003 && submission.lkpCaseSubtypeId == 707006">
-       <h2>Caractéristiques du produit - Section 4</h2>
+       <h2>Caractéristiques du produit - Section 3A</h2>
+       <p>Cochez toutes les cases qui s'appliquent à votre produit d'emballage alimentaire</p>
        <div class="row">
 	      <div class="col-sm-12">
    			<fieldset class="checkboxFieldset">							
@@ -858,7 +860,8 @@
     </div>
 
 	<div id="productCharacteristics"  data-ng-if="submission.lkpCaseTypeId == 707003 && submission.lkpCaseSubtypeId != 707006">
-       <h2>Caractéristiques des substances – Section 4</h2>
+       <h2>Caractéristiques des substances – Section 3B</h2>
+       <p>Cochez toutes les cases qui s'appliquent à votre substance d'emballage alimentaire.</p>
        <div class="row">
 	      <div class="col-sm-12">
    			<fieldset class="checkboxFieldset">							
@@ -917,7 +920,7 @@ data-ng-click="toggleCheckboxes('lstPkgConditions', $index, 'product.pkgConditio
 	</div>
 	
 	<div id="productCharacteristics"  data-ng-if="submission.lkpCaseTypeId == 707003 ">
-       <h2>Ingrédients du produit  – Section 5</h2>
+       <h2>Ingrédients du produit  – Section 3C</h2>
        <p>
 Entrez un ingrédient par ligne en utilisant le nom commercial, la nomenclature de l'Union internationale de chimie pure et appliquée (IUPAC) ou le numéro du Chemical Abstracts Service (CAS). Veuillez vérifier l'orthographe, la ponctuation et les espaces supplémentaires. Si vous saisissez la concentration exacte, saisissez la même valeur dans les champs « % de concentration inférieure » et « % de concentration supérieure ». Cochez « Peut contenir » si l'ingrédient est variable. 
       </p>

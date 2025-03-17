@@ -934,7 +934,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
    	 	};
     };
     $scope.reportTypeChange = function (){
-		var language = $("html").attr("lang");
+/*		var language = $("html").attr("lang");
 		if($scope.submission.lkpCaseTypeId == 707003){
 			DocumentMainTitle = 'Documents - Section 6';
 			submitTitleInsertVal = language == 'fr'?"Comment soumettre le formulaire d’application en ligne - Section 7":"How to Submit the Online Application Form - Section 7";
@@ -950,7 +950,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 		$('#submitTitleInsertVal').html(submitTitleInsertVal);
 		$('#saveViewMainTitle1').html(saveViewMainTitle1);
 		$('#saveViewMainTitle2').html(saveViewMainTitle2);
-	}
+*/	}
     $scope.addIngredient = function () {
        $scope.ingredients.ingredient.push({'lkpIngredientValidationId':'520068', 'mayContain': '0'});
     };
