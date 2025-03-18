@@ -784,6 +784,82 @@
     </div>
     
     <div id="SubstanceCharacteristics" data-ng-if="submission.lkpCaseTypeId == 707003 && submission.lkpCaseSubtypeId == 707006">
+       <h2>Caractéristiques des substances - Section 3B</h2>
+       <p>Select all boxes that apply to your food packaging substance.</p>
+       <div class="row">
+	      <div class="col-sm-12">
+   			<fieldset class="checkboxFieldset">							
+				<legend>Substrate</legend>																	
+				<div data-ng-repeat ="item in lstPkgSubstrates" class="col-sm-6">
+					<input type="checkbox" name="product_pkgSubstrates" data-ng-model="item.isSelected"  
+					 data-ng-checked="product.pkgSubstrates.lkpCategoryId.indexOf(item.id) > -1"
+					id="pkgSubstrate_{{$index}}" value="{{item.id}}"/>
+					<label for="pkgSubstrate_{{$index}}" format-txt-to-html-substrate-product class="alignCheckboxLabel">{{item.name}}</label>
+<!-- 					 data-ng-click="toggleCheckboxes('lstPkgSubstrates', $index, 'product.pkgSubstrates.lkpCategoryId')" -->
+				</div>
+			</fieldset>
+	      </div>
+	   </div>
+       <div class="row">
+	      <div class="col-sm-12">
+   			<fieldset class="checkboxFieldset">							
+				<legend>Technical Effect</legend>																	
+				<div data-ng-repeat ="item in lstPkgTechnicalEffects" class="col-sm-6">
+					<input type="checkbox" name="product_pkgTechnicalEffects" data-ng-model="item.isSelected"  
+					id="pkgTechnicalEffect_{{$index}}" value="{{item.id}}" />
+					<label for="pkgTechnicalEffect_{{$index}}" format-txt-to-html-substrate-product class="alignCheckboxLabel">{{item.name}}</label>
+<!-- 					 data-ng-checked="product.pkgTechnicalEffects.lkpCategoryId.indexOf(item.id) > -1"
+
+ 					 data-ng-click="toggleCheckboxes('lstPkgTechnicalEffects', $index, 'product.pkgTechnicalEffects.lkpCategoryId')" -->
+				</div>
+			</fieldset>
+	      </div>
+	   </div>
+       <div class="row">
+	      <div class="col-sm-12">
+   			<fieldset class="checkboxFieldset">							
+				<legend>Type of Food</legend>																	
+				<div data-ng-repeat ="item in lstPkgTypeOfFoods" class="col-sm-6">
+					<input type="checkbox" name="product_pkgTypeOfFoods" data-ng-model="item.isSelected"  
+					id="pkgTypeOfFood_{{$index}}" value="{{item.id}}"/>
+					<label for="pkgTypeOfFood_{{$index}}" format-txt-to-html-substrate-product class="alignCheckboxLabel">{{item.name}}</label>
+<!-- 					 data-ng-checked="product.pkgTypeOfFoods.lkpCategoryId.indexOf(item.id) > -1"
+					 data-ng-click="toggleCheckboxes('lstPkgTypeOfFoods', $index, 'product.pkgTypeOfFoods.lkpCategoryId')" -->
+				</div>
+			</fieldset>
+	      </div>
+	   </div>
+       <div class="row">
+	      <div class="col-sm-12">
+   			<fieldset class="checkboxFieldset">							
+				<legend>Conditions of Use</legend>																	
+				<div data-ng-repeat ="item in lstPkgConditions" class="col-sm-6">
+					<input type="checkbox" name="product_pkgConditions" data-ng-model="item.isSelected"  
+					id="pkgCondition_{{$index}}" value="{{item.id}}"/>
+					<label for="pkgCondition_{{$index}}" format-txt-to-html-substrate-product class="alignCheckboxLabel">{{item.name}}</label>
+<!-- 					 data-ng-checked="product.pkgConditions.lkpCategoryId.indexOf(item.id) > -1"
+					 data-ng-click="toggleCheckboxes('lstPkgConditions', $index, 'product.pkgConditions.lkpCategoryId')" -->
+				</div>
+			</fieldset>
+	      </div>
+	   </div>
+       <div class="row">
+	      <div class="col-sm-12">
+   			<fieldset class="checkboxFieldset">							
+				<legend>Contains</legend>																	
+				<div data-ng-repeat ="item in lstPkgContains" class="col-sm-6">
+					<input type="checkbox" name="product_pkgContains" data-ng-model="item.isSelected"  
+					id="pkgContain_{{$index}}" value="{{item.id}}"/>
+					<label for="pkgContain_{{$index}}" format-txt-to-html-substrate-product class="alignCheckboxLabel">{{item.name}}</label>
+<!--					 data-ng-checked="product.pkgContains.lkpCategoryId.indexOf(item.id) > -1"
+ 					 data-ng-click="toggleCheckboxes('lstPkgContains', $index, 'product.pkgContains.lkpCategoryId')" -->
+				</div>
+			</fieldset>
+	      </div>
+	   </div>
+    </div>
+
+    <div id="SubstanceCharacteristics" data-ng-if="submission.lkpCaseTypeId == 707003 && submission.lkpCaseSubtypeId != 707006">
        <h2>Caractéristiques du produit - Section 3A</h2>
        <p>Cochez toutes les cases qui s'appliquent à votre produit d'emballage alimentaire</p>
        <div class="row">
@@ -859,8 +935,8 @@
 	   </div>
     </div>
 
-	<div id="productCharacteristics"  data-ng-if="submission.lkpCaseTypeId == 707003 && submission.lkpCaseSubtypeId != 707006">
-       <h2>Caractéristiques des substances – Section 3B</h2>
+	<div id="productCharacteristics"  data-ng-if="submission.lkpCaseTypeId == 707003 && submission.lkpCaseSubtypeId == 707006">
+       <h2>Caractéristiques des substances – Section 3A</h2>
        <p>Cochez toutes les cases qui s'appliquent à votre substance d'emballage alimentaire.</p>
        <div class="row">
 	      <div class="col-sm-12">
