@@ -820,6 +820,10 @@
 <!-- 					 data-ng-click="toggleCheckboxes('lstPkgSubstrates', $index, 'product.pkgSubstrates.lkpCategoryId')" -->
 				</div>
 			</fieldset>
+			<div data-ng-if="lstPkgSubstrates[12].isSelected" class="form-group col-md-12">
+				<label for="otherSubsttate" class="required"><span class="field-name">Other Substrate</span>: </label>
+				<input type="text" name="otherSubsttate" id="otherSubsttate" data-ng-model="product.other.otherSubstrate" size="60">
+			</div>
 	      </div>
 	   </div>
        <div class="row">
@@ -835,6 +839,10 @@
  					 data-ng-click="toggleCheckboxes('lstPkgTechnicalEffects', $index, 'product.pkgTechnicalEffects.lkpCategoryId')" -->
 				</div>
 			</fieldset>
+			<div data-ng-if="lstPkgTechnicalEffects[14].isSelected" class="form-group col-md-12">
+				<label for="otherTechnicalEffect" class="required"><span class="field-name">Other technical effect</span>: </label>
+				<input type="text" name="otherTechnicalEffect" id="otherTechnicalEffect" data-ng-model="product.other.otherTechnicalEffect" required size="60">
+			</div>
 	      </div>
 	   </div>
        <div class="row">
@@ -863,13 +871,17 @@
 					 data-ng-click="toggleCheckboxes('lstPkgConditions', $index, 'product.pkgConditions.lkpCategoryId')" -->
 				</div>
 			</fieldset>
+			<div data-ng-if="lstPkgConditions[lstPkgConditions.length -1].isSelected" class="form-group col-md-12">
+				<label for="otherConditionOfUse" class="required"><span class="field-name">Other condition of use</span>: </label>
+				<input type="text" name="otherConditionOfUse" id="otherConditionOfUse" data-ng-model="product.other.otherConditionOfUse" required size="60">
+			</div>
 	      </div>
 	   </div>
        <div class="row">
 	      <div class="col-sm-12">
    			<fieldset class="checkboxFieldset">							
 				<legend>Contains</legend>																	
-				<div data-ng-repeat ="item in lstPkgContains" class="col-sm-6">
+				<div data-ng-repeat ="item in lstPkgContains" class="col-sm-12">
 					<input type="checkbox" name="product_pkgContains" data-ng-model="item.isSelected"  
 					id="pkgContain_{{$index}}" value="{{item.id}}"/>
 					<label for="pkgContain_{{$index}}" format-txt-to-html-substrate-product class="alignCheckboxLabel">{{item.name}}</label>
@@ -883,7 +895,7 @@
 
 	<div id="productCharacteristics"  data-ng-if="submission.lkpCaseTypeId == 707003 && submission.lkpCaseSubtypeId != 707006">
        <h2>Product Characteristics – Section 3A</h2>
-       <p> Select all boxes that apply to your food packaging substance.</p>
+       <p> Select all boxes that apply to your food packaging product.</p>
        <div class="row">
 	      <div class="col-sm-12">
    			<fieldset class="checkboxFieldset">							
@@ -895,6 +907,10 @@
 <!-- 					 data-ng-checked="product.typeOfMaterial.lkpCategoryId.indexOf(item.id) > -1"  -->
 				</div>
 			</fieldset>
+			<div data-ng-if="lstTypeOfMaterial[lstTypeOfMaterial.length -1].isSelected" class="form-group col-md-12">
+				<label for="otherTypeOfMaterial" class="required"><span class="field-name">Other type of material</span>: </label>
+				<input type="text" name="otherTypeOfMaterial" id="otherTypeOfMaterial" data-ng-model="product.other.otherTypeOfMaterial" required size="60">
+			</div>
 	      </div>
 	   </div>
        <div class="row">
@@ -909,6 +925,10 @@
  					 data-ng-click="toggleCheckboxes('lstTypeOfFinishedFormulated', $index, 'product.typeOfFinishedFormulated.lkpCategoryId')" -->
 				</div>
 			</fieldset>
+			<div data-ng-if="lstTypeOfFinishedFormulated[lstTypeOfFinishedFormulated.length -1].isSelected" class="form-group col-md-12">
+				<label for="otherTypeOfFinishedFormulated" class="required"><span class="field-name">Other type of Finished or Formulated Product</span>: </label>
+				<input type="text" name="otherTypeOfFinishedFormulated" id="otherTypeOfFinishedFormulated" data-ng-model="product.other.otherTypeOfFinishedFormulated" required size="60">
+			</div>
 	      </div>
 	   </div>
        <div class="row">
@@ -937,6 +957,10 @@
 data-ng-click="toggleCheckboxes('lstPkgConditions', $index, 'product.pkgConditions.lkpCategoryId')" -->
 				</div>
 			</fieldset>
+			<div data-ng-if="lstPkgConditions[lstPkgConditions.length -1].isSelected" class="form-group col-md-12">
+				<label for="otherConditionOfUse" class="required"><span class="field-name">Other condition of use</span>: </label>
+				<input type="text" name="otherConditionOfUse" id="otherConditionOfUse" data-ng-model="product.other.otherConditionOfUse" required size="60">
+			</div>
 	      </div>
 	   </div>
 	</div>

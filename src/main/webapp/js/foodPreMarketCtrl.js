@@ -469,10 +469,12 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 		{"id": "707021", "name": "Autre"}
 	];
 	$scope.lstPkgContains = [
-		{"id": "707027", "name": "Nanomaterial"}
+		{"id": "707027", "name": "Nanomaterial"},
+		{"id": "723000", "name": "Recycled Material"}
 	];
 	$scope.lstPkgContainsF = [
-		{"id": "707027", "name": "Nanomatériau"}
+		{"id": "707027", "name": "Nanomatériau"},
+		{"id": "723000", "name": "Matériaux recycles"}
 	];
 	$scope.lstTypeOfMaterial = [
 		{"id": "708026", "name": "Glass"},
