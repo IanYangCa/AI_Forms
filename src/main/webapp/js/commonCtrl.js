@@ -2442,7 +2442,7 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 				var isMatch=false;
 
 				if(filename && filename.length > 0) {
-				    return isMatch=filename.search(/[*?<>:\/\|\(\)"',]/)>-1;
+				    return isMatch=filename.search(/[*?<>:\/\|\(\)"'\,]/)>-1;
 				}
 				return isMatch;
 			},			
