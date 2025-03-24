@@ -2176,7 +2176,7 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 								isMatchReject=true;
 							};						
 
-														//Check for filename length
+							//Check for filename length
 							isMatch =commonCtrlMethods.checkFileNameLength(filename);
 							errorMessage=fileNameLengthExceedMsg;
 							totalFileSizeVal=totalFileSizeVal+size;
