@@ -2442,7 +2442,7 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 				var isMatch=false;
 
 				if(filename && filename.length > 0) {
-				    return isMatch=filename.search(/[*?<>:\/\|]/)>-1;
+				    return isMatch=filename.search(/[*?<>:\/\|\(\)"',]/)>-1;
 				}
 				return isMatch;
 			},			
@@ -3810,7 +3810,7 @@ angular.module('commonCtrl').factory('commonCtrlMessages', function () {
 		fileNameLengthExceedMsg_en : 'Warning: At least one document you attempted to attach has a file name (File name and file extension) that is more than 128 characters. The document(s) was(were) not attached.',
 		fileUploadSuccessMsg_en:'Confirmation: The document(s) selected was(were) attached successfully to the form.',
 		fileUploadFailed_en: 'Warning: The selected document(s) failed to attach to the form. See warning on form for details.',
-		fileNameErrorMsg_en: "File name is not allowed these character(s) (, ), :, /, |, *, ?.",
+		fileNameErrorMsg_en: "These character(s) are not allowed in file names: (, ), :, /, |, *, ?.",
 	
 		fileUploadFailed_fr: "Avertissement : Le(s) document(s) sélectionné(s) n'a (ont) pas été joint(s) au formulaire. Voir l’avertissement sur le formulaire pour les détails.",
 
@@ -3821,7 +3821,7 @@ angular.module('commonCtrl').factory('commonCtrlMessages', function () {
 		singleFileSizeMaxExceedMsg_fr :'Avertissement : Au moins un document que vous avez tenté d\'ajouter a une taille plus de 70 Mo. Le(s) document(s) n\'a(ont) pas été ajouté(s).',
 		fileNameLengthExceedMsg_fr : 'Avertissement : Au moins un document que vous avez tenté d\'ajouter a un nom de fichier (nom et extension de fichier) qui dépasse 128 caractères. Le(s) document(s) n\'a(ont) pas été ajouté(s).',
 		fileUploadSuccessMsg_fr:'Confirmation: Le(s) document(s) sélectionné(s) a(ont) été ajouté(s) avec succès au formulaire en ligne.',
-		fileNameErrorMsg_fr: "File name is not allowed these character(s)  (, ), :, *, ?, /, |. ",
+		fileNameErrorMsg_fr: "ces caractères ne sont pas autorisés dans les noms de fichiers:  (, ), :, *, ?, /, |. ",
 	
 	caseAndSbmssnNoMsgIncidentForms_en:'The Case Number and Submission Number are assigned by Health Canada when you submit the form.',	
 	caseAndSbmssnNoMsgIncidentForms_fr:'Le Numéro de cas et le Numéro de soumission sont attribués par Santé Canada quand vous soumettez le formulaire en ligne.',	
