@@ -4876,15 +4876,17 @@ function createCustomAlert(txt) {
 	var TITLE="MESSAGE  ";
 	var BUTTON_TEXT_NO = "okay";	
 	if(d.getElementById("dialoxBox")) return;
-	const viewportHeight = window.innerHeight || document.documentElement.clientHeight || document.body.clientHeight;
-	const viewportWidth = window.innerWidth || document.documentElement.clientWidth || document.body.clientWidth;
+	var viewportHeight = window.innerHeight || document.documentElement.clientHeight || document.body.clientHeight;
+	var viewportWidth = window.innerWidth || document.documentElement.clientWidth || document.body.clientWidth;
 
 
-	const desiredHeight = Math.min(viewportHeight * 0.4, 300); // Limit to 400px max
-	const desiredWidth  = Math.min(viewportWidth * 0.4, 450);
+	var desiredHeight = Math.min(viewportHeight * 0.4, 300); // Limit to 400px max
+	var desiredWidth  = viewportWidth * 0.4;
 	mObj = d.getElementsByTagName("main")[0].appendChild(d.createElement("div"));
 	mObj.id = "dialoxBox";
 	mObj.style.height = desiredHeight + "px";
+	mObj.style.width = desiredWidth + "px";
+	mObj.style.left = (viewportWidth - desiredWidth) / 2 + "px";
 	alertObj = mObj.appendChild(d.createElement("div"));
 	alertObj.id = "boxMsg";
 
@@ -4903,7 +4905,25 @@ function createCustomAlert(txt) {
 	btn.focus();
 	btn.onclick = function() { removeCustomAlert(); return false};
 	alertObj.style.display = "block";
-	alertObj.style.width = "80%";
+	alertObj.style.width = desiredWidth + "px";
+	window.addEventListener("resize", function(){
+		var viewportWidth = window.innerWidth || document.documentElement.clientWidth || document.body.clientWidth;
+		var desiredWidth  = Math.min(viewportWidth * 0.4, 450);
+		
+		mObj = document.getElementById('dialoxBox');
+		mObj.style.width = desiredWidth + "px";
+		mObj = document.getElementById('boxMsg');
+		if(viewportWidth < 450){
+			mObj.style['margin-left'] = "0px";
+			mObj.style.width = viewportWidth + "px";
+			alertObj.style.left = "0px";
+		} else {
+			mObj.style['margin-left'] = (viewportWidth - desiredWidth) / 4 + "px";
+			mObj.style.width = desiredWidth + "px";
+			alertObj.style.left = (desiredWidth - alertObj.offsetWidth)/2 + "px";
+		}
+
+	});
 };
 
 function createCustomConfirm(txt) {
