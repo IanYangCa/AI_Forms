@@ -1507,6 +1507,14 @@ function validateDocumentTypes() {
 		msg=msgEn;
 	}
 	$.validator.addMethod("docTypeRequired", function() {	
+	
+	
+		//find all the buttons
+		var searchButtonList = $(".searchButton");
+		angular.forEach(searchButtonList, function(searchButton){
+			searchButton.click();
+		});
+		
 		var checkDoc = false;
 		var language = $( "html" ).attr("lang");
 		angular.forEach(searchResult,function(element){
