@@ -1495,6 +1495,15 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 //-----------------------RADAR-3313-----------------------
 
 function validateDocumentTypes() {
+
+		//find all the buttons
+	var searchButtonList = $(".searchButton");
+	angular.forEach(searchButtonList, function(searchButton){
+		searchButton.click();
+	});
+
+
+	
 	var language = $( "html" ).attr("lang");
 	var msgEn='One or more ingredient is described as restricted on the <a href="https://www.canada.ca/en/health-canada/services/consumer-product-safety/cosmetics/cosmetic-ingredient-hotlist-prohibited-restricted-ingredients/hotlist.html" target="_blank">Cosmetic Ingredient Hotlist</a> . A copy of the label must be attached in Section 6 of the form. The document type to be selected must be “Label – Text” or “Label – Marketplace”';
 	var msgFr="Un ou plusieurs ingrédients sont décrits comme étant restreints sur la <a href='https://www.canada.ca/fr/sante-canada/services/securite-produits-consommation/cosmetiques/liste-critique-ingredients-cosmetiques-ingredients-interdits-usage-restreint/liste-critique.html' target='_blank'>Liste critique des ingrédients de cosmétiques</a>. Une copie de l'étiquette doit être jointe à la section 6 du formulaire. Le type de document à sélectionner doit être « Étiquette – Texte » ou « Étiquette – Marché ».";
@@ -1509,12 +1518,6 @@ function validateDocumentTypes() {
 	$.validator.addMethod("docTypeRequired", function() {	
 	
 	
-		//find all the buttons
-		var searchButtonList = $(".searchButton");
-		angular.forEach(searchButtonList, function(searchButton){
-			searchButton.click();
-		});
-		
 		var checkDoc = false;
 		var language = $( "html" ).attr("lang");
 		angular.forEach(searchResult,function(element){
