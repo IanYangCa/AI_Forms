@@ -1175,21 +1175,20 @@ $(".wb-frmvld").on("wb-ready.wb-frmvld", function (event) {
 	validateEmail('emailValidationRequired', language);
 	validateEmail('emailValidation', language);
 	validateNumberDecimalsIngredLimit('ingredLimit_validation',language);
-	validateLabelContactExists();
-	validateManufacturerContactExists();
-	validateFormulatorContactExists();
 	//validateDocumentTypes();
 	validateSignature();
-	validateContactCountry();
 });
 $(document).ready(function(){
 	var language = $( "html" ).attr("lang");
 	$('#submitForm').on("click",function(event){
+		validateLabelContactExists();
+		validateManufacturerContactExists();
+		validateFormulatorContactExists();
 		validateConcentrationLimits();
 		validateLabelContactInfo();
 		validateManufacturerContactInfo();
 		validateIngredientDuplicated();
-		validateIngredientDuplicated();
+		validateContactCountry();
 	});
 });
 </script>
