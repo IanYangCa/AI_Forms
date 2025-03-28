@@ -902,7 +902,7 @@
 				    		</div>				    	
 				    	</div>
 				        <div class="col-md-3 pull-right">
-				    	      <div><button type="button" data-ng-disabled="isAutoFill" class="btn btn-lg btn-primary pull-right" 
+				    	      <div><button type="button" data-ng-disabled="isAutoFill" class="btn btn-lg btn-primary pull-right searchButton" 
 				    	                  data-ng-click="searchIngredient(ingredient.ingredientName,ingredient.genericChemicalNameEn, $index)">Search Ingredient
 		            	 	      </button></div>		            	 	  
 		            	</div>		            	
@@ -1168,7 +1168,6 @@ $(".wb-frmvld").on("wb-ready.wb-frmvld", function (event) {
 	validateNumberDecimalsIngredLimit('ingredLimit_validation',language);
 	validateLabelContactExists();
 	validateFormulatorContactExists();
-	validateDocumentTypes();
 	validateSignature();
 	validateContactCountry();
 });
@@ -1177,6 +1176,7 @@ $(document).ready(function(){
 	$('#submitForm').on("click",function(event){
 		validateConcentrationLimits();
 		validateLabelContactInfo();
+		validateDocumentTypes();
 		validateManufacturerContactInfo();
 		validateManufacturerContactExists();
 		validateIngredientDuplicated();
