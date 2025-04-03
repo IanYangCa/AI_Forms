@@ -1187,7 +1187,6 @@ $(".wb-frmvld").on("wb-ready.wb-frmvld", function (event) {
 	validateFormulatorContactExists();
 	validateDocumentTypes();
 	validateSignature();
-	validateContactCountry();
 });
 $(document).ready(function(){
 	var language = $( "html" ).attr("lang");
@@ -1198,6 +1197,7 @@ $(document).ready(function(){
 		validateIngredientDuplicated();
 		validateManufacturerContactExists();
 		validateIngredientDuplicated();
+		validateContactCountry();
 	});
 });
 </script>
