@@ -1509,7 +1509,6 @@ function validateDocumentTypes() {
 	var msgFr="Un ou plusieurs ingrédients sont décrits comme étant restreints sur la <a href='https://www.canada.ca/fr/sante-canada/services/securite-produits-consommation/cosmetiques/liste-critique-ingredients-cosmetiques-ingredients-interdits-usage-restreint/liste-critique.html' target='_blank'>Liste critique des ingrédients de cosmétiques</a>. Une copie de l'étiquette doit être jointe à la section 6 du formulaire. Le type de document à sélectionner doit être « Étiquette – Texte » ou « Étiquette – Marché ».";
 	var msg="";
 
-	var searchResult = $(".searchResult")
 	if(language=="fr") {
 		msg=msgFr;
 	} else {
@@ -1518,6 +1517,7 @@ function validateDocumentTypes() {
 	$.validator.addMethod("docTypeRequired", function() {	
 	
 	
+		var searchResult = $(".searchResult");
 		var checkDoc = false;
 		var language = $( "html" ).attr("lang");
 		angular.forEach(searchResult,function(element){
@@ -1792,8 +1792,20 @@ function validateContactCountry(){
 		if(notificationType == '545625'){
 			return true;
 		}
-
-		var contactTypeList = $('.contact_type');
+		var scope = $($('#report_lkpPurposeId')).scope();
+		var contactTypeList = scope.contacts.contact;
+		var candianManufacturerOrImporterExists = false;
+		var manufacturerOrImporterExists = false;
+		angular.forEach(contactTypeList,function(contact, key){
+			if(contact.lkpContactContextId == 51749 || contact.lkpContactContextId == 51751){
+				manufacturerOrImporterExists = true;
+				if(contact.lstCountry == 'Canada'){
+					candianManufacturerOrImporterExists = true;
+				}
+			}
+		});
+		
+/*		var contactTypeList = $('.contact_type');
 		var contactCountryListt = $('.contact_country');
 		var candianManufacturerOrImporterExists = false;
 		var manufacturerOrImporterExists = false;
@@ -1815,6 +1827,7 @@ function validateContactCountry(){
 			}
 			i++;
 		}
+*/
 		return !manufacturerOrImporterExists || candianManufacturerOrImporterExists;
  
 	}, notifierCanadaRegidencyMsg);
@@ -1851,8 +1864,17 @@ function validateManufacturerContactExists(){
 			return true;
 		}
 
-		var contactList = $('.contactType_validation');
+		var scope = $($('#report_lkpPurposeId')).scope();
+		var contactList = scope.contacts.contact;
 		var manufacturerContactCounter = 0;
+		angular.forEach(contactList, function(contact, key){
+			if(contact.lkpContactContextId == 51749 || contact.lkpContactContextId == 51751){
+				manufacturerContactCounter ++;
+			}
+		});
+
+				
+/*		var contactList = $('.contactType_validation');
  
 		let i = 0;
  
@@ -1866,7 +1888,7 @@ function validateManufacturerContactExists(){
 			}
 			i++
 		}
- 
+*/ 
 		return manufacturerContactCounter >= 1;
  
 	}, manufacturerContactMissing);
@@ -1905,7 +1927,21 @@ function validateFormulatorContactExists(){
 			return true;
 		}
 
-		var contactList = $('.contactType_validation');
+		var scope = $($('#report_lkpPurposeId')).scope();
+		var contactList = scope.contacts.contact;
+		var importerContactCounter = 0;
+		var formulatorContactCounter = 0;
+		angular.forEach(contactList, function(contact){
+			if (contact.lkpContactContextId == 51749){ //  importorter
+				importerContactCounter ++;
+			}
+			if (contact.lkpContactContextId == 717002){ //  Formulator or 
+				formulatorContactCounter ++;
+			}
+			
+		});
+
+/*		var contactList = $('.contactType_validation');
 		var importerContactCounter = 0;
  		var formulatorContactCounter = 0;
 
@@ -1931,8 +1967,8 @@ function validateFormulatorContactExists(){
 				j++;
 			}
 		}
-
-		var formulatorExistsOrNotRequired = importerContactCounter == 0 
+*/
+		var formulatorExistsOrNotRequired = (importerContactCounter == 0 &&  formulatorContactCounter == 0 )
 			|| (importerContactCounter > 0 && formulatorContactCounter > 0 );
  		return formulatorExistsOrNotRequired;
 
@@ -1973,7 +2009,16 @@ function validateLabelContactExists(){
 			return true;
 		}
 
-		var contactList = $('.contactType_validation');
+		var scope = $($('#report_lkpPurposeId')).scope();
+		var contactList = scope.contacts.contact;
+		var labelContactCounter = 0;
+		angular.forEach(contactList, function(contact, key){
+			if(contact.lkpContactContextId == 51765){
+				labelContactCounter ++;
+			}
+		});
+
+/*		var contactList = $('.contactType_validation');
 		var labelContactCounter = 0;
  
 		let i = 0;
@@ -1986,7 +2031,7 @@ function validateLabelContactExists(){
 			}
 			i++
 		}
- 
+*/ 
 		return labelContactCounter >= 1;
  
 	}, labelContactMissing);
