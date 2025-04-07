@@ -1190,6 +1190,10 @@ $(".wb-frmvld").on("wb-ready.wb-frmvld", function (event) {
 });
 $(document).ready(function(){
 	var language = $( "html" ).attr("lang");
+	var minScoreThreshold = document.getElementById("min_score_threshold");
+	if(radar_environment_name == "PROD"){
+		minScoreThreshold.type="hidden";
+	}
 	$('#submitForm').on("click",function(event){
 		validateConcentrationLimits();
 		validateLabelContactInfo();
