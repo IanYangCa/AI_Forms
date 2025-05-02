@@ -3962,7 +3962,7 @@ angular.module('commonCtrl').factory('commonCtrlArrays', function () {
 	return{	
    
 		fileExtensionList:[
-			{'ext': 'JPG,JPEG,PPT,PPTX,XLS,XLSX,MP4,MOV,DOC,DOCX,BMP,TIFF,HTML,TXT,PDF,CSV,ODT,AVI,WAV,M4A,MP3,PNG,MSG,GIF'}
+			{'ext': 'JPG,JPEG,PPT,PPTX,XLS,XLSX,MP4,MOV,DOC,DOCX,BMP,TIFF,HTML,TXT,PDF,CSV,ODT,AVI,WAV,M4A,MP3,PNG,MSG,GIF,HEIC'}
     	 ]
 	};
 });
