@@ -1703,8 +1703,7 @@
 		}));
 	</script>
 	<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.1/dist/js/bootstrap.bundle.min.js"></script>
-	<script
-		src="https://ajax.googleapis.com/ajax/libs/angularjs/1.3.11/angular.js"></script>
+	<script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.6.9/angular.min.js"></script>
 	<script src="js/environment.js"></script>
 	<script src="js/commonCtrl.js"></script>
 	<script src="js/prodigyCtrl.js"></script>
@@ -1732,13 +1731,13 @@
         <!-- GA Code Ends -->
 	<script>
 	$(".wb-frmvld").on("wb-ready.wb-frmvld", function (event) {
- 		validateMaxDate('maxDate', 'This date cannot be in the future');
+// 		validateMaxDate('maxDate', 'This date cannot be in the future');
 // 		validateMinMths('minMths', 1, 36, 'The months should be 1 to 36');
 // 		$('[aria-hidden="true"]').each(function(key,value){
 // 			$(this).attr('aria-hidden', false);
 // 		});
-		$('#characterRemaining_0').attr('aria-hidden', false);
- 		$('#prdct_characterRemaining1').attr('aria-hidden', false);
+//		$('#characterRemaining_0').attr('aria-hidden', false);
+// 		$('#prdct_characterRemaining1').attr('aria-hidden', false);
 	});
 	
 	function focusOnElement(id){
@@ -1752,6 +1751,15 @@
 		function waitingElementAvailable(id){
 			setTimeout(focusOnElement(id), 200);
 		}
+	$(document).ready(function(){
+		setTimeout(function() {
+			$('#hcform').validate();
+	 		validateMaxDate('maxDate', 'This date cannot be in the future');
+			$('#characterRemaining_0').attr('aria-hidden', false);
+	 		$('#prdct_characterRemaining1').attr('aria-hidden', false);
+		}, 1000);
+
+	});
 	</script>
 	<!--<![endif]-->
 	<!--[if lt IE 9]>

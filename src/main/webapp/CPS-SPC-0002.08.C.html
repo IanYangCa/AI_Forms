@@ -1715,9 +1715,9 @@
         <!-- GA Code Ends -->
 	<script>
 	$(".wb-frmvld").on("wb-ready.wb-frmvld", function (event) {
- 		validateMaxDate('maxDate', "Cette date ne peut pas être dans l’avenir");
- 		$('#characterRemaining_0').attr('aria-hidden', false);
- 		$('#prdct_characterRemaining1').attr('aria-hidden', false);
+//  		validateMaxDate('maxDate', "Cette date ne peut pas être dans l’avenir");
+//  		$('#characterRemaining_0').attr('aria-hidden', false);
+//  		$('#prdct_characterRemaining1').attr('aria-hidden', false);
 	});
 	
 	function focusOnElement(id){
@@ -1728,9 +1728,18 @@
 				setTimeout(function(){$('#'+id).focus();}, 20);
 			}
 		}
-		function waitingElementAvailable(id){
-			setTimeout(focusOnElement(id), 200);
-		}
+	function waitingElementAvailable(id){
+		setTimeout(focusOnElement(id), 200);
+	}
+	$(document).ready(function(){
+		setTimeout(function() {
+			$('#hcform').validate();
+	 		validateMaxDate('maxDate', 'This date cannot be in the future');
+			$('#characterRemaining_0').attr('aria-hidden', false);
+	 		$('#prdct_characterRemaining1').attr('aria-hidden', false);
+		}, 1000);
+
+	});
 	</script>
 	<!--<![endif]-->
 	<!--[if lt IE 9]>
