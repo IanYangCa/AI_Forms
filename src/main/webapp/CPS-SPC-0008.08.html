@@ -38,8 +38,14 @@
 <meta name="dcterms.modified" title="W3CDTF" content="2017-05-16" />		
 		<!-- Meta data-->
 		<!-- Load closure template scripts -->
-		<script type="text/javascript" src="https://www.canada.ca/etc/designs/canada/cdts/gcweb/v4_0_39/cdts/compiled/soyutils.js"></script>
-		<script type="text/javascript" src="https://www.canada.ca/etc/designs/canada/cdts/gcweb/v4_0_39/cdts/compiled/wet-fr.js"></script>
+		<script src="https://www.canada.ca/etc/designs/canada/cdts/gcweb/v5_0_0/wet-boew/js/jquery/2.2.4/jquery.min.js"></script>
+		<script src="https://www.canada.ca/etc/designs/canada/cdts/gcweb/v5_0_0/wet-boew/js/deps/jquery.validate.min.js"></script>
+		<script type="text/javascript" src="https://www.canada.ca/etc/designs/canada/cdts/gcweb/v5_0_0/cdts/compiled/soyutils.js" ></script>
+		<script type="text/javascript" src="https://www.canada.ca/etc/designs/canada/cdts/gcweb/v5_0_0/cdts/compiled/wet-en.js" ></script>
+		<script type="text/javascript" src="https://www.canada.ca/etc/designs/canada/cdts/gcweb/v5_0_0/wet-boew/js/wet-boew.min.js" async></script>
+		<script type="text/javascript" src="https://www.canada.ca/etc/designs/canada/cdts/gcweb/v5_0_0/wet-boew/js/theme.min.js" async></script>
+		<script src="https://www.canada.ca/etc/designs/canada/cdts/gcweb/v5_0_0/wet-boew/js/i18n/en.min.js" async></script>
+		<script src="https://www.canada.ca/etc/designs/canada/cdts/gcweb/v5_0_0/wet-boew/js/deps/jquery.magnific-popup.min.js" async></script>
 
 <link rel="stylesheet" href="css/radarForms.css">
 		<noscript>
@@ -125,18 +131,18 @@
 	  					 </div>					
 					</div>					
 					<div class="col-md-6 ">
-						<div class="form-group" data-ng-show="report.lkpPurposeId==545622 || report.lkpPurposeId==545625"><label for="report_regulatoryIdentifier"><span class="field-name"><span title="Un numéro de cosmétique est un identifiant unique à 8 chiffres attribué par Santé Canada. Une fois la déclaration de cosmétique traitée, un numéro de cosmétique sera attribué puis envoyé au déclarant par courriel. Si vous n’avez pas encore reçu le numéro de cosmétique pour ce produit, le champ du formulaire pour une modification ou un arrêt de vente peut être laissé vide et le numéro sera ajouté par un agent de Santé Canada.">Nº de cosmétique (nombre d'un à huit chiffres)</span></label>
+						<div class="form-group" data-ng-if="report.lkpPurposeId==545622 || report.lkpPurposeId==545625"><label for="report_regulatoryIdentifier"><span class="field-name"><span title="Un numéro de cosmétique est un identifiant unique à 8 chiffres attribué par Santé Canada. Une fois la déclaration de cosmétique traitée, un numéro de cosmétique sera attribué puis envoyé au déclarant par courriel. Si vous n’avez pas encore reçu le numéro de cosmétique pour ce produit, le champ du formulaire pour une modification ou un arrêt de vente peut être laissé vide et le numéro sera ajouté par un agent de Santé Canada.">Nº de cosmétique (nombre d'un à huit chiffres)</span></label>
 	            			<input class="form-control" id="report_regulatoryIdentifier" name="report_regulatoryIdentifier" data-ng-model="report.regulatoryIdentifier" type="text"
 	            				placeholder="ex.00002654" data-rule-digits="true" maxlength="8" onkeypress="return noEnter(event)"/>
 	        			</div>					
 	   				</div>
 	     		</div>    
-	     		  	<div class="row" data-ng-show="report.lkpPurposeId"> 
+	     		  	<div class="row" data-ng-if="report.lkpPurposeId"> 
 						<div class="col-md-12 ">
 							<div class="form-group">
-								<div data-ng-show="report.lkpPurposeId=='545626'"><span>C’est la première fois que vous transmettez une déclaration cosmétique pour ce produit.</span></div>
-								<div data-ng-show="report.lkpPurposeId=='545622'"><span>Vous avez déjà présenté une déclaration cosmétique pour le produit et vous devez modifier certains renseignements (par exemple, des changements apportées à la marque et au nom du produit, aux coordonnées ou à la liste/formule des ingrédients). Vous devrez indiquer le numéro de cosmétique dans votre formulaire avant de le transmettre, si disponible.</span></div>
-								<div data-ng-show="report.lkpPurposeId=='545625'"><span>Vous avez déjà déclaré ce produit, mais vous souhaitez aviser Santé Canada que vous avez cessé la vente du produit sur le marché canadien. Vous devrez indiquer le numéro de cosmétique dans votre formulaire avant de le transmettre, si disponible.</span></div>
+								<div data-ng-if="report.lkpPurposeId=='545626'"><span>C’est la première fois que vous transmettez une déclaration cosmétique pour ce produit.</span></div>
+								<div data-ng-if="report.lkpPurposeId=='545622'"><span>Vous avez déjà présenté une déclaration cosmétique pour le produit et vous devez modifier certains renseignements (par exemple, des changements apportées à la marque et au nom du produit, aux coordonnées ou à la liste/formule des ingrédients). Vous devrez indiquer le numéro de cosmétique dans votre formulaire avant de le transmettre, si disponible.</span></div>
+								<div data-ng-if="report.lkpPurposeId=='545625'"><span>Vous avez déjà déclaré ce produit, mais vous souhaitez aviser Santé Canada que vous avez cessé la vente du produit sur le marché canadien. Vous devrez indiquer le numéro de cosmétique dans votre formulaire avant de le transmettre, si disponible.</span></div>
 							</div>
 						</div>
 					</div>		
@@ -236,13 +242,13 @@
 			    		         </div>
 			    		     </div>
 			    		</div>
-			    		<div data-ng-show="hasMultipleProductName()" id="other_product_name_{{$index}}">
+			    		<div data-ng-if="hasMultipleProductName()" id="other_product_name_{{$index}}">
 			    			<button type="button" data-ng-disabled="isAutoFill" class="btn btn-lg btn-danger pull-right" data-confirm-click="deleteOtherProduct($index)" data-ng-confirm-box="{{deleteOtherProductMsgF}}:{{$index + 1}}">Enlever nom # {{$index + 1}}</button>
 			    		</div>
 				   	</div>			   	
 				</div>
 				<div>
-		   			<div class="row" data-ng-show="product.otherProducts.otherProduct.length < 150">
+		   			<div class="row" data-ng-if="product.otherProducts.otherProduct.length < 150">
 	        			<button type="button" data-ng-disabled="isAutoFill" id="otherProduct_addAnotherName" class="btn btn-lg btn-primary pull-left" data-ng-click="addOtherProduct()">Ajouter un autre nom</button>           			  			
 	        		</div>
 	       		</div>
@@ -503,7 +509,7 @@
 		 	<div class="row">
 		 		<div class="col-md-6 ">
 	                 <div class="form-group">
-	                      <div data-ng-show="submitter.lstCountry=='Autre'"><label for="submitter_otherCountry"><span class="field-name">Autre pays</span></label>
+	                      <div data-ng-if="submitter.lstCountry=='Autre'"><label for="submitter_otherCountry"><span class="field-name">Autre pays</span></label>
 	                           <textarea class="form-control word-wrap hidden-print" data-msd-elastic id="submitter_otherCountry" name="submitter_otherCountry" data-ng-model="submitter.otherCountry" 
 	                                     data-ng-change="populateCounty('submitter.lstCountry', 'submitter.otherCountry', 'submitter.country'); 
                                                  copyText(submitter.otherCountry, 'submitter_otherCountry');"   
@@ -519,21 +525,21 @@
 	            </div>
 	            <div class="col-md-6 ">
 	                 <div class="form-group">
-	                    <div data-ng-show="submitter.lstCountry=='Canada'"><label for="submitter_lstProvince"><span class="field-name">Province</span></label>
+	                    <div data-ng-if="submitter.lstCountry=='Canada'"><label for="submitter_lstProvince"><span class="field-name">Province</span></label>
 	                            <select class="form-control" id="submitter_lstProvince" name="submitter_lstProvinces" data-ng-model="submitter.lstProvince" 
 	                                    data-ng-change="populateObjectProperty('submitter.lstProvince', 'submitter.provinceRegion')"
 	                                    data-ng-options="obj.id as obj.name for obj in lstProvinces">
 	                                <option value="">Sélectionnez une province ou un territoire</option>
 	                            </select>
 	                    </div>
-	                    <div data-ng-show="submitter.lstCountry=='États-Unis'"><label for="submitter_lstState"><span class="field-name">État</span></label>
+	                    <div data-ng-if="submitter.lstCountry=='États-Unis'"><label for="submitter_lstState"><span class="field-name">État</span></label>
 	                            <select class="form-control" id="submitter_lstState" name="submitter_lstState" data-ng-model="submitter.lstState" 
 	                                    data-ng-change="populateObjectProperty('submitter.lstState', 'submitter.provinceRegion')">
 	                                <option value="">Sélectionnez un état</option>
 	                                <option data-ng-repeat="obj in lstStatesF" value="{{obj.id}}">{{obj.name}}</option>
 	                            </select>
 	                    </div>
-	                    <div data-ng-show="submitter.lstCountry=='Autre'"><label for="submitter_region"><span class="field-name">Région</span></label>
+	                    <div data-ng-if="submitter.lstCountry=='Autre'"><label for="submitter_region"><span class="field-name">Région</span></label>
 	                            <textarea class="form-control word-wrap hidden-print" data-msd-elastic id="submitter_region" name="submitter_region" data-ng-model="submitter.region" 
 	                                      data-ng-change="populateObjectProperty('submitter.region', 'submitter.provinceRegion'); 
                                                 copyText(submitter.region, 'submitter_region');" 
@@ -756,7 +762,7 @@
 				            </div>
 				            <div class="col-md-6 ">
 				                <div class="form-group">
-				                     <div data-ng-show="contact.lstCountry=='Autre'"><label for="contact_otherCountry_{{$index}}"><span class="field-name">Autre pays</span></label>
+				                     <div data-ng-if="contact.lstCountry=='Autre'"><label for="contact_otherCountry_{{$index}}"><span class="field-name">Autre pays</span></label>
 				                          <textarea class="form-control word-wrap hidden-print" data-msd-elastic id="contact_otherCountry_{{$index}}" name="contact_otherCountry_{{$index}}" data-ng-model="contact.otherCountry" 
 				                                    data-ng-change="populateObjectPropertyNgRepeatSection('contacts.contact', $index, 'country', contact.otherCountry); 
 				                                             copyText(contact.otherCountry, 'contact_otherCountry_{{$index}}');" 
@@ -774,7 +780,7 @@
 						<div class="row">
 	            			<div class="col-md-6 ">
 			                 	<div class="form-group">
-				                    <div data-ng-show="contact.lstCountry=='Canada'"><label for="contact_lstProvince_{{$index}}"><span class="field-name">Province</span></label>
+				                    <div data-ng-if="contact.lstCountry=='Canada'"><label for="contact_lstProvince_{{$index}}"><span class="field-name">Province</span></label>
 				                            <select class="form-control" id="contact_lstProvince_{{$index}}" name="contact_lstProvinces_{{$index}}"
 				                                    data-ng-model="contact.lstProvince"
 				                                    data-ng-change="populateObjectPropertyNgRepeatSection('contacts.contact',$index,'provinceRegion',contact.lstProvince)"
@@ -782,7 +788,7 @@
 				                                <option value="">Sélectionnez une province ou un territoire</option>
 				                            </select>
 				                    </div>
-				                    <div data-ng-show="contact.lstCountry=='États-Unis'"><label for="contact_lstState_{{$index}}"><span class="field-name">État</span></label>
+				                    <div data-ng-if="contact.lstCountry=='États-Unis'"><label for="contact_lstState_{{$index}}"><span class="field-name">État</span></label>
 				                            <select class="form-control" id="contact_lstState_{{$index}}" name="contact_lstState_{{$index}}"
 				                                    data-ng-model="contact.lstState" 
 				                                    data-ng-change="populateObjectPropertyNgRepeatSection('contacts.contact',$index,'provinceRegion',contact.lstState)"
@@ -790,7 +796,7 @@
 				                                <option value="">Sélectionnez un état</option>
 				                            </select>
 				                    </div>
-				                    <div data-ng-show="contact.lstCountry=='Autre'"><label for="contact_region_{{$index}}"><span class="field-name">Région</span></label>
+				                    <div data-ng-if="contact.lstCountry=='Autre'"><label for="contact_region_{{$index}}"><span class="field-name">Région</span></label>
 				                            <textarea class="form-control word-wrap hidden-print" data-msd-elastic id="contact_region_{{$index}}" name="contact_region_{{$index}}" data-ng-model="contact.region" 
 				                                      data-ng-change="populateObjectPropertyNgRepeatSection('contacts.contact',$index,'provinceRegion',contact.region); 
 				                                              copyText(contact.region, 'contact_region_{{$index}}');" 
@@ -884,11 +890,11 @@
 						    	</div>		    		
 					    	</div>	
 					   	</div>
-				    	<div data-ng-show="showDelContactBtn()"><button type="button" data-ng-disabled="isAutoFill" class="btn btn-lg btn-danger pull-right" data-confirm-click="deleteContact($index)" data-ng-confirm-box="{{deleteContactMsgF}}:{{$index + 1}}">Enlever personne-ressource # {{$index + 1}}</button>       	 	           	 	
+				    	<div data-ng-if="showDelContactBtn()"><button type="button" data-ng-disabled="isAutoFill" class="btn btn-lg btn-danger pull-right" data-confirm-click="deleteContact($index)" data-ng-confirm-box="{{deleteContactMsgF}}:{{$index + 1}}">Enlever personne-ressource # {{$index + 1}}</button>       	 	           	 	
 	            	 	</div>			    	
 				    </div>
 				</div> 	
-				<div class="row" data-ng-show="contacts.contact.length < 150">
+				<div class="row" data-ng-if="contacts.contact.length < 150">
 	        			<button type="button" data-ng-disabled="isAutoFill" id="contact_addContact" class="btn btn-lg btn-primary pull-left" data-ng-click="addContact()">Ajouter une personne-ressource</button>           			  			
 	        	</div>
 		</div>     
@@ -1083,7 +1089,7 @@
 							</div>
 						</div>
 
-			    		<div data-ng-show="showDelIngredientBtn()"><button type="button" data-ng-disabled="isAutoFill" class="btn btn-lg btn-danger pull-right" data-confirm-click="deleteIngredient($index)" data-ng-confirm-box="{{deleteIngredientMsgF}}:{{$index + 1}}">Enlever ingrédient # {{$index + 1}}
+			    		<div data-ng-if="showDelIngredientBtn()"><button type="button" data-ng-disabled="isAutoFill" class="btn btn-lg btn-danger pull-right" data-confirm-click="deleteIngredient($index)" data-ng-confirm-box="{{deleteIngredientMsgF}}:{{$index + 1}}">Enlever ingrédient # {{$index + 1}}
 	            	 	</button></div>
 				   	</div>			   	
 				 </div>
@@ -1106,7 +1112,7 @@
 						</div>
 					</div>
 				</div>
-		   			<div class="row" data-ng-show="ingredients.ingredient.length < 150">
+		   			<div class="row" data-ng-if="ingredients.ingredient.length < 150">
 	        			<button type="button" data-ng-disabled="isAutoFill" id="ingredient_addIngredient" class="btn btn-lg btn-primary pull-left" data-ng-click="addIngredient()">Ajouter un ingrédient</button>           			  			
 	        		</div>
 	       		</div>
@@ -1136,7 +1142,7 @@
 				var defPreFooter = document.getElementById("def-preFooter");
 				defPreFooter.outerHTML = wet.builder.preFooter({
 					cdnEnv: "prod",
-					dateModified: "2024-10-10"
+					dateModified: "2025-05-12"
 				});
 			</script>
 		</main>
@@ -1171,12 +1177,12 @@
 <script src="js/elastic/elastic.js"></script>
 <script>
 $(".wb-frmvld").on("wb-ready.wb-frmvld", function (event) {
-	  var language = $( "html" ).attr("lang");
-	validateEmail('emailValidationRequired', language);
-	validateEmail('emailValidation', language);
-	validateNumberDecimalsIngredLimit('ingredLimit_validation',language);
+// 	  var language = $( "html" ).attr("lang");
+// 	validateEmail('emailValidationRequired', language);
+// 	validateEmail('emailValidation', language);
+// 	validateNumberDecimalsIngredLimit('ingredLimit_validation',language);
 	//validateDocumentTypes();
-	validateSignature();
+// 	validateSignature();
 });
 $(document).ready(function(){
 	var language = $( "html" ).attr("lang");
@@ -1184,6 +1190,13 @@ $(document).ready(function(){
 	if(radar_environment_name == "PROD"){
 		minScoreThreshold.type="hidden";
 	}
+	setTimeout(function() {
+		$('#hcform').validate();
+	    var language = $( "html" ).attr("lang");
+		validateEmail('emailValidationRequired', language);
+		validateEmail('emailValidation', language);
+		validateNumberDecimalsIngredLimit('ingredLimit_validation',language);
+	}, 1000);
 	$('#submitForm').on("click",function(event){
 		validateLabelContactExists();
 		validateManufacturerContactExists();

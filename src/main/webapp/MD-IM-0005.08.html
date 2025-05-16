@@ -23,10 +23,10 @@ Natural health products; Blood; Blood products; Semen; Tissue; Organs; Veterinar
 <meta name="dcterms.modified" title="W3CDTF" content="2017-05-16" />
 <!-- Meta data-->
 <!-- Load closure template scripts -->
-<script type="text/javascript"
-	src="https://www.canada.ca/etc/designs/canada/cdts/gcweb/v4_0_39/cdts/compiled/soyutils.js"></script>
-<script type="text/javascript"
-	src="https://www.canada.ca/etc/designs/canada/cdts/gcweb/v4_0_39/cdts/compiled/wet-en.js"></script>
+		<script src="https://www.canada.ca/etc/designs/canada/cdts/gcweb/v5_0_0/wet-boew/js/jquery/2.2.4/jquery.min.js"></script>
+		<script src="https://www.canada.ca/etc/designs/canada/cdts/gcweb/v5_0_0/wet-boew/js/deps/jquery.validate.min.js"></script>
+		<script type="text/javascript" src="https://www.canada.ca/etc/designs/canada/cdts/gcweb/v5_0_0/cdts/compiled/soyutils.js"></script>
+		<script type="text/javascript" src="https://www.canada.ca/etc/designs/canada/cdts/gcweb/v5_0_0/cdts/compiled/wet-en.js"></script>
 
 <link rel="stylesheet" href="css/radarForms.css">
 <noscript>
@@ -129,7 +129,7 @@ Natural health products; Blood; Blood products; Semen; Tissue; Organs; Veterinar
 								<label for="submitter_lkpContactContextId" class="required"><span
 									class="field-name">Who are you</span> <strong class="required">(required)</strong></label>
 									<select class="form-control" id="submitter_lkpContactContextId"
-										name="submitter_lkpContactContextId" data-ng-show="submission.lkpCaseTypeId != 548762"
+										name="submitter_lkpContactContextId" data-ng-if="submission.lkpCaseTypeId != 548762"
 										data-ng-model="submitter.lkpContactContextId" data-ng-change="resetAllNatureOfComplaint();"
 										data-check-reporter-type required>
 		                                <option value="">Select who you are</option>
@@ -137,7 +137,7 @@ Natural health products; Blood; Blood products; Semen; Tissue; Organs; Veterinar
 											value="{{reporterType.id}}" data-ng-selected="{{reporterType.id==submitter.lkpContactContextId}}">{{reporterType.name}}</option>
 									</select>
 									<select class="form-control" id="submitter_lkpContactContextId"
-										name="submitter_lkpContactContextId" data-ng-show="submission.lkpCaseTypeId == 548762"
+										name="submitter_lkpContactContextId" data-ng-if="submission.lkpCaseTypeId == 548762"
 										data-ng-model="submitter.lkpContactContextId" data-ng-change="resetAllNatureOfComplaint();"
 										data-check-reporter-type required>
 		                                <option value="">Select who you are</option>
@@ -406,9 +406,9 @@ Natural health products; Blood; Blood products; Semen; Tissue; Organs; Veterinar
 					<div class="row">
 						<div class="col-md-12 pull-left">
 							<div class="form-group">
-								<label for="incident_lkpNatureOfComplaintParentId" class="required" data-ng-show='!showNatureComplaintChild'>
+								<label for="incident_lkpNatureOfComplaintParentId" class="required" data-ng-if='!showNatureComplaintChild'>
 									<span class="field-name">Nature of Complaint</span> <strong class="required">(required)</strong></label>
-								<label for="incident_lkpNatureOfComplaintId" class="required" data-ng-show='showNatureComplaintChild'>
+								<label for="incident_lkpNatureOfComplaintId" class="required" data-ng-if='showNatureComplaintChild'>
 									<span class="field-name">Nature of Complaint</span> <strong class="required">(required)</strong></label>
 									<p>If there are multiple issues, select the most important issue. Please include all other issues in the description text field below.</p>
 									<div data-ng-if="oldFormDataLoaded" >
@@ -463,7 +463,7 @@ Natural health products; Blood; Blood products; Semen; Tissue; Organs; Veterinar
 									<!--  First Level -->
 	
 									<!-- Drug Human/Animal first dropdown - Referral -->
-									<div data-ng-show="(submission.lkpCaseTypeId==536068 || submission.lkpCaseTypeId==536066) 
+									<div data-ng-if="(submission.lkpCaseTypeId==536068 || submission.lkpCaseTypeId==536066) 
 												&& (submitter.lkpContactContextId == 538272 || submitter.lkpContactContextId == 667951)">
 										<select class="form-control" id="incident_lkpNatureOfComplaintParentId" name="incident_lkpNatureOfComplaintParentId" 
 											data-ng-change="resetNatureOfComplaintSecondDropdown();"
@@ -476,7 +476,7 @@ Natural health products; Blood; Blood products; Semen; Tissue; Organs; Veterinar
 									</div>
 
 									<!-- Drug Human/Animal first dropdown - Complaint -->
-									<div data-ng-show="(submission.lkpCaseTypeId==536068 || submission.lkpCaseTypeId==536066) 
+									<div data-ng-if="(submission.lkpCaseTypeId==536068 || submission.lkpCaseTypeId==536066) 
 												&& (submitter.lkpContactContextId == 538270 || submitter.lkpContactContextId == 548667 || submitter.lkpContactContextId == 538271)">
 										<select class="form-control" id="incident_lkpNatureOfComplaintParentId" name="incident_lkpNatureOfComplaintParentId" 
 											data-ng-change="resetNatureOfComplaintSecondDropdown();"
@@ -490,7 +490,7 @@ Natural health products; Blood; Blood products; Semen; Tissue; Organs; Veterinar
 
 
 									<!-- Natural Health Products  first dropdown - Referral -->
-									<div data-ng-show="(submission.lkpCaseTypeId==536067) 
+									<div data-ng-if="(submission.lkpCaseTypeId==536067) 
 												&& (submitter.lkpContactContextId == 538272 || submitter.lkpContactContextId == 667951)">
 										<select class="form-control" id="incident_lkpNatureOfComplaintParentId" name="incident_lkpNatureOfComplaintParentId" 
 											data-ng-change="resetNatureOfComplaintSecondDropdown();"
@@ -503,7 +503,7 @@ Natural health products; Blood; Blood products; Semen; Tissue; Organs; Veterinar
 									</div>
 
 									<!-- Natural Health Products  first dropdown - Complaint -->
-									<div data-ng-show="(submission.lkpCaseTypeId==536067) 
+									<div data-ng-if="(submission.lkpCaseTypeId==536067) 
 												&& (submitter.lkpContactContextId == 538270 || submitter.lkpContactContextId == 548667 || submitter.lkpContactContextId == 538271)">
 										<select class="form-control" id="incident_lkpNatureOfComplaintParentId" name="incident_lkpNatureOfComplaintParentId" 
 											data-ng-change="resetNatureOfComplaintSecondDropdown();"
@@ -516,7 +516,7 @@ Natural health products; Blood; Blood products; Semen; Tissue; Organs; Veterinar
 									</div>
 
 									<!-- Veterinary Health Products  first dropdown - Referral -->
-									<div data-ng-show="(submission.lkpCaseTypeId==600852) 
+									<div data-ng-if="(submission.lkpCaseTypeId==600852) 
 												&& (submitter.lkpContactContextId == 538272 || submitter.lkpContactContextId == 667951)">
 										<select class="form-control" id="incident_lkpNatureOfComplaintParentId" name="incident_lkpNatureOfComplaintParentId" 
 											data-ng-change="resetNatureOfComplaintSecondDropdown();"
@@ -529,7 +529,7 @@ Natural health products; Blood; Blood products; Semen; Tissue; Organs; Veterinar
 									</div>
 
 									<!-- Veterinary Health Products / Unknown first dropdown - Complaint -->
-									<div data-ng-show="(submission.lkpCaseTypeId==600852 || submission.lkpCaseTypeId==548762) 
+									<div data-ng-if="(submission.lkpCaseTypeId==600852 || submission.lkpCaseTypeId==548762) 
 												&& (submitter.lkpContactContextId == 538270 || submitter.lkpContactContextId == 548667 || submitter.lkpContactContextId == 538271)">
 										<select class="form-control" id="incident_lkpNatureOfComplaintParendata-ng-selected="incident.lkpNatureOfComplaintId == obj.id"tId" name="incident_lkpNatureOfComplaintParentId" 
 											data-ng-change="resetNatureOfComplaintSecondDropdown();"
@@ -960,7 +960,7 @@ Natural health products; Blood; Blood products; Semen; Tissue; Organs; Veterinar
 						</div>
 					</div>
 					<div class="row"
-						data-ng-show="incident.lkpReactnInjuryDeathFlgId == 1501">
+						data-ng-if="incident.lkpReactnInjuryDeathFlgId == 1501">
 						<div class="col-md-6 pull-left">
 							<div class="form-group">
 								<label for="incident_lkpReportedInjuryDeathFlgId"><span
@@ -1091,7 +1091,7 @@ Natural health products; Blood; Blood products; Semen; Tissue; Organs; Veterinar
 									</div>
 								</div>
 								<div class="col-md-6 pull-right"
-									data-ng-show="device.isProductAuthorized == 1501">
+									data-ng-if="device.isProductAuthorized == 1501">
 									<div class="form-group">
 										<label for="device_productLicenseNumber_{{$index}}"><span
 											class="field-name">Product Licence Number 
@@ -1144,7 +1144,7 @@ Natural health products; Blood; Blood products; Semen; Tissue; Organs; Veterinar
 								</div>
 							</div>
 							<div class="row"
-								data-ng-show="submission.lkpCaseTypeId != 541051">
+								data-ng-if="submission.lkpCaseTypeId != 541051">
 								<div class="col-md-6 pull-left">
 									<div class="form-group">
 										<label for="device_availableForEvaluationFlg_{{$index}}"
@@ -1192,8 +1192,8 @@ Natural health products; Blood; Blood products; Semen; Tissue; Organs; Veterinar
 									</div>
 								</div>
 								<div class="panel-body"
-									data-ng-show="device.availableProductInfo == 1501">
-									<div class="row" data-ng-show="{{$index + 1}} > 1">
+									data-ng-if="device.availableProductInfo == 1501">
+									<div class="row" data-ng-if="()$index + 1) > 1">
 										<div class="col-md-6 pull-left">
 											<div class="form-group">
 												<label for="device_productSameManufacturer_{{$index}}"><span
@@ -1306,7 +1306,7 @@ Natural health products; Blood; Blood products; Semen; Tissue; Organs; Veterinar
 										</div>
 										<div class="col-md-6 pull-right">
 											<div class="form-group">
-												<div data-ng-show="device.manufacturer.lstCountry=='Other'">
+												<div data-ng-if="device.manufacturer.lstCountry=='Other'">
 													<label for="manufacturer_otherCountry_{{$index}}"><span
 														class="field-name">Other Country</span></label>
 													<textarea class="form-control word-wrap hidden-print"
@@ -1324,7 +1324,7 @@ Natural health products; Blood; Blood products; Semen; Tissue; Organs; Veterinar
 														</div>
 													</div>
 												</div>
-												<div data-ng-show="device.manufacturer.lstCountry=='Canada'">
+												<div data-ng-if="device.manufacturer.lstCountry=='Canada'">
 													<label for="manufacturer_lstProvince_{{$index}}"><span
 														class="field-name">Province</span></label> <select
 														class="form-control"
@@ -1337,7 +1337,7 @@ Natural health products; Blood; Blood products; Semen; Tissue; Organs; Veterinar
 													</select>
 												</div>
 												<div
-													data-ng-show="device.manufacturer.lstCountry=='United States'">
+													data-ng-if="device.manufacturer.lstCountry=='United States'">
 													<label for="manufacturer_lstState_{{$index}}"><span
 														class="field-name">State</span></label> <select
 														class="form-control" id="manufacturer_lstState_{{$index}}"
@@ -1354,7 +1354,7 @@ Natural health products; Blood; Blood products; Semen; Tissue; Organs; Veterinar
 									<div class="row">
 										<div class="col-md-6 pull-left">
 											<div class="form-group">
-												<div data-ng-show="device.manufacturer.lstCountry=='Other'">
+												<div data-ng-if="device.manufacturer.lstCountry=='Other'">
 													<label for="manufacturer_region_{{$index}}"><span
 														class="field-name">Region</span></label>
 													<textarea class="form-control word-wrap hidden-print"
@@ -1451,7 +1451,7 @@ Natural health products; Blood; Blood products; Semen; Tissue; Organs; Veterinar
 										</div>
 										<div class="col-md-6 pull-right">
 											<div class="form-group"
-												data-ng-show="device.manufacturer.lkpCntctCntxtId==1501">
+												data-ng-if="device.manufacturer.lkpCntctCntxtId==1501">
 												<label for="manufacturer_reportedDate_{{$index}}"
 													class="required"><span class="field-name">Date
 														reported to this manufacturer </span><span
@@ -1501,8 +1501,8 @@ Natural health products; Blood; Blood products; Semen; Tissue; Organs; Veterinar
 									</div>
 								</div>
 								<div class="panel-body"
-									data-ng-show="device.productAvailablePurchaseInfo == 1501">
-									<div class="row" data-ng-show="{{$index}} == 0">
+									data-ng-if="device.productAvailablePurchaseInfo == 1501">
+									<div class="row" data-ng-if="$index == 0">
 										<div class="col-md-6 pull-left">
 											<div class="form-group">
 												<label
@@ -1522,7 +1522,7 @@ Natural health products; Blood; Blood products; Semen; Tissue; Organs; Veterinar
 											</div>
 										</div>
 									</div>
-									<div class="row" data-ng-show="{{$index}} > 0">
+									<div class="row" data-ng-if="$index > 0">
 										<div class="col-md-6 pull-left">
 											<div class="form-group">
 												<label
@@ -1634,7 +1634,7 @@ Natural health products; Blood; Blood products; Semen; Tissue; Organs; Veterinar
 										</div>
 										<div class="col-md-6 pull-right">
 											<div class="form-group">
-												<div data-ng-show="device.retailer.lstCountry=='Other'">
+												<div data-ng-if="device.retailer.lstCountry=='Other'">
 													<label for="retailer_otherCountry_{{$index}}"><span
 														class="field-name">Other Country</span></label>
 													<textarea class="form-control word-wrap hidden-print"
@@ -1652,7 +1652,7 @@ Natural health products; Blood; Blood products; Semen; Tissue; Organs; Veterinar
 														</div>
 													</div>
 												</div>
-												<div data-ng-show="device.retailer.lstCountry=='Canada'">
+												<div data-ng-if="device.retailer.lstCountry=='Canada'">
 													<label for="retailer_lstProvince_{{$index}}"><span
 														class="field-name">Province</span></label> <select
 														class="form-control" id="retailer_lstProvince_{{$index}}"
@@ -1664,7 +1664,7 @@ Natural health products; Blood; Blood products; Semen; Tissue; Organs; Veterinar
 													</select>
 												</div>
 												<div
-													data-ng-show="device.retailer.lstCountry=='United States'">
+													data-ng-if="device.retailer.lstCountry=='United States'">
 													<label for="retailer_lstState_{{$index}}"><span
 														class="field-name">State</span></label> <select
 														class="form-control" id="retailer_lstState_{{$index}}"
@@ -1681,7 +1681,7 @@ Natural health products; Blood; Blood products; Semen; Tissue; Organs; Veterinar
 									<div class="row">
 										<div class="col-md-6 pull-left">
 											<div class="form-group">
-												<div data-ng-show="device.retailer.lstCountry=='Other'">
+												<div data-ng-if="device.retailer.lstCountry=='Other'">
 													<label for="retailer_region_{{$index}}"><span
 														class="field-name">Region</span></label>
 													<textarea class="form-control word-wrap hidden-print"
@@ -1789,7 +1789,7 @@ Natural health products; Blood; Blood products; Semen; Tissue; Organs; Veterinar
 										</div>
 										<div class="col-md-6 pull-right">
 											<div class="form-group"
-												data-ng-show="device.retailer.lkpCntctCntxtId==1501">
+												data-ng-if="device.retailer.lkpCntctCntxtId==1501">
 												<label for="retailer_reportedDate_{{$index}}"
 													class="required"><span class="field-name">Date
 														reported to this organization </span><span
@@ -1809,7 +1809,7 @@ Natural health products; Blood; Blood products; Semen; Tissue; Organs; Veterinar
 							</div>
 							<div class="row">
 								<div class="form-group">
-									<div data-ng-show="{{devices.device.length > 1}}">
+									<div data-ng-if="devices.device.length > 1">
 										<button type="button" data-ng-disabled="isAutoFill"
 											class="btn btn-lg btn-danger pull-right"
 											data-confirm-click="deleteDevice($index)"
@@ -1820,7 +1820,7 @@ Natural health products; Blood; Blood products; Semen; Tissue; Organs; Veterinar
 							</div>
 						</div>
 					</div>
-					<div class="row" data-ng-show="devices.device.length < 20">
+					<div class="row" data-ng-if="devices.device.length < 20">
 						<div class="form-group">
 							<button type="button" data-ng-disabled="oldFormDataLoaded"
 								id="device_addDevice" class="btn btn-lg btn-primary pull-left" 
@@ -1849,7 +1849,7 @@ Natural health products; Blood; Blood products; Semen; Tissue; Organs; Veterinar
 			var defPreFooter = document.getElementById("def-preFooter");
 			defPreFooter.outerHTML = wet.builder.preFooter({
 				cdnEnv : "prod",
-				dateModified : "2024-06-20"
+				dateModified : "2025-05-12"
 			});
 		</script>
 	</main>
@@ -1883,16 +1883,20 @@ Natural health products; Blood; Blood products; Semen; Tissue; Organs; Veterinar
 	<script src="js/fileUpload/angular-file-upload.min.js"></script>
 	<script src="js/elastic/elastic.js"></script>
 	<script>
-		$(".wb-frmvld")
-				.on(
-						"wb-ready.wb-frmvld",
-						function(event) {
-							var language = $("html").attr("lang");
-							validateDeviceCaseNumber("0",
-									"Wrong format for this field. Use this format: ex. 2014-000001.");
-							validateEmail('emailValidation', language);
-					 		validateMaxDate('maxDate', 'This date cannot be in the future');
-						});
+		$(".wb-frmvld") .on( "wb-ready.wb-frmvld", function(event) {
+// 			var language = $("html").attr("lang");
+// 			validateDeviceCaseNumber("0", "Wrong format for this field. Use this format: ex. 2014-000001.");
+// 			validateEmail('emailValidation', language);
+// 	 		validateMaxDate('maxDate', 'This date cannot be in the future');
+		});
+		$(document).ready(function(){
+			setTimeout(function() {
+				var language = $("html").attr("lang");
+				validateDeviceCaseNumber("0", "Wrong format for this field. Use this format: ex. 2014-000001.");
+				validateEmail('emailValidation', language);
+		 		validateMaxDate('maxDate', 'This date cannot be in the future');
+			}, 3000);
+		});
 	</script>
 	<!--<![endif]-->
 	<!--[if lt IE 9]>

@@ -1,9 +1,9 @@
 
                             <div class="form-group"><strong><span class="field-name">{{fileNameMsg}}</span></strong>
-                                 <div data-ng-show="{{!canUseMSSaveorOpenBlobMthd}}">
+                                 <div data-ng-if="!canUseMSSaveorOpenBlobMthd">
                                        <a id="document_fileDataUrl_a_{{$index}}" data-click-default-document-section="{{document.fileDataUrl}}::{{document.fileName}}" href=""  download="{{document.fileName}}">{{document.fileName}}</a><span class="field-name"> ({{document.fileSize/1000000}} {{fileUnit}})</span>  
                                  </div>
-                                 <div data-ng-show="{{canUseMSSaveorOpenBlobMthd}}">                                                                 
+                                 <div data-ng-if="canUseMSSaveorOpenBlobMthd">                                                                 
                                      <a id="document_fileDataUrl_b_{{$index}}" data-prevent-right-click-default-document-section="{{document.fileDataUrl}}::{{document.fileName}}" href="" >{{document.fileName}}</a><span class="field-name"> ({{document.fileSize/1000000}} {{fileUnit}})</span>  
                                  </div>                                
                             </div>                            
@@ -27,7 +27,7 @@
                                     </div>
                             	</div>
                             </div>
-                            <div data-ng-show="{{documents.document.length > 0}}">
+                            <div data-ng-if="documents.document.length > 0">
                             <button type="button" data-ng-disabled="isAutoFill" 
                             	class="btn btn-md btn-danger pull-right" 
 								data-ng-click="deleteComponent('document', $index, -1);" >

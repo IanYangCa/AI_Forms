@@ -26,8 +26,10 @@
 		<meta name="dcterms.modified" title="W3CDTF" content="2022-01-01" />		
 		<!-- Meta data CHANGE THIS-->
 		<!-- Load closure template scripts -->
-		<script type="text/javascript" src="https://www.canada.ca/etc/designs/canada/cdts/gcweb/v4_0_39/cdts/compiled/soyutils.js"></script>
-		<script type="text/javascript" src="https://www.canada.ca/etc/designs/canada/cdts/gcweb/v4_0_39/cdts/compiled/wet-en.js"></script>
+		<script src="https://www.canada.ca/etc/designs/canada/cdts/gcweb/v5_0_0/wet-boew/js/jquery/2.2.4/jquery.min.js"></script>
+		<script src="https://www.canada.ca/etc/designs/canada/cdts/gcweb/v5_0_0/wet-boew/js/deps/jquery.validate.min.js"></script>
+		<script type="text/javascript" src="https://www.canada.ca/etc/designs/canada/cdts/gcweb/v5_0_0/cdts/compiled/soyutils.js" ></script>
+		<script type="text/javascript" src="https://www.canada.ca/etc/designs/canada/cdts/gcweb/v5_0_0/cdts/compiled/wet-en.js" ></script>
 
 <link rel="stylesheet" href="css/radarForms.css">
 		<noscript>
@@ -699,7 +701,7 @@
 				var defPreFooter = document.getElementById("def-preFooter");
 				defPreFooter.outerHTML = wet.builder.preFooter({
 					cdnEnv: "prod",
-					dateModified: "2021-07-19"
+					dateModified: "2025-05-12"
 				});
 			</script>
 		</main>
@@ -760,23 +762,38 @@
 <script src="js/elastic/elastic.js"></script>
 <script>
 $(".wb-frmvld").on("wb-ready.wb-frmvld", function (event) {
-    validateCaseNumber('report_caseNo', 'Wrong format for this field. Use this format: ex. 2014-000001.');
-	validateMaxDate('maxDate', 'This date cannot be in the future');
-    validateWhereGotPrdctContactContext("This field is required when this section is completed.");
-    var language = $( "html" ).attr("lang");
-    validateNumberYearCPS('age_validation_year_CPS',language);
-    validateNumberMonth('age_validation_month_CPS',language);
-    validateNumberAffectedPersons('numAffectedPers_validation_CPS',language);
-    validateGroup('required_group', 'An email or telephone number is required.');
-    validateEmail('emailValidation', language);
-	validatePhone('phoneValidation', language);
-	$('#characterRemaining').attr('aria-hidden', false);
+//     validateCaseNumber('report_caseNo', 'Wrong format for this field. Use this format: ex. 2014-000001.');
+// 	validateMaxDate('maxDate', 'This date cannot be in the future');
+//     validateWhereGotPrdctContactContext("This field is required when this section is completed.");
+//     var language = $( "html" ).attr("lang");
+//     validateNumberYearCPS('age_validation_year_CPS',language);
+//     validateNumberMonth('age_validation_month_CPS',language);
+//     validateNumberAffectedPersons('numAffectedPers_validation_CPS',language);
+//     validateGroup('required_group', 'An email or telephone number is required.');
+//     validateEmail('emailValidation', language);
+// 	validatePhone('phoneValidation', language);
+// 	$('#characterRemaining').attr('aria-hidden', false);
 });
 $( "textarea" ).keyup(function() {
     var val = $(this).val();
     var txtDiv = "#" +  $(this).attr('name') + "_txt";
     $(txtDiv).text(val);
  });
+$(document).ready(function(){
+	setTimeout(function() {
+	    validateCaseNumber('report_caseNo', 'Wrong format for this field. Use this format: ex. 2014-000001.');
+		validateMaxDate('maxDate', 'This date cannot be in the future');
+	    validateWhereGotPrdctContactContext("This field is required when this section is completed.");
+	    var language = $( "html" ).attr("lang");
+	    validateNumberYearCPS('age_validation_year_CPS',language);
+	    validateNumberMonth('age_validation_month_CPS',language);
+	    validateNumberAffectedPersons('numAffectedPers_validation_CPS',language);
+	    validateGroup('required_group', 'An email or telephone number is required.');
+	    validateEmail('emailValidation', language);
+		validatePhone('phoneValidation', language);
+		$('#characterRemaining').attr('aria-hidden', false);
+	}, 3000);
+});
 </script>
 <!--<![endif]-->
 <!--[if lt IE 9]>

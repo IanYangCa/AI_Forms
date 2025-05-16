@@ -17,7 +17,7 @@
 		</div>
 		<div class="panel panel-primary"
 			data-ng-repeat="document in documents.document track by $index"
-			data-ng-show="{{documents.document.length > 0}}"
+			data-ng-if="documents.document.length > 0"
 			data-on-finish-render-documents>
 			<div class="panel-heading">
 				<h4 class="panel-title">{{DocumentSubSectionsPanelTitle}}
@@ -27,7 +27,7 @@
 				<div data-common-documents-main-panel-body-prdgy></div>
 			</div>
 		</div>
-		<div data-ng-show="documents.document.length > 0">
+		<div data-ng-if="documents.document.length > 0">
 			<button type="button" data-ng-disabled="isAutoFill"
 				id="remove_all_documents" class="btn btn-md btn-danger pull-right"
 		 		data-ng-click="deleteComponent('allDocuments', -1, -1);" 

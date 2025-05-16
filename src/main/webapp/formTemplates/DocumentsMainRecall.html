@@ -34,12 +34,12 @@
                     <div class="form-group">
                           <div common-documents-main-browse-button></div>             
                     </div>
-                    <div class="panel panel-primary" ng-repeat="document in documents.document track by $index" ng-show="{{documents.document.length > 0}}" on-finish-render-documents>
+                    <div class="panel panel-primary" ng-repeat="document in documents.document track by $index" data-ng-if="documents.document.length > 0" on-finish-render-documents>
                         <div class="panel-heading"><h4 class="panel-title">{{DocumentSubSectionsPanelTitle}} {{$index+1}}</h4></div>
                         <div class="panel-body">
                         	<div  common-documents-main-body-panel-recall></div>
                           </div>
                     </div>
-                    <div ng-show="totalFileSize.size > 0"><button type="button" ng-disabled="isAutoFill" id="remove_all_documents" class="btn btn-md btn-danger pull-right" confirm-click="deleteAllDocuments()" ng-confirm-box="{{deleteAllDocumentsMsg}}">{{removeAll}}</button></div>
+                    <div data-ng-if="totalFileSize.size > 0"><button type="button" ng-disabled="isAutoFill" id="remove_all_documents" class="btn btn-md btn-danger pull-right" confirm-click="deleteAllDocuments()" ng-confirm-box="{{deleteAllDocumentsMsg}}">{{removeAll}}</button></div>
                 </div>
             </div>        

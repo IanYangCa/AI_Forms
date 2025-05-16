@@ -351,7 +351,9 @@ if(angular.element('#uuid').length) {
 			}
 			$scope.documents = {};
 			$scope.documents.document = [];
+			$scope.lstDocumentTypes = {};
 			$scope.lstDocumentTypes1 = {};
+			$scope.lstDocumentTypes2 = {};
 		}
 		if ( language == 'fr' ){
 			switch($scope.submission.prgrmId) {
@@ -431,9 +433,20 @@ if(angular.element('#uuid').length) {
 					$scope.lstDocumentTypes1 = [];
 					$scope.lstDocumentTypes2 = [];
 			}
-			$scope.$apply();
+//			$scope.$apply();
 		}
 	};
+	$scope.checkDocumentTypes = function(index) {
+		if(index == 1){
+			return $scope.lstDocumentTypes1 && $scope.lstDocumentTypes1.length > 0 ;
+		}
+		if(index == 2){
+			return $scope.submission.prgrmId != '6' || $scope.document.lkpInfoResourceTypeId1 != '700002';
+		}
+		if(index == 3){
+			return $scope.submission.prgrmId == '6' && $scope.document.lkpInfoResourceTypeId1 == '700002';
+		}
+	}
     $scope.lstPrograms= [
        {"id": "1", "name": "Consumer Product Safety"},      
        {"id": "2", "name": "Food and Nutrition Directorate"},

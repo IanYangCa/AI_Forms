@@ -38,10 +38,10 @@
 <!-- <script type="text/javascript" -->
 <!-- 	src="https://www.canada.ca/etc/designs/canada/cdts/gcweb/v4_0_39/js/jquery/2.1.4/jquery.min.js" -->
 <!-- > </script> -->
-<script type="text/javascript"
-	src="https://www.canada.ca/etc/designs/canada/cdts/gcweb/v4_0_39/cdts/compiled/soyutils.js"></script>
-<script type="text/javascript"
-	src="https://www.canada.ca/etc/designs/canada/cdts/gcweb/v4_0_39/cdts/compiled/wet-en.js"></script>
+		<script src="https://www.canada.ca/etc/designs/canada/cdts/gcweb/v5_0_0/wet-boew/js/jquery/2.2.4/jquery.min.js"></script>
+		<script src="https://www.canada.ca/etc/designs/canada/cdts/gcweb/v5_0_0/wet-boew/js/deps/jquery.validate.min.js"></script>
+		<script type="text/javascript" src="https://www.canada.ca/etc/designs/canada/cdts/gcweb/v5_0_0/cdts/compiled/soyutils.js"></script>
+		<script type="text/javascript" src="https://www.canada.ca/etc/designs/canada/cdts/gcweb/v5_0_0/cdts/compiled/wet-en.js"></script>
 <link rel="stylesheet" href="css/radarForms.css">
 <style>
 .radar-alert-info {
@@ -378,7 +378,7 @@
 				* Section 1: Agent Information
 				*********************
 			 -->
-				<div data-ng-show="submission.isThirdParty=='1501'">
+				<div data-ng-if="submission.isThirdParty=='1501'">
 					<h3>Provide the third-party agent contact information.</h3>
 					<input type="hidden" data-ng-model="agent.lkpContactContextId" value="51764" />
 					<div class="row">
@@ -848,7 +848,7 @@
 									</select>
 								</div>
 							</div>
-							<div class="col-md-6 pull-right" data-ng-show="claim.lkpReportTypeId == '594897'">
+							<div class="col-md-6 pull-right" data-ng-if="claim.lkpReportTypeId == '594897'">
 								<div class="form-group">
 									<label for="claimRegistryId_{{$index}}" class="required"><span
 										class="field-name">Previous Registry Number (one to
@@ -1225,7 +1225,7 @@
 															></span>
 														</div>
 													</div>
-													<div class="col-md-12" data-ng-show="claim.product.ecoLossFinancial > claim.product.ecoLoss">
+													<div class="col-md-12" data-ng-if="claim.product.ecoLossFinancial > claim.product.ecoLoss">
 														<div class="form-group">
 															<label for="claim_isGreaterLoss_{{$index}}" class="required">
 															<span class="field-name">Is the financial loss is greater than the financial value?</span>
@@ -1336,7 +1336,7 @@
 															</fieldset>
 														</div>
 														<div class="row"><br></div>
-														<div class="row" data-ng-show="claim.product.ingredients.ingredient[$index]['nameOfToxicologicalStudy']">
+														<div class="row" data-ng-if="claim.product.ingredients.ingredient[$index]['nameOfToxicologicalStudy']">
 															<div class="col-md-9">
 																<div class="form-group">
 																	<label
@@ -1535,10 +1535,10 @@
 														<div class="row">
 															<div class="col-md-9 pull-left">
 																<div class="form-group">
-																	<label for="ingredient_upperlimit_{{$parent.$index}}_{{$index}}" data-ng-show="! showHideLabel('upper', $parent.$index, $index)">
+																	<label for="ingredient_upperlimit_{{$parent.$index}}_{{$index}}" data-ng-if="! showHideLabel('upper', $parent.$index, $index)">
 																		<span class="field-name">Actual Upper Concentration</span> % (number between 0 and 100)
 																	</label>
-																	<label for="ingredient_upperlimit_{{$parent.$index}}_{{$index}}" class="required" data-ng-show="showHideLabel('upper', $parent.$index, $index)">
+																	<label for="ingredient_upperlimit_{{$parent.$index}}_{{$index}}" class="required" data-ng-if="showHideLabel('upper', $parent.$index, $index)">
 																		<span class="field-name">Actual Upper Concentration</span> % (number between 0 and 100)
 																		<strong class="required">(required)</strong>
 																	</label>
@@ -1962,7 +1962,7 @@
 		var defPreFooter = document.getElementById("def-preFooter");
 		defPreFooter.outerHTML = wet.builder.preFooter({
 			cdnEnv : "prod",
-			dateModified : '2024-04-16'
+			dateModified : '2025-05-12'
 		});
 	</script> 
 
@@ -2020,32 +2020,52 @@
 	<script src="js/fileUpload/angular-file-upload.min.js"></script>
 	<script src="js/elastic/elastic.js"></script>
 	<script>
-		$(".wb-frmvld")
-				.on(
-						"wb-ready.wb-frmvld",
-						function(event) {
+		$(".wb-frmvld") .on( "wb-ready.wb-frmvld", function(event) {
 							var language = $("html").attr("lang");
 							validateGroup('required_group', 'An email or telephone number is required.');
 							//validateGroup('required_lower', 'This field is required');
 							//validateGroup('required_upper', 'This field is required');
 							
-							validateEmail('emailValidationRequired', language);
-							validatePhone('phoneValidationRequired', language);
-							validateSignature();
-							validateUpperLimitMin();
-							validateClaimDocType();
-							(function resolveNullPrefix(){
-								var nodes = $('a[href^="null"]').each(function(index, node){
-									var temp = $(node).attr('href');
-									temp = temp.replace('null', '');
-									$(node).attr('href', temp);
-								});
-							})();
-							$.extend($.validator.messages, {
-							    max: $.validator.format( "Invalid lower limit concentration values. Nominal value is used if lower concentration is blank. The total lower concentration for all the entered ingredients must be <=100%." ),
-							    min: $.validator.format( "Invalid upper concentration values. Nominal value is used if upper concentration is blank. The total upper concentration for all the entered ingredients must be >=100%." )
-							});
+// 							validateEmail('emailValidationRequired', language);
+// 							validatePhone('phoneValidationRequired', language);
+// 							validateSignature();
+// 							validateUpperLimitMin();
+// 							validateClaimDocType();
+// 							(function resolveNullPrefix(){
+// 								var nodes = $('a[href^="null"]').each(function(index, node){
+// 									var temp = $(node).attr('href');
+// 									temp = temp.replace('null', '');
+// 									$(node).attr('href', temp);
+// 								});
+// 							})();
+// 							$.extend($.validator.messages, {
+// 							    max: $.validator.format( "Invalid lower limit concentration values. Nominal value is used if lower concentration is blank. The total lower concentration for all the entered ingredients must be <=100%." ),
+// 							    min: $.validator.format( "Invalid upper concentration values. Nominal value is used if upper concentration is blank. The total upper concentration for all the entered ingredients must be >=100%." )
+// 							});
 						});
+		$(document).ready(function(){
+			setTimeout(function() {
+				var language = $("html").attr("lang");
+				validateGroup('required_group', 'An email or telephone number is required.');
+				validateEmail('emailValidationRequired', language);
+				validatePhone('phoneValidationRequired', language);
+				validateSignature();
+				validateUpperLimitMin();
+				validateClaimDocType();
+				(function resolveNullPrefix(){
+					var nodes = $('a[href^="null"]').each(function(index, node){
+						var temp = $(node).attr('href');
+						temp = temp.replace('null', '');
+						$(node).attr('href', temp);
+					});
+				})();
+				$.extend($.validator.messages, {
+				    max: $.validator.format( "Invalid lower limit concentration values. Nominal value is used if lower concentration is blank. The total lower concentration for all the entered ingredients must be <=100%." ),
+				    min: $.validator.format( "Invalid upper concentration values. Nominal value is used if upper concentration is blank. The total upper concentration for all the entered ingredients must be >=100%." )
+				});
+			}, 3000);
+		});
+
 		function focusOnElement(id){
 			console.log("id: " + id);
 			if($('#'+id).length == 0 ){

@@ -26,8 +26,10 @@
 <meta name="dcterms.modified" title="W3CDTF" content="2017-05-16" /> 		
 		<!-- Meta data-->
 		<!-- Load closure template scripts -->
-		<script type="text/javascript" src="https://www.canada.ca/etc/designs/canada/cdts/gcweb/v4_0_39/cdts/compiled/soyutils.js"></script>
-		<script type="text/javascript" src="https://www.canada.ca/etc/designs/canada/cdts/gcweb/v4_0_39/cdts/compiled/wet-en.js"></script>
+		<script src="https://www.canada.ca/etc/designs/canada/cdts/gcweb/v5_0_0/wet-boew/js/jquery/2.2.4/jquery.min.js"></script>
+		<script src="https://www.canada.ca/etc/designs/canada/cdts/gcweb/v5_0_0/wet-boew/js/deps/jquery.validate.min.js"></script>
+		<script type="text/javascript" src="https://www.canada.ca/etc/designs/canada/cdts/gcweb/v5_0_0/cdts/compiled/soyutils.js"></script>
+		<script type="text/javascript" src="https://www.canada.ca/etc/designs/canada/cdts/gcweb/v5_0_0/cdts/compiled/wet-en.js"></script>
 
 		<noscript>
 			<!-- Write closure fall-back static file -->
@@ -44,8 +46,7 @@
 		</script>
 	</head>
 
-<body vocab="http://schema.org/" typeof="WebPage" id="hcFormCtrl"
-	ng-controller="hcFormCtrl">
+<body vocab="http://schema.org/" typeof="WebPage" id="hcFormCtrl" data-ng-controller="hcFormCtrl" data-ng-app>
 	<div id="def-top">
 		<!-- Write closure fall-back static file -->
 		<!-- /ROOT/etc/designs/canada/cdts/gcweb/v4_0_39/cdts/static/top-en.html -->
@@ -189,21 +190,21 @@
             </div>
             <div class="col-md-6">
                 <div class="form-group">
-                         <div ng-show="submitter.lstCountry=='Canada'"><label for="submitter_lstProvince"><span class="field-name">Province</span></label>
+                         <div data-ng-if="submitter.lstCountry=='Canada'"><label for="submitter_lstProvince"><span class="field-name">Province</span></label>
 	                            <select class="form-control" id="submitter_lstProvince" name="submitter_lstProvince" ng-model="submitter.lstProvince" 
 	                                    ng-change="populateObjectProperty('submitter.lstProvince', 'submitter.provinceRegion')">
 	                                <option value="">Select Province or Territory</option>
 	                                <option ng-repeat="obj in lstProvinces" value="{{obj.id}}">{{obj.name}}</option>
 	                            </select>
 	                    </div>
-	                    <div ng-show="submitter.lstCountry=='United States'"><label for="submitter_lstState"><span class="field-name">State</span></label>
+	                    <div data-ng-if="submitter.lstCountry=='United States'"><label for="submitter_lstState"><span class="field-name">State</span></label>
 	                            <select class="form-control" id="submitter_lstState" name="submitter_lstState" ng-model="submitter.lstState" 
 	                                    ng-change="populateObjectProperty('submitter.lstState', 'submitter.provinceRegion')">
 	                                <option value="">Select State</option>
 	                                <option ng-repeat="obj in lstStates" value="{{obj.id}}">{{obj.name}}</option>
 	                            </select>
 	                    </div>
-                         <div ng-show="submitter.lstCountry=='Other'"><label for="submitter_otherCountry"><span class="field-name">Other Country</span></label>
+                         <div data-ng-if="submitter.lstCountry=='Other'"><label for="submitter_otherCountry"><span class="field-name">Other Country</span></label>
                                 <textarea class="form-control word-wrap hidden-print" msd-elastic id="submitter_otherCountry" name="submitter_otherCountry" ng-model="submitter.otherCountry" 
                                           ng-change="populateCounty('submitter.lstCountry', 'submitter.otherCountry', 'submitter.country'); 
                                               copyText(submitter.otherCountry, 'submitter_otherCountry');" 
@@ -219,7 +220,7 @@
             </div>           
             <div class="col-md-6">
                  <div class="form-group">                    
-                    <div ng-show="submitter.lstCountry=='Other'"><label for="submitter_region"><span class="field-name">Region</span></label>
+                    <div data-ng-if="submitter.lstCountry=='Other'"><label for="submitter_region"><span class="field-name">Region</span></label>
                             <textarea class="form-control word-wrap hidden-print" msd-elastic id="submitter_region" name="submitter_region" ng-model="submitter.region" 
                                       ng-change="populateObjectProperty('submitter.region', 'submitter.provinceRegion'); 
                                                 copyText(submitter.region, 'submitter_region');"
@@ -303,7 +304,7 @@
 				var defPreFooter = document.getElementById("def-preFooter");
 				defPreFooter.outerHTML = wet.builder.preFooter({
 					cdnEnv: "prod",
-					dateModified: "2021-07-19"
+					dateModified: "2025-05-12"
 				});
 			</script>
 		</main>
@@ -336,12 +337,21 @@
 <script src="js/elastic/elastic.js"></script>
 <script>
 $(".wb-frmvld").on("wb-ready.wb-frmvld", function (event) {
-	  var language = $( "html" ).attr("lang");
-    validateGroup('required_group', 'An email or telephone number is required.');
+// 	  var language = $( "html" ).attr("lang");
+//     validateGroup('required_group', 'An email or telephone number is required.');
     
-    validateCaseNumber('report_caseNo', 'Wrong format for this field. Use this format: ex. 2014-000001.');
-    validateTotalNumberDocuments("required_document"," Select one or many documents - At least one document is required.");
-    validateEmail('emailValidation', language);
+//     validateCaseNumber('report_caseNo', 'Wrong format for this field. Use this format: ex. 2014-000001.');
+//     validateTotalNumberDocuments("required_document"," Select one or many documents - At least one document is required.");
+//     validateEmail('emailValidation', language);
+});
+$(document).ready(function(){
+	setTimeout(function() {
+		  var language = $( "html" ).attr("lang");
+		    validateGroup('required_group', 'An email or telephone number is required.');
+ 			validateCaseNumber('report_caseNo', 'Wrong format for this field. Use this format: ex. 2014-000001.');
+		    validateTotalNumberDocuments("required_document"," Select one or many documents - At least one document is required.");
+		    validateEmail('emailValidation', language);
+	}, 3000);
 });
 </script>
 <!--<![endif]--> 

@@ -26,8 +26,10 @@
 <meta name="dcterms.modified" title="W3CDTF" content="2017-05-16" /> 		
 		<!-- Meta data-->
 		<!-- Load closure template scripts -->
-		<script type="text/javascript" src="https://www.canada.ca/etc/designs/canada/cdts/gcweb/v4_0_39/cdts/compiled/soyutils.js"></script>
-		<script type="text/javascript" src="https://www.canada.ca/etc/designs/canada/cdts/gcweb/v4_0_39/cdts/compiled/wet-fr.js"></script>
+		<script src="https://www.canada.ca/etc/designs/canada/cdts/gcweb/v5_0_0/wet-boew/js/jquery/2.2.4/jquery.min.js"></script>
+		<script src="https://www.canada.ca/etc/designs/canada/cdts/gcweb/v5_0_0/wet-boew/js/deps/jquery.validate.min.js"></script>
+		<script type="text/javascript" src="https://www.canada.ca/etc/designs/canada/cdts/gcweb/v5_0_0/cdts/compiled/soyutils.js"></script>
+		<script type="text/javascript" src="https://www.canada.ca/etc/designs/canada/cdts/gcweb/v5_0_0/cdts/compiled/wet-en.js"></script>
 
 <link rel="stylesheet" href="css/radarForms.css">
 		<noscript>
@@ -193,21 +195,21 @@
              </div>
              <div class="col-md-6 pull-right">
                 <div class="form-group">
-	                     <div ng-show="submitter.lstCountry=='Canada'"><label for="submitter_lstProvince"><span class="field-name">Province</span></label>
+	                     <div data-ng-if="submitter.lstCountry=='Canada'"><label for="submitter_lstProvince"><span class="field-name">Province</span></label>
 	                            <select class="form-control" id="submitter_lstProvince" name="submitter_lstProvince" ng-model="submitter.lstProvince" 
 	                                    ng-change="populateObjectProperty('submitter.lstProvince', 'submitter.provinceRegion')">
 	                                <option value="">Sélectionnez une province ou un territoire</option>
 	                                <option ng-repeat="obj in lstProvincesF" value="{{obj.id}}">{{obj.name}}</option>
 	                            </select>
 	                    </div>
-	                    <div ng-show="submitter.lstCountry=='États-Unis'"><label for="submitter_lstState"><span class="field-name">État</span></label>
+	                    <div data-ng-if="submitter.lstCountry=='États-Unis'"><label for="submitter_lstState"><span class="field-name">État</span></label>
 	                            <select class="form-control" id="submitter_lstState" name="submitter_lstState" ng-model="submitter.lstState" 
 	                                    ng-change="populateObjectProperty('submitter.lstState', 'submitter.provinceRegion')">
 	                                <option value="">Sélectionnez un état</option>
 	                                <option ng-repeat="obj in lstStatesF" value="{{obj.id}}">{{obj.name}}</option>
 	                            </select>
 	                    </div>
-                        <div ng-show="submitter.lstCountry=='Autre'"><label for="submitter_otherCountry"><span class="field-name">Autre pays</span></label>
+                        <div data-ng-if="submitter.lstCountry=='Autre'"><label for="submitter_otherCountry"><span class="field-name">Autre pays</span></label>
                                 <textarea class="form-control word-wrap hidden-print" msd-elastic id="submitter_otherCountry" name="submitter_otherCountry" ng-model="submitter.otherCountry" 
                                           ng-change="populateCounty('submitter.lstCountry', 'submitter.otherCountry', 'submitter.country'); 
                                               copyText(submitter.otherCountry, 'submitter_otherCountry');" 
@@ -225,7 +227,7 @@
 	 <div class="row">
             <div class="col-md-6 pull-left">
                  <div class="form-group">                   
-                    <div ng-show="submitter.lstCountry=='Autre'"><label for="submitter_region"><span class="field-name">Région</span></label>
+                    <div data-ng-if="submitter.lstCountry=='Autre'"><label for="submitter_region"><span class="field-name">Région</span></label>
                             <textarea class="form-control word-wrap hidden-print" msd-elastic id="submitter_region" name="submitter_region" ng-model="submitter.region" 
                                        ng-change="populateObjectProperty('submitter.region', 'submitter.provinceRegion'); 
                                                 copyText(submitter.region, 'submitter_region');"
@@ -310,7 +312,7 @@
 				var defPreFooter = document.getElementById("def-preFooter");
 				defPreFooter.outerHTML = wet.builder.preFooter({
 					cdnEnv: "prod",
-					dateModified: "2021-07-19"
+					dateModified: "2025-05-12"
 				});
 			</script>
 		</main>
@@ -343,12 +345,21 @@
 <script src="js/elastic/elastic.js"></script>
 <script>
 $(".wb-frmvld").on("wb-ready.wb-frmvld", function (event) {
-	  var language = $( "html" ).attr("lang");
-	validateGroup('required_group', 'Un courriel ou un Nº de téléphone est obligatoire.');
+// 	  var language = $( "html" ).attr("lang");
+// 	validateGroup('required_group', 'Un courriel ou un Nº de téléphone est obligatoire.');
 	    
-    validateCaseNumber('report_caseNo', 'Mauvais format pour ce champ. Utilisez ce format: ex. 2014-000001.');
-    validateTotalNumberDocuments("required_document","Sélectionnez un ou plusieurs documents - Au moins un document est obligatoire.");
-    validateEmail('emailValidation', language);
+//     validateCaseNumber('report_caseNo', 'Mauvais format pour ce champ. Utilisez ce format: ex. 2014-000001.');
+//     validateTotalNumberDocuments("required_document","Sélectionnez un ou plusieurs documents - Au moins un document est obligatoire.");
+//     validateEmail('emailValidation', language);
+});
+$(document).ready(function(){
+	setTimeout(function() {
+		  var language = $( "html" ).attr("lang");
+			validateGroup('required_group', 'Un courriel ou un Nº de téléphone est obligatoire.'); 
+		    validateCaseNumber('report_caseNo', 'Mauvais format pour ce champ. Utilisez ce format: ex. 2014-000001.');
+		    validateTotalNumberDocuments("required_document","Sélectionnez un ou plusieurs documents - Au moins un document est obligatoire.");
+		    validateEmail('emailValidation', language);
+	}, 3000);
 });
 </script>
 <!--<![endif]-->

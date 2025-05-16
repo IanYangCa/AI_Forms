@@ -34,13 +34,13 @@
 	    <div class="form-group">
 	          <div data-common-documents-main-browse-button-claim></div>             
 	    </div>
-	    <div class="panel panel-primary" data-ng-repeat="document in claim.documents.document" data-ng-show="{{claim.documents.document.length > 0}}" data-on-finish-render-claim-documents>
+	    <div class="panel panel-primary" data-ng-repeat="document in claim.documents.document" data-ng-if="claim.documents.document.length > 0" data-on-finish-render-claim-documents>
 	        <div class="panel-heading"><h4 class="panel-title">{{ClaimDocumentSubSectionsPanelTitle}} {{$parent.$index+1}} - {{DocumentSubSectionsPanelTitle}} {{$index+1}}</h4></div>
 	        <div class="panel-body">
 	        	<div data-common-documents-main-Body-panel-claim></div>
 			</div>
 	    </div>
-	    <div data-ng-show="claim.documents.document.length > 0">
+	    <div data-ng-if="claim.documents.document.length > 0">
 	    	<button type="button" data-ng-disabled="isAutoFill" id="remove_all_documents_{{$index}}" 
 	    	class="btn btn-md btn-danger pull-right" 
 			data-ng-click="deleteComponent('allClaimDocuments', $index, -1);" >

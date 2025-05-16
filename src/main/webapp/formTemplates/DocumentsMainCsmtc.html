@@ -47,12 +47,12 @@
                     <div class="form-group">
                           <div data-common-documents-main-browse-button-csmtc></div>             
                     </div>
-                    <div class="panel panel-primary" data-ng-repeat="document in documents.document track by $index" data-ng-show="{{documents.document.length > 0}}" data-on-finish-render-documents>
+                    <div class="panel panel-primary" data-ng-repeat="document in documents.document track by $index" data-ng-if="documents.document.length > 0" data-on-finish-render-documents>
                         <div class="panel-heading"><h4 class="panel-title">{{DocumentSubSectionsPanelTitle}} {{$index+1}}</h4></div>
                         <div class="panel-body">
                         	<div data-common-documents-main-body-panel-csmtc></div>
                           </div>
                     </div>
-                    <div data-ng-show="totalFileSize.size > 0"><button type="button" data-ng-disabled="isAutoFill" id="remove_all_documents" class="btn btn-md btn-danger pull-right" data-ng-click="deleteAllDocuments()" data-ng-confirm-box="{{deleteAllDocumentsMsg}}">{{removeAll}}</button></div>
+                    <div data-ng-if="totalFileSize.size > 0"><button type="button" data-ng-disabled="isAutoFill" id="remove_all_documents" class="btn btn-md btn-danger pull-right" data-ng-click="deleteAllDocuments()" data-ng-confirm-box="{{deleteAllDocumentsMsg}}">{{removeAll}}</button></div>
                 </div>
             </div>        

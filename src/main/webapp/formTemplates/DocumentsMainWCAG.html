@@ -34,13 +34,13 @@
                     <div class="form-group">
                           <div data-common-documents-main-browse-button></div>             
                     </div>
-                    <div class="panel panel-primary" data-ng-repeat="document in documents.document track by $index" data-ng-show="{{documents.document.length > 0}}" data-on-finish-render-documents>
+                    <div class="panel panel-primary" data-ng-repeat="document in documents.document track by $index" data-ng-if="documents.document.length > 0" data-on-finish-render-documents>
                         <div class="panel-heading"><h4 class="panel-title">{{DocumentSubSectionsPanelTitle}} {{$index+1}}</h4></div>
                         <div class="panel-body">
                         	<div data-common-documents-main-Body-panel-wcag></div>
                           </div>
                     </div>
-                    <div data-ng-show="totalFileSize.size > 0"><button type="button" data-ng-disabled="isAutoFill" id="remove_all_documents" class="btn btn-md btn-danger pull-right" data-ng-click="deleteComponent('allDocuments', -1, -1, 0);" >{{removeAll}}</button></div>
+                    <div data-ng-if="totalFileSize.size > 0"><button type="button" data-ng-disabled="isAutoFill" id="remove_all_documents" class="btn btn-md btn-danger pull-right" data-ng-click="deleteComponent('allDocuments', -1, -1, 0);" >{{removeAll}}</button></div>
                 </div>
             </div>        
 			<div class="mfp-content">

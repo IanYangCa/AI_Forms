@@ -17,7 +17,7 @@
 <span class="field-name"><strong>{{numFileUploadMsg}}</strong>{{claim.documents.document.length}}</span><br>
 <span class="field-name"><strong>{{totalFileSizeUploadMsg}}</strong> {{totalFileSize.size/1000000}} {{fileUnit}} {{maximumFileSizeMsg}}</span><br>
 <div data-ng-repeat="message in claimFileCheckingError[$index]">{{message.errorMessage}}</div>
-<span data-ng-show="claimFilesRejected[$index].length>1" class="field-name">{{rejectedFilesMsg}} {{claimFilesRejected[$index].length-1}}</span><br>
+<span data-ng-if="claimFilesRejected[$index].length>1" class="field-name">{{rejectedFilesMsg}} {{claimFilesRejected[$index].length-1}}</span><br>
 <div  data-ng-repeat="claimfile in claimFilesRejected[$index]"><div data-ng-if="claimfile.filename != ''">{{$index}}: {{claimfile.filename}}</div></div>
 <span class="field-name">{{claimFileSuccessMessage[$index].successMessage}}</span><br>                   
                           
