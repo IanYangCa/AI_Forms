@@ -356,6 +356,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 
 	//START OF SUBMISSION AND FORM
 	$scope.submission={};
+	$scope.submission.prgrmId='';
 	$scope.form={};
 	$scope.submitter={};
 	//END OF SUBMISSION AND FORM
@@ -413,11 +414,13 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 		{"id": "1", "name": "La valeur du Programme a changé, donc la valeur du champ type de document a été réinitialisée. Veuillez sélectionner un type de document.", "title":"AVERTISSEMENT"},
 		{"id": "2", "name": "Veuillez sélectionner un programme.", "title":"AVERTISSEMENT"}]; 
 
-	$scope.lstPrograms= [  
+	$scope.lstPrograms= [
+		{"id": "1", "name": "Consumer Product Safety"},
 		{"id": "2", "name": "Food Directorate"}
 		];
 
 	$scope.lstProgramsF= [
+		{"id": "1", "name": "Sécurité des produits de consommation"},
 		{"id": "2", "name": "Direction des aliments"}
 		];
 
@@ -451,6 +454,18 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 		{"id": "644950", "name": "Demande de renseignements sur les soumissions préalables à la mise en marché des aliments"}
 		];
 
+	$scope.lstProgrammeConsumer = [
+		{"id":"629907", "name":"Information"},
+		{"id":"629910", "name":"Recalls"},
+		{"id":"629909", "name":"Other "},
+		{"id":"629911", "name":"Regulatory Requirements/Standards"}
+	];
+	$scope.lstProgrammeConsumerF = [
+		{"id":"629907", "name":"Information"},
+		{"id":"629910", "name":"Rappels"},
+		{"id":"629909", "name":"Autre"},
+		{"id":"629911", "name":"Exigences réglementaires / normes"}
+	];
 
 	$scope.lstDocumentTypesFood= [
 		{"id": "52023", "name": "Correspondence"},                

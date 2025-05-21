@@ -34,9 +34,9 @@
 <!-- Meta data-->
 <!-- Load closure template scripts -->
 <script type="text/javascript"
-	src="https://www.canada.ca/etc/designs/canada/cdts/gcweb/v4_0_39/cdts/compiled/soyutils.js"></script>
+	src="https://www.canada.ca/etc/designs/canada/cdts/gcweb/v5_0_0/cdts/compiled/soyutils.js"></script>
 <script type="text/javascript"
-	src="https://www.canada.ca/etc/designs/canada/cdts/gcweb/v4_0_39/cdts/compiled/wet-en.js"></script>
+	src="https://www.canada.ca/etc/designs/canada/cdts/gcweb/v5_0_0/cdts/compiled/wet-en.js"></script>
 
 <link rel="stylesheet" href="css/radarForms.css">
 <noscript>
@@ -140,11 +140,22 @@
 								class="required">(required)</strong></label>
 							<div >
 								<select class="form-control" id="submission_lkpCaseSubtypeId"
-									name="submission_lkpCaseSubtypeId"
+									name="submission_lkpCaseSubtypeId" data-ng-class="{'radar-hide': submission.prgrmId!=''}"
+									data-ng-model="submission.lkpCaseSubtypeId" required>
+									<option value="">Select Program</option>
+								</select>
+								<select class="form-control" id="submission_lkpCaseSubtypeId"
+									name="submission_lkpCaseSubtypeId" data-ng-class="{'radar-hide': submission.prgrmId!=1}"
+									data-ng-model="submission.lkpCaseSubtypeId" required>
+									<option value="">Select Program</option>
+									<option data-ng-repeat="obj in lstProgrammeConsumer"
+										value="{{obj.id}}">{{obj.name}}</option>
+								</select>
+								<select class="form-control" id="submission_lkpCaseSubtypeId"
+									name="submission_lkpCaseSubtypeId" data-ng-class="{'radar-hide': submission.prgrmId!=2}"
 									data-ng-model="submission.lkpCaseSubtypeId" required>
 									<option value="">Select Program</option>
 									<option data-ng-repeat="obj in lstProgrammeIdFood"
-										data-ng-show="submission.prgrmId==2"
 										value="{{obj.id}}">{{obj.name}}</option>
 								</select>
 							</div>
