@@ -963,6 +963,20 @@ data-ng-click="toggleCheckboxes('lstPkgConditions', $index, 'product.pkgConditio
 			</div>
 	      </div>
 	   </div>
+       <div class="row">
+	      <div class="col-sm-12">
+   			<fieldset class="checkboxFieldset">							
+				<legend>Contains</legend>																	
+				<div data-ng-repeat ="item in lstPkgContains" class="col-sm-12">
+					<input type="checkbox" name="product_pkgContains" data-ng-model="item.isSelected"  
+					id="pkgContain_{{$index}}" value="{{item.id}}"/>
+					<label for="pkgContain_{{$index}}" format-txt-to-html-substrate-product class="alignCheckboxLabel">{{item.name}}</label>
+<!--					 data-ng-checked="product.pkgContains.lkpCategoryId.indexOf(item.id) > -1"
+ 					 data-ng-click="toggleCheckboxes('lstPkgContains', $index, 'product.pkgContains.lkpCategoryId')" -->
+				</div>
+			</fieldset>
+	      </div>
+	   </div>
 	</div>
 	
 	<div id="productCharacteristics"  data-ng-if="submission.lkpCaseTypeId == 707003 ">
