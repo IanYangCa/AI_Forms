@@ -371,7 +371,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 		{"id": "707038", "name": "Polyvinyl Alcohols"},
 		{"id": "707039", "name": "Polyvinyl Chlorides"},
 		{"id": "707040", "name": "Polyvinylidene Chlorides"},
-		{"id": "707029", "name": "Others"}
+		{"id": "707029", "name": "Other"}
 	];
     $scope.lstPkgSubstratesF = [
 		{"id": "707028", "name": "Ionomères"},                                 
