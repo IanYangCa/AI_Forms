@@ -39,8 +39,6 @@
 		<!-- Load closure template scripts -->
 		<!-- 
 		 -->
-		<script src="https://www.canada.ca/etc/designs/canada/cdts/gcweb/v5_0_0/wet-boew/js/jquery/2.2.4/jquery.min.js"></script>
-		<script src="https://www.canada.ca/etc/designs/canada/cdts/gcweb/v5_0_0/wet-boew/js/deps/jquery.validate.min.js"></script>
 		<script type="text/javascript" src="https://www.canada.ca/etc/designs/canada/cdts/gcweb/v5_0_0/cdts/compiled/soyutils.js" ></script>
 		<script type="text/javascript" src="https://www.canada.ca/etc/designs/canada/cdts/gcweb/v5_0_0/cdts/compiled/wet-en.js" ></script>
 
@@ -208,14 +206,14 @@
 				   		<div class="row">
 	   						<div class="col-sm-10">
 				   		        <div class="form-group">
-				   		       		<label for="otherProduct_name_{{$index}}" class="required" data-ng-if="hasMultipleProductName()">
+				   		       		<label data-ng-if="hasMultipleProductName()" for="{{'otherProduct_name_'+$index}}" class="required">
 					   		        	<span class="field-name">Other Name</span> 
 				   		        		<strong class="required">(required)</strong>
 				   		        	</label>					
-				   		       		<label for="otherProduct_name_{{$index}}" data-ng-if="!hasMultipleProductName()">
+				   		       		<label data-ng-if="!hasMultipleProductName()" for="{{'otherProduct_name_'+$index}}">
 					   		        	<span class="field-name">Other Name</span> 
 				   		        	</label>					
-			    			        <textarea class="form-control word-wrap hidden-print" data-msd-elastic id="otherProduct_name_{{$index}}" name="otherProduct_name_{{$index}}" data-ng-model="otherProduct.name" 
+			    			        <textarea class="form-control word-wrap hidden-print" data-msd-elastic id="{{'otherProduct_name_'+$index}}" name="otherProduct_name_{{$index}}" data-ng-model="otherProduct.name" 
 			    			                 placeholder="Other Name" rows="1" cols="100" maxlength="100" data-ng-change="copyText(otherProduct.name, 'otherProduct_name_{{$index}}')" data-ng-required="hasMultipleProductName()">
 			    			        </textarea>    
 			    			        <div class="panel panel-default visible-print">
@@ -625,7 +623,7 @@
 
     		</div>
     		<!-- This area is for contact type message -->
-			<label for="labelContactTypeMsg" ></label>
+			<label for="labelContactTypeMsg" >&nbsp;</label>
 			<label for="manufacturerContactTypeMsg" ></label>
 			<label for="formulatorContactTypeMsg" ></label>
 			<label for="invalidCountryMsg" ></label>
@@ -647,8 +645,8 @@
 	   			<div class="panel-body">
 	   				<div class="row">
 	   					<div class="col-md-12">
-	   						<label for="labelContactMsg_{{$index}}"></label>
-	   						<input type="text" style="visibility:hidden;" readonly class="labelContactMsg labelContactMsg_{{$index}}" id="labelContactMsg_{{$index}}" name="labelContactMsg_{{$index}}" data-ng-model="contact.lkpContactContextId" />
+	   						<label for="labelContactMsg_{{$index}}">&nbsp;</label>
+	   						<input type="text" style="visibility:hidden;" readonly class="labelContactMsg" id="labelContactMsg_{{$index}}" name="labelContactMsg_{{$index}}" data-ng-model="contact.lkpContactContextId" />
 	   					</div>
 	   				</div>
 		    		<div class="row">

@@ -1634,9 +1634,9 @@ function validateManufacturerContactInfo(){
 		var id = elementId.split('_')[1];
 
 		if ($("#contact_lkpContactContextId_"+id)[0].selectedOptions[0].text == 'Manufacturer' ||
-			$("#contact_lkpContactContextId_"+id)[0].selectedOptions[0].text == 'Fabricant' ||
+			$("#contact_lkpContactContextId_"+id)[0].selectedOptions[0].text == 'le fabricant' ||
 			$("#contact_lkpContactContextId_"+id)[0].selectedOptions[0].text == 'Importer' ||
-			$("#contact_lkpContactContextId_"+id)[0].selectedOptions[0].text == 'Importateur'){ //  Manufacturer/Importer
+			$("#contact_lkpContactContextId_"+id)[0].selectedOptions[0].text == 'l\'importateur'){ //  Manufacturer/Importer
 
 			var emailString   = $("#contact_email_"+id)[0].value.trim();
 			var phoneString   = $("#contact_telephoneNumber_"+id)[0].value.trim();
@@ -1812,9 +1812,9 @@ function validateManufacturerContactExists(){
 		while (i < contactList.length){
 			var contact = contactList[i];
 			if (contact.selectedOptions[0].text == 'Manufacturer' ||
-					contact.selectedOptions[0].text == 'Fabricant' ||
+					contact.selectedOptions[0].text == 'le fabricant' ||
 					contact.selectedOptions[0].text == 'Importer' ||
-					contact.selectedOptions[0].text == 'Importateur'){ 
+					contact.selectedOptions[0].text == 'l\'importateur'){ 
 				manufacturerContactCounter ++;
 			}
 			i++
@@ -1917,7 +1917,7 @@ function validateLabelContactExists(){
 	}		
  
  
-	$.validator.addMethod("lableContactVerification", function(value, element) {	
+	$.validator.addMethod("lablelContactVerification", function(value, element) {	
  
 		var notificationType = $('#report_lkpPurposeId').val();	
 
@@ -1934,7 +1934,7 @@ function validateLabelContactExists(){
 		while (i < contactList.length){
 			var contact = contactList[i];
 			if (contact.selectedOptions[0].text == 'Label Contact' ||
-					contact.selectedOptions[0].text == 'Coordonnées figurant sur l’étiquette'){ //  label contact type
+					contact.selectedOptions[0].text == 'létiquette contact'){ //  label contact type
 				labelContactCounter ++;
 			}
 			i++
@@ -1946,7 +1946,7 @@ function validateLabelContactExists(){
  
 	$(".labelContactTypeMsg").each(function () {
 		$(this).rules('add', {				
-			lableContactVerification:true,
+			lablelContactVerification:true,
 		});
 	});
 

@@ -3488,6 +3488,9 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 	                                		});
 	                                	}
 	                                }
+									else if(key.indexOf("provinceRegion")!= -1 || key.indexOf("provinceRegion")!= -1){
+										value = '';
+									}
 	                                else if(key.indexOf("province")!= -1 || key.indexOf("Province")!= -1){
 	                                	if(language == 'fr'){
 	                                		scope.lstProvinces.forEach(function(item, index){
