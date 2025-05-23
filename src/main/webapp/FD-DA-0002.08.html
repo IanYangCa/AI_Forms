@@ -789,7 +789,7 @@
        <div class="row">
 	      <div class="col-sm-12">
    			<fieldset class="checkboxFieldset">							
-				<legend>Substrate</legend>																	
+				<legend>Substrat</legend>																	
 				<div data-ng-repeat ="item in lstPkgSubstratesF" class="col-sm-6">
 					<input type="checkbox" name="product_pkgSubstrates" data-ng-model="item.isSelected"  
 					 data-ng-checked="product.pkgSubstrates.lkpCategoryId.indexOf(item.id) > -1"
@@ -798,8 +798,8 @@
 <!-- 					 data-ng-click="toggleCheckboxes('lstPkgSubstrates', $index, 'product.pkgSubstrates.lkpCategoryId')" -->
 				</div>
 			</fieldset>
-			<div data-ng-if="lstPkgSubstrates[12].isSelected" class="form-group col-md-12">
-				<label for="otherSubsttate" class="required"><span class="field-name">Other Substrate</span>: </label>
+			<div data-ng-if="lstPkgSubstratesF[12].isSelected" class="form-group col-md-12">
+				<label for="otherSubsttate" class="required"><span class="field-name">Autre substrat </span>: </label>
 				<input type="text" name="otherSubsttate" id="otherSubsttate" data-ng-model="product.other.otherSubstrate" size="60">
 			</div>
 	      </div>
@@ -807,7 +807,7 @@
        <div class="row">
 	      <div class="col-sm-12">
    			<fieldset class="checkboxFieldset">							
-				<legend>Technical Effect</legend>																	
+				<legend>Effet technique</legend>																	
 				<div data-ng-repeat ="item in lstPkgTechnicalEffectsF" class="col-sm-6">
 					<input type="checkbox" name="product_pkgTechnicalEffectsF" data-ng-model="item.isSelected"  
 					id="pkgTechnicalEffect_{{$index}}" value="{{item.id}}" />
@@ -817,8 +817,8 @@
  					 data-ng-click="toggleCheckboxes('lstPkgTechnicalEffects', $index, 'product.pkgTechnicalEffects.lkpCategoryId')" -->
 				</div>
 			</fieldset>
-			<div data-ng-if="lstPkgTechnicalEffects[14].isSelected" class="form-group col-md-12">
-				<label for="otherTechnicalEffect" class="required"><span class="field-name">Other technical effect</span>: </label>
+			<div data-ng-if="lstPkgTechnicalEffectsF[14].isSelected" class="form-group col-md-12">
+				<label for="otherTechnicalEffect" class="required"><span class="field-name">Autre effet technique</span>: </label>
 				<input type="text" name="otherTechnicalEffect" id="otherTechnicalEffect" data-ng-model="product.other.otherTechnicalEffect" required size="60">
 			</div>
 	      </div>
@@ -849,8 +849,8 @@
 					 data-ng-click="toggleCheckboxes('lstPkgConditions', $index, 'product.pkgConditions.lkpCategoryId')" -->
 				</div>
 			</fieldset>
-			<div data-ng-if="lstPkgConditions[lstPkgConditions.length -1].isSelected" class="form-group col-md-12">
-				<label for="otherConditionOfUse" class="required"><span class="field-name">Other condition of use</span>: </label>
+			<div data-ng-if="lstPkgConditionsF[lstPkgConditionsF.length -1].isSelected" class="form-group col-md-12">
+				<label for="otherConditionOfUse" class="required"><span class="field-name">Autres conditions d'utilisation</span>: </label>
 				<input type="text" name="otherConditionOfUse" id="otherConditionOfUse" data-ng-model="product.other.otherConditionOfUse" required size="60">
 			</div>
 	      </div>
@@ -858,7 +858,7 @@
        <div class="row">
 	      <div class="col-sm-12">
    			<fieldset class="checkboxFieldset">							
-				<legend>Contains</legend>																	
+				<legend>Contient</legend>																	
 				<div data-ng-repeat ="item in lstPkgContainsF" class="col-sm-6">
 					<input type="checkbox" name="product_pkgContains" data-ng-model="item.isSelected"  
 					id="pkgContain_{{$index}}" value="{{item.id}}"/>
@@ -885,8 +885,8 @@
 <!-- 					 data-ng-click="toggleCheckboxes('lstPkgSubstrates', $index, 'product.pkgSubstrates.lkpCategoryId')" -->
 				</div>
 			</fieldset>
-			<div data-ng-if="lstTypeOfMaterial[lstTypeOfMaterial.length -1].isSelected" class="form-group col-md-12">
-				<label for="otherTypeOfMaterial" class="required"><span class="field-name">Other type of material</span>: </label>
+			<div data-ng-if="lstTypeOfMaterialF[lstTypeOfMaterialF.length -1].isSelected" class="form-group col-md-12">
+				<label for="otherTypeOfMaterial" class="required"><span class="field-name"> Autre type de matériel</span>: </label>
 				<input type="text" name="otherTypeOfMaterial" id="otherTypeOfMaterial" data-ng-model="product.other.otherTypeOfMaterial" required size="60">
 			</div>
 	      </div>
@@ -903,8 +903,8 @@
  					 data-ng-click="toggleCheckboxes('lstTypeOfFinishedFormulated', $index, 'product.typeOfFinishedFormulated.lkpCategoryId')" -->
 				</div>
 			</fieldset>
-			<div data-ng-if="lstTypeOfFinishedFormulated[lstTypeOfFinishedFormulated.length -1].isSelected" class="form-group col-md-12">
-				<label for="otherTypeOfFinishedFormulated" class="required"><span class="field-name">Other type of Finished or Formulated Product</span>: </label>
+			<div data-ng-if="lstTypeOfFinishedFormulatedF[lstTypeOfFinishedFormulatedF.length -1].isSelected" class="form-group col-md-12">
+				<label for="otherTypeOfFinishedFormulated" class="required"><span class="field-name">Autre type de produit fini ou formulé</span>: </label>
 				<input type="text" name="otherTypeOfFinishedFormulated" id="otherTypeOfFinishedFormulated" data-ng-model="product.other.otherTypeOfFinishedFormulated" required size="60">
 			</div>
 	      </div>
@@ -935,8 +935,8 @@
 data-ng-click="toggleCheckboxes('lstPkgConditions', $index, 'product.pkgConditions.lkpCategoryId')" -->
 				</div>
 			</fieldset>
-			<div data-ng-if="lstPkgConditions[lstPkgConditions.length -1].isSelected" class="form-group col-md-12">
-				<label for="otherConditionOfUse" class="required"><span class="field-name">Other condition of use</span>: </label>
+			<div data-ng-if="lstPkgConditionsF[lstPkgConditionsF.length -1].isSelected" class="form-group col-md-12">
+				<label for="otherConditionOfUse" class="required"><span class="field-name">Autres conditions d'utilisation</span>: </label>
 				<input type="text" name="otherConditionOfUse" id="otherConditionOfUse" data-ng-model="product.other.otherConditionOfUse" required size="60">
 			</div>
 	      </div>

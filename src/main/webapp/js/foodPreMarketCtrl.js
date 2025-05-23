@@ -486,7 +486,6 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 	$scope.lstTypeOfMaterialF = [
 		{"id": "708026", "name": "Verre"},
 		{"id": "708027", "name": "Métal"},
-		{"id": "708028", "name": "Nanomatériau"},
 		{"id": "708030", "name": "Papier ou carton"},
 		{"id": "708031", "name": "Plastique"},
 		{"id": "708029", "name": "Autre"}
