@@ -945,7 +945,7 @@ data-ng-click="toggleCheckboxes('lstPkgConditions', $index, 'product.pkgConditio
 	      <div class="col-sm-12">
    			<fieldset class="checkboxFieldset">							
 				<legend>Contient</legend>																	
-				<div data-ng-repeat ="item in lstPkgContains" class="col-sm-12">
+				<div data-ng-repeat ="item in lstPkgContainsF" class="col-sm-12">
 					<input type="checkbox" name="product_pkgContains" data-ng-model="item.isSelected"  
 					id="pkgContain_{{$index}}" value="{{item.id}}"/>
 					<label for="pkgContain_{{$index}}" format-txt-to-html-substrate-product class="alignCheckboxLabel">{{item.name}}</label>
