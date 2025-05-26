@@ -1190,6 +1190,12 @@ $(document).ready(function(){
 		validateEmail('emailValidationRequired', language);
 		validateEmail('emailValidation', language);
 		validateNumberDecimalsIngredLimit('ingredLimit_validation',language);
+		$('#submission_declare').change(function(){
+			angular.element(document.getElementById('submission_declare')).scope().toggleSingleCheckbox('submission.declare',$(this).prop('checked'))
+		});
+		$('#submission_acknowledge').change(function(){
+			angular.element(document.getElementById('submission_acknowledge')).scope().toggleSingleCheckbox('submission.acknowledge',$(this).prop('checked'))
+		});
 	}, 3000);
 	$('#submitForm').on("click",function(event){
 		validateSignature();
