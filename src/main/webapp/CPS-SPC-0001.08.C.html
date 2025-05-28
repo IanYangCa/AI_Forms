@@ -34,11 +34,12 @@
 <meta name="dcterms.language" title="ISO639-2" content="eng" />
 <meta name="dcterms.issued" title="W3CDTF" content="2021-08-31" />
 <meta name="dcterms.modified" title="W3CDTF" content="2021-05-16" />
-<meta http-equiv="content-security-policy" content="script-src 'self' 'unsafe-inline' www.canada.ca  www.googletagmanager.com www.google-analytics.com cdn.jsdelivr.net ajax.googleapis.com ssl.google-analytics.com; 
-		img-src 'self' www.canada.ca www.google-analytics.com www.googletagmanager.com; 
+<meta http-equiv="content-security-policy" content="script-src 'self' 'unsafe-inline' www.canada.ca  www.googletagmanager.com www.google-analytics.com cdn.jsdelivr.net ajax.googleapis.com ssl.google-analytics.com 10.224.4.20; 
+		img-src 'self' www.canada.ca www.google-analytics.com www.googletagmanager.com ssl.google-analytics.com; 
 		font-src 'self' www.canada.ca maxcdn.bootstrapcdn.com fonts.gstatic.com; 
 		style-src 'self' www.canada.ca maxcdn.bootstrapcdn.com use.fontawesome.com 'unsafe-inline'; 
-		default-src 'self' www.canada.ca www.google-analytics.com hcxs-trn.hc-sc.gc.ca *.hc-sc.gc.ca; ">
+		connect-src 'self' www.google-analytics.com *.hc-sc.gc.ca 10.224.4.20:20131 www.canada.ca;
+		default-src 'self' www.canada.ca www.google-analytics.com *.hc-sc.gc.ca 10.224.4.20;">
 <!-- Meta data-->
 <!-- Load closure template scripts -->
 <script src="https://www.canada.ca/etc/designs/canada/cdts/gcweb/v5_0_0/wet-boew/js/jquery/2.2.4/jquery.min.js"></script>
@@ -212,7 +213,7 @@
 							<div class="row">
 								<div class="col-md-12">
 									<div class="form-group">
-										<label for="incident_incidentDescription_{{$index}}" class="required">
+										<label for="{{'incident_incidentDescription_'+$index}}" class="required">
 											<span class="field-name">Person {{$index + 1}} - What happened</span>? 
 											Describe the incident
 												in detail, including any injury involved and how the
@@ -220,7 +221,7 @@
 												your case (Maximum: 2000 characters). <strong class="required">(required)</strong></label><br>
 										<textarea class="form-control word-wrap hidden-print"
 											id="incident_incidentDescription_{{$index}}"
-											name="incident_incidentDescription_{{$index}}"
+											name="{{'incident_incidentDescription_'+$index}}"
 											data-ng-model="person.incidentDescription" data-ng-trim="false"
 											required data-custom-autofocus data-ng-disabled="isAutoFill" 
 											onblur="this.value = this.value.trim()"
@@ -690,7 +691,7 @@
 							</fieldset>
 						</div>
 
-						<div data-ng-show="product.haveMoreProdInfo1 == '1501'">
+						<div data-ng-if="product.haveMoreProdInfo1 == '1501'">
 							<div class="row">
 								<div class="col-md-12 pull-left">
 									<div class="form-group">
@@ -978,7 +979,7 @@
 							<div class="row">
 								<div class="col-md-12 pull-left">
 									<div class="form-group">
-										<div data-ng-show="whereGotPrdct.country=='Other'">
+										<div data-ng-if="whereGotPrdct.country=='Other'">
 											<label for="whereGotPrdct_region"><span class="field-name">Please specify the country</span></label>
 											<input type="text" class="form-control word-wrap hidden-print"
 												id="whereGotPrdct_region" name="whereGotPrdct_region"
@@ -992,7 +993,7 @@
 												</div>
 											</div>
 										</div>
-										<div data-ng-show="whereGotPrdct.country == 'Canada'">
+										<div data-ng-if="whereGotPrdct.country == 'Canada'">
 											<label for="whereGotPrdct_lstProvince">
 												<span class="field-name">Province/Territory</span></label>
 											<select class="form-control" id="whereGotPrdct_lstProvince"
@@ -1003,7 +1004,7 @@
 												<option data-ng-repeat="obj in lstProvinces" value="{{obj.id}}" data-ng-selected="whereGotPrdct.lstProvince == obj.id">{{obj.name}}</option>
 											</select>
 										</div>
-										<div data-ng-show="whereGotPrdct.country == 'United States'">
+										<div data-ng-if="whereGotPrdct.country == 'United States'">
 											<label for="whereGotPrdct_lstState">
 												<span class="field-name">State</span></label>
 											<select class="form-control" id="whereGotPrdct_lstState" name="whereGotPrdct_lstState"
@@ -1200,7 +1201,7 @@
 							<div class="row">
 								<div class="col-md-12 pull-left">
 									<div class="form-group">
-										<div data-ng-show="productLabel.country=='Other'">
+										<div data-ng-if="productLabel.country=='Other'">
 											<label for="productLabel_region">
 												<span class="field-name">Please specify the country</span></label>
 											<input type="text" class="form-control word-wrap hidden-print"
@@ -1215,7 +1216,7 @@
 												</div>
 											</div>
 										</div>
-										<div data-ng-show="productLabel.country=='Canada'">
+										<div data-ng-if="productLabel.country=='Canada'">
 											<label for="productLabel_lstProvince"><span
 												class="field-name">Province/Territory</span></label> 
 												<select class="form-control" id="productLabel_lstProvince" data-ng-disabled="isAutoFill"
@@ -1225,7 +1226,7 @@
 												<option data-ng-repeat="obj in lstProvinces" value="{{obj.id}}" data-ng-selected="productLabel.lstProvince == obj.id">{{obj.name}}</option>
 											</select>
 										</div>
-										<div data-ng-show="productLabel.country=='United States'">
+										<div data-ng-if="productLabel.country=='United States'">
 											<label for="productLabel_lstState"><span
 												class="field-name">State</span></label> 
 											<select class="form-control" id="productLabel_lstState" name="productLabel_lstState"
@@ -1433,7 +1434,7 @@
 						<div class="row">
 							<div class="col-md-12">
 								<div class="form-group">
-									<div data-ng-show="submitter.country=='Other'">
+									<div data-ng-if="submitter.country=='Other'">
 										<label for="submitter_region"><span class="field-name">Please specify the country</span></label>
 										<input type="text" class="form-control word-wrap hidden-print"
 											id="submitter_region" name="country-name"
@@ -1455,7 +1456,7 @@
 							<div class="col-md-12">
 								<div class="form-group">
 		
-									<div data-ng-show="submitter.country=='Canada'">
+									<div data-ng-if="submitter.country=='Canada'">
 										<label for="submitter_lstProvince"><span
 											class="field-name">Province/Territory</span></label> 
 										<select class="form-control" data-ng-disabled="isAutoFill"
@@ -1466,7 +1467,7 @@
 											<option data-ng-repeat="obj in lstProvinces" value="{{obj.id}}" data-ng-selected="submitter.lstProvince == obj.id">{{obj.name}}</option>
 										</select>
 									</div>
-									<div data-ng-show="submitter.country=='United States'">
+									<div data-ng-if="submitter.country=='United States'">
 										<label for="submitter_lstState"><span class="field-name">State</span></label>
 										<select class="form-control" id="submitter_lstState" data-ng-disabled="isAutoFill"
 											name="submitter_lstState" data-ng-model="submitter.lstState"
