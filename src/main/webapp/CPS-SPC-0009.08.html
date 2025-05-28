@@ -446,7 +446,7 @@
 			            </div>
 			        </div>
 		           	<div class="panel-body">
-			          	<div data-ng-show="{{productLabel.certificationMarks.certificationMark.length > 1}}">
+			          	<div data-ng-if="productLabel.certificationMarks.certificationMark && productLabel.certificationMarks.certificationMark.length > 1">
 			          		<button type="button" class="btn btn-lg btn-danger pull-right" data-ng-click="deleteComponent('certificationMark', $index, -1, 0);" onclick="return false;" 
 															data-ng-disabled="isAutoFill"
 															aria-controls="mid-screen" class="btn btn-sm btn-danger overlay-lnk" role="button">Remove Mark # {{$index + 1}}</button>
@@ -456,7 +456,7 @@
 	    </div>
 	    <div class="row">
 	        <div class="form-group">
-	            <div data-ng-show="productLabel.totalcertificationMarks.size < 10"><button type="button" id="certificationMark_addMark" class="btn btn-lg btn-primary pull-left" data-ng-click="addCertificationMark()">Add another Mark</button></div>
+	            <div data-ng-if="productLabel.totalcertificationMarks.size < 10"><button type="button" id="certificationMark_addMark" class="btn btn-lg btn-primary pull-left" data-ng-click="addCertificationMark()">Add another Mark</button></div>
 	        </div>
         </div>
     </div>
@@ -564,7 +564,7 @@
 				<div class="row">
 					<div class="col-md-6">
 						<div class="form-group">
-							<div data-ng-show="submitter.lstCountry=='Other'">
+							<div data-ng-if="submitter.lstCountry=='Other'">
 								<label for="submitter_otherCountry"><span
 									class="field-name">Other Country</span></label>
 									<input class="form-control word-wrap hidden-print"
@@ -596,7 +596,7 @@
 										value="{{obj.id}}">{{obj.name}}</option>
 								</select>
 							</div>
-							<div data-ng-show="submitter.lstCountry=='United States'">
+							<div data-ng-if="submitter.lstCountry=='United States'">
 								<label for="submitter_lstState"><span
 									class="field-name">State</span></label> <select class="form-control"
 									id="submitter_lstState" name="submitter_lstState"
@@ -606,7 +606,7 @@
 									<option data-ng-repeat="obj in lstStates" value="{{obj.id}}">{{obj.name}}</option>
 								</select>
 							</div>
-							<div data-ng-show="submitter.lstCountry=='Other'">
+							<div data-ng-if="submitter.lstCountry=='Other'">
 								<label for="submitter_region"><span class="field-name">Region</span></label>
 									<input class="form-control word-wrap hidden-print"
 									data-msd-elastic id="submitter_region" name="submitter_region"
