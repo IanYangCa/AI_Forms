@@ -37,6 +37,18 @@
 			<!--#include virtual="gcweb/v4_0_39/cdts/static/refTop.html" -->
 		</noscript>
 <link rel="stylesheet" href="css/radarForms.css">
+<style type="text/css">
+.radar-alert-info {
+	background-clip: unset !important;
+	background-color: #d7faff !important;
+	border-color: #269abc !important;
+}
+.radar-alert-info::before {
+	color: #269abc !important;
+	padding-left: 20px !important;
+	content: '\e086';
+}
+</style>
 
 		<!-- Write closure template -->
 		<script type="text/javascript">
@@ -102,7 +114,7 @@
    	  		<div class="row">
    				<div class="col-md-6 pull-left">   				    
     		 		<div class="form-group"><label for="submission_prgrmId" class="required"><span class="field-name">Programme</span> <strong class="required">(required)</strong></label> 
-    				                                  <section class="alert alert-info detailsProg">
+    				                                  <section class="alert radar-alert-info detailsProg">
 									<h5>{{showDocumentTypeMessageTitle}}</h5>
 										<p>{{showDocumentTypeMessageMessage}}</p>
 									</section>  
