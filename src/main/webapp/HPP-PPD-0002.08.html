@@ -270,7 +270,7 @@
 								data-ng-model="submitter.lstProvince" required
 								data-ng-change="populateObjectProperty('submitter.lstProvince', 'submitter.provinceRegion')">
 								<option value="">S&eacute;lectionnez une province ou un territoire</option>
-								<option data-ng-repeat="obj in lstProvincesF" value="{{obj.id}}" data-ng-selected="{{obj.id == submitter.provinceRegion}}">{{obj.name}}</option>
+								<option data-ng-repeat="obj in lstProvincesF" value="{{obj.id}}" data-ng-selected="{{obj.id == submitter.lstProvince}}">{{obj.name}}</option>
 							</select>
 						</div>
 					</div>
@@ -282,7 +282,7 @@
 							name="submitter_lstState" data-ng-model="submitter.lstState"
 							data-ng-change="populateObjectProperty('submitter.lstState', 'submitter.provinceRegion')">
 							<option value="">S&eacute;lectionnez un &eacute;tat</option>
-							<option data-ng-repeat="obj in lstStatesF" value="{{obj.id}}" data-ng-selected="{{obj.id == submitter.provinceRegion}}">{{obj.name}}</option>
+							<option data-ng-repeat="obj in lstStatesF" value="{{obj.id}}" data-ng-selected="{{obj.id == submitter.lstState}}">{{obj.name}}</option>
 						</select>
 						</div>
 					</div>
@@ -479,7 +479,7 @@
 									name="agent_lstProvince" data-ng-model="agent.lstProvince" required
 									data-ng-change="populateObjectProperty('agent.lstProvince', 'agent.provinceRegion')">
 									<option value="">S&eacute;lectionnez une province ou un territoire</option>
-									<option data-ng-repeat="obj in lstProvincesF" value="{{obj.id}}" data-ng-selected="{{obj.id == agent.provinceRegion}}">{{obj.name}}</option>
+									<option data-ng-repeat="obj in lstProvincesF" value="{{obj.id}}" data-ng-selected="{{obj.id == agent.lstProvince}}">{{obj.name}}</option>
 								</select>
 							</div>
 							<div data-ng-if="agent.lstCountry=='États-Unis'">
@@ -489,7 +489,7 @@
 									name="agent_lstState" data-ng-model="agent.lstState" required
 									data-ng-change="populateObjectProperty('agent.lstState', 'agent.provinceRegion')">
 									<option value="">S&eacute;lectionnez un &eacute;tat</option>
-									<option data-ng-repeat="obj in lstStatesF" value="{{obj.id}}" data-ng-selected="{{obj.id == agent.provinceRegion}}">{{obj.name}}</option>
+									<option data-ng-repeat="obj in lstStatesF" value="{{obj.id}}" data-ng-selected="{{obj.id == agent.lstState}}">{{obj.name}}</option>
 								</select>
 							</div>
 							<div data-ng-if="agent.lstCountry=='Autre'">
@@ -758,7 +758,7 @@
 												name="contact_lstState_{{$parent.$index}}_{{$index}}" data-ng-model="contact.lstState" required
 												data-ng-change="populateObjectProperty('contact.lstState', 'contact.provinceRegion')">
 												<option value="">S&eacute;lectionnez un &eacute;tat</option>
-												<option data-ng-repeat="obj in lstStatesF" value="{{obj.id}}" data-ng-selected="{{obj.id == contact.lstProvince}}">{{obj.name}}</option>
+												<option data-ng-repeat="obj in lstStatesF" value="{{obj.id}}" data-ng-selected="{{obj.id == contact.lstState}}">{{obj.name}}</option>
 											</select>
 										</div>
 										<div data-ng-if="contact.lstCountry=='Autre'" class="form-group">

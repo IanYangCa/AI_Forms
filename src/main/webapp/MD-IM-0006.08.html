@@ -254,8 +254,7 @@ Produits de santé naturels; Sang; Produits sanguins; Semence; Tissus; Organes; 
 									data-ng-change="populateObjectProperty('submitter.lstCountry', 'submitter.country');
                                             resetCountryRelatedFields('submitter.otherCountry', 'submitter.lstProvince', 'submitter.lstState', 'submitter.region', 'submitter.provinceRegion')">
 									<option value="">Sélectionnez un pays</option>
-									<option data-ng-repeat="obj in lstCountriesF"
-										value="{{obj.id}}" data-ng-selected="obj.id == submitter.lstCountry">{{obj.name}}</option>
+									<option data-ng-repeat="obj in lstCountriesF" value="{{obj.id}}" data-ng-selected="obj.id == submitter.lstCountry" >{{obj.name}}</option>
 								</select>
 							</div>
 						</div>
@@ -281,7 +280,7 @@ Produits de santé naturels; Sang; Produits sanguins; Semence; Tissus; Organes; 
 										data-ng-model="submitter.lstState"
 										data-ng-change="populateObjectProperty('submitter.lstState', 'submitter.provinceRegion')">
 										<option value="">Sélectionnez un état</option>
-										<option data-ng-repeat="obj in lstStatesF" value="{{obj.id}}">{{obj.name}}</option>
+										<option data-ng-repeat="obj in lstStatesF" value="{{obj.id}}" data-ng-selected="obj.id==submitter.lstState">{{obj.name}}</option>
 									</select>
 								</div>
 								<div data-ng-if="submitter.lstCountry=='Autre'">
@@ -1337,6 +1336,7 @@ Produits de santé naturels; Sang; Produits sanguins; Semence; Tissus; Organes; 
                                                              resetCountryRelatedFieldsNgRepeatSection('devices.device.manufacturer',$index,sectionIndex,'otherCountry.lstProvince.lstState.region.provinceRegion')"
 													data-ng-options="obj.id as obj.name for obj in lstCountriesF">
 													<option value="">Sélectionnez un pays</option>
+													<option data-ng-repeat="obj in lstCountriesF" value="{{obj.id}}" data-ng-selected="obj.id == device.manufacturer.lstCountry" >{{obj.name}}</option>
 												</select>
 											</div>
 										</div>
@@ -1369,8 +1369,8 @@ Produits de santé naturels; Sang; Produits sanguins; Semence; Tissus; Organes; 
 														data-ng-model="device.manufacturer.lstProvince"
 														data-ng-change="populateObjectPropertyNgRepeatSection('devices.device.manufacturer',$index,sectionIndex,'provinceRegion',device.manufacturer.lstProvince)"
 														data-ng-options="obj.id as obj.name for obj in lstProvincesF">
-														<option value="">Sélectionnez une province ou un
-															territoire</option>
+														<option value="">Sélectionnez une province ou un territoire</option>
+														<option data-ng-repeat="obj in lstProvincesF" value="{{obj.id}}" data-ng-selected="obj.id == device.manufacturer.lstProvince" >{{obj.name}}</option>
 													</select>
 												</div>
 												<div
@@ -1383,6 +1383,7 @@ Produits de santé naturels; Sang; Produits sanguins; Semence; Tissus; Organes; 
 														data-ng-change="populateObjectPropertyNgRepeatSection('devices.device.manufacturer',$index,sectionIndex,'provinceRegion',device.manufacturer.lstState)"
 														data-ng-options="obj.id as obj.name for obj in lstStatesF">
 														<option value="">Sélectionnez un état</option>
+														<option data-ng-repeat="obj in lstStatesF" value="{{obj.id}}" data-ng-selected="obj.id == device.manufacturer.lstState" >{{obj.name}}</option>
 													</select>
 												</div>
 											</div>
@@ -1665,6 +1666,7 @@ Produits de santé naturels; Sang; Produits sanguins; Semence; Tissus; Organes; 
                                                              resetCountryRelatedFieldsNgRepeatSection('devices.device.retailer',$index,sectionIndex,'otherCountry.lstProvince.lstState.region.provinceRegion')"
 													data-ng-options="obj.id as obj.name for obj in lstCountriesF">
 													<option value="">Sélectionnez un pays</option>
+													<option data-ng-repeat="obj in lstCountriesF" value="{{obj.id}}" data-ng-selected="obj.id == device.retailer.lstCountry" >{{obj.name}}</option>
 												</select>
 											</div>
 										</div>
@@ -1696,8 +1698,8 @@ Produits de santé naturels; Sang; Produits sanguins; Semence; Tissus; Organes; 
 														data-ng-model="device.retailer.lstProvince"
 														data-ng-change="populateObjectPropertyNgRepeatSection('devices.device.retailer',$index,sectionIndex,'provinceRegion',device.retailer.lstProvince)"
 														data-ng-options="obj.id as obj.name for obj in lstProvincesF">
-														<option value="">Sélectionnez une province ou un
-															territoire</option>
+														<option value="">Sélectionnez une province ou un territoire</option>
+														<option data-ng-repeat="obj in lstProvincesF" value="{{obj.id}}" data-ng-selected="obj.id == device.retailer.lstProvince" >{{obj.name}}</option>
 													</select>
 												</div>
 												<div data-ng-if="device.retailer.lstCountry=='États-Unis'">
@@ -1709,6 +1711,7 @@ Produits de santé naturels; Sang; Produits sanguins; Semence; Tissus; Organes; 
 														data-ng-change="populateObjectPropertyNgRepeatSection('devices.device.retailer',$index,sectionIndex,'provinceRegion',device.retailer.lstState)"
 														data-ng-options="obj.id as obj.name for obj in lstStatesF">
 														<option value="">Sélectionnez un état</option>
+														<option data-ng-repeat="obj in lstStatesF" value="{{obj.id}}" data-ng-selected="obj.id == device.retailer.lstState" >{{obj.name}}</option>
 													</select>
 												</div>
 											</div>

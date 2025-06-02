@@ -274,7 +274,7 @@
 								data-ng-change="populateObjectProperty('submitter.lstCountry', 'submitter.country');
                                                    resetCountryRelatedFields('submitter.otherCountry', 'submitter.lstProvince', 'submitter.lstState', 'submitter.region', 'submitter.provinceRegion')">
 								<option value="">Select Country</option>
-								<option data-ng-repeat="obj in lstCountries" value="{{obj.id}}">{{obj.name}}</option>
+								<option data-ng-repeat="obj in lstCountries" value="{{obj.id}}" data-ng-selected="obj.id==submitter.lstCountry">{{obj.name}}</option>
 							</select>
 						</div>
 					</div>
@@ -289,7 +289,7 @@
 									data-ng-model="submitter.lstProvince"
 									data-ng-change="populateObjectProperty('submitter.lstProvince', 'submitter.provinceRegion')">
 									<option value="">Select Province or Territory</option>
-									<option data-ng-repeat="obj in lstProvinces" value="{{obj.id}}">{{obj.name}}</option>
+									<option data-ng-repeat="obj in lstProvinces" value="{{obj.id}}" data-ng-selected="obj.id==submitter.lstProvince">{{obj.name}}</option>
 								</select>
 							</div>
 							<div data-ng-if="submitter.lstCountry=='United States'">
@@ -298,7 +298,7 @@
 									name="submitter_lstState" data-ng-model="submitter.lstState"
 									data-ng-change="populateObjectProperty('submitter.lstState', 'submitter.provinceRegion')">
 									<option value="">Select State</option>
-									<option data-ng-repeat="obj in lstStates" value="{{obj.id}}">{{obj.name}}</option>
+									<option data-ng-repeat="obj in lstStates" value="{{obj.id}}" data-ng-selected="obj.id==submitter.lstState">{{obj.name}}</option>
 								</select>
 							</div>
 							<div data-ng-if="submitter.lstCountry=='Other'">

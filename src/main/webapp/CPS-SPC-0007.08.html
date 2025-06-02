@@ -478,7 +478,7 @@
                                         data-ng-change="populateObjectProperty('submitter.lstCountry', 'submitter.country');
                                                    resetCountryRelatedFields('submitter.otherCountry', 'submitter.lstProvince', 'submitter.lstState', 'submitter.region', 'submitter.provinceRegion');">
                                     <option value="">Select Country</option>
-                                    <option data-ng-repeat="obj in lstCountries" value="{{obj.id}}">{{obj.name}}</option>
+                                    <option data-ng-repeat="obj in lstCountries" value="{{obj.id}}" data-ng-selected="obj.id==submitter.lstCountry">{{obj.name}}</option>
                                 </select>
                 </div>
             </div>
@@ -502,16 +502,16 @@
                  <div class="form-group">
                     <div data-ng-if="submitter.lstCountry=='Canada'"><label for="submitter_lstProvince"><span class="field-name">Province</span></label>
                             <select class="form-control" id="submitter_lstProvince" name="submitter_lstProvinces" data-ng-model="submitter.lstProvince" 
-                                    data-ng-change="populateObjectProperty('submitter.lstProvince', 'submitter.provinceRegion')"
-                                    data-ng-options="obj.id as obj.name for obj in lstProvinces">
+                                    data-ng-change="populateObjectProperty('submitter.lstProvince', 'submitter.provinceRegion')" >
                                 <option value="">Select Province or Territory</option>
+                                <option data-ng-repeat="obj in lstProvinces" value="{{obj.id}}" data-ng-selected="obj.id==submitter.lstProvince">{{obj.name}}</option>
                             </select>
                     </div>
                     <div data-ng-if="submitter.lstCountry=='United States'"><label for="submitter_lstState"><span class="field-name">State</span></label>
                             <select class="form-control" id="submitter_lstState" name="submitter_lstState" data-ng-model="submitter.lstState" 
-                                    data-ng-change="populateObjectProperty('submitter.lstState', 'submitter.provinceRegion')"
-                                    data-ng-options="obj.id as obj.name for obj in lstStates">
+                                    data-ng-change="populateObjectProperty('submitter.lstState', 'submitter.provinceRegion')" >
                                 <option value="">Select State</option>
+                                <option data-ng-repeat="obj in lstStates" value="{{obj.id}}" data-ng-selected="obj.id==submitter.lstState">{{obj.name}}</option>
                                 <!-- <option ng-repeat="obj in lstStates" value="{{obj.id}}">{{obj.name}}</option> -->
                             </select>
                     </div>
@@ -726,9 +726,9 @@
 			                     <select class="form-control contact_country" id="contact_lstCountry_{{$index}}" name="contact_lstCountry_{{$index}}"
 			                             data-ng-model="contact.lstCountry"
 			                             data-ng-change="populateObjectPropertyNgRepeatSection('contacts.contact',$index,'country',contact.lstCountry);
-			                                      resetCountryRelatedFieldsNgRepeatSection('contacts.contact',$index,'otherCountry.lstProvince.lstState.region.provinceRegion');"
-			                             data-ng-options="obj.id as obj.name for obj in lstCountries">
+			                                      resetCountryRelatedFieldsNgRepeatSection('contacts.contact',$index,'otherCountry.lstProvince.lstState.region.provinceRegion');" >
 			                             <option value="">Select Country</option>
+			                             <option data-ng-repeat="obj in lstCountries" value="{{obj.id}}" data-ng-selected="obj.id==contact.lstCountry">{{obj.name}}</option>                            
 			                     </select>
 			                </div>
 			            </div>
@@ -755,17 +755,17 @@
 			                    <div data-ng-if="contact.lstCountry=='Canada'"><label for="contact_lstProvince_{{$index}}"><span class="field-name">Province</span></label>
 			                            <select class="form-control" id="contact_lstProvince_{{$index}}" name="contact_lstProvinces_{{$index}}"
 			                                    data-ng-model="contact.lstProvince"
-			                                    data-ng-change="populateObjectPropertyNgRepeatSection('contacts.contact',$index,'provinceRegion',contact.lstProvince)"
-			                                    data-ng-options="obj.id as obj.name for obj in lstProvinces">
+			                                    data-ng-change="populateObjectPropertyNgRepeatSection('contacts.contact',$index,'provinceRegion',contact.lstProvince)" >
 			                                <option value="">Select Province or Territory</option>
+			                             	<option data-ng-repeat="obj in lstProvinces" value="{{obj.id}}" data-ng-selected="obj.id==contact.lstProvince">{{obj.name}}</option>                            
 			                            </select>
 			                    </div>
 			                    <div data-ng-if="contact.lstCountry=='United States'"><label for="contact_lstState_{{$index}}"><span class="field-name">State</span></label>
 			                            <select class="form-control" id="contact_lstState_{{$index}}" name="contact_lstState_{{$index}}"
 			                                    data-ng-model="contact.lstState" 
-			                                    data-ng-change="populateObjectPropertyNgRepeatSection('contacts.contact',$index,'provinceRegion',contact.lstState)"
-			                                    data-ng-options="obj.id as obj.name for obj in lstStates">
+			                                    data-ng-change="populateObjectPropertyNgRepeatSection('contacts.contact',$index,'provinceRegion',contact.lstState)" >
 			                                <option value="">Select State</option>
+			                             	<option data-ng-repeat="obj in lstStates" value="{{obj.id}}" data-ng-selected="obj.id==contact.lstState">{{obj.name}}</option>                            
 			                            </select>
 			                    </div>
 			                    <div data-ng-if="contact.lstCountry=='Other'"><label for="contact_region_{{$index}}"><span class="field-name">Region</span></label>

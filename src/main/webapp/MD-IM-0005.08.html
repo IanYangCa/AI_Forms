@@ -261,7 +261,7 @@ Natural health products; Blood; Blood products; Semen; Tissue; Organs; Veterinar
 									data-ng-change="populateObjectProperty('submitter.lstCountry', 'submitter.country');
                                           resetCountryRelatedFields('submitter.otherCountry', 'submitter.lstProvince', 'submitter.lstState', 'submitter.region', 'submitter.provinceRegion')">
 									<option value="">Select Country</option>
-									<option data-ng-repeat="obj in lstCountries" value="{{obj.id}}">{{obj.name}}</option>
+									<option data-ng-repeat="obj in lstCountries" value="{{obj.id}}" data-ng-selected="obj.id==submitter.lstCountry">{{obj.name}}</option>
 								</select>
 							</div>
 						</div>
@@ -276,7 +276,7 @@ Natural health products; Blood; Blood products; Semen; Tissue; Organs; Veterinar
 										data-ng-change="populateObjectProperty('submitter.lstProvince', 'submitter.provinceRegion')">
 										<option value="">Select Province or Territory</option>
 										<option data-ng-repeat="obj in lstProvinces"
-											value="{{obj.id}}">{{obj.name}}</option>
+											value="{{obj.id}}" data-ng-selected="obj.id==submitter.lstProvince">{{obj.name}}</option>
 									</select>
 								</div>
 								<div data-ng-if="submitter.lstCountry=='United States'">
@@ -286,7 +286,7 @@ Natural health products; Blood; Blood products; Semen; Tissue; Organs; Veterinar
 										data-ng-model="submitter.lstState"
 										data-ng-change="populateObjectProperty('submitter.lstState', 'submitter.provinceRegion')">
 										<option value="">Select State</option>
-										<option data-ng-repeat="obj in lstStates" value="{{obj.id}}">{{obj.name}}</option>
+										<option data-ng-repeat="obj in lstStates" value="{{obj.id}}" data-ng-selected="obj.id==submitter.lstState">{{obj.name}}</option>
 									</select>
 								</div>
 								<div data-ng-if="submitter.lstCountry=='Other'">
@@ -1298,9 +1298,9 @@ Natural health products; Blood; Blood products; Semen; Tissue; Organs; Veterinar
 													name="manufacturer_lstCountry_{{$index}}"
 													data-ng-model="device.manufacturer.lstCountry"
 													data-ng-change="populateObjectPropertyNgRepeatSection('devices.device.manufacturer',$index,sectionIndex,'country',device.manufacturer.lstCountry);
-                                                             resetCountryRelatedFieldsNgRepeatSection('devices.device.manufacturer',$index,sectionIndex,'otherCountry.lstProvince.lstState.region.provinceRegion')"
-													data-ng-options="obj.id as obj.name for obj in lstCountries">
+                                                             resetCountryRelatedFieldsNgRepeatSection('devices.device.manufacturer',$index,sectionIndex,'otherCountry.lstProvince.lstState.region.provinceRegion')" >
 													<option value="">Select Country</option>
+													<option data-ng-repeat="obj in lstCountries" value="{{obj.id}}" data-ng-selected="obj.id==device.manufacturer.lstCountry">{{obj.name}}</option>
 												</select>
 											</div>
 										</div>
@@ -1332,8 +1332,9 @@ Natural health products; Blood; Blood products; Semen; Tissue; Organs; Veterinar
 														name="manufacturer_lstProvince_{{$index}}"
 														data-ng-model="device.manufacturer.lstProvince"
 														data-ng-change="populateObjectPropertyNgRepeatSection('devices.device.manufacturer',$index,sectionIndex,'provinceRegion',device.manufacturer.lstProvince)"
-														data-ng-options="obj.id as obj.name for obj in lstProvinces">
+														>
 														<option value="">Select Province or Territory</option>
+														<option data-ng-repeat="obj in lstProvinces" value="{{obj.id}}" data-ng-selected="obj.id==device.manufacturer.lstProvince">{{obj.name}}</option>
 													</select>
 												</div>
 												<div
@@ -1344,8 +1345,9 @@ Natural health products; Blood; Blood products; Semen; Tissue; Organs; Veterinar
 														name="manufacturer_lstState_{{$index}}"
 														data-ng-model="device.manufacturer.lstState"
 														data-ng-change="populateObjectPropertyNgRepeatSection('devices.device.manufacturer',$index,sectionIndex,'provinceRegion',device.manufacturer.lstState)"
-														data-ng-options="obj.id as obj.name for obj in lstStates">
+														>
 														<option value="">Select State</option>
+														<option data-ng-repeat="obj in lstStates" value="{{obj.id}}" data-ng-selected="obj.id==device.manufacturer.lstState">{{obj.name}}</option>
 													</select>
 												</div>
 											</div>
@@ -1627,8 +1629,9 @@ Natural health products; Blood; Blood products; Semen; Tissue; Organs; Veterinar
 													data-ng-model="device.retailer.lstCountry"
 													data-ng-change="populateObjectPropertyNgRepeatSection('devices.device.retailer',$index,sectionIndex,'country',device.retailer.lstCountry);
                                                              resetCountryRelatedFieldsNgRepeatSection('devices.device.retailer',$index,sectionIndex,'otherCountry.lstProvince.lstState.region.provinceRegion')"
-													data-ng-options="obj.id as obj.name for obj in lstCountries">
+													>
 													<option value="">Select Country</option>
+													<option data-ng-repeat="obj in lstCountries" value="{{obj.id}}" data-ng-selected="obj.id==device.retailer.lstCountry">{{obj.name}}</option>
 												</select>
 											</div>
 										</div>
@@ -1659,8 +1662,9 @@ Natural health products; Blood; Blood products; Semen; Tissue; Organs; Veterinar
 														name="retailer_lstProvince_{{$index}}"
 														data-ng-model="device.retailer.lstProvince"
 														data-ng-change="populateObjectPropertyNgRepeatSection('devices.device.retailer',$index,sectionIndex,'provinceRegion',device.retailer.lstProvince)"
-														data-ng-options="obj.id as obj.name for obj in lstProvinces">
+														>
 														<option value="">Select Province or Territory</option>
+														<option data-ng-repeat="obj in lstProvinces" value="{{obj.id}}" data-ng-selected="obj.id==device.retailer.lstProvince">{{obj.name}}</option>
 													</select>
 												</div>
 												<div
@@ -1671,8 +1675,9 @@ Natural health products; Blood; Blood products; Semen; Tissue; Organs; Veterinar
 														name="retailer_lstState_{{$index}}"
 														data-ng-model="device.retailer.lstState"
 														data-ng-change="populateObjectPropertyNgRepeatSection('devices.device.retailer',$index,sectionIndex,'provinceRegion',device.retailer.lstState)"
-														data-ng-options="obj.id as obj.name for obj in lstStates">
+														>
 														<option value="">Select State</option>
+														<option data-ng-repeat="obj in lstStates" value="{{obj.id}}" data-ng-selected="obj.id==device.retailer.lstState">{{obj.name}}</option>
 													</select>
 												</div>
 											</div>

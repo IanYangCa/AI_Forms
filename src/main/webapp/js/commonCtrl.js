@@ -1786,14 +1786,14 @@ angular.module('commonCtrl').factory('commonCtrlDropDownListValues', function ()
 	
 	return {		 
 		lstCountries : [
-	      {"id": "Canada", "name": "Canada"},                
-	      {"id": "United States", "name": "United States"},
-	      {"id": "Other", "name": "Other"}
+	      {"id": "Canada", "name": "Canada","name_f":"Canada"},                
+	      {"id": "United States", "name": "United States","name_f":"États-Unis"},
+	      {"id": "Other", "name": "Other","name_f":"Autre"}
 	    ], 
 		lstCountriesF : [
-			{"id": "Canada", "name": "Canada"},                
-			{"id": "États-Unis", "name": "États-Unis"},
-			{"id": "Autre", "name": "Autre"}
+			{"id": "Canada", "name": "Canada","name_e":"Canada"},                
+			{"id": "États-Unis", "name": "États-Unis","name_e":"United States"},
+			{"id": "Autre", "name": "Autre","name_e":"Other"}
 		], 
 		lstProvinces : [
 	      {"id": "Alberta", "name": "Alberta", "name_f":"Alberta"},                
@@ -3473,17 +3473,17 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 	                                		throw "not correct";
 	                                	}
 	                                }
-	                                else if(key.indexOf("country")!= -1 || key.indexOf("Country")!= -1){
+	                                else if(key.indexOf("lstCountry")!= -1){
 	                                	if(language == 'fr'){
 	                                		scope.lstCountries.forEach(function(item, index){
 	                                			if(item.id == value){
-	                                				value = scope.lstCountriesF[index].id;
+	                                				value = item.name_f;
 	                                			}
 	                                		});
 	                                	} else {
 	                                		scope.lstCountriesF.forEach(function(item, index){
 	                                			if(item.id == value){
-	                                				value = scope.lstCountries[index].id;
+	                                				value = item.name_e;
 	                                			}
 	                                		});
 	                                	}
@@ -3491,32 +3491,32 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 									else if(key.indexOf("provinceRegion")!= -1 || key.indexOf("provinceRegion")!= -1){
 										value = '';
 									}
-	                                else if(key.indexOf("province")!= -1 || key.indexOf("Province")!= -1){
+	                                else if(key.indexOf("lstProvince")!= -1){
 	                                	if(language == 'fr'){
 	                                		scope.lstProvinces.forEach(function(item, index){
 	                                			if(item.id == value){
-	                                				value = scope.lstProvinces[index].name_f
+	                                				value = item.name_f;
 	                                			}
 	                                		});
 	                                	} else {
 	                                		scope.lstProvincesF.forEach(function(item, index){
 	                                			if(item.id == value){
-	                                				value = scope.lstProvincesF[index].name_e;
+	                                				value = item.name_e;
 	                                			}
 	                                		});
 	                                	}
 	                                }
-	                                else if(key.indexOf("lstState")!= -1 || key.indexOf("lstState")!= -1){
+	                                else if(key.indexOf("lstState")!= -1){
 	                                	if(language == 'fr'){
 	                                		scope.lstStates.forEach(function(item, index){
 	                                			if(item.id == value){
-	                                				value = scope.lstStates[index].name_f
+	                                				value = item.name_f;
 	                                			}
 	                                		});
 	                                	} else {
 	                                		scope.lstStatesF.forEach(function(item, index){
 	                                			if(item.id == value){
-	                                				value = scope.lstStatesF[index].name_e;
+	                                				value = item.name_e;
 	                                			}
 	                                		});
 	                                	}
