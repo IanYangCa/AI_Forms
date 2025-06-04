@@ -523,14 +523,14 @@
 	                            <select class="form-control" id="submitter_lstProvince" name="submitter_lstProvinces" data-ng-model="submitter.lstProvince" 
 	                                    data-ng-change="populateObjectProperty('submitter.lstProvince', 'submitter.provinceRegion')" >
 	                                <option value="">Sélectionnez une province ou un territoire</option>
-	                                <option data-ng-repeat="" value="{{obj.id}}" data-ng-selected="obj.id==submitter.lstProvince">{{obj.name}}</option>
+	                                <option data-ng-repeat="obj in lstProvincesF" value="{{obj.id}}" data-ng-selected="obj.id==submitter.lstProvince">{{obj.name}}</option>
 	                            </select>
 	                    </div>
 	                    <div data-ng-if="submitter.lstCountry=='États-Unis'"><label for="submitter_lstState"><span class="field-name">État</span></label>
 	                            <select class="form-control" id="submitter_lstState" name="submitter_lstState" data-ng-model="submitter.lstState" 
 	                                    data-ng-change="populateObjectProperty('submitter.lstState', 'submitter.provinceRegion')">
 	                                <option value="">Sélectionnez un état</option>
-	                                <option data-ng-repeat="" value="{{obj.id}}" data-ng-selected="obj.id==submitter.lstState">{{obj.name}}</option>
+	                                <option data-ng-repeat="obj in lstStatesF" value="{{obj.id}}" data-ng-selected="obj.id==submitter.lstState">{{obj.name}}</option>
 	                            </select>
 	                    </div>
 	                    <div data-ng-if="submitter.lstCountry=='Autre'"><label for="submitter_region"><span class="field-name">Région</span></label>
