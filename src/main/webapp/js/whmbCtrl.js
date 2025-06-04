@@ -1489,9 +1489,9 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 											'prdctFunctions':{'lkpProductCategoryId':[]}, 
 											'prdctForms':{'lkpProductCategoryId':[]}, 
 											'ingredients':{
-												'ingredient':[{"notClaimed":false, "chemicalIdentify":false,"concentration":false, "nameOfToxicologicalStudy":false}]},
+												'ingredient':[{"notClaimed":false, "chemicalIdentify":false,"concentration":false, "nameOfToxicologicalStudy":false,'substanceMixture':''}]},
 											'lowerConcentration':0,
-											'upperConcentration':0 },
+											'upperConcentration':0},
 										'documents':{'document':[]},
 										'documentError':'No Error'
 										}];
@@ -1510,7 +1510,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 								'prdctFunctions':{'lkpProductCategoryId':[]}, 
 								'prdctForms':{'lkpProductCategoryId':[]}, 
 								'ingredients':{
-									'ingredient':[{"notClaimed":false, "chemicalIdentify":false,"concentration":false, "nameOfToxicologicalStudy":false}]},
+									'ingredient':[{"notClaimed":false, "chemicalIdentify":false,"concentration":false, "nameOfToxicologicalStudy":false,'substanceMixture':''}]},
 								'lowerConcentration':0,
 								'upperConcentration':0 },
 							'documents':{'document':[]},
@@ -1603,8 +1603,13 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 				$scope.checkPoint = function(ele, value){
 					console.log("check me");
 				}
+				$scope.substanceMixtureChanged = function(ele, value){
+					var strs = $(ele)[0].id.split('_');
+					var parentIdx = strs[strs.length-2];
+					var index = strs[strs.length-1];
+					$scope.claims.claim[parentIdx].product.ingredients.ingredient[index].substanceMixture = value;
+				}
 				$scope.toggleSingleCheckbox = function(element, value){
-					var eles = element.split('.');
 					if (value){
 						commonCtrlMethods.populateObjectPropertyByValue(true,element, $scope);
 					} else {

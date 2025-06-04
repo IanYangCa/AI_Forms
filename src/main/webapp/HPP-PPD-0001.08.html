@@ -1571,13 +1571,13 @@
 														<div class="row">
 															<div class="col-md-12">
 						<div class="form-group">
-							<label for="submission_isSmallBusiness">
+							<label for="ingredients_ingredient_subtanceMixture_{{$parent.$index}}_{{$index}}">
 								<span class="field-name">Is the ingredient the substance or impurity ?</span>
-							<select class="form-control" id="submission_isSmallBusiness"
-								name="submission_isSmallBusiness" required size="1"
-								data-ng-model="claim.product.ingredients.ingredient[$parent.$parent.$index].substance">
+							<select class="form-control" id="ingredients_ingredient_subtanceMixture_{{$parent.$index}}_{{$index}}"
+								name="ingredients_ingredient_subtanceMixture_{{$parent.$index}}_{{$index}}" required size="1"
+								data-ng-model="ingredient.substanceMixture" onchange="angular.element(document.getElementById('submission_acknowledge')).scope().substanceMixtureChanged($(this), $(this).val())">
 								<option value="">Select</option>
-								<option data-ng-repeat="obj in lstSubstances" value="{{obj.id}}" data-ng-selected="obj.id==claim.product.ingredients.ingredient[$parent.$parent.$index].substance">{{obj.name}}</option>
+								<option data-ng-repeat="obj in lstSubstances" value="{{obj.id}}" data-ng-selected="obj.id==ingredient.substanceMixture">{{obj.name}}</option>
 							</select>
 						</div>
 															</div>
