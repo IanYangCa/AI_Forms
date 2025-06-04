@@ -255,10 +255,10 @@
                 </div>
                 <div class="col-md-6" data-ng-if="submitter.lstCountry=='Other'">
                     <div class="form-group">
-                         <div class="required"><label for="submitter_otherCountry"><span class="field-name">Other Country</span> <strong class="required">(required)</strong></label>
+                         <div><label for="submitter_otherCountry" class="required"><span class="field-name">Other Country</span> <strong class="required">(required)</strong></label>
                               <textarea class="form-control word-wrap hidden-print" msd-elastic id="submitter_otherCountry" name="submitter_otherCountry" data-ng-model="submitter.otherCountry" 
                                         data-ng-change="populateCounty('submitter.lstCountry', 'submitter.otherCountry', 'submitter.country'); 
-                                              copyText(submitter.otherCountry, 'submitter_otherCountry');"  
+                                              copyText(submitter.otherCountry, 'submitter_otherCountry');"  required
                                         placeholder="Country" rows="1" cols="60" maxlength="50">
                              </textarea>
                              <div class="panel panel-default visible-print">
@@ -271,24 +271,24 @@
                 </div>                
                 <div class="col-md-6">
                      <div class="form-group">
-                        <div data-ng-if="submitter.lstCountry=='Canada'" class="required"><label for="submitter_lstProvince"><span class="field-name">Province</span> <strong class="required">(required)</strong></label>
+                        <div data-ng-if="submitter.lstCountry=='Canada'"><label for="submitter_lstProvince" class="required"><span class="field-name">Province</span> <strong class="required">(required)</strong></label>
                                <select class="form-control" id="submitter_lstProvince" name="submitter_lstProvince" data-ng-model="submitter.lstProvince"
-                                        data-ng-change="populateObjectProperty('submitter.lstProvince', 'submitter.provinceRegion')">
+                                        data-ng-change="populateObjectProperty('submitter.lstProvince', 'submitter.provinceRegion')" required>
                                     <option value="">Select Province or Territory</option>
                                     <option data-ng-repeat="obj in lstProvinces" value="{{obj.id}}" data-ng-selected="obj.id==submitter.lstProvince">{{obj.name}}</option>
                                 </select>
                         </div>
-                        <div data-ng-if="submitter.lstCountry=='United States'" class="required"><label for="submitter_lstState"><span class="field-name">State</span> <strong class="required">(required)</strong></label>
+                        <div data-ng-if="submitter.lstCountry=='United States'"><label for="submitter_lstState" class="required"><span class="field-name">State</span> <strong class="required">(required)</strong></label>
                                 <select class="form-control" id="submitter_lstState" name="submitter_lstState" data-ng-model="submitter.lstState"
-                                        data-ng-change="populateObjectProperty('submitter.lstState', 'submitter.provinceRegion')">
+                                        data-ng-change="populateObjectProperty('submitter.lstState', 'submitter.provinceRegion')" required>
                                     <option value="">Select State</option>
                                     <option data-ng-repeat="obj in lstStates" value="{{obj.id}}" data-ng-selected="obj.id==submitter.lstState">{{obj.name}}</option>
                                 </select>
                         </div>
-                        <div data-ng-if="submitter.lstCountry=='Other'" class="required"><label for="submitter_region"><span class="field-name">Region</span> <strong class="required">(required)</strong></label>
+                        <div data-ng-if="submitter.lstCountry=='Other'"><label for="submitter_region" class="required"><span class="field-name">Region</span> <strong class="required">(required)</strong></label>
                              <textarea class="form-control word-wrap hidden-print" msd-elastic id="submitter_region" name="submitter_region" data-ng-model="submitter.region"
                                        data-ng-change="populateObjectProperty('submitter.region', 'submitter.provinceRegion'); 
-                                                copyText(submitter.region, 'submitter_region');"
+                                                copyText(submitter.region, 'submitter_region');" required
                                        placeholder="Region" rows="1" cols="60" maxlength="50">
                              </textarea>
                              <div class="panel panel-default visible-print">
