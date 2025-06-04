@@ -1462,7 +1462,14 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 		         {"id": "51751", "name": "Fabricant"},
 		         {"id": "51749", "name": "Importateur"}
 		      ];
-
+			$scope.lstSubstances = [
+				{"id": "724001", "name": "Substance"},
+				{"id": "724002", "name": "Mixture"}
+			];
+			$scope.lstSubstancesF = [
+				{"id": "724001", "name": "Substance"},
+				{"id": "724002", "name": "Mélange"}
+			];
 			$scope.agent = {};
 			$scope.claims = {};
 			$scope.addContact = function (claimIdx) {

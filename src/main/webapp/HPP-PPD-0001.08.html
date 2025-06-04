@@ -1568,6 +1568,20 @@
 																</div>
 															</fieldset>
 														</div>
+														<div class="row">
+															<div class="col-md-12">
+						<div class="form-group">
+							<label for="submission_isSmallBusiness">
+								<span class="field-name">Is the ingredient the substance or impurity ?</span>
+							<select class="form-control" id="submission_isSmallBusiness"
+								name="submission_isSmallBusiness" required size="1"
+								data-ng-model="claim.product.ingredients.ingredient[$parent.$parent.$index].substance">
+								<option value="">Select</option>
+								<option data-ng-repeat="obj in lstSubstances" value="{{obj.id}}" data-ng-selected="obj.id==claim.product.ingredients.ingredient[$parent.$parent.$index].substance">{{obj.name}}</option>
+							</select>
+						</div>
+															</div>
+														</div>
 														<!-- Remove Ingredients Button -->
 														<div data-ng-if="$index > 0">
 															<button data-ng-click="deleteComponent('ingredient', $index, $parent.$parent.$index);"
