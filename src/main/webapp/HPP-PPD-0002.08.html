@@ -1584,6 +1584,20 @@
 																</div>
 															</fieldset>
 														</div>
+														<div class="row">
+															<div class="col-md-12">
+						<div class="form-group">
+							<label for="ingredients_ingredient_subtanceMixture_{{$parent.$index}}_{{$index}}">
+								<span class="field-name">L'ingrédient est-il la substance ou une impureté, un solvant stabilisant ou un additif stabilisant ?</span></label>
+							<select class="form-control" id="ingredients_ingredient_subtanceMixture_{{$parent.$index}}_{{$index}}"
+								name="ingredients_ingredient_subtanceMixture_{{$parent.$index}}_{{$index}}" size="1"
+								data-ng-model="ingredient.substanceMixture">
+								<option value="">Select</option>
+								<option data-ng-repeat="obj in lstSubstancesF" value="{{obj.id}}" data-ng-selected="obj.id==ingredient.substanceMixture">{{obj.name}}</option>
+							</select>
+						</div>
+															</div>
+														</div>
 														<!-- Remove Ingredients Button -->
 														<div data-ng-if="$index > 0">
 															<button data-ng-click="deleteComponent('ingredient', $index, $parent.$parent.$index);"
