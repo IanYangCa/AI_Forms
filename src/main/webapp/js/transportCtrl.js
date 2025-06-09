@@ -447,6 +447,16 @@ if(angular.element('#uuid').length) {
 			return $scope.submission.prgrmId == '6' && $scope.document.lkpInfoResourceTypeId1 == '700002';
 		}
 	}
+	$scope.whmbDocTypeChange = function(index){
+		var language = $("html").attr("lang");
+		console.log(index);
+		console.log($scope.documents.document);
+		if($scope.documents.document[index].lkpInfoResourceTypeId1 == 700001){
+			$scope.lstDocumentTypes = language == 'fr' ? $scope.lstDocumentTypesWHMBExemtionF : $scope.lstDocumentTypesWHMBExemtion;
+		} else {
+			$scope.lstDocumentTypes = language == 'fr' ? $scope.lstDocumentTypesWHMBInspectionF : $scope.lstDocumentTypesWHMBInspection;
+		}
+	}
     $scope.lstPrograms= [
        {"id": "1", "name": "Consumer Product Safety"},      
        {"id": "2", "name": "Food and Nutrition Directorate"},
