@@ -458,15 +458,97 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 		{"id":"629907", "name":"Information"},
 		{"id":"629910", "name":"Recalls"},
 		{"id":"629909", "name":"Other "},
-		{"id":"629911", "name":"Regulatory Requirements/Standards"}
+		{"id":"629911", "name":"Regulatory Requirements/Standards"},
+		{"id":"-1", "name":"Test Method Request"},
+		{"id":"725001", "name":"Cosmetic Question"},
+		{"id":"629905", "name":"Follow-Up On Customs/Border Decision"},
+		{"id":"629913", "name":"Request for Presentation/Outreach Event"},
+		{"id":"725002", "name":"Product Labelling Question"}
 	];
 	$scope.lstProgrammeConsumerF = [
 		{"id":"629907", "name":"Information"},
 		{"id":"629910", "name":"Rappels"},
 		{"id":"629909", "name":"Autre"},
-		{"id":"629911", "name":"Exigences réglementaires / normes"}
+		{"id":"629911", "name":"Exigences réglementaires / normes"},
+		{"id":"-1", "name":"Test Method Request"},
+		{"id":"725001", "name":"Cosmetic Question"},
+		{"id":"629905", "name":"Follow-Up On Customs/Border Decision"},
+		{"id":"629913", "name":"Request for Presentation/Outreach Event"},
+		{"id":"725002", "name":"Product Labelling Question"}
 	];
-
+	$scope.lstTestMethodChemistrys = [
+		{'id':'612859','name':'Determination of Total Lead in Surface Coating Materials in Consumer Products by Inductively Coupled Plasma Mass Spectrometry (ICP-MS) (C02.2.1)'},
+		{'id':'623901','name':'Determination of Total Lead in Surface Coating Materials in Consumer Products by Inductively Coupled Plasma Optical Emission Spectroscopy (ICP-OES) (C02.2.2)'},
+		{'id':'623902','name':'Determination of Total Lead and Cadmium in Plastic Consumer Products by Inductively Coupled Plasma Optical Emission Spectroscopy (ICP-OES) (C02.3.1)'},
+		{'id':'623903','name':'Determination of Total Lead in Plastic Consumer Products by Inductively Coupled Plasma Optical Emission Spectroscopy (ICP-OES) (C02.3.2)'},
+		{'id':'612861','name':'Determination of Total Lead and Cadmium in Metallic Consumer Products by Flame Atomic Absorption Spectrometer (C02.4)'},
+		{'id':'612862','name':'Determination of Total Lead and Cadmium in Metallic Consumer Products by Inductively Coupled Plasma Optical Emission Spectroscopy (ICP-OES) (C02.4.1)'},
+		{'id':'623904','name':'Determination of Total Cadmium in Surface Coating Materials in Consumer Products by Inductively Coupled Plasma Optical Emission Spectroscopy (ICP-OES) (C02.7)'},
+		{'id':'612867','name':'Determination of Total Metals in Cosmetic Samples by Closed-Vessel Microwave Digestion and ICP-MS Analysis (C05)'},
+		{'id':'612868','name':'Determination of Total Mercury in Surface Coating Materials, Applied Coatings, and Cosmetic Samples by Direct Mercury Analyzer Wide Range (DMA 80 WR) (C07)'},
+		{'id':'669355','name':'Determination of Migratable Arsenic (As), Barium (Ba), Cadmium (Cd), Antimony (Sb), and Selenium (Se) in Applied Surface Coating Materials by ICP-OES (C08.1)'},
+		{'id':'612870','name':'Determination of Leachable Lead in Kettles by ICP-MS (C09)'},
+		{'id':'711013','name':'Determination of Migratable Lead and Cadmium from Glazed Ceramics and Glassware by ICP-OES (C10.1)'},
+		{'id':'612872','name':'Determination of α-pinene, D-Limonene and α-terpineol in Consumer Products by Gas Chromatography-Mass Spectrometry (GC-MS) (C11.1)'},
+		{'id':'612873','name':'Determination of Ethylene Glycol and Di-Ethylene Glycol in Consumer Products by Gas Chromatography-Mass Spectrometry (GC-MS) (C11.2)'},
+		{'id':'612874','name':'Determination of Benzene, Toluene, Ethylbenzene and Xylene Isomers (BTEX) in Consumer Products by Gas Chromatography / Mass Spectrometry (C11.4)'},
+		{'id':'612877','name':'Determination of the pH of Consumer and Workplace Products in Aqueous Solutions (C13)'},
+		{'id':'623906','name':'Determination of the pH of Cosmetics and Similar Consumer Products using the PC-Titrate Instrument (C13.1)'},
+		{'id':'612879','name':'Determination of Acid and Alkali Reserves of Consumer Products by Titration (C14.2)'},
+		{'id':'612883','name':'Determination of Tris (2,3-Dibromopropyl) Phosphate (TRIS) in Textiles and Similar Consumer Products by Gas-Chromatography Mass-Spectrometry (C19)'},
+		{'id':'612884','name':'Determination of the Flash Point of Fluids by the Closed Cup Test Method (C22)'},
+		{'id':'612885','name':'Determination of the Flash Point of Solids, Pastes or Gels by the Closed Cup Test Method (C22.1)'},
+		{'id':'612886','name':'Determination of the Flame Projection and Flashback of Consumer Products Enclosed in Pressurized Containers (C23)'},
+		{'id':'612887','name':'Determination of the Flame Projection and Flashback of Consumer Products Enclosed in Pump-Spray Containers (C23.1)'},
+		{'id':'612888','name':'Determination of the Flame Projection and Flashback of Cosmetic Products (C23.2)'},
+		{'id':'612890','name':'Determination of Volatile N-nitrosamines in Infant Feeding Bottles, Nipples, Pacifiers, and Other Similar Consumer Products, by GC-TEA (C24)'},
+		{'id':'612891','name':'Determination of Bulk Asbestos in Consumer Products and Cosmetics by Polarized Light Microscopy (PLM) (C25)'},
+		{'id':'612892','name':'Detection and Identification of Various Asbestos Fibers in Consumer Products by FT-IR (C26)'},
+		{'id':'612893','name':'Automatic Determination of the Kinematic Viscosity of Transparent and Opaque Liquids by miniAV Automatic Viscometer (C27)'},
+		{'id':'612896','name':'Determination of Leakage in Child Resistant Containers (C29)'},
+		{'id':'612897','name':'Determination of Boric Acid and Salts of Boric Acid in Toys by ICP-MS (C30)'},
+		{'id':'614850','name':'Determination of the Vapour Pressure of Petroleum Products by Minivap VP Instrument (C32)'},
+		{'id':'614852','name':'Determination of Phthalates in Polyvinyl Chloride Consumer Products by GC/CI-MS (C34)'},
+		{'id':'614855','name':'Determination of Phthalates in Polyvinyl Chloride Consumer Products by GC/EI-MS (C34.3)'},
+		{'id':'614856','name':'Identification of Unknown Polymers and Chemical Additives in Consumer Products by Fourier-Transform Infrared Spectroscopy (FTIR) (C35)'},
+		{'id':'614857','name':'Determination of a Series of Bisphenols in Polycarbonate Consumer Products by Liquid Chromatography with Tandem Mass Spectrometry (C36)'},
+		{'id':'614860','name':"Determination of Tris (2-Chloroethyl) Phosphate (TCEP) in Polyurethane Children's Products and Similar Consumer Products by Accelerated Solvent Extraction (ASE) and GC-MS (C38.1)"},
+		{'id':'614861','name':'Determination of Total Formaldehyde in Cosmetic Products as 2,4-Dinitrophenylhydrazone Derivative by Gas Chromatography Mass Spectrometry (GC-MS) (C39)'},
+		{'id':'614863','name':'Method for Screening Consumer Products using the Niton Handheld X-Ray Fluorescence (XRF) Analyzer (C40)'},
+		{'id':'614864','name':'Determination of Methyl Methacrylate (MMA) in Nail Adhesives and Similar Consumer Products by Gas Chromatography-Mass Spectrometry (GC-MS) (C41)'},
+		{'id':'614865','name':'Determination of para-Phenylenediamine (PPD) in cosmetics and similar consumer products by GC-MS (C42)'},
+		{'id':'614866','name':'Determination of 2-(2-Methoxyethoxy) Ethanol (DEGME) in Surface Coatings and Similar Consumer Products by Gas Chromatography-Mass Spectrometry (GC-MS) (C43)'},
+		{'id':'614871','name':'Determination of Methylisothiazolinone (MI) and Methylchloroisothiazolinone (MCI) in Cosmetic Products by Liquid Chromatography with Tandem Mass Spectrometry (C49)'}
+	];
+	$scope.lstTestMethodFlammabilitys = [
+		{'id':'614885','name':'Flammability of textiles (F01)'},
+		{'id':'614886','name':'Flammability of toys (dolls, plush toys, and soft toys) (F02)'},
+		{'id':'614887','name':'Flame resistance of textile floor coverings (F04)'},
+		{'id':'614888','name':'Combustion resistance of mattresses (F06)'},
+		{'id':'614889','name':'Cellulose insulation (F08)'},
+		{'id':'614891','name':"Flammability of children's sleepwear (F17)"},
+		{'id':'614892','name':'Test method for lighters (F19)'},
+		{'id':'623918','name':'Ignition propensity of cigarettes (F26)'}
+	];
+	$scope.lstTestMethodMechanicals = [
+		{'id':'614894','name':'Small Components (consumer product including its components, parts or accessories) (M00.1)'},
+		{'id':'614895','name':'Sharp Edges (consumer product including its components, parts or accessories) (M00.2)'},
+		{'id':'614896','name':'Sharp Points (consumer product including its components, parts or accessories) (M00.3)'},
+		{'id':'614897','name':'Eye / Nose Security - Dolls, Plush Toys and Soft Toys (M00.4)'},
+		{'id':'614898','name':'Reasonably Foreseeable Use - Toys (M01.1)'},
+		{'id':'614899','name':'Flexible Film Bags (M03)'},
+		{'id':'614900','name':'Sound Level of Toys (M04)'},
+		{'id':'614901','name':'Rattles (M05)'},
+		{'id':'614902','name':'Playpens (M08)'},
+		{'id':'614903','name':'Pacifiers and Other Similar Consumer Products (M09)'},
+		{'id':'614904','name':'Cribs (M12.1)'},
+		{'id':'614905','name':'Cradles (M12.2)'},
+		{'id':'614906','name':'Bassinets (M12.3)'},
+		{'id':'664954','name':'Accessories and Stands (M12.4)'},
+		{'id':'614908','name':'Expansion gates and expandable enclosures (M17)'},
+		{'id':'614909','name':'Magnetic Toys (M18)'},
+		{'id':'632900','name':'Corded Window Coverings (M22)'}
+	];
 	$scope.lstDocumentTypesFood= [
 		{"id": "52023", "name": "Correspondence"},                
 		{"id": "52089", "name": "Other Documents"}                                 
@@ -568,9 +650,6 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 	$scope.exportModel = function () {
 		var language = $("html").attr("lang");
 		var nameSpace="";
-		var areaObject;
-		var formObject;
-		var functionObject;
 
 		if (language=="en")
 		{
