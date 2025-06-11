@@ -162,7 +162,65 @@
 						</div>
 					</div>
 				</div>
-
+				<div class="row form-group" data-ng-if="submission.lkpCaseSubtypeId == -1">
+					 <div class="col-md-12">
+			            <fieldset class="checkboxFieldset">    
+			                <legend class="required" data-ng-if="!isDiscontinueSale()">
+			                    <span class="field-name">Chemistry</span>
+			                    <strong class="required">(required)</strong>
+			                </legend>
+			                <div data-ng-repeat="item in lstTestMethodChemistrys" style="font-size:75%;">
+			                  <div class="col-md-12">
+							    <input type="checkbox" 
+							           data-ng-model="item.isSelected"
+							           id="testMethodChemistry_{{$index}}"
+							           name="testMethods" 
+							           data-ng-value="{{item.id}}" >
+								  <label for="testMethodChemistry_{{$index}}" class="alignCheckboxLabel">{{item.name}}
+								  </label>
+							  </div>
+							</div>
+			            </fieldset>
+		        	</div>
+					 <div class="col-md-12">
+			            <fieldset class="checkboxFieldset">    
+			                <legend class="required">
+			                    <span class="field-name">Or Flammability</span>
+			                </legend>
+			                <div data-ng-repeat="item in lstTestMethodFlammabilitys" style="font-size:75%;">
+			                  <div class="col-md-12">
+							    <input type="checkbox" 
+							           data-ng-model="item.isSelected"
+							           id="testMethodFlammability_{{$index}}"
+							           name="testMethods" 
+							           data-ng-value="{{item.id}}" >
+								  <label for="testMethodFlammability_{{$index}}" class="alignCheckboxLabel">{{item.name}}
+								  </label>
+							  </div>
+							</div>
+			            </fieldset>
+		        	</div>
+					 <div class="col-md-12">
+			            <fieldset class="checkboxFieldset">    
+			                <legend class="required">
+			                    <span class="field-name">Or Flammability</span>
+			                </legend>
+			                <div data-ng-repeat="item in lstTestMethodMechanicals" style="font-size:75%;">
+			                  <div class="col-md-12">
+							    <input type="checkbox" 
+							           data-ng-model="item.isSelected"
+							           id="testMethodMechanical_{{$index}}"
+							           name="testMethods" 
+							           data-ng-value="{{item.id}}" >
+								  <label for="testMethodMechanical_{{$index}}" class="alignCheckboxLabel">{{item.name}}
+								  </label>
+							  </div>
+							</div>
+			            </fieldset>
+		        	</div>
+		        	<div ><br></div>
+		        </div>
+				
 				<div class="row">
 					<div class="col-md-6 pull-left">
 						<div class="form-group">
