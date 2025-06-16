@@ -5,8 +5,8 @@
 
 					<p>
 					{{howToSaveFormMsg}} <br/>
-					<a class="btn btn-primary" data-ng-show="{{!canUseMSSaveorOpenBlobMthd}}" id="formDataLink1" download="{{downloadFileName}}" href="{{exportLink}}" data-ng-click="formDataChange()" data-ng-mousedown="formDataChange()">{{howToSaveFormLinkMsg}}</a>
-			        <a class="btn btn-primary" data-ng-show="{{canUseMSSaveorOpenBlobMthd}}" id="formDataLink2"  href="" data-prevent-right-click-default-save-report>{{howToSaveFormLinkMsg}}</a>
+					<a class="btn btn-primary" data-ng-if="!canUseMSSaveorOpenBlobMthd" id="formDataLink1" download="{{downloadFileName}}" href="{{exportLink}}" data-ng-click="formDataChange()" data-ng-mousedown="formDataChange()">{{howToSaveFormLinkMsg}}</a>
+			        <a class="btn btn-primary" data-ng-if="canUseMSSaveorOpenBlobMthd" id="formDataLink2"  href="" data-prevent-right-click-default-save-report>{{howToSaveFormLinkMsg}}</a>
 			        <br/><br/>	
 					<a href="{{htmlFormHelpLinkText}}" target="_blank">{{htmlFormHelpLink}}</a>					 
 					</p>	
