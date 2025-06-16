@@ -16,8 +16,8 @@
 <meta name="dcterms.modified" title="W3CDTF" content="2017-05-16" />	
 		<!-- Meta data-->
 		<!-- Load closure template scripts -->
-		<script type="text/javascript" src="https://www.canada.ca/etc/designs/canada/cdts/gcweb/v4_0_39/cdts/compiled/soyutils.js"></script>
-		<script type="text/javascript" src="https://www.canada.ca/etc/designs/canada/cdts/gcweb/v4_0_39/cdts/compiled/wet-fr.js"></script>
+		<script type="text/javascript" src="https://www.canada.ca/etc/designs/canada/cdts/gcweb/v5_0_0/cdts/compiled/soyutils.js"></script>
+		<script type="text/javascript" src="https://www.canada.ca/etc/designs/canada/cdts/gcweb/v5_0_0/cdts/compiled/wet-fr.js"></script>
 
 <link rel="stylesheet" href="css/radarForms.css">
 		<noscript>
@@ -109,54 +109,54 @@
                 </div>
                 <div class="col-md-6 pull-right">
                     <div class="form-group"><label for="submission_lkpCaseSubtypeId" class="required"><span class="field-name">Sous-type de produit</span> <strong class="required">(obligatoire)</strong></label> 
-                          <div ng-show="submission.lkpCaseTypeId==NULL">
+                          <div data-ng-if="submission.lkpCaseTypeId==NULL">
                             <select class="form-control" id="submission_lkpCaseSubtypeId" name="submission_lkpCaseSubtypeId" ng-model="submission.lkpCaseSubtypeId" required>
                                 <option value="">Sélectionnez le sous-type de produit</option>
                             </select>
                           </div>
-                          <div ng-show="submission.lkpCaseTypeId==527061">
+                          <div data-ng-if="submission.lkpCaseTypeId==527061">
                             <select class="form-control" id="submission_lkpCaseSubtypeId" name="submission_lkpCaseSubtypeId" ng-model="submission.lkpCaseSubtypeId" required>
                                 <option value="">Sélectionnez le sous-type de produit</option>
                                 <option ng-repeat="obj in lstFdSubTypesAdditiveF" value="{{obj.id}}">{{obj.name}}</option>
                             </select>
                          </div>
-                         <div ng-show="submission.lkpCaseTypeId==531125">
+                         <div data-ng-if="submission.lkpCaseTypeId==531125">
                             <select class="form-control" id="submission_lkpCaseSubtypeId" name="submission_lkpCaseSubtypeId" ng-model="submission.lkpCaseSubtypeId" required>
                                 <option value="">Sélectionnez le sous-type de produit</option>
                                 <option ng-repeat="obj in lstFdSubTypesFormulaF" value="{{obj.id}}">{{obj.name}}</option>
                             </select>
                          </div>
-                         <div ng-show="submission.lkpCaseTypeId==531124">
+                         <div data-ng-if="submission.lkpCaseTypeId==531124">
                             <select class="form-control" id="submission_lkpCaseSubtypeId" name="submission_lkpCaseSubtypeId" ng-model="submission.lkpCaseSubtypeId" required>
                                 <option value="">Sélectionnez le sous-type de produit</option>
                                 <option ng-repeat="obj in lstFdSubTypesNovelFdF" value="{{obj.id}}">{{obj.name}}</option>
                             </select>
                          </div>
-                         <div ng-show="submission.lkpCaseTypeId==665965">
+                         <div data-ng-if="submission.lkpCaseTypeId==665965">
                             <select class="form-control" id="submission_lkpCaseSubtypeId" name="submission_lkpCaseSubtypeId" ng-model="submission.lkpCaseSubtypeId" required>
                                 <option value="">Sélectionnez le sous-type de produit</option>
                                 <option ng-repeat="obj in lstFdSubTypesSupplementF" value="{{obj.id}}">{{obj.name}}</option>
                             </select>
                          </div>
-                         <div ng-show="submission.lkpCaseTypeId==550600">
+                         <div data-ng-if="submission.lkpCaseTypeId==550600">
                             <select class="form-control" id="submission_lkpCaseSubtypeId" name="submission_lkpCaseSubtypeId" ng-model="submission.lkpCaseSubtypeId" required>
                                 <option value="">Sélectionnez le sous-type de produit</option>
                                 <option ng-repeat="obj in lstFdSubTypesNewFormulaF" value="{{obj.id}}">{{obj.name}}</option>
                             </select>
                          </div>
-                         <div ng-show="submission.lkpCaseTypeId==570851">
+                         <div data-ng-if="submission.lkpCaseTypeId==570851">
                             <select class="form-control" id="submission_lkpCaseSubtypeId" name="submission_lkpCaseSubtypeId" ng-model="submission.lkpCaseSubtypeId" required>
                                 <option value="">Sélectionnez le sous-type de produit</option>
                                 <option ng-repeat="obj in lstFdSubTypesMilkF" value="{{obj.id}}">{{obj.name}}</option>
                             </select>
                          </div>
-                         <div ng-show="submission.lkpCaseTypeId==669961">
+                         <div data-ng-if="submission.lkpCaseTypeId==669961">
                             <select class="form-control" id="submission_lkpCaseSubtypeId" name="submission_lkpCaseSubtypeId" ng-model="submission.lkpCaseSubtypeId" required>
                                 <option value="">Sélectionnez le sous-type de produit</option>
                                 <option ng-repeat="obj in lstFdSubTypesTransparentF" value="{{obj.id}}">{{obj.name}}</option>
                             </select>
                          </div>
-                         <div ng-show="submission.lkpCaseTypeId==707003">
+                         <div data-ng-if="submission.lkpCaseTypeId==707003">
                             <select class="form-control" id="submission_lkpCaseSubtypeId" name="submission_lkpCaseSubtypeId" ng-model="submission.lkpCaseSubtypeId" required>
                                 <option value="">Sélectionnez le sous-type de produit</option>
                                 <option ng-repeat="obj in lstFdSubTypesPkgMtrlF" value="{{obj.id}}">{{obj.name}}</option>
@@ -252,7 +252,7 @@
              <div class="row">
              	<div class="col-md-6 pull-left">
                         <div class="form-group">
-                             <div ng-show="submitter.lstCountry=='Autre'"><label for="submitter_otherCountry" class="required"><span class="field-name">Autre pays</span> <strong class="required">(obligatoire)</strong></label>
+                             <div data-ng-if="submitter.lstCountry=='Autre'"><label for="submitter_otherCountry" class="required"><span class="field-name">Autre pays</span> <strong class="required">(obligatoire)</strong></label>
                                    <textarea class="form-control word-wrap hidden-print" msd-elastic id="submitter_otherCountry" name="submitter_otherCountry" ng-model="submitter.otherCountry"
                                              ng-change="populateCounty('submitter.lstCountry', 'submitter.otherCountry', 'submitter.country'); 
                                                         copyText(submitter.otherCountry, 'submitter_otherCountry');"
@@ -268,21 +268,21 @@
                     </div>
                 <div class="col-md-6 pull-right">
                      <div class="form-group">
-                        <div ng-show="submitter.lstCountry=='Canada'"><label for="submitter_lstProvince" class="required"><span class="field-name">Province</span> <strong class="required">(obligatoire)</strong></label>
+                        <div data-ng-if="submitter.lstCountry=='Canada'"><label for="submitter_lstProvince" class="required"><span class="field-name">Province</span> <strong class="required">(obligatoire)</strong></label>
                                 <select class="form-control" id="submitter_lstProvince" name="submitter_lstProvince" ng-model="submitter.lstProvince"
                                         ng-change="populateObjectProperty('submitter.lstProvince', 'submitter.provinceRegion')">
                                     <option value="">Sélectionnez une province ou un territoire</option>
                                     <option ng-repeat="obj in lstProvincesF" value="{{obj.id}}">{{obj.name}}</option>
                                 </select>
                         </div>
-                        <div ng-show="submitter.lstCountry=='États-Unis'"><label for="submitter_lstState" class="required"><span class="field-name">État</span> <strong class="required">(obligatoire)</strong></label>
+                        <div data-ng-if="submitter.lstCountry=='États-Unis'"><label for="submitter_lstState" class="required"><span class="field-name">État</span> <strong class="required">(obligatoire)</strong></label>
                                 <select class="form-control" id="submitter_lstState" name="submitter_lstState" ng-model="submitter.lstState"
                                         ng-change="populateObjectProperty('submitter.lstState', 'submitter.provinceRegion')">
                                     <option value="">Sélectionnez un état</option>
                                     <option ng-repeat="obj in lstStatesF" value="{{obj.id}}">{{obj.name}}</option>
                                 </select>
                         </div>
-                        <div ng-show="submitter.lstCountry=='Autre'"><label for="submitter_region" class="required"><span class="field-name">Région</span> <strong class="required">(obligatoire)</strong></label>
+                        <div data-ng-if="submitter.lstCountry=='Autre'"><label for="submitter_region" class="required"><span class="field-name">Région</span> <strong class="required">(obligatoire)</strong></label>
                                 <textarea class="form-control word-wrap hidden-print" msd-elastic id="submitter_region" name="submitter_region" ng-model="submitter.region"
                                            ng-change="populateObjectProperty('submitter.region', 'submitter.provinceRegion'); 
                                                      copyText(submitter.region, 'submitter_region');"
@@ -363,7 +363,7 @@
             </div>
     </div>
     <div class="petitioner">
-       <div ng-show="submitter.lkpContactContextId==531063">
+       <div data-ng-if="submitter.lkpContactContextId==531063">
          <h2>Demandeur</h2> 
          <p>Étant donné que le contact principal n'est pas le demandeur, veuillez inscrire l'information de ce dernier.</p>          
            <div class="row">
@@ -424,7 +424,7 @@
                     </div>
                     <div class="col-md-6 pull-right">
                         <div class="form-group">
-                             <div ng-show="petitioner.lstCountry=='Autre'"><label for="petitioner_otherCountry" class="required"><span class="field-name">Autre pays</span> <strong class="required">(obligatoire)</strong></label>
+                             <div data-ng-if="petitioner.lstCountry=='Autre'"><label for="petitioner_otherCountry" class="required"><span class="field-name">Autre pays</span> <strong class="required">(obligatoire)</strong></label>
                                    <textarea class="form-control word-wrap hidden-print" msd-elastic id="petitioner_otherCountry" name="petitioner_otherCountry" ng-model="petitioner.otherCountry"
                                             ng-change="populateCounty('petitioner.lstCountry', 'petitioner.otherCountry', 'petitioner.country'); 
                                                       copyText(petitioner.otherCountry, 'petitioner_otherCountry');"
@@ -442,21 +442,21 @@
              <div class="row">
                 <div class="col-md-6 pull-left">
                      <div class="form-group">
-                        <div ng-show="petitioner.lstCountry=='Canada'"><label for="petitioner_lstProvince" class="required"><span class="field-name">Province</span> <strong class="required">(obligatoire)</strong></label>
+                        <div data-ng-if="petitioner.lstCountry=='Canada'"><label for="petitioner_lstProvince" class="required"><span class="field-name">Province</span> <strong class="required">(obligatoire)</strong></label>
                                 <select class="form-control" id="petitioner_lstProvince" name="petitioner_lstProvince" ng-model="petitioner.lstProvince"
                                         ng-change="populateObjectProperty('petitioner.lstProvince', 'petitioner.provinceRegion')">
                                     <option value="">Sélectionnez une province ou un territoire</option>
                                     <option ng-repeat="obj in lstProvincesF" value="{{obj.id}}">{{obj.name}}</option>
                                 </select>
                         </div>
-                        <div ng-show="petitioner.lstCountry=='États-Unis'"><label for="petitioner_lstState" class="required"><span class="field-name">État</span> <strong class="required">(obligatoire)</strong></label>
+                        <div data-ng-if="petitioner.lstCountry=='États-Unis'"><label for="petitioner_lstState" class="required"><span class="field-name">État</span> <strong class="required">(obligatoire)</strong></label>
                                 <select class="form-control" id="petitioner_lstState" name="petitioner_lstState" ng-model="petitioner.lstState"
                                         ng-change="populateObjectProperty('petitioner.lstState', 'petitioner.provinceRegion')">
                                     <option value="">Sélectionnez un état</option>
                                     <option ng-repeat="obj in lstStatesF" value="{{obj.id}}">{{obj.name}}</option>
                                 </select>
                         </div>
-                        <div ng-show="petitioner.lstCountry=='Autre'"><label for="petitioner_region" class="required"><span class="field-name">Région</span> <strong class="required">(obligatoire)</strong></label>
+                        <div data-ng-if="petitioner.lstCountry=='Autre'"><label for="petitioner_region" class="required"><span class="field-name">Région</span> <strong class="required">(obligatoire)</strong></label>
                              <textarea class="form-control word-wrap hidden-print" msd-elastic id="petitioner_region" name="petitioner_region" ng-model="petitioner.region"
                                         ng-change="populateObjectProperty('petitioner.region', 'petitioner.provinceRegion'); 
                                                   copyText(petitioner.region, 'petitioner_region');"
@@ -616,7 +616,7 @@
                         </div>
                         <div class="col-md-6 pull-right">
                             <div class="form-group">
-                                 <div ng-show="contact.lstCountry=='Autre'"><label for="contact_otherCountry_{{$index}}"><span class="field-name">Autre pays </span></label>
+                                 <div data-ng-if="contact.lstCountry=='Autre'"><label for="contact_otherCountry_{{$index}}"><span class="field-name">Autre pays </span></label>
                                       <textarea class="form-control word-wrap hidden-print" msd-elastic id="contact_otherCountry_{{$index}}" name="contact_otherCountry_{{$index}}" ng-model="contact.otherCountry" 
                                                 ng-change="populateObjectPropertyNgRepeatSection('contacts.contact', $index, 'country', contact.otherCountry); 
                                                           copyText(contact.otherCountry, 'contact_otherCountry_{{$index}}');" 
@@ -634,7 +634,7 @@
                      <div class="row">
                         <div class="col-md-6 pull-left">
                              <div class="form-group">
-                                <div ng-show="contact.lstCountry=='Canada'"><label for="contact_lstProvince_{{$index}}"><span class="field-name">Province</span></label>
+                                <div data-ng-if="contact.lstCountry=='Canada'"><label for="contact_lstProvince_{{$index}}"><span class="field-name">Province</span></label>
                                           <select class="form-control" id="contact_lstProvince_{{$index}}" name="contact_lstProvince_{{$index}}"
                                                   ng-model="contact.lstProvince" 
                                                   ng-change="populateObjectPropertyNgRepeatSection('contacts.contact', $index, 'provinceRegion', contact.lstProvince)"
@@ -642,7 +642,7 @@
                                             <option value="">Sélectionnez une province ou un territoire</option>
                                         </select>
                                 </div>
-                                <div ng-show="contact.lstCountry=='États-Unis'"><label for="contact_lstState_{{$index}}"><span class="field-name">État</span></label>
+                                <div data-ng-if="contact.lstCountry=='États-Unis'"><label for="contact_lstState_{{$index}}"><span class="field-name">État</span></label>
                                          <select class="form-control" id="contact_lstState_{{$index}}" name="contact_lstState_{{$index}}"
                                                  ng-model="contact.lstState" 
                                                  ng-change="populateObjectPropertyNgRepeatSection('contacts.contact', $index, 'provinceRegion', contact.lstState)"
@@ -651,7 +651,7 @@
                                             <option ng-repeat="obj in lstStatesF" value="{{obj.id}}">{{obj.name}}</option>
                                         </select>
                                 </div>
-                                <div ng-show="contact.lstCountry=='Autre'"><label for="contact_region_{{$index}}"><span class="field-name">Région</span></label>
+                                <div data-ng-if="contact.lstCountry=='Autre'"><label for="contact_region_{{$index}}"><span class="field-name">Région</span></label>
                                         <textarea class="form-control word-wrap hidden-print" msd-elastic id="contact_region_{{$index}}" name="contact_region_{{$index}}" ng-model="contact.region" 
                                                   ng-change="populateObjectPropertyNgRepeatSection('contacts.contact',$index,'provinceRegion',contact.region); 
                                                              copyText(contact.region, 'contact_region_{{$index}}');" 
@@ -731,12 +731,12 @@
                             </div>
                         </div>
                     </div>
-                    <div ng-show="{{contacts.contact.length > 1}}">
+                    <div data-ng-if="contacts.contact.length > 1">
                     	<button type="button" ng-disabled="isAutoFill" class="btn btn-lg btn-danger pull-right" confirm-click="deleteContact($index)" ng-confirm-box="{{deleteContactMsgF}}:{{$index + 1}}">Enlever contact # {{$index + 1}}</button>
                     </div>
                 </div>
            	</div>
-           	<div class="row" ng-show="contacts.contact.length < 150">
+           	<div class="row" data-ng-if="contacts.contact.length < 150">
 				<button type="button" ng-disabled="isAutoFill" id="contact_addContact" class="btn btn-lg btn-primary pull-left" ng-click="addContact()">Ajouter un contact</button>
 			</div>
     </div>
@@ -746,9 +746,9 @@
        <p>Cochez toutes les cases qui s'appliquent à votre produit d'emballage alimentaire</p>
        <div class="row">	     	
 		    <div class="col-sm-10"> 
-                 <div class="form-group"><div ng-show="product.lkpProductTypeId==1"><label for="product_productBrandName" class="required"><span class="field-name">Nom du produit </span> <strong class="required">(obligatoire)</strong></label><br></div>
-                     <div ng-show="product.lkpProductTypeId==2"><label for="product_productBrandName" class="required"><span class="field-name">Nom de la substance </span> <strong class="required">(obligatoire)</strong></label><br></div>
-                     <div ng-show="product.lkpProductTypeId!=1 && product.lkpProductTypeId!=2 || product.lkpProductTypeId==''"><label for="product_productBrandName" class="required"><span class="field-name">Nom de la substance ou du produit</span> <strong class="required">(obligatoire)</strong></label><br></div>
+                 <div class="form-group"><div data-ng-if="product.lkpProductTypeId==1"><label for="product_productBrandName" class="required"><span class="field-name">Nom du produit </span> <strong class="required">(obligatoire)</strong></label><br></div>
+                     <div data-ng-if="product.lkpProductTypeId==2"><label for="product_productBrandName" class="required"><span class="field-name">Nom de la substance </span> <strong class="required">(obligatoire)</strong></label><br></div>
+                     <div data-ng-if="product.lkpProductTypeId!=1 && product.lkpProductTypeId!=2 || product.lkpProductTypeId==''"><label for="product_productBrandName" class="required"><span class="field-name">Nom de la substance ou du produit</span> <strong class="required">(obligatoire)</strong></label><br></div>
 
                      <div id="characterRemaining"><small>Caractères restants : <span>{{2000-product.productBrandName.length}}</span></small></div>
                      <textarea class="form-control word-wrap hidden-print" msd-elastic id="product_productBrandName" name="product_productBrandName" 
@@ -1013,12 +1013,12 @@ Entrez un ingrédient par ligne en utilisant le nom commercial, la nomenclature 
 			    	</div>
 			    </div>				  
 		   	</div>
-	   		<div data-ng-show="{{ingredients.ingredient.length > 1}}"><button type="button" data-ng-disabled="isAutoFill" 
+	   		<div data-ng-if="ingredients.ingredient.length > 1"><button type="button" data-ng-disabled="isAutoFill" 
 	   			class="btn btn-lg btn-danger pull-right" confirm-click="deleteIngredient($index)" data-ng-confirm-box="{{deleteIngredientMsg}}:{{$index + 1}}">Enlever ingrédient # {{$index + 1}}
 	         	 		</button>
 	        </div>
 		</div> 
-		<div class="row" data-ng-show="ingredients.ingredient.length < 150">
+		<div class="row" data-data-ng-if="ingredients.ingredient.length < 150">
    			<button type="button" data-ng-disabled="isAutoFill" id="ingredient_addIngredient" class="btn btn-lg btn-primary pull-left" data-ng-click="addIngredient()">Ajouter un ingrédient</button>
    		</div>
 		
@@ -1079,11 +1079,20 @@ Entrez un ingrédient par ligne en utilisant le nom commercial, la nomenclature 
 <script src="js/elastic/elastic.js"></script>
 <script>
 $(".wb-frmvld").on("wb-ready.wb-frmvld", function (event) {
-	  var language = $( "html" ).attr("lang");
-	validateContactContext("0", "Obligatoire si d'autre champs de cette section sont remplis.");
-	 validateTotalNumberDocuments("required_document","Sélectionnez un ou plusieurs documents - Au moins un document est obligatoire.");
-	 validateEmail('emailValidationRequired', language);
-	 validateEmail('emailValidation', language);
+// 	  var language = $( "html" ).attr("lang");
+// 	validateContactContext("0", "Obligatoire si d'autre champs de cette section sont remplis.");
+// 	 validateTotalNumberDocuments("required_document","Sélectionnez un ou plusieurs documents - Au moins un document est obligatoire.");
+// 	 validateEmail('emailValidationRequired', language);
+// 	 validateEmail('emailValidation', language);
+});
+$(document).ready(function(){
+	setTimeout(function() {
+		  var language = $( "html" ).attr("lang");
+			validateContactContext("0", "Obligatoire si d'autre champs de cette section sont remplis.");
+			 validateTotalNumberDocuments("required_document","Sélectionnez un ou plusieurs documents - Au moins un document est obligatoire.");
+			 validateEmail('emailValidationRequired', language);
+			 validateEmail('emailValidation', language);
+	}, 3000);
 });
 </script>
 <!--<![endif]-->
