@@ -950,7 +950,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 		$('#saveViewMainTitle2').html(saveViewMainTitle2);
 */	}
     $scope.addIngredient = function () {
-       $scope.ingredients.ingredient.push({'lkpIngredientValidationId':'520068', 'mayContain': '0'});
+       $scope.ingredients.ingredient.push({'mayContain': '0'});
     };
     $scope.deleteIngredient = function (index) {
     	$scope.ingredients.ingredient.splice(index, 1);
