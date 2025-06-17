@@ -12,6 +12,7 @@ formApp.directive('checkProgram', function() {
 			scope.$watch(attrs.ngModel, function() {
 				var showDocumentTypeMessageObject="";
 				var language = $("html").attr("lang");
+				scope.submission.testMethods = {'lkpCategoryId':[]};
 				if (language == "en") 
 				{
 					showDocumentTypeMessageObject = scope.documentTypeMessagesArray;
@@ -355,7 +356,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 	//----------------------------END OF DOCUMENTS---------------------------------------------------------------------------
 
 	//START OF SUBMISSION AND FORM
-	$scope.submission={};
+	$scope.submission={'testMethods':{'lkpCategoryId':[]}};
 	$scope.submission.prgrmId='';
 	$scope.form={};
 	$scope.submitter={};
@@ -384,6 +385,17 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 	//----------------------------END OF CALLING COMMON FUNCTIONS--------------------------------------------------------------------------- 
 
 	//----------------------------START TRANSPORT LIST---------------------------------------------------------------------------
+	$scope.addCategory=function(object,target)
+	{
+		if(target == undefined || target == null){
+			target = [];
+		}
+    	 angular.forEach(object, function(value) {
+ 		    if(value.isSelected) {
+ 		    	target.push(value.id);
+ 		    }
+ 		});	
+	}
 
 	$scope.lstReportTypes = [
 		{"id": "52386", "name": "No"},
@@ -520,6 +532,50 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 		{'id':'614866','name':'Determination of 2-(2-Methoxyethoxy) Ethanol (DEGME) in Surface Coatings and Similar Consumer Products by Gas Chromatography-Mass Spectrometry (GC-MS) (C43)'},
 		{'id':'614871','name':'Determination of Methylisothiazolinone (MI) and Methylchloroisothiazolinone (MCI) in Cosmetic Products by Liquid Chromatography with Tandem Mass Spectrometry (C49)'}
 	];
+	$scope.lstTestMethodChemistrysF = [
+		{'id':'612859','name':'Détermination de la teneur totale en plomb de matériaux de revêtement de surface sur les produits de consommation par spectrométrie de masse à plasma à couplage inductif ( ICP-MS) (C02.2.1) Mise en vigueur 2021-06-02'},
+		{'id':'623901','name':"Détermination de la teneur totale en plomb de matériaux de revêtement de surface sur les produits de consommation par spectroscopie d'émission optique à plasma à couplage inductif ICP-OES (C02.2.2) Mise en vigueur 2024-11-27"},
+		{'id':'623902','name':"Détermination du plomb et du cadmium totaux dans les produits de consommation en plastique par spectroscopie d'émission optique à plasma à couplage inductif (ICP-OES) (C02.3.1) Mise en vigueur 2021-02-22"},
+		{'id':'623903','name':"Détermination du plomb total dans les produits de consommation en plastique par spectroscopie d'émission optique à plasma à couplage inductif (ICP-OES) (C02.3.2) Mise en vigueur 2021-02-22"},
+		{'id':'612861','name':"Analyse de la teneur totale de plomb et de cadmium dans les produits de consommation métalliques par spectromètre d'absorption atomique à flamme (C02.4) Mise en vigueur 2022-07-15"},
+		{'id':'612862','name':"Détermination de la quantité totale de plomb et de cadmium dans les produits de consommation métalliques par Spectroscopie d'émission optique à plasma à couplage inductif (ICP-OES) (C02.4.1) Mise en vigueur 2019-03-15"},
+		{'id':'623904','name':"Détermination du Cadmium total de matériaux de revêtement de surface sur les produits de consommation par spectroscopie d'émission optique à plasma à couplage inductif (ICP-OES) (C02.7) Mise en vigueur 2020-05-05"},
+		{'id':'612867','name':'Détermination de la teneur totale en métaux dans les produits cosmétiques par digestion par micro-ondes en récipient hermétique et analyse par ICP-MS. (C05) En vigueur 2022-06-08'},
+		{'id':'612868','name':'Détermination de la teneur totale en mercure des matériaux de revêtement de surface, des revêtements appliqués et des échantillons de cosmétiques par analyseur de mercure direct à large éventail (DMA 80 WR) (C07) Mise en vigueur 2023-07-19'},
+		{'id':'669355','name':"Détermination de la migration chimique de l'arsenic (As), du sélénium (Se), du cadmium (Cd), de l'antimoine(Sb) et du baryum (Ba) dans les revêtements appliqués avec un ICP-OES (C08.1) Mise en vigueur 2022-10-18"},
+		{'id':'612870','name':'Mesure du plomb lixiviable dans les bouilloires par ICP-MS (C09) Mise en vigueur 2024-09-27'},
+		{'id':'711013','name':"Détermination de la quantité de plomb et de cadmium migrables dans les produits céramiques émaillés et les produits de verre par spectrométrie d'absorption atomique de flamme (C10.1) Mise en vigueur 2024-01-04"},
+		{'id':'612872','name':"Analyse de l'alpha-pinène, du D-limonène et de l'alpha-terpinéol dans les produits de consommation par chromatographie en phase gazeuse-spectrométrie de masse (GC-MS), à l'aide d'extraction en phase solide (C11.1) Mise en vigueur 2020-07-08"},
+		{'id':'612873','name':"Analyse de l'éthylène glycol et du diéthylène glycol dans produits de consommation par chromatographie en phase gazeuse-spectrométrie de masse GC-MS (C11.2) Mise en vigueur 2020-08-10"},
+		{'id':'612874','name':"Dosage du benzène, du toluène, l'éthylbenzène et isomers de xylenes (BTEX) dans les produits de consommation par chromatographie en phase gazeuse couplée à la spectrométrie de masse (C11.4) Mise en vigueur 2019-07-19"},
+		{'id':'612877','name':'Détermination du pH des produits de consommation et des matières utilisées au travail en solution aqueuse (C13) Mise en vigueur 2020-07-07'},
+		{'id':'623906','name':"Détermination du pH des cosmétiques et des produits de consommation similaires à l'aide de l'instrument PC-Titrate (C13.1) Mise en vigueur 2021-05-05"},
+		{'id':'612879','name':'Détermination des réserves acides et alcalines des Produits de consommation par titrage (C14.2) Mise en vigueur 2020-06-29'},
+		{'id':'612883','name':'Détermination de phosphate de (2,3-dibromopropyle) en textiles et autres produits de consommation similaires par chromatographie en phase gazeuse et spectrométrie de masse (C19) Mise en vigueur 2021-05-05'},
+		{'id':'612884','name':"Détermination du point d'éclair des liquides par l'essai en creuset fermé (C22) Mise en vigueur 2024-03-28"},
+		{'id':'612885','name':"Détermination du point d'éclair des solides, des pâtes et des gels par la méthode d'essai en creuset fermé (C22.1) Mise en vigueur 2023-07-18"},
+		{'id':'612886','name':'Détermination de la longueur de la projection de la flamme et du retour de flamme des produits de consommation emballés dans des contenants sous pression (C23) Mise en vigueur 2021-05-13'},
+		{'id':'612887','name':'Analyse de la projection de la flamme et du retour de flamme des produits de consommation contenus dans un atomiseur (C23.1) Mise en vigueur 2021-05-13'},
+		{'id':'612888','name':'Analyse de la projection de la flamme et du retour de flamme des produits cosmétiques (C23.2) Mise en vigueur 2021-05-13'},
+		{'id':'612890','name':"Dosage des N-nitrosamines volatiles dans des tétines de biberons, des sucettes et d'autres produits de consommation, par GC-TEA (C24) Mise en vigueur 2019-10-24"},
+		{'id':'612891','name':"Détermination de l'amiante dans les produits de consommation et les cosmétiques par microscope en lumière polarisée (C25) Mise en vigueur 2019-03-20"},
+		{'id':'612892','name':"Détection et identification des diverses fibres d'amiante dans les produits de consommation par FTIR (C26) Mise en vigueur 2019-03-12"},
+		{'id':'612893','name':'Mesure de la viscosité cinématique des liquides transparents et opaques par viscosimètre automatique miniAV (C27) Mise en vigueur 2021-04-22'},
+		{'id':'612896','name':'Analyse des fuites dans les emballages de sécurité pour les enfants (C29) Mise en vigueur 2021-06-09'},
+		{'id':'612897','name':"Analyse de l'acide borique et des sels d'acide borique dans les jouets (C30) Mise en vigueur 2019-12-13"},
+		{'id':'614850','name':"Détermination de la pression de vapeur des produits du pétrole par analyseur minivap vp : Méthode D5191 de l'ASTM (C32) Mise en vigueur 2020-07-07"},
+		{'id':'614852','name':'Détermination de la teneur en esters de phtalate des produits de consommation à base de poly(chlorure de vinyle) par GC/CI-MS (C34) Mise en vigueur 2018-07-19'},
+		{'id':'614855','name':'Détermination de la teneur en esters de phtalate des produits de consommation à base de poly(chlorure de vinyle) par GC-/EI-MS (C34.3) Mise en vigueur 2023-06-05'},
+		{'id':'614856','name':"Identification des polymères et d'additifs chimiques inconnus dans les produits de consommation par spectroscopie infrarouge à transformée de Fourier (FTIR) (C35) Mise en vigueur 2021-05-19"},
+		{'id':'614857','name':"Détermination de la teneur d'une série de bisphénols présents dans les produits de consommation en polycarbonate par chromatographie en phase liquide couplée à la spectrométrie de masse en tandem (C36) Mise en vigueur 2020-07-07"},
+		{'id':'614860','name':'Détermination de la teneur de tris (2-chloroéthyle) phosphate dans les produits pour enfants en polyuréthane et des produits de consommation similaires par extraction accélérée de solvant et GC-MS (C38.1) Mise en vigueur 2024-06-28'},
+		{'id':'614861','name':'Détermination de la teneur en formaldéhyde dans les produits cosmétiques par analyse GC-MS de dérivés avec le 2,4 dinitro phenylhydrazone (C39) Mise en vigueur 2020-06-30'},
+		{'id':'614863','name':'Méthode de dépistage des produits de consommation avec un appareil de fluorescence à rayons X Niton portable (XRF) (C40) Mise en vigueur 2023-08-09'},
+		{'id':'614864','name':'Détermination de la teneur en méthyle de méthacrylate (MMA) dans les adhésifs pour les ongles et autres produits de consommation similaires par chromatographie en phase gazeuse-spectrométrie de masse GC-MS (C41) Mise en vigueur 2022-03-14'},
+		{'id':'614865','name':'Détermination de la para-Phénylènediamine (PPD) dans les cosmétiques et produits de consommation similaires par analyse GC-MS (C42) Mise en vigueur 2023-03-16'},
+		{'id':'614866','name':'Détermination de la teneur en 2-(2-methoxyethoxy) éthanol (DEGME) des matériaux de revêtement de surface et des produits de consommation similaires par chromatographie en phase gazeuse-spectrométrie de masse GC-MS (C43) Mise en vigueur 2022-03-14'},
+		{'id':'614871','name':'Détermination de la teneur en methylisothiazolinone et de la teneur en methylchloroisothiazolinone dans les produits cosmétiques par chromatographie en phase liquide couplée à la spectrométrie de masse en tandem (C49) Mise en vigueur 2020-06-29'}
+	];
 	$scope.lstTestMethodFlammabilitys = [
 		{'id':'614885','name':'Flammability of textiles (F01)'},
 		{'id':'614886','name':'Flammability of toys (dolls, plush toys, and soft toys) (F02)'},
@@ -529,6 +585,16 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 		{'id':'614891','name':"Flammability of children's sleepwear (F17)"},
 		{'id':'614892','name':'Test method for lighters (F19)'},
 		{'id':'623918','name':'Ignition propensity of cigarettes (F26)'}
+	];
+	$scope.lstTestMethodFlammabilitysF = [
+		{'id':'614885','name':'Inflammabilité des textiles (F01) Mise en vigueur 2024-02-07'},
+		{'id':'614886','name':'Inflammabilité des jouets (poupées, jouets en peluche et jouets souples) (F02) Mise en vigueur 2024-11-22'},
+		{'id':'614887','name':"Résistance à l'inflammation des revêtements de sol textiles (F04) Mise en vigueur 2024-07-04"},
+		{'id':'614888','name':'Résistance des matelas à la combustion (F06) Mise en vigueur 2023-09-22'},
+		{'id':'614889','name':'Isolants cellulosiques (F08) Mise en vigueur 2022-08-30'},
+		{'id':'614891','name':'Inflammabilité des vêtements de nuit pour enfants (F17) Mise en vigueur 2024-02-16'},
+		{'id':'614892','name':"Méthode d'essai des briquets (F19) Mise en vigueur 2022-06-07"},
+		{'id':'623918','name':'Potentiel incendiaire des cigarettes (F26) Mise en vigueur 2024-05-06'}
 	];
 	$scope.lstTestMethodMechanicals = [
 		{'id':'614894','name':'Small Components (consumer product including its components, parts or accessories) (M00.1)'},
@@ -548,6 +614,25 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 		{'id':'614908','name':'Expansion gates and expandable enclosures (M17)'},
 		{'id':'614909','name':'Magnetic Toys (M18)'},
 		{'id':'632900','name':'Corded Window Coverings (M22)'}
+	];
+	$scope.lstTestMethodMechanicalsF = [
+		{'id':'614894','name':'Petites pièces (produit de consommation incluant ses composants, pièces ou accessoires) (M00.1) Mise en vigueur 2024-02-26'},
+		{'id':'614895','name':'Rebords acérés (produit de consommation incluant ses composants, pièces ou accessoires) (M00.2) Mise en vigueur 2024-02-27'},
+		{'id':'614896','name':'Pointes aiguës (produit de consommation incluant ses composants, pièces ou accessoires) (M00.3) Mise en vigueur 2024-02-29'},
+		{'id':'614897','name':'Sécurité des yeux et du nez – Poupées, jouets en peluche et jouets mous (M00.4) Mise en vigueur 2024-08-15'},
+		{'id':'614898','name':'Usage raisonnablement prévisible - jouets (M01.1) Mise en vigueur 2024-03-11'},
+		{'id':'614899','name':'Sacs de plastique souple (M03) Mise en vigueur 2022-03-16'},
+		{'id':'614900','name':'Niveau sonore des jouets (M04) Mise en vigueur 2022-07-04'},
+		{'id':'614901','name':'Hochets (M05) Mise en vigueur 2024-04-29'},
+		{'id':'614902','name':'Parcs pour enfants (M08) Mise en vigueur 2022-01-12'},
+		{'id':'614903','name':'Sucettes et autres produits de consommation semblables (M09) Mise en vigueur 2023-12-07'},
+		{'id':'614904','name':"Lits d'enfant (M12.1) Mise en vigueur 2024-09-11"},
+		{'id':'614905','name':'Berceaux (M12.2) Mise en vigueur 2023-12-28'},
+		{'id':'614906','name':'Moïses (M12.3) Mise en vigueur 2023-12-28'},
+		{'id':'664954','name':'Accessoires et soutiens (M12.4) Mise en vigueur 2023-12-28'},
+		{'id':'614908','name':'Barrières extensibles et enceintes extensibles (M17) Mise en vigueur 2023-01-18'},
+		{'id':'614909','name':'Jouets magnétiques (M18) Mise en vigueur 2023-08-24'},
+		{'id':'632900','name':'Couvre fenêtres à cordes (M22) Mise en vigueur 2023-10-25'}
 	];
 	$scope.lstDocumentTypesFood= [
 		{"id": "52023", "name": "Correspondence"},                
@@ -581,31 +666,50 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 		{'section': 'documents.document', 'fields': [{'name': 'fileDataUrl'},{'name':'fileSize'}]}];
 
 	$scope.nameSpace="http://www.hc-sc.gc.ca/schema/HCE-ESC-0001.08";
+	var checkBoxArrays = 
+		[ {'section': 'submission.testMethods', 'fields': {'name':'lkpCategoryId'},'scopeArrayE': 'lstTestMethodChemistrys', 'scopeArrayF':'lstTestMethodChemistrysF'},
+		  {'section': 'submission.testMethods', 'fields': {'name':'lkpCategoryId'},'scopeArrayE':'lstTestMethodFlammabilitys','scopeArrayF':'lstTestMethodFlammabilitysF'},
+		  {'section': 'submission.testMethods', 'fields': {'name':'lkpCategoryId'},'scopeArrayE':'lstTestMethodMechanicals','scopeArrayF':'lstTestMethodMechanicalsF'}];	
 
 	$scope.formDataChange = function() {
 		var language = $("html").attr("lang");
 		$scope.saveHiddenFieldValues();
+		if(!$scope.submission.testMethods){
+			$scope.submission.testMethods = {};
+		}
+		$scope.submission.testMethods.lkpCategoryId = [];
+		if(language == 'fr'){
+			$scope.addCategory($scope.lstTestMethodChemistrysF, $scope.submission.testMethods.lkpCategoryId);
+			$scope.addCategory($scope.lstTestMethodFlammabilitysF, $scope.submission.testMethods.lkpCategoryId);
+			$scope.addCategory($scope.lstTestMethodMechanicalsF, $scope.submission.testMethods.lkpCategoryId);
+		} else {
+			$scope.addCategory($scope.lstTestMethodChemistrys, $scope.submission.testMethods.lkpCategoryId);
+			$scope.addCategory($scope.lstTestMethodFlammabilitys, $scope.submission.testMethods.lkpCategoryId);
+			$scope.addCategory($scope.lstTestMethodMechanicals, $scope.submission.testMethods.lkpCategoryId);
+		}
 		commonCtrlMethods.updateFormSaveUrlNOTIEBrowser($scope.exportSections,
 				$scope.exportExclusions,
 				$scope.nameSpace, $scope)
 	};
-
+	$scope.loadCheckboxes = function(arrays, idlsts){
+		$(idlsts).each(function(){
+			var val = this;
+			$(arrays).each(function(){
+				value = this;
+				if(value.id == val){
+					value.isSelected = true;
+				} else {
+					value.isSelected = false;
+				}
+			});
+		});
+	}
 	$scope.importFormData = function() {
 		$scope.isAutoFillForDocumentType=true;
-		var checkBoxArrays = [];
 		commonCtrlMethods.formDataImport($scope, checkBoxArrays);
 	};
 
-	$scope.exportModel = function () {
-		var language = $("html").attr("lang");
-
-		var xmlDoc = commonCtrlMethods.submitFormData($scope.exportSections,
-				$scope.exportExclusions,
-				$scope.nameSpace, $scope, $http);
-	};
 	$scope.formDataChangeIEBrowserOnly = function() {
-		var language = $( "html" ).attr("lang");
-
 		$scope.saveHiddenFieldValues();
 		commonCtrlMethods.updateFormSaveUrlIEBrowserOnly($scope.exportSections,
 				$scope.exportExclusions,
@@ -650,14 +754,23 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 	$scope.exportModel = function () {
 		var language = $("html").attr("lang");
 		var nameSpace="";
-
+		if(! $scope.submission.testMethods){
+			$scope.submission.testMethods = {};
+		}
+		$scope.submission.testMethods.lkpCategoryId = [];
 		if (language=="en")
 		{
-			nameSpace = $scope.nameSpace;     				 
+			nameSpace = $scope.nameSpace;
+			$scope.addCategory($scope.lstTestMethodChemistrys, $scope.submission.testMethods.lkpCategoryId);
+			$scope.addCategory($scope.lstTestMethodFlammabilitys, $scope.submission.testMethods.lkpCategoryId);
+			$scope.addCategory($scope.lstTestMethodMechanicals, $scope.submission.testMethods.lkpCategoryId);
 		}
 		else if (language="fr")
 		{
 			nameSpace = $scope.nameSpace;     		
+			$scope.addCategory($scope.lstTestMethodChemistrysF, $scope.submission.testMethods.lkpCategoryId);
+			$scope.addCategory($scope.lstTestMethodFlammabilitysF, $scope.submission.testMethods.lkpCategoryId);
+			$scope.addCategory($scope.lstTestMethodMechanicalsF, $scope.submission.testMethods.lkpCategoryId);
 		}
 		$scope.saveHiddenFieldValues();
 		var xmlDoc = commonCtrlMethods.submitFormData(

@@ -33,10 +33,20 @@
 <meta name="dcterms.modified" title="W3CDTF" content="2017-05-16" />
 <!-- Meta data-->
 <!-- Load closure template scripts -->
-<script type="text/javascript"
-	src="https://www.canada.ca/etc/designs/canada/cdts/gcweb/v5_0_0/cdts/compiled/soyutils.js"></script>
-<script type="text/javascript"
-	src="https://www.canada.ca/etc/designs/canada/cdts/gcweb/v5_0_0/cdts/compiled/wet-en.js"></script>
+<script type="text/javascript" src="https://www.canada.ca/etc/designs/canada/cdts/gcweb/v5_0_0/cdts/compiled/soyutils.js"></script>
+<script type="text/javascript" src="https://www.canada.ca/etc/designs/canada/cdts/gcweb/v5_0_0/cdts/compiled/wet-en.js"></script>
+	<style type="text/css">
+	.radar-alert-info {
+		background-clip: unset !important;
+		background-color: #d7faff !important;
+		border-color: #269abc !important;
+	}
+	.radar-alert-info::before {
+		color: #269abc !important;
+		padding-left: 20px !important;
+		content: '\e086' !important;
+	}
+	</style>
 
 <link rel="stylesheet" href="css/radarForms.css">
 <noscript>
@@ -174,7 +184,7 @@
 							    <input type="checkbox" 
 							           data-ng-model="item.isSelected"
 							           id="testMethodChemistry_{{$index}}"
-							           name="testMethods" 
+							           name="testMethods"  required
 							           data-ng-value="{{item.id}}" >
 								  <label for="testMethodChemistry_{{$index}}" class="alignCheckboxLabel">{{item.name}}
 								  </label>
@@ -192,7 +202,7 @@
 							    <input type="checkbox" 
 							           data-ng-model="item.isSelected"
 							           id="testMethodFlammability_{{$index}}"
-							           name="testMethods" 
+							           name="testMethods"  required
 							           data-ng-value="{{item.id}}" >
 								  <label for="testMethodFlammability_{{$index}}" class="alignCheckboxLabel">{{item.name}}
 								  </label>
@@ -203,14 +213,14 @@
 					 <div class="col-md-12">
 			            <fieldset class="checkboxFieldset">    
 			                <legend class="required">
-			                    <span class="field-name">Or Flammability</span>
+			                    <span class="field-name">Or Mechanical</span>
 			                </legend>
 			                <div data-ng-repeat="item in lstTestMethodMechanicals" style="font-size:75%;">
 			                  <div class="col-md-12">
 							    <input type="checkbox" 
 							           data-ng-model="item.isSelected"
 							           id="testMethodMechanical_{{$index}}"
-							           name="testMethods" 
+							           name="testMethods"  required
 							           data-ng-value="{{item.id}}" >
 								  <label for="testMethodMechanical_{{$index}}" class="alignCheckboxLabel">{{item.name}}
 								  </label>
@@ -236,7 +246,7 @@
 						</div>
 					</div>
 					<div class="col-md-6 pull-left">
-						<div class="form-group" data-ng-show="report.hasRelatedCase=='true'">
+						<div class="form-group" data-ng-if="report.hasRelatedCase=='true'">
 							<label for="report_relatedCaseNo" class="required" ><span
 								class="field-name">Case Number</span> <strong class="required">(required)</strong></label>
 							<input class="form-control" id="report_relatedCaseNo" aria-required="true"
@@ -340,7 +350,7 @@
 				<div class="row">
 					<div class="col-md-6 pull-left">
 						<div class="form-group">
-							<div data-ng-show="submitter.lstCountry=='Canada'">
+							<div data-ng-if="submitter.lstCountry=='Canada'">
 								<label for="submitter_lstProvince"><span
 									class="field-name">Province</span></label> <select class="form-control"
 									id="submitter_lstProvince" name="submitter_lstProvince"
@@ -350,7 +360,7 @@
 									<option data-ng-repeat="obj in lstProvinces" value="{{obj.id}}">{{obj.name}}</option>
 								</select>
 							</div>
-							<div data-ng-show="submitter.lstCountry=='United States'">
+							<div data-ng-if="submitter.lstCountry=='United States'">
 								<label for="submitter_lstState"><span class="field-name">State</span></label>
 								<select class="form-control" id="submitter_lstState"
 									name="submitter_lstState" data-ng-model="submitter.lstState"
@@ -359,7 +369,7 @@
 									<option data-ng-repeat="obj in lstStates" value="{{obj.id}}">{{obj.name}}</option>
 								</select>
 							</div>
-							<div data-ng-show="submitter.lstCountry=='Other'">
+							<div data-ng-if="submitter.lstCountry=='Other'">
 								<label for="submitter_otherCountry"><span
 									class="field-name">Other Country</span></label>
 								<textarea class="form-control word-wrap hidden-print"
@@ -379,7 +389,7 @@
 					</div>
 					<div class="col-md-6 pull-left">
 						<div class="form-group">
-							<div data-ng-show="submitter.lstCountry=='Other'">
+							<div data-ng-if="submitter.lstCountry=='Other'">
 								<label for="submitter_region"><span class="field-name">Region</span></label>
 								<textarea class="form-control word-wrap hidden-print"
 									 id="submitter_region" name="submitter_region"
@@ -646,16 +656,21 @@
 				.on(
 						"wb-ready.wb-frmvld",
 						function(event) {
-							var language = $("html").attr("lang");
-
-							validateGroup('required_group',
-									'An email is required.');
-
-							validateCaseNumber('report_caseNo',
-									'Wrong format for this field. Use this format: ex. 2014-000001.');
-							validateEmail('emailValidation', language);
-							validatePhone('phoneValidation', language);
+// 							var language = $("html").attr("lang"); 
+// 							validateGroup('required_group', 'An email is required.');
+//  							validateCaseNumber('report_caseNo', 'Wrong format for this field. Use this format: ex. 2014-000001.');
+// 							validateEmail('emailValidation', language);
+// 							validatePhone('phoneValidation', language);
 						});
+		$(document).ready(function(){
+			setTimeout(function() {
+				var language = $("html").attr("lang");
+				validateGroup('required_group', 'An email is required.'); 
+				validateCaseNumber('report_caseNo', 'Wrong format for this field. Use this format: ex. 2014-000001.');
+				validateEmail('emailValidation', language);
+				validatePhone('phoneValidation', language);
+			}, 3000);
+		});
 	</script>
 	<!--<![endif]-->
 	<!--[if lt IE 9]>

@@ -33,10 +33,20 @@
 <meta name="dcterms.modified" title="W3CDTF" content="2017-05-16" />
 <!-- Meta data-->
 <!-- Load closure template scripts -->
-<script type="text/javascript"
-	src="https://www.canada.ca/etc/designs/canada/cdts/gcweb/v5_0_0/cdts/compiled/soyutils.js"></script>
-<script type="text/javascript"
-	src="https://www.canada.ca/etc/designs/canada/cdts/gcweb/v5_0_0/cdts/compiled/wet-en.js"></script>
+<script type="text/javascript" src="https://www.canada.ca/etc/designs/canada/cdts/gcweb/v5_0_0/cdts/compiled/soyutils.js"></script>
+<script type="text/javascript" src="https://www.canada.ca/etc/designs/canada/cdts/gcweb/v5_0_0/cdts/compiled/wet-en.js"></script>
+	<style type="text/css">
+	.radar-alert-info {
+		background-clip: unset !important;
+		background-color: #d7faff !important;
+		border-color: #269abc !important;
+	}
+	.radar-alert-info::before {
+		color: #269abc !important;
+		padding-left: 20px !important;
+		content: '\e086' !important;
+	}
+	</style>
 
 <link rel="stylesheet" href="css/radarForms.css">
 <noscript>
@@ -168,7 +178,65 @@
 
 
 				</div>
-
+				<div class="row form-group" data-ng-if="submission.lkpCaseSubtypeId == -1">
+					 <div class="col-md-12">
+			            <fieldset class="checkboxFieldset">    
+			                <legend class="required" data-ng-if="!isDiscontinueSale()">
+			                    <span class="field-name">Méthodes de chimie</span>
+			                    <strong class="required">(required)</strong>
+			                </legend>
+			                <div data-ng-repeat="item in lstTestMethodChemistrys" style="font-size:75%;">
+			                  <div class="col-md-12">
+							    <input type="checkbox" 
+							           data-ng-model="item.isSelected"
+							           id="testMethodChemistry_{{$index}}"
+							           name="testMethods" required
+							           data-ng-value="{{item.id}}" >
+								  <label for="testMethodChemistry_{{$index}}" class="alignCheckboxLabel">{{item.name}}
+								  </label>
+							  </div>
+							</div>
+			            </fieldset>
+		        	</div>
+					 <div class="col-md-12">
+			            <fieldset class="checkboxFieldset">    
+			                <legend class="required">
+			                    <span class="field-name">Ou Méthodes d'inflammabilité</span>
+			                </legend>
+			                <div data-ng-repeat="item in lstTestMethodFlammabilitys" style="font-size:75%;">
+			                  <div class="col-md-12">
+							    <input type="checkbox" 
+							           data-ng-model="item.isSelected"
+							           id="testMethodFlammability_{{$index}}"
+							           name="testMethods"  required
+							           data-ng-value="{{item.id}}" >
+								  <label for="testMethodFlammability_{{$index}}" class="alignCheckboxLabel">{{item.name}}
+								  </label>
+							  </div>
+							</div>
+			            </fieldset>
+		        	</div>
+					 <div class="col-md-12">
+			            <fieldset class="checkboxFieldset">    
+			                <legend class="required">
+			                    <span class="field-name">Ou Méthodes d'ingénierie mécanique</span>
+			                </legend>
+			                <div data-ng-repeat="item in lstTestMethodMechanicals" style="font-size:75%;">
+			                  <div class="col-md-12">
+							    <input type="checkbox" 
+							           data-ng-model="item.isSelected"
+							           id="testMethodMechanical_{{$index}}"
+							           name="testMethods"  required
+							           data-ng-value="{{item.id}}" >
+								  <label for="testMethodMechanical_{{$index}}" class="alignCheckboxLabel">{{item.name}}
+								  </label>
+							  </div>
+							</div>
+			            </fieldset>
+		        	</div>
+		        	<div ><br></div>
+		        </div>
+				
 				<div class="row">
 					<div class="col-md-6 pull-left">
 						<div class="form-group">
@@ -301,7 +369,7 @@
 									<option data-ng-repeat="obj in lstProvincesF" value="{{obj.id}}">{{obj.name}}</option>
 								</select>
 							</div>
-							<div data-ng-show="submitter.lstCountry=='États-Unis'">
+							<div data-ng-if="submitter.lstCountry=='États-Unis'">
 								<label for="submitter_lstState"><span class="field-name">État</span></label>
 								<select class="form-control" id="submitter_lstState"
 									name="submitter_lstState" data-ng-model="submitter.lstState"
@@ -310,7 +378,7 @@
 									<option data-ng-repeat="obj in lstStatesF" value="{{obj.id}}">{{obj.name}}</option>
 								</select>
 							</div>
-							<div data-ng-show="submitter.lstCountry=='Autre'">
+							<div data-ng-if="submitter.lstCountry=='Autre'">
 								<label for="submitter_otherCountry"><span
 									class="field-name">Autre pays</span></label>
 								<textarea class="form-control word-wrap hidden-print" data-msd-elastic
@@ -330,7 +398,7 @@
 					</div>
 					<div class="col-md-6 pull-left">
 						<div class="form-group">
-							<div data-ng-show="submitter.lstCountry=='Autre'">
+							<div data-ng-if="submitter.lstCountry=='Autre'">
 								<label for="submitter_region"><span class="field-name">Région</span></label>
 								<textarea class="form-control word-wrap hidden-print" data-msd-elastic
 									 id="submitter_region" name="submitter_region"
@@ -560,7 +628,7 @@
 		var defPreFooter = document.getElementById("def-preFooter");
 		defPreFooter.outerHTML = wet.builder.preFooter({
 			cdnEnv : "prod",
-			dateModified : "2021-07-19"
+			dateModified : "2025-09-09"
 		});
 	</script> </main>
 
@@ -605,6 +673,15 @@
 							validateEmail('emailValidation', language);
 							validatePhone('phoneValidation', language);
 						});
+		$(document).ready(function(){
+			setTimeout(function() {
+				var language = $("html").attr("lang");
+				validateGroup('required_group', 'An email is required.'); 
+				validateCaseNumber('report_caseNo', 'Wrong format for this field. Use this format: ex. 2014-000001.');
+				validateEmail('emailValidation', language);
+				validatePhone('phoneValidation', language);
+			}, 3000);
+		});
 	</script>
 	<!--<![endif]-->
 	<!--[if lt IE 9]>
