@@ -3378,7 +3378,7 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 						
 					 	var sectionsArr = sectionLst.split('.');
 					 	var section = scope[sectionsArr[0]];
-					 	var subSection;
+						if(!section) return ;
 					 	sectionsArr[0] = "";
 					 	
 						// Retrieve scope section based on section string e.g (report.reportPurpose)
@@ -3388,22 +3388,35 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 						// Retrieve reference to checkbox and set isSelected to true
 						var scopeArray = scope[scopeArrayName];
 						$(fields).each(function() {
-							var idList = section[this.name];
-
+							
+							var idList = null;
+							try {
+								idList = section[this.name];
+							} catch(e){
+								try {
+									section = section[sectionsArr[1]];
+								}catch(e){
+									return ;
+								}
+							}
 							$(scopeArray).each(function() {
 								var outerThis = this;
 								
 								// Loop through array of retreived list of selected ids
-								$(idList).each(function() {
-									if (outerThis.id == this) {
-										outerThis.isSelected = true;
-									}
-								});
+								try{
+									$(idList.split(',')).each(function() {
+										if (outerThis.id == this) {
+											outerThis.isSelected = true;
+										}
+									});
+								}catch(e){
+									console.log("idList: " + idList);
+								}
 							});
 						});
 					}
 				}
-				scope.$apply();
+//				scope.$apply();
 			},
 			formDataImport: function(scope, checkBoxArrays) {
 				var language = $("html").attr("lang");
@@ -3665,9 +3678,9 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 									}
 								}
 							}
+						thisTemp.updateCheckBoxValue(scope, checkBoxArrays);
 						});
 
-							thisTemp.updateCheckBoxValue(scope, checkBoxArrays);
 
 	                        // This message is only used for update of medical
 							// forms to inform the user of the reportType id
