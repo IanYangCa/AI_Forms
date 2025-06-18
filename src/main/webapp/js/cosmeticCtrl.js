@@ -1119,7 +1119,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
      
     $scope.lstContactTypesF_cn= [		
         {"id": "51764", "name": "l'agent"},                    
-        {"id": "51765", "name": "coordonnées figurant sur l’étiquette "},                    
+        {"id": "51765", "name": "coordonnées figurant sur l’étiquette"},                    
 	    {"id": "51751", "name": "le fabricant"},
 	    {"id": "51749", "name": "l'importateur"},
 	    {"id": "717002", "name": "le personne que a formulé le cosmétique ou un fabricant"}
@@ -1934,7 +1934,7 @@ function validateLabelContactExists(){
 		while (i < contactList.length){
 			var contact = contactList[i];
 			if (contact.selectedOptions[0].text == 'Label Contact' ||
-					contact.selectedOptions[0].text == 'létiquette contact'){ //  label contact type
+					contact.selectedOptions[0].text == "coordonnées figurant sur l’étiquette"){ //  label contact type
 				labelContactCounter ++;
 			}
 			i++
