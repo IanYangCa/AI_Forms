@@ -33,12 +33,31 @@
 <meta name="dcterms.language" title="ISO639-2" content="eng" />
 <meta name="dcterms.issued" title="W3CDTF" content="2021-08-31" />
 <meta name="dcterms.modified" title="W3CDTF" content="2021-05-16" />
+<meta http-equiv="content-security-policy" content="script-src 'self' 'unsafe-inline' www.canada.ca  www.googletagmanager.com www.google-analytics.com cdn.jsdelivr.net ajax.googleapis.com ssl.google-analytics.com 10.224.4.20; 
+		img-src 'self' www.canada.ca www.google-analytics.com www.googletagmanager.com ssl.google-analytics.com; 
+		font-src 'self' www.canada.ca maxcdn.bootstrapcdn.com fonts.gstatic.com use.fontawesome.com; 
+		style-src 'self' www.canada.ca maxcdn.bootstrapcdn.com use.fontawesome.com fonts.googleapis.com 'unsafe-inline'; 
+		connect-src 'self' www.google-analytics.com *.hc-sc.gc.ca 10.224.4.20:20131 www.canada.ca;
+		default-src 'self' www.canada.ca www.google-analytics.com *.hc-sc.gc.ca 10.224.4.20;">
 <!-- Meta data-->
 <!-- Load closure template scripts -->
-<script type="text/javascript"
-	src="https://www.canada.ca/etc/designs/canada/cdts/gcweb/v4_0_39/cdts/compiled/soyutils.js"></script>
-<script type="text/javascript"
-	src="https://www.canada.ca/etc/designs/canada/cdts/gcweb/v4_0_39/cdts/compiled/wet-fr.js"></script>
+<script src="https://www.canada.ca/etc/designs/canada/cdts/gcweb/v5_0_0/wet-boew/js/jquery/2.2.4/jquery.min.js"></script>
+<script src="https://www.canada.ca/etc/designs/canada/cdts/gcweb/v5_0_0/wet-boew/js/deps/jquery.validate.min.js"></script>
+<script type="text/javascript" src="https://www.canada.ca/etc/designs/canada/cdts/gcweb/v5_0_0/cdts/compiled/soyutils.js"></script>
+<script type="text/javascript" src="https://www.canada.ca/etc/designs/canada/cdts/gcweb/v5_0_0/cdts/compiled/wet-fr.js"></script>
+<style>
+.radar-alert-danger {
+	background-clip: unset !important;
+	background-color: #f3e9e8 !important;
+	border-color: #d3080c !important;
+	color: #000 !important;
+	margin-left: 0px !important;
+}
+.radar-alert-danger>:first-child:before {
+    color: #d3080c !important;
+    content: '\e101';
+}
+</style>
 
 <noscript>
 	<!-- Write closure fall-back static file -->
@@ -95,7 +114,7 @@
 	<main role="main" property="mainContentOfPage" class="container">
 	<h1 property="name" id="wb-cont" tabindex="0">Formulaire de rapport d’incident pour les consommateurs</h1>
 	<p class="small internalUse"><strong>Nous encourageons les consommateurs à remplir ce formulaire pour nous aider à surveiller et à améliorer la sûreté des produits au Canada.</strong></p>
-	<div class="alert alert-danger internalUse" id="all_steps_note">
+	<div class="alert radar-alert-danger internalUse" id="all_steps_note">
 		<p class="small">Veuillez ne pas utiliser le bouton de retour de votre navigateur pour éviter les pertes de données, utilisez plutôt les boutons « précédent » et « suivant » situés en bas de la page.</p>
 	</div>
 	<div class="wb-init" data-common-message-display data-set-text-consum-prod2>
@@ -966,7 +985,7 @@
 							<div class="row">
 								<div class="col-md-12 pull-left">
 									<div class="form-group">
-										<div data-ng-show="whereGotPrdct.country=='Autre'">
+										<div data-ng-if="whereGotPrdct.country=='Autre'">
 											<label for="whereGotPrdct_region"><span class="field-name">Entrez le nom du pays</span></label>
 											<input type="text" class="form-control word-wrap hidden-print"
 												id="whereGotPrdct_region" name="whereGotPrdct_region"
@@ -980,7 +999,7 @@
 												</div>
 											</div>
 										</div>
-										<div data-ng-show="whereGotPrdct.country == 'Canada'">
+										<div data-ng-if="whereGotPrdct.country == 'Canada'">
 											<label for="whereGotPrdct_lstProvince">
 												<span class="field-name">Province/Territoire</span></label>
 											<select class="form-control" id="whereGotPrdct_lstProvince"
@@ -991,7 +1010,7 @@
 												<option data-ng-repeat="obj in lstProvincesF" value="{{obj.id}}" data-ng-selected="whereGotPrdct.lstProvince == obj.id">{{obj.name}}</option>
 											</select>
 										</div>
-										<div data-ng-show="whereGotPrdct.country == 'États-Unis'">
+										<div data-ng-if="whereGotPrdct.country == 'États-Unis'">
 											<label for="whereGotPrdct_lstState">
 												<span class="field-name">État</span></label>
 											<select class="form-control" id="whereGotPrdct_lstState" name="whereGotPrdct_lstState"
@@ -1186,7 +1205,7 @@
 							<div class="row">
 								<div class="col-md-12 pull-left">
 									<div class="form-group">
-										<div data-ng-show="productLabel.country=='Autre'">
+										<div data-ng-if="productLabel.country=='Autre'">
 											<label for="productLabel_region">
 												<span class="field-name">Entrez le nom du pays</span></label>
 											<input type="text" class="form-control word-wrap hidden-print"
@@ -1201,7 +1220,7 @@
 												</div>
 											</div>
 										</div>
-										<div data-ng-show="productLabel.country=='Canada'">
+										<div data-ng-if="productLabel.country=='Canada'">
 											<label for="productLabel_lstProvince"><span
 												class="field-name">Province/Territoire</span></label> 
 												<select class="form-control" id="productLabel_lstProvince" data-ng-disabled="isAutoFill"
@@ -1211,7 +1230,7 @@
 												<option data-ng-repeat="obj in lstProvincesF" value="{{obj.id}}" data-ng-selected="productLabel.lstProvince == obj.id">{{obj.name}}</option>
 											</select>
 										</div>
-										<div data-ng-show="productLabel.country=='États-Unis'">
+										<div data-ng-if="productLabel.country=='États-Unis'">
 											<label for="productLabel_lstState"><span
 												class="field-name">État</span></label> 
 											<select class="form-control" id="productLabel_lstState" name="productLabel_lstState"
@@ -1418,7 +1437,7 @@
 						<div class="row">
 							<div class="col-md-12">
 								<div class="form-group">
-									<div data-ng-show="submitter.country=='Autre'">
+									<div data-ng-if="submitter.country=='Autre'">
 										<label for="submitter_region"><span class="field-name">Entrez le nom du pays</span></label>
 										<input type="text" class="form-control word-wrap hidden-print"
 											id="submitter_region" name="country-name"
@@ -1440,7 +1459,7 @@
 							<div class="col-md-12">
 								<div class="form-group">
 		
-									<div data-ng-show="submitter.country=='Canada'">
+									<div data-ng-if="submitter.country=='Canada'">
 										<label for="submitter_lstProvince"><span
 											class="field-name">Province/Territoire</span></label> 
 										<select class="form-control" data-ng-disabled="isAutoFill"
@@ -1451,7 +1470,7 @@
 											<option data-ng-repeat="obj in lstProvincesF" value="{{obj.id}}" data-ng-selected="submitter.lstProvince == obj.id">{{obj.name}}</option>
 										</select>
 									</div>
-									<div data-ng-show="submitter.country=='États-Unis'">
+									<div data-ng-if="submitter.country=='États-Unis'">
 										<label for="submitter_lstState"><span class="field-name">État</span></label>
 										<select class="form-control" id="submitter_lstState" data-ng-disabled="isAutoFill"
 											name="submitter_lstState" data-ng-model="submitter.lstState"
@@ -1685,8 +1704,7 @@
 		}));
 	</script>
 	<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.1/dist/js/bootstrap.bundle.min.js"></script>
-	<script
-		src="https://ajax.googleapis.com/ajax/libs/angularjs/1.3.11/angular.js"></script>
+	<script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.3.11/angular.js"></script>
 	<script src="js/environment.js"></script>
 	<script src="js/commonCtrl.js"></script>
 	<script src="js/prodigyCtrl.js"></script>
@@ -1734,6 +1752,7 @@
 	$(document).ready(function(){
 		setTimeout(function() {
 			$('#hcform').validate();
+			$('#hcformStep1').validate();
 	 		validateMaxDate('maxDate', 'This date cannot be in the future');
 			$('#characterRemaining_0').attr('aria-hidden', false);
 	 		$('#prdct_characterRemaining1').attr('aria-hidden', false);
