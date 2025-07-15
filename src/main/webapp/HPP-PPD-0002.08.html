@@ -1509,7 +1509,7 @@
 															<div class="col-md-12">
 																<div class="form-group" data-ng-if="claim.product.substanceMixture == 724002">
 																	<label for="ingredients_ingredient_subtanceMixture_{{$parent.$index}}_{{$index}}" class="required">
-																		<span class="field-name">L'ingrédient est-il la substance ou l'impureté</span> ? <strong class="required">(required)</strong></label>
+																		<span class="field-name">L'ingrédient est-il la substance ou l'impureté</span> ? <strong class="required">(obligatoire)</strong></label>
 																	<select class="form-control" id="ingredients_ingredient_subtanceMixture_{{$parent.$index}}_{{$index}}"
 																		name="ingredients_ingredient_subtanceMixture_{{$parent.$index}}_{{$index}}" size="1" required
 																		data-ng-model="ingredient.substanceMixture" >
@@ -1611,20 +1611,6 @@
 																		class="alignCheckboxLabel"> Cliquez sur la case à cocher pour confirmer.</label>
 																</div>
 															</fieldset>
-														</div>
-														<div class="row">
-															<div class="col-md-12">
-						<div class="form-group">
-							<label for="ingredients_ingredient_subtanceMixture_{{$parent.$index}}_{{$index}}">
-								<span class="field-name">L'ingrédient est-il la substance ou une impureté, un solvant stabilisant ou un additif stabilisant ?</span></label>
-							<select class="form-control" id="ingredients_ingredient_subtanceMixture_{{$parent.$index}}_{{$index}}"
-								name="ingredients_ingredient_subtanceMixture_{{$parent.$index}}_{{$index}}" size="1"
-								data-ng-model="ingredient.substanceMixture">
-								<option value="">Select</option>
-								<option data-ng-repeat="obj in lstSubstancesF" value="{{obj.id}}" data-ng-selected="obj.id==ingredient.substanceMixture">{{obj.name}}</option>
-							</select>
-						</div>
-															</div>
 														</div>
 														<!-- Remove Ingredients Button -->
 														<div data-ng-if="$index > 0">
