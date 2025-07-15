@@ -1476,7 +1476,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 			];
 			$scope.lstIngrdntSubstancesF = [
 				{"id": "0", "name": "Substance"},
-				{"id": "1", "name": 'La substance" and "Une impureté, un solvant stabilisant ou un additif stabilisant'}
+				{"id": "1", "name": 'La substance, une impureté, un solvant stabilisant, ou un additif stabilisant'}
 			];
 			$scope.agent = {};
 			$scope.claims = {};
