@@ -567,7 +567,7 @@
                         <div class="col-md-6 pull-left">
                             <div class="form-group"><label for="contact_lkpContactContextId_{{$index}}" class="required"><span class="field-name">Contact Type</span> <strong class="required">(required if some fields in this section are filled)</strong></label>
                                  <select class="form-control" id="contact_lkpContactContextId_{{$index}}" name="contact_lkpContactContextId_{{$index}}"
-                                         data-ng-model="contact.lkpContactContextId"
+                                         data-ng-model="contact.lkpContactContextId" data-ng-change="checkPoint(this,$event)"
                                          data-ng-options="obj.id as obj.name for obj in lstWhoAreYouFd">
                                          <option value="">Select Contact Type</option>
                                  </select>
@@ -576,9 +576,11 @@
                    </div>
                   <div class="row">
                         <div class="col-md-6 pull-left">
-                            <div class="form-group"><label for="contact_organizationName_{{$index}}"><span class="field-name">Business Name (full legal name)</span></label>
+                            <div class="form-group">
+                            	<label for="contact_organizationName_{{$index}}" class="required" data-ng-if="contact.lkpContactContextId == 531063"><span class="field-name">Business Name (full legal name)</span><strong class="required">(required)</strong></label>
+                            	<label for="contact_organizationName_{{$index}}"  data-ng-if="contact.lkpContactContextId != 531063"><span class="field-name">Business Name (full legal name)</span></label>
                                  <textarea class="form-control word-wrap hidden-print" msd-elastic id="contact_organizationName_{{$index}}" name="contact_organizationName_{{$index}}"                                 
-                                        data-ng-model="contact.organizationName" placeholder="Business Name" rows="1" cols="60" maxlength="60"
+                                        data-ng-model="contact.organizationName" placeholder="Business Name" rows="1" cols="60" maxlength="60" data-ng-required="contact.lkpContactContextId == 531063"
                                         data-ng-change="copyText(contact.organizationName, 'contact_organizationName_{{$index}}')">
                                  </textarea>
                                  <div class="panel panel-default visible-print">
@@ -806,7 +808,7 @@
     </div>
     
     <div id="SubstanceCharacteristics" data-ng-if="submission.lkpCaseTypeId == 707003 && submission.lkpCaseSubtypeId == 707006">
-       <h2>Substance Characteristics - Section 3B</h2>
+       <h2>Substance Characteristics - Section 3A</h2>
        <p>Select all boxes that apply to your food packaging substance.</p>
        <div class="row">
 	      <div class="col-sm-12">
@@ -926,7 +928,7 @@
 				</div>
 			</fieldset>
 			<div data-ng-if="lstTypeOfFinishedFormulated[lstTypeOfFinishedFormulated.length -1].isSelected" class="form-group col-md-12">
-				<label for="otherTypeOfFinishedFormulated" class="required"><span class="field-name">Other type of Finished or Formulated Product</span>: </label>
+				<label for="otherTypeOfFinishedFormulated" class="required"><span class="field-name">Other type of finished or formulated Product</span>: </label>
 				<input type="text" name="otherTypeOfFinishedFormulated" id="otherTypeOfFinishedFormulated" data-ng-model="product.other.otherTypeOfFinishedFormulated" required size="60">
 			</div>
 	      </div>
@@ -980,7 +982,7 @@ data-ng-click="toggleCheckboxes('lstPkgConditions', $index, 'product.pkgConditio
 	</div>
 	
 	<div id="productCharacteristics"  data-ng-if="submission.lkpCaseTypeId == 707003 ">
-       <h2>Product Ingredients – Section 3C</h2>
+       <h2>Product Ingredients – Section 3B</h2>
        <p>
 Enter one ingredient per line using the trade name, the International Union of Pure and Applied Chemistry (IUPAC) nomenclature or Chemical Abstracts Service (CAS) number. Please check the spelling, punctuation, and for extra spaces. If entering the exact concentration, enter the same value in both the “Lower Concentration %” and “Upper Concentration %” fields. Check “May Contain” if the presence of the ingredient is variable.
        </p>
@@ -1021,7 +1023,7 @@ Enter one ingredient per line using the trade name, the International Union of P
 					     <div class="form-group"><label for="ingredient_lowerlimit_{{$index}}" class="required"><span class="field-name">Lower Concentration % (number between 0 and 100, format: 99 or 99.999999)</span> <strong class="required">(required)</strong></label>
 						      <input class="form-control ingredLimit_validation lowerLimit_validation" type="text" id="ingredient_lowerlimit_{{$index}}" 
 						      name="ingredient_lowerlimit_{{$index}}" data-ng-model="ingredient.lowerlimit" data-ng-disabled="showHideLabel('range',$index)"
-						      data-ng-change="resetRangeDropDownMenu(ingredient)" placeholder="Lower Concentration %" required size="30" onkeypress="return noEnter(event)"/>
+						      data-ng-change="resetRangeDropDownMenu(ingredient)" placeholder="%" required size="30" onkeypress="return noEnter(event)"/>
 	   				     </div>
 	   				</div>				    	
 			    </div>
@@ -1030,7 +1032,7 @@ Enter one ingredient per line using the trade name, the International Union of P
 						 <div class="form-group"><label for="ingredient_upperlimit_{{$index}}" class="required"><span class="field-name">Upper Concentration % (number between 0 and 100, format: 99 or 99.999999)</span> <strong class="required">(required)</strong></label>
 							<input class="form-control ingredLimit_validation upperLimit_validation" type="text" id="ingredient_upperlimit_{{$index}}" 
 							name="ingredient_upperlimit_{{$index}}" data-ng-model="ingredient.upperlimit" data-ng-disabled="showHideLabel('range', $index)"
-							data-ng-change="resetRangeDropDownMenu(ingredient)" placeholder="Upper Concentration %" required size="30" onkeypress="return noEnter(event)"/>
+							data-ng-change="resetRangeDropDownMenu(ingredient)" placeholder="%" required size="30" onkeypress="return noEnter(event)"/>
 	   					</div>
 			    	</div>
 			    </div>				  
@@ -1040,6 +1042,16 @@ Enter one ingredient per line using the trade name, the International Union of P
 	         	 		</button>
 	        </div>
 		</div> 
+        <div class="row">
+			<label for="lowerConcentritionMsg" ></label>
+				<input type="text" style="visibility:hidden;" class="maxValue100" value="invalidContactType"
+					name="lowerConcentritionMsg" readonly
+					id="lowerConcentritionMsg"/>
+			<label for="upperConcentritionMsg" ></label>
+				<input type="text" style="visibility:hidden;" class="minValue100" value="invalidContactType"
+					name="upperConcentritionMsg" readonly
+					id="upperConcentritionMsg"/>
+        </div>
 		<div class="row" data-ng-if="ingredients.ingredient.length < 150">
    			<button type="button" data-ng-disabled="isAutoFill" id="ingredient_addIngredient" class="btn btn-lg btn-primary pull-left" data-ng-click="addIngredient()">Add Ingredient</button>
    		</div>
@@ -1116,6 +1128,7 @@ $(document).ready(function(){
 		    validateTotalNumberDocuments("required_document"," Select one or many documents - At least one document is required.");
 		    validateEmail('emailValidationRequired', language);
 		    validateEmail('emailValidation', language);
+		    validateConcentrationLimits();
 	}, 3000);
 });
 </script>

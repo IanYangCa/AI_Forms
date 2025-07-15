@@ -784,7 +784,7 @@
     </div>
     
     <div id="SubstanceCharacteristics" data-ng-if="submission.lkpCaseTypeId == 707003 && submission.lkpCaseSubtypeId == 707006">
-       <h2>Caractéristiques des substances - Section 3B</h2>
+       <h2>Caractéristiques des substances - Section 3A</h2>
        <p>Cochez toutes les cases qui s'appliquent à votre substance d'emballage alimentaire.</p>
        <div class="row">
 	      <div class="col-sm-12">
@@ -958,7 +958,7 @@ data-ng-click="toggleCheckboxes('lstPkgConditions', $index, 'product.pkgConditio
     </div>
 	
 	<div id="productCharacteristics"  data-ng-if="submission.lkpCaseTypeId == 707003 ">
-       <h2>Ingrédients du produit  – Section 3C</h2>
+       <h2>Ingrédients du produit  – Section 3B</h2>
        <p>
 Entrez un ingrédient par ligne en utilisant le nom commercial, la nomenclature de l'Union internationale de chimie pure et appliquée (IUPAC) ou le numéro du Chemical Abstracts Service (CAS). Veuillez vérifier l'orthographe, la ponctuation et les espaces supplémentaires. Si vous saisissez la concentration exacte, saisissez la même valeur dans les champs « % de concentration inférieure » et « % de concentration supérieure ». Cochez « Peut contenir » si l'ingrédient est variable. 
       </p>
@@ -996,19 +996,19 @@ Entrez un ingrédient par ligne en utilisant le nom commercial, la nomenclature 
 				</div>
 			    <div class="row">
 			        <div class="col-md-9 pull-left">				    	    		
-					     <div class="form-group"><label for="ingredient_lowerlimit_{{$index}}" class="required"><span class="field-name">Concentration inférieure % (nombre entre 0 et 100, format : 99 ou 99.999999)</span> <strong class="required">(required)</strong></label>
+					     <div class="form-group"><label for="ingredient_lowerlimit_{{$index}}" class="required"><span class="field-name">Concentration inférieure % (nombre entre 0 et 100, format : 99 ou 99.999999)</span> <strong class="required">(obligatoire)</strong></label>
 						      <input class="form-control ingredLimit_validation lowerLimit_validation" type="text" id="ingredient_lowerlimit_{{$index}}" 
 						      name="ingredient_lowerlimit_{{$index}}" data-ng-model="ingredient.lowerlimit" data-ng-disabled="showHideLabel('range',$index)"
-						      data-ng-change="resetRangeDropDownMenu(ingredient)" placeholder="Lower Concentration %" required size="30" onkeypress="return noEnter(event)"/>
+						      data-ng-change="resetRangeDropDownMenu(ingredient)" placeholder="%" required size="30" onkeypress="return noEnter(event)"/>
 	   				     </div>
 	   				</div>				    	
 			    </div>
 			    <div class="row">
 			   		<div class="col-md-9 pull-left">
-						 <div class="form-group"><label for="ingredient_upperlimit_{{$index}}" class="required"><span class="field-name">Concentration supérieure % (nombre entre 0 et 100, format : 99 ou 99.999999)</span> <strong class="required">(required)</strong></label>
+						 <div class="form-group"><label for="ingredient_upperlimit_{{$index}}" class="required"><span class="field-name">Concentration supérieure % (nombre entre 0 et 100, format : 99 ou 99.999999)</span> <strong class="required">(obligatoire)</strong></label>
 							<input class="form-control ingredLimit_validation upperLimit_validation" type="text" id="ingredient_upperlimit_{{$index}}" 
 							name="ingredient_upperlimit_{{$index}}" data-ng-model="ingredient.upperlimit" data-ng-disabled="showHideLabel('range', $index)"
-							data-ng-change="resetRangeDropDownMenu(ingredient)" placeholder="Upper Concentration %" required size="30" onkeypress="return noEnter(event)"/>
+							data-ng-change="resetRangeDropDownMenu(ingredient)" placeholder="%" required size="30" onkeypress="return noEnter(event)"/>
 	   					</div>
 			    	</div>
 			    </div>				  
@@ -1018,6 +1018,16 @@ Entrez un ingrédient par ligne en utilisant le nom commercial, la nomenclature 
 	         	 		</button>
 	        </div>
 		</div> 
+        <div class="row">
+			<label for="lowerConcentritionMsg" ></label>
+				<input type="text" style="visibility:hidden;" class="maxValue100" value="invalidContactType"
+					name="lowerConcentritionMsg" readonly
+					id="lowerConcentritionMsg"/>
+			<label for="upperConcentritionMsg" ></label>
+				<input type="text" style="visibility:hidden;" class="minValue100" value="invalidContactType"
+					name="upperConcentritionMsg" readonly
+					id="upperConcentritionMsg"/>
+        </div>
 		<div class="row" data-data-ng-if="ingredients.ingredient.length < 150">
    			<button type="button" data-ng-disabled="isAutoFill" id="ingredient_addIngredient" class="btn btn-lg btn-primary pull-left" data-ng-click="addIngredient()">Ajouter un ingrédient</button>
    		</div>
@@ -1092,6 +1102,7 @@ $(document).ready(function(){
 			 validateTotalNumberDocuments("required_document","Sélectionnez un ou plusieurs documents - Au moins un document est obligatoire.");
 			 validateEmail('emailValidationRequired', language);
 			 validateEmail('emailValidation', language);
+		     validateConcentrationLimits();
 	}, 3000);
 });
 </script>

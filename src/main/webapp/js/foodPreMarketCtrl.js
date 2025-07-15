@@ -363,8 +363,8 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 		{"id": "707030", "name": "Papers"},
 		{"id": "707031", "name": "Polyamides"},
 		{"id": "707034", "name": "Polycarbonates"},
-		{"id": "707032", "name": "Poly(ethylene-vinyl acetates)"},
-		{"id": "707033", "name": "Poly(ethylenes-vinyl alcohol)"},
+		{"id": "707032", "name": "Poly(ethylene-vinyl acetate)"},
+		{"id": "707033", "name": "Poly(ethylene-vinyl alcohol)"},
 		{"id": "707035", "name": "Polyethylenes"},
 		{"id": "707036", "name": "Polypropylenes"},
 		{"id": "707037", "name": "Polystyrenes"},
@@ -424,7 +424,8 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 	];
 	$scope.lstPkgTypeOfFoods = [
 		{"id": "708019", "name": "Acidic"},
-		{"id": "708020", "name": "Alcoholic"},
+		{"id": "708020", "name": "High Alcoholic"},
+		{"id": "728000", "name": "Low Alcoholic"},
 		{"id": "708021", "name": "Aqueous"},
 		{"id": "708022", "name": "Fatty"},
 		{"id": "708023", "name": "Infant Formula"},
@@ -433,7 +434,8 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 	];
 	$scope.lstPkgTypeOfFoodsF = [
 		{"id": "708019", "name": "Acide"},
-		{"id": "708020", "name": "Alcoolique"},
+		{"id": "708020", "name": "Forte teneur en alcool"},
+		{"id": "728000", "name": "Faible teneur en alcool"},
 		{"id": "708021", "name": "Aqueux"},
 		{"id": "708022", "name": "Gras"},
 		{"id": "708023", "name": "Les préparations pour nourrissons"},
@@ -474,7 +476,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 	];
 	$scope.lstPkgContainsF = [
 		{"id": "707027", "name": "Nanomatériau"},
-		{"id": "723000", "name": "Matériaux recycles"}
+		{"id": "723000", "name": "Matériaux recyclés"}
 	];
 	$scope.lstTypeOfMaterial = [
 		{"id": "708026", "name": "Glass"},
@@ -985,6 +987,11 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 			}
   		}
     };
+
+	$scope.checkPoint = function(ele, value){
+		console.log("check me");
+	}
+	
 }]);
 
 function validateTotalNumberDocuments(groupClassName,errorMessage) {
@@ -1041,6 +1048,102 @@ function validateContactContext(index, errorMessage) {
 		    messages: {
 		    	required: errorMessage
 		    }
+		});
+	});
+}
+function validateConcentrationLimits() {
+	var language = $( "html" ).attr("lang");
+	var minMsgEn="Invalid upper concentration value(s). The total upper concentration for all the entered ingredients must be >=100%.";
+	var minMsgFr="Valeur(s) supérieure(s) de concentration non valide(s). La concentration supérieure totale pour tous les ingrédients saisis doit être >=100%.";
+	var minMsg="";
+
+	var maxMsgEn="Invalid lower concentration value(s). The total lower concentration for all the entered ingredients must be <=100%.";
+	var maxMsgFr="Valeur(s) inférieure(s) de concentration non valide(s). La concentration inférieure totale pour tous les ingrédients saisis doit être <=100%.";
+	var maxMsg="";
+		
+	if(language=="en")
+	{	
+		minMsg=minMsgEn;
+		maxMsg=maxMsgEn;
+	}
+	else if(language=="fr")
+	{
+		minMsg=minMsgFr;
+		maxMsg=maxMsgFr;
+	}		
+			
+	$.validator.addMethod("minValue100", function() {
+		var notificationType = $('#submission_lkpCaseTypeId').val();	
+
+		// if notification type is discontinue sale by-pass validation
+		if(notificationType != '707003'){
+			return true;
+		}
+
+		var totalSum = 0;
+		var upperLimits = $('.upperLimit_validation');
+	
+		let i = 0;
+	
+		while (i < upperLimits.length) {
+			
+			var valueTmpMin="";
+	
+			if(language=="fr")
+			{
+				valueTmpMin=upperLimits[i].value.replace(/\,/g,".").replace(/\s+/g, '');
+			}
+			else if(language=="en")
+			{
+				valueTmpMin=upperLimits[i].value.replace(/\,/g,"").replace(/\s+/g, '');
+			}
+			totalSum += parseFloat(valueTmpMin) || 0;
+		    i++;
+		}
+		totalSum = totalSum.toFixed(6);
+		$('.limitUpperErrorValidation').val(totalSum);
+		return totalSum >= 100 ; 
+	}, minMsg);
+	
+	$.validator.addMethod("maxValue100", function() {	
+		var notificationType = $('#submission_lkpCaseTypeId').val();	
+
+		// if notification type is discontinue sale by-pass validation
+		if(notificationType != '707003'){
+			return true;
+		}
+
+		var totalSum = 0;
+		var lowerLimits = $('.lowerLimit_validation');
+	
+		let i = 0;
+	
+		while (i < lowerLimits.length) {
+			
+			var valueTmpMax="";
+			if(language=="fr") {
+				valueTmpMax=lowerLimits[i].value.replace(/\,/g,".").replace(/\s+/g, '');
+			} else {
+				valueTmpMax=lowerLimits[i].value.replace(/\,/g,"").replace(/\s+/g, '');
+			}
+			totalSum += parseFloat(valueTmpMax) || 0;
+		    i++;
+		}
+		
+		totalSum = totalSum.toFixed(6);
+		$('.limitLowerErrorValidation').val(totalSum);
+		return totalSum <= 100 ; 
+	}, maxMsg);
+				
+					
+	$(".limitLowerErrorValidation").each(function () {
+		$(this).rules('add', {				
+			maxValue100:true,
+		});
+	});
+	$(".limitUpperErrorValidation").each(function () {
+		$(this).rules('add', {				
+			minValue100:true,			
 		});
 	});
 }
