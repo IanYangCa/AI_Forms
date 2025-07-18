@@ -344,13 +344,13 @@
                         	</legend>
                         	<div class="col-md-6">
 								<div data-ng-repeat ="areaProduct in areaProducts" data-ng-if="$index<areaProducts.length/2" >
-									<input type="checkbox" name="product_area_lkpProductCategoryId" data-ng-model="areaProduct.isSelected"  id="product_area_lkpProductCategoryId_{{$index}}" data-ng-required="!isDiscontinueSale()"/>
+									<input type="checkbox" name="product_area_lkpProductCategoryId" data-ng-model="areaProduct.isSelected"  id="product_area_lkpProductCategoryId_{{$index}}" data-ng-required="!isDiscontinueSale('areaProducts')"/>
 									<label for="product_area_lkpProductCategoryId_{{$index}}" data-format-txt-to-html-area-product class="alignCheckboxLabel"></label>
 								</div>
                         	</div>
                         	<div class="col-md-6">
 								<div data-ng-repeat ="areaProduct in areaProducts" data-ng-if="$index>=areaProducts.length/2" >
-									<input type="checkbox" name="product_area_lkpProductCategoryId" data-ng-model="areaProduct.isSelected"  id="product_area_lkpProductCategoryId_{{$index}}" data-ng-required="!isDiscontinueSale()"/>
+									<input type="checkbox" name="product_area_lkpProductCategoryId" data-ng-model="areaProduct.isSelected"  id="product_area_lkpProductCategoryId_{{$index}}" data-ng-required="!isDiscontinueSale('areaProducts')"/>
 									<label for="product_area_lkpProductCategoryId_{{$index}}" data-format-txt-to-html-area-product class="alignCheckboxLabel"></label>
 								</div>
                         	</div>
@@ -370,13 +370,13 @@
 	                        </legend>
 	                        <div class="col-md-6">
 		                        <div  data-ng-repeat ="functionProduct in functionProducts" data-ng-if="$index<functionProducts.length/2" >
-		                            <input type="checkbox" name="product_prdctFunction_lkpProductCategoryId" data-ng-model="functionProduct.isSelected" id="product_prdctFunction_lkpProductCategoryId_{{$index}}" data-ng-required="!isDiscontinueSale()"/>
+		                            <input type="checkbox" name="product_prdctFunction_lkpProductCategoryId" data-ng-model="functionProduct.isSelected" id="product_prdctFunction_lkpProductCategoryId_{{$index}}" data-ng-required="!isDiscontinueSale('functionProducts')"/>
 		                            <label class="alignCheckboxLabel" for="product_prdctFunction_lkpProductCategoryId_{{$index}}" data-format-txt-to-html-function-product></label>
 		                        </div>
 	                        </div>
 	                        <div class="col-md-6">
 								<div  data-ng-repeat ="functionProduct in functionProducts" data-ng-if="$index>=functionProducts.length/2" >
-									<input type="checkbox" name="product_prdctFunction_lkpProductCategoryId" data-ng-model="functionProduct.isSelected" id="product_prdctFunction_lkpProductCategoryId_{{$index}}" data-ng-required="!isDiscontinueSale()" />
+									<input type="checkbox" name="product_prdctFunction_lkpProductCategoryId" data-ng-model="functionProduct.isSelected" id="product_prdctFunction_lkpProductCategoryId_{{$index}}" data-ng-required="!isDiscontinueSale('functionProducts')" />
 									<label class="alignCheckboxLabel" for="product_prdctFunction_lkpProductCategoryId_{{$index}}" data-format-txt-to-html-function-product></label>
 								</div>
 	                        </div>
@@ -396,13 +396,13 @@
                         	</legend>
 	                        <div class="col-md-6">
 		                        <div data-ng-repeat ="formProduct in formProducts" data-ng-if="$index<formProducts.length/2" >
-		                            <input type="checkbox" name="product_prdctForm_lkpProductCategoryId" data-ng-model="formProduct.isSelected" id="product_prdctForm_lkpProductCategoryId_{{$index}}" data-ng-required="!isDiscontinueSale()"/>
+		                            <input type="checkbox" name="product_prdctForm_lkpProductCategoryId" data-ng-model="formProduct.isSelected" id="product_prdctForm_lkpProductCategoryId_{{$index}}" data-ng-required="!isDiscontinueSale('formProducts')"/>
 		                            <label  class="alignCheckboxLabel" for="product_prdctForm_lkpProductCategoryId_{{$index}}" data-format-txt-to-html-form-product ></label>
 		                        </div>
 	                        </div>
 	                        <div class="col-md-6">
 		                        <div data-ng-repeat ="formProduct in formProducts" data-ng-if="$index>=formProducts.length/2" >
-		                            <input type="checkbox" name="product_prdctForm_lkpProductCategoryId" data-ng-model="formProduct.isSelected" id="product_prdctForm_lkpProductCategoryId_{{$index}}" data-ng-required="!isDiscontinueSale()"/>
+		                            <input type="checkbox" name="product_prdctForm_lkpProductCategoryId" data-ng-model="formProduct.isSelected" id="product_prdctForm_lkpProductCategoryId_{{$index}}" data-ng-required="!isDiscontinueSale('formProducts')"/>
 		                            <label class="alignCheckboxLabel" for="product_prdctForm_lkpProductCategoryId_{{$index}}" data-format-txt-to-html-form-product ></label>
 		                        </div>
 	                        </div>
@@ -1148,7 +1148,15 @@
 				cdnEnv: "prod"
 			}));
 		</script>
-<script src="js/captchaVerification.js"></script>		
+<script src="https://www.google.com/recaptcha/api.js?render=6LdTYHonAAAAAAB9igenOw8ooWHrck-o3OgB9eIy" async defer></script>
+<script src="js/captchaVerification.js"></script>
+<script>
+  function onSubmitWrapper(token) {
+    var lang = "EN";
+
+    onSubmit(token, lang);
+  }
+</script>
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.1/dist/js/bootstrap.bundle.min.js"></script>
 <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.3.11/angular.js"></script>
 <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.3.11/angular-messages.min.js"></script>
@@ -1185,7 +1193,11 @@ $(document).ready(function(){
 		$('#submission_acknowledge').change(function(){
 			angular.element(document.getElementById('submission_acknowledge')).scope().toggleSingleCheckbox('submission.acknowledge',$(this).prop('checked'))
 		});
-	}, 3000);
+		grecaptcha.render('submitRecaptcha', {
+			  'sitekey' : '6LdTYHonAAAAAAB9igenOw8ooWHrck-o3OgB9eIy',
+			  'callback' : 'onSubmitWrapper'
+			});
+		}, 3000);
 	$('#submitForm').on("click",function(event){
 			validateSignature();
 			validateLabelContactExists();

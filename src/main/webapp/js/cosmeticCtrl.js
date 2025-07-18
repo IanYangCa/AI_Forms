@@ -855,10 +855,19 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
     	$scope.updateLowerUpperlimit();
     }
 
-	$scope.isDiscontinueSale = function(){
+	$scope.isDiscontinueSale = function(element){
 		if($scope.report.lkpPurposeId == 545625){
 			return true;
 		}
+		if(element == undefined) return false;
+		
+		var language = $( "html" ).attr("lang");
+		var checklist = null;
+		if(element == 'areaProducts') checklist = language == 'fr' ? $scope.areaProductsF : $scope.areaProducts;
+		else if(element == 'functionProducts') checklist = language == 'fr' ? $scope.functionProductsF : $scope.functionProducts;
+		else if(element == 'formProducts') checklist = language == 'fr' ? $scope.formProductsF : $scope.formProducts;
+		if(checklist == null) return false;
+		for(const item of checklist) if(item.isSelected) return true;
 		return false;
 	}
 	
@@ -1196,7 +1205,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 	$scope.exportExclusions = [
        	                 {'section': 'submitter', 'fields': [{'name':'lstCountry'},
        	                 {'name':'otherCountry'},{'name':'lstProvince'},{'name':'lstState'},{'name':'hiddenProvinceRegion'},{'name':'region'}]},
-       	                 {'section': 'contacts.contact', 'fields': [{'name':'lstCountry'}, {'name':'sameAsNotifier'},
+       	                 {'section': 'contacts.contact', 'fields': [{'name':'lstCountry'}, {'name':'sameAsNotifier'}, {'name':'sameAs'},
        	                 {'name':'otherCountry'},{'name':'lstProvince'},{'name':'lstState'},{'name':'hiddenProvinceRegion'},{'name':'region'}]},
        	                 {'section': 'ingredients.ingredient', 'fields': [{'name':'lkpIngredientValidationIdStr'},{'name':'range'},{'name':'errorMessage'},{'name':'contain'},{'name':'ingredientList'}]}, 
        	                 {'section': 'form', 'fields': [{'name': 'instructions'}, {'name': 'assignCaseNo'}, {'name': 'submissionNo'},{'name':'formEnvironment'}]},
@@ -1386,7 +1395,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
     $scope.submitForm = function(event) {
 
 
-   	  if(!angular.element("#hcform").valid())
+   	  if(!$scope.hcform.$valid)
      {
     	 angular.element("#hcform").validate();
      }
