@@ -418,22 +418,22 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 		];
 
 	$scope.lstAwarePrograms = [
-		{"id": "949902", "name": "Health Canada or other federal websites or publications"},
+		{"id": "649902", "name": "Health Canada or other federal websites or publications"},
 		{"id": "937", "name": "Health Canada social media"},
 		{"id": "941", "name": "Other governments (provincial/territorial, municipal)"},
 		{"id": "939", "name": "Professional organization (e.g. fire fighter, health care)"},
 		{"id": "940", "name": "Public events"},
-		{"id": "949903", "name": "Peers, friends or family"},
+		{"id": "649903", "name": "Peers, friends or family"},
 		{"id": "938", "name": "Other news, social media and websites"}
 		];
 
 	$scope.lstAwareProgramsF = [
-		{"id": "949902", "name": "Santé Canada ou sites Web et publications d’autres ministères"},
+		{"id": "649902", "name": "Santé Canada ou sites Web et publications d’autres ministères"},
 		{"id": "937", "name": "Réseaux sociaux de Santé Canada"},
 		{"id": "941", "name": "Autres gouvernements (provinciaux/territoriaux/municipaux)"},
 		{"id": "939", "name": "Organisation professionnelle (par exemple : pompiers, travailleurs de la santé)"},
 		{"id": "940", "name": "Événements publics"},
-		{"id": "949903", "name": "Pairs, amis ou famille"},
+		{"id": "649903", "name": "Pairs, amis ou famille"},
 		{"id": "938", "name": "Autres médias sociaux ou sites Web"}
 		];
 
