@@ -136,8 +136,9 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 		$scope.validateIngredientDuplicated="";
 
 
+		var ele = document.getElementById('caseNoSubmissionNo');
 
-    if(angular.element('#caseNoSubmissionNo').length)
+    if(ele != null && angular.element('#caseNoSubmissionNo').length)
 	   	{
  
 
@@ -196,7 +197,9 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
     $scope.uuidTemp=tempMap["uuid"];
 	$scope.formIdTemp=tempMap["formId"];
 	$scope.trackIdTemp=tempMap["trackId"];
-    if(angular.element('#uuid').length)
+	var ele = document.getElementById('uuid');
+
+    if(ele != null && angular.element('#uuid').length)
    	{
 
 	commonCtrlMethods.retrieveDataAjaxXml($scope.uuidTemp,$scope.formIdTemp,$scope.trackIdTemp).then(function(data){
@@ -1394,15 +1397,13 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
     
     $scope.submitForm = function(event) {
 
-
-   	  if(!$scope.hcform.$valid)
-     {
-    	 angular.element("#hcform").validate();
-     }
-     else
-     {
-    	 $scope.exportModel();
-  	 }
+		 $scope.hcform.$setSubmitted();
+	
+	   	 if(!$scope.hcform.$valid) {
+	    	 $("#hcform").validate();
+	     } else {
+	    	 $scope.exportModel();
+	  	 }
    	 	
       	event.preventDefault();
 

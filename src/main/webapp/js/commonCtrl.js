@@ -1315,7 +1315,7 @@ angular.module('commonCtrl').directive('commonMessageDisplay', function() {
 		}
 		else
 		{
-			angular.element('#form_environnement').attr("type","text");
+			setTimeout(function(){ angular.element('#form_environnement').attr("type","text");},1500);
 		}		
 	
 		//Change the language switching link to add prefix for the french version of the site 
@@ -2082,12 +2082,10 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 			retrieveCaseNoAndSubmissionNo:function()
 			{
 				var caseNo="";
-				var submissionNo="";
 				var formId="";
 				var mapLst = {}
-
-				if(angular.element('#caseNoSubmissionNo').length)
-					{
+				var ele = document.getElementById('caseNoSubmissionNo');
+				if( ele && $('#caseNoSubmissionNo') && $('#caseNoSubmissionNo').length) {
 					var caseNoSubmissionNo=null;
 					caseNoSubmissionNo=angular.element('#caseNoSubmissionNo').html();
 					if(caseNoSubmissionNo!=null)
@@ -2105,8 +2103,9 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 			{
 				var uuid="";
 				var mapLst = {}
+				var ele = document.getElementById('uuid');
 					
-				if(angular.element('#uuid').length)
+				if(ele != null && angular.element('#uuid').length)
 					{		
 					uuid=angular.element('#uuid').html();
 					var uuidFormIdStr= uuid.split(":");

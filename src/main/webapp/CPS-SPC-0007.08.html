@@ -41,6 +41,7 @@
 		 -->
 		<script type="text/javascript" src="https://www.canada.ca/etc/designs/canada/cdts/gcweb/v5_0_0/cdts/compiled/soyutils.js" ></script>
 		<script type="text/javascript" src="https://www.canada.ca/etc/designs/canada/cdts/gcweb/v5_0_0/cdts/compiled/wet-en.js" ></script>
+<script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.3.11/angular.js"></script>
 
 <link rel="stylesheet" href="css/radarForms.css">
 		<noscript>
@@ -206,14 +207,14 @@
 				   		<div class="row">
 	   						<div class="col-sm-10">
 				   		        <div class="form-group">
-				   		       		<label data-ng-if="hasMultipleProductName()" for="{{'otherProduct_name_'+$index}}" class="required">
+				   		       		<label for='otherProduct_name_{{$index}}' class="required" data-ng-if="hasMultipleProductName()">
 					   		        	<span class="field-name">Other Name</span> 
 				   		        		<strong class="required">(required)</strong>
 				   		        	</label>					
-				   		       		<label data-ng-if="!hasMultipleProductName()" for="{{'otherProduct_name_'+$index}}">
+				   		       		<label for='otherProduct_name_{{$index}}' data-ng-if="!hasMultipleProductName()">
 					   		        	<span class="field-name">Other Name</span> 
 				   		        	</label>					
-			    			        <textarea class="form-control word-wrap hidden-print" data-msd-elastic id="{{'otherProduct_name_'+$index}}" name="otherProduct_name_{{$index}}" data-ng-model="otherProduct.name" 
+			    			        <textarea class="form-control word-wrap hidden-print" data-msd-elastic id="otherProduct_name_{{$index}}" name="otherProduct_name_{{$index}}" data-ng-model="otherProduct.name" 
 			    			                 placeholder="Other Name" rows="1" cols="100" maxlength="100" data-ng-change="copyText(otherProduct.name, 'otherProduct_name_{{$index}}')" data-ng-required="hasMultipleProductName()">
 			    			        </textarea>    
 			    			        <div class="panel panel-default visible-print">
@@ -624,30 +625,18 @@
     		</div>
     		<!-- This area is for contact type message -->
 			<label for="labelContactTypeMsg" >&nbsp;</label>
-			<label for="manufacturerContactTypeMsg" ></label>
-			<label for="formulatorContactTypeMsg" ></label>
-			<label for="invalidCountryMsg" ></label>
-				<input type="text" style="visibility:hidden;" class="labelContactTypeMsg" value="invalidContactType"
-					name="labelContactTypeMsg" readonly
-					id="labelContactTypeMsg"/>
-				<input type="text" style="visibility:hidden;" class="manufacturerContactTypeMsg" value="manufacturerContactTypeMsg"
-					name="manufacturerContactTypeMsg" readonly
-					id="manufacturerContactTypeMsg"/>
-				<input type="text" style="visibility:hidden;" class="formulatorContactTypeMsg" value="formulatorContactTypeMsg"
-					name="formulatorContactTypeMsg" readonly
-					id="formulatorContactTypeMsg"/>
-				<input type="text" style="visibility:hidden;" class="invalidCountryMsg" value="invalidCountryMsg"
-					name="invalidCountryMsg" readonly
-					id="invalidCountryMsg"/>
+				<input type="text" style="visibility:hidden;" class="labelContactTypeMsg" value="invalidContactType" name="labelContactTypeMsg" readonly id="labelContactTypeMsg"/>
+			<label for="manufacturerContactTypeMsg" >&nbsp;</label>
+				<input type="text" style="visibility:hidden;" class="manufacturerContactTypeMsg" value="manufacturerContactTypeMsg" name="manufacturerContactTypeMsg" readonly id="manufacturerContactTypeMsg"/>
+			<label for="formulatorContactTypeMsg" >&nbsp;</label>
+				<input type="text" style="visibility:hidden;" class="formulatorContactTypeMsg" value="formulatorContactTypeMsg" name="formulatorContactTypeMsg" readonly id="formulatorContactTypeMsg"/>
+			<label for="invalidCountryMsg" >&nbsp;</label>
+				<input type="text" style="visibility:hidden;" class="invalidCountryMsg" value="invalidCountryMsg" name="invalidCountryMsg" readonly id="invalidCountryMsg"/>
 
-    		<div class="panel panel-primary" data-ng-repeat="contact in contacts.contact track by $index" data-on-finish-render-contacts>
+    		<div class="panel panel-primary" data-ng-repeat="contact in contacts.contact track by $index">
 	   			<div class="panel-heading"><h3 class="panel-title">Contact {{$index + 1}} </h3></div>
 	   			<div class="panel-body">
 	   				<div class="row">
-	   					<div class="col-md-12">
-	   						<label for="labelContactMsg_{{$index}}">&nbsp;</label>
-	   						<input type="text" style="visibility:hidden;" readonly class="labelContactMsg" id="labelContactMsg_{{$index}}" name="labelContactMsg_{{$index}}" data-ng-model="contact.lkpContactContextId" />
-	   					</div>
 	   					<div class="col-md-12">
 	   						<label for="contactFullAddressMissingMsg_{{$index}}">&nbsp;</label>
 	   						<input type="text" style="visibility:hidden;" readonly class="contactAddressVerification" id="contactFullAddressMissingMsg_{{$index}}" name="contactFullAddressMissingMsg_{{$index}}" value="contactFullAddressMissingMsg" />
@@ -1162,7 +1151,6 @@
   }
 </script>
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.1/dist/js/bootstrap.bundle.min.js"></script>
-<script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.3.11/angular.js"></script>
 <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.3.11/angular-messages.min.js"></script>
 <script src="js/environment.js"></script>
 <script src="js/commonCtrl.js"></script>
@@ -1197,6 +1185,7 @@ $(document).ready(function(){
 		$('#submission_acknowledge').change(function(){
 			angular.element(document.getElementById('submission_acknowledge')).scope().toggleSingleCheckbox('submission.acknowledge',$(this).prop('checked'))
 		});
+		validateContactCountry();
 		grecaptcha.render('submitRecaptcha', {
 			  'sitekey' : '6LdTYHonAAAAAAB9igenOw8ooWHrck-o3OgB9eIy',
 			  'callback' : 'onSubmitWrapper'
@@ -1211,7 +1200,6 @@ $(document).ready(function(){
 			validateLabelContactInfo();
 			validateManufacturerContactInfo();
 			validateIngredientDuplicated();
-			validateContactCountry();
 	});
 });
 </script>
