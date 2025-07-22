@@ -1471,12 +1471,12 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 				{"id": "724002", "name": "Mélange"}
 			];
 			$scope.lstIngrdntSubstances = [
-				{"id": "0", "name": "Substance"},
-				{"id": "1", "name": "An impurity, stabilizing solvent or stabling additive"}
+				{"id": "0", "name": "The substance"},
+				{"id": "1", "name": "An impurity, stabilizing solvent or stabilizing additive"}
 			];
 			$scope.lstIngrdntSubstancesF = [
-				{"id": "0", "name": "Substance"},
-				{"id": "1", "name": 'La substance, une impureté, un solvant stabilisant, ou un additif stabilisant'}
+				{"id": "0", "name": "La substance"},
+				{"id": "1", "name": 'La substance, Une impureté, un solvant stabilisant, ou un additif stabilisant'}
 			];
 			$scope.agent = {};
 			$scope.claims = {};

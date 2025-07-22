@@ -1310,10 +1310,10 @@
 											<div class="row">
 												<div class="col-md-12">
 													<div class="form-group">
-														<label for="product_subtanceMixture_{{$parent.$index}}_{{$index}}">
-															<span class="field-name"> Is the product a standalone substance or a mixture</span> ?</label>
+														<label for="product_subtanceMixture_{{$parent.$index}}_{{$index}}" class="required">
+															<span class="field-name"> Is the product a substance or a mixture</span><strong class="required">()required)</strong> ?</label>
 														<select class="form-control" id="product_subtanceMixture_{{$parent.$index}}_{{$index}}"
-															name="product_subtanceMixture_{{$parent.$index}}_{{$index}}" size="1"
+															name="product_subtanceMixture_{{$parent.$index}}_{{$index}}" size="1" required
 															data-ng-model="claim.product.substanceMixture" >
 															<option value="">Select</option>
 															<option data-ng-repeat="obj in lstPrdctSubstances" value="{{obj.id}}" data-ng-selected="obj.id==ingredient.substanceMixture">{{obj.name}}</option>
@@ -1494,7 +1494,7 @@
 															<div class="col-md-12">
 																<div class="form-group" data-ng-if="claim.product.substanceMixture == 724002">
 																	<label for="ingredients_ingredient_subtanceMixture_{{$parent.$index}}_{{$index}}" class="required">
-																		<span class="field-name">Is the ingredient the substance or impurity ?</span> <strong class="required">(required)</strong></label>
+																		<span class="field-name">Is the ingredient the substance or an impurity, stabilizing solvent or stabilizing additive ?</span> <strong class="required">(required)</strong></label>
 																	<select class="form-control" id="ingredients_ingredient_subtanceMixture_{{$parent.$index}}_{{$index}}"
 																		name="ingredients_ingredient_subtanceMixture_{{$parent.$index}}_{{$index}}" size="1" required
 																		data-ng-model="ingredient.substanceMixture" >
