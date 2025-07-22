@@ -1396,9 +1396,9 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
     };
     
     $scope.submitForm = function(event) {
-
-		 $scope.hcform.$setSubmitted();
-	
+		 $scope.hcform.$valid = false;
+		 $("#hcform").valid();
+		 
 	   	 if(!$scope.hcform.$valid) {
 	    	 $("#hcform").validate();
 	     } else {
