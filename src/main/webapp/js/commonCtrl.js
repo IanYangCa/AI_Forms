@@ -114,7 +114,7 @@ angular.module('commonCtrl').directive('hcformDatepicker', function ($parse,$fil
 	        	"blur",
 		        function() {
 	        		var thisElementVal = element.val();
-	        		var currentElement = angular.element("#" + element.attr("id"));
+	        		var currentElement = jQuery("#" + element.attr("id"));
 	                var currentScope = currentElement.scope();
 	                
 	                currentScope.$apply(function(){   
@@ -1311,11 +1311,11 @@ angular.module('commonCtrl').directive('commonMessageDisplay', function() {
 		//Hide the top corner yellow box only for production environment
 		if($scope.formEnvironment=="PROD")
 		{
-			angular.element('#form_environnement').attr("type","hidden");			
+			jQuery('#form_environnement').attr("type","hidden");			
 		}
 		else
 		{
-			setTimeout(function(){ angular.element('#form_environnement').attr("type","text");},1500);
+			setTimeout(function(){ jQuery('#form_environnement').attr("type","text");},1500);
 		}		
 	
 		//Change the language switching link to add prefix for the french version of the site 
@@ -2087,7 +2087,7 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 				var ele = document.getElementById('caseNoSubmissionNo');
 				if( ele && $('#caseNoSubmissionNo') && $('#caseNoSubmissionNo').length) {
 					var caseNoSubmissionNo=null;
-					caseNoSubmissionNo=angular.element('#caseNoSubmissionNo').html();
+					caseNoSubmissionNo=jQuery('#caseNoSubmissionNo').html();
 					if(caseNoSubmissionNo!=null)
 						{
 						var arrayStr = caseNoSubmissionNo.toString().split(":");
@@ -2105,9 +2105,9 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 				var mapLst = {}
 				var ele = document.getElementById('uuid');
 					
-				if(ele != null && angular.element('#uuid').length)
+				if(ele != null && jQuery('#uuid').length)
 					{		
-					uuid=angular.element('#uuid').html();
+					uuid=jQuery('#uuid').html();
 					var uuidFormIdStr= uuid.split(":");
 						mapLst['uuid']=uuidFormIdStr[0];
 					mapLst['formId']=uuidFormIdStr[1];
@@ -2400,17 +2400,17 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 			        if (index == currentNumberOfFiles) {
 			        	if (currentNumberOfFiles != 0) {
 			        
-				        	angular.element("#remove_all_documents").focus();
+				        	jQuery("#remove_all_documents").focus();
 			        	} else {
 			        		if(! idOfFirstElementInNextSection.startsWith("prodigy_")){
 				        		$('#'+idOfFirstElementInNextSection).val('');
 			        		}
-			        		angular.element("#" + idOfFirstElementInNextSection).focus();
+			        		jQuery("#" + idOfFirstElementInNextSection).focus();
 			        	}
 			        } else {
 			        	timeout(function () {
 			        		
-			        		angular.element("#document_fileDataUrl_" + index).focus();
+			        		jQuery("#document_fileDataUrl_" + index).focus();
 						});
 			        }
 			        fileSuccessMessage.successMessage="";
@@ -2430,7 +2430,7 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 
 			  
 		    	// Set focus on the subscribe link in the next section.
-		    	angular.element("#" + idOfFirstElementInNextSection).focus();	
+		    	jQuery("#" + idOfFirstElementInNextSection).focus();	
 		    	fileSuccessMessage.successMessage="";
 		    	
 			},
@@ -3180,11 +3180,11 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 	                    var file = new Blob([data], { type: "application/pdf" });
 
 	                    var fileUrl = `data:application/pdf;base64,${data}`;
-	                    var downloadLink = angular.element('<a>Download</a>');
+	                    var downloadLink = jQuery('<a>Download</a>');
 	                    downloadLink.css('display','none');
 	                    downloadLink.attr('href', fileUrl);
 	                    downloadLink.attr('download', localScope.pdfFileName + localScope.form.assignCaseNo + ".pdf");
-	                    angular.element(document.body).append(downloadLink);
+	                    jQuery(document.body).append(downloadLink);
 	                    downloadLink[0].click();
 	                    // cleanup
 	                    downloadLink.remove();

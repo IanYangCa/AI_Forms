@@ -40,6 +40,7 @@
 		<!-- Load closure template scripts -->
 		<script type="text/javascript" src="https://www.canada.ca/etc/designs/canada/cdts/gcweb/v5_0_0/cdts/compiled/soyutils.js" ></script>
 		<script type="text/javascript" src="https://www.canada.ca/etc/designs/canada/cdts/gcweb/v5_0_0/cdts/compiled/wet-en.js" ></script>
+<script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.3.11/angular.js"></script>
 
 <link rel="stylesheet" href="css/radarForms.css">
 		<noscript>
@@ -669,10 +670,6 @@
 		   						<label for="labelContactMsg_{{$index}}">&nbsp;</label>
 		   						<input type="text" style="visibility:hidden;" readonly class="labelContactMsg " id="labelContactMsg_{{$index}}" name="labelContactMsg_{{$index}}" data-ng-model="contact.lkpContactContextId" />
 			   				</div>
-		   					<div class="col-md-12">
-		   						<label for="contactFullAddressMissingMsg_{{$index}}">&nbsp;</label>
-		   						<input type="text" style="visibility:hidden;" readonly class="contactAddressVerification" id="contactFullAddressMissingMsg_{{$index}}" name="contactFullAddressMissingMsg_{{$index}}" value="contactFullAddressMissingMsg" />
-		   					</div>
 		   				</div>
 			    		<div class="row">
 					   		<div class="col-md-6 ">							
@@ -1173,7 +1170,6 @@
   }
 </script>
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.1/dist/js/bootstrap.bundle.min.js"></script>
-<script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.3.11/angular.js"></script>
 <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.3.11/angular-messages.min.js"></script>
 <script src="js/environment.js"></script>
 <script src="js/commonCtrl.js"></script>
@@ -1208,6 +1204,7 @@ $(document).ready(function(){
 		$('#submission_acknowledge').change(function(){
 			angular.element(document.getElementById('submission_acknowledge')).scope().toggleSingleCheckbox('submission.acknowledge',$(this).prop('checked'))
 		});
+		validateContactCountry();
 		grecaptcha.render('submitRecaptcha', {
 			  'sitekey' : '6LdTYHonAAAAAAB9igenOw8ooWHrck-o3OgB9eIy',
 			  'callback' : 'onSubmitWrapper'
@@ -1222,7 +1219,6 @@ $(document).ready(function(){
 		validateLabelContactInfo();
 		validateManufacturerContactInfo();
 		validateIngredientDuplicated();
-		validateContactCountry();
 	});
 });
 </script>
