@@ -10,7 +10,7 @@
   </div>
 
 <div class="panel panel-primary notification" data-ng-hide="isAutoFill">
-        <div class="panel-heading"><h3 class="panel-title ng-binding">Declaration</div>
+        <div class="panel-heading"><h3 class="panel-title ng-binding">{{submit_declaration}}</div>
         	<div class="panel-body">
 
 				<div class="row">
@@ -69,7 +69,7 @@
 			      <button id="submitRecaptcha" class="g-recaptcha btn btn-primary"
 			        data-sitekey="6LdTYHonAAAAAAB9igenOw8ooWHrck-o3OgB9eIy" 
 			        data-callback="onSubmitWrapper" 
-			        data-action="submit">Proceed to submit</button>
+			        data-action="submit">{{submit_processSubmit}}</button>
 			      <input id="submitButton" type="submit" data-ng-disabled="isAutoFill" data-ng-if="!isSubmitProcessing" value="{{submitProceedBtn}}" class="btn btn-primary" style="display: none;" />        
 			        
 			    </div>

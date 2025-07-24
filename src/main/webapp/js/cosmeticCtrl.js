@@ -135,6 +135,9 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 	    $scope.formIdTemp=mapLstNo["formId"];
 		$scope.validateIngredientDuplicated="";
 
+		var language = $( "html" ).attr("lang");
+		$scope.submit_declaration = language =="fr"?"Déclaration":"Declaration";
+		$scope.submit_processSubmit = language =="fr"?"Procéder à la soumission":"Proceed to submit";
 
 		var ele = document.getElementById('caseNoSubmissionNo');
 
