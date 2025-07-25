@@ -5123,4 +5123,9 @@ angular.module('commonCtrl').filter('unsafe', function($sce){
 		return $sce.trustAsHtml(val);
 	}
 });
-
+function setFileName(fullFilename){
+    var filenamelist = fullFilename.split("\\");
+    if(document.getElementById("fileText") != undefined){
+    	document.getElementById("fileText").innerHTML = filenamelist.reverse()[0];
+    } 
+}
