@@ -783,7 +783,7 @@
          </div>
     </div>
     
-    <div id="SubstanceCharacteristics" data-ng-if="submission.lkpCaseTypeId == 707004 || submission.lkpCaseSubtypeId == 707005">
+    <div id="SubstanceCharacteristics" data-ng-if="submission.lkpCaseTypeId == 707003 && submission.lkpCaseSubtypeId == 707006">
        <h2>Caractéristiques des substances - Section 3A</h2>
        <p>Cochez toutes les cases qui s'appliquent à votre substance d'emballage alimentaire.</p>
        <div class="row">
@@ -871,8 +871,93 @@
 	   </div>
     </div>
 
+    <div id="SubstanceCharacteristics" data-ng-if="submission.lkpCaseTypeId == 707003 && submission.lkpCaseSubtypeId != 707006">
+       <h2>Caractéristiques du produit - Section 3A</h2>
+       <p>Cochez toutes les cases qui s'appliquent à votre produit d'emballage alimentaire</p>
+       <div class="row">
+	      <div class="col-sm-12">
+   			<fieldset class="checkboxFieldset">							
+				<legend>Type de matériel</legend>																	
+				<div data-ng-repeat ="item in lstTypeOfMaterialF" class="col-sm-6">
+					<input type="checkbox" name="product_typeOfMaterial" data-ng-model="item.isSelected"  
+					id="typeOfMaterial_{{$index}}" value="{{item.id}}"/>
+					<label for="typeOfMaterial_{{$index}}" format-txt-to-html-substrate-product class="alignCheckboxLabel">{{item.name}}</label>
+<!-- 					 data-ng-click="toggleCheckboxes('lstPkgSubstrates', $index, 'product.pkgSubstrates.lkpCategoryId')" -->
+				</div>
+			</fieldset>
+			<div data-ng-if="lstTypeOfMaterialF[lstTypeOfMaterialF.length -1].isSelected" class="form-group col-md-12">
+				<label for="otherTypeOfMaterial" class="required"><span class="field-name"> Autre type de matériel</span> : </label>
+				<input type="text" name="otherTypeOfMaterial" id="otherTypeOfMaterial" data-ng-model="product.other.otherTypeOfMaterial" required size="60">
+			</div>
+	      </div>
+	   </div>
+       <div class="row">
+	      <div class="col-sm-12">
+   			<fieldset class="checkboxFieldset">							
+				<legend>Type de produit fini ou formulé</legend>																	
+				<div data-ng-repeat ="item in lstTypeOfFinishedFormulatedF" class="col-sm-6">
+					<input type="checkbox" name="product_typeOfFinishedFormulatedF" data-ng-model="item.isSelected" 
+					 id="typeOfFinishedFormulated_{{$index}}" value="{{item.id}}"/>
+					<label for="typeOfFinishedFormulated_{{$index}}" format-txt-to-html-substrate-product class="alignCheckboxLabel">{{item.name}}</label>
+<!--					 data-ng-checked="product.typeOfFinishedFormulated.lkpCategoryId.indexOf(item.id) > -1"
+ 					 data-ng-click="toggleCheckboxes('lstTypeOfFinishedFormulated', $index, 'product.typeOfFinishedFormulated.lkpCategoryId')" -->
+				</div>
+			</fieldset>
+			<div data-ng-if="lstTypeOfFinishedFormulatedF[lstTypeOfFinishedFormulatedF.length -1].isSelected" class="form-group col-md-12">
+				<label for="otherTypeOfFinishedFormulated" class="required"><span class="field-name">Autre type de produit fini ou formulé</span> : </label>
+				<input type="text" name="otherTypeOfFinishedFormulated" id="otherTypeOfFinishedFormulated" data-ng-model="product.other.otherTypeOfFinishedFormulated" required size="60">
+			</div>
+	      </div>
+	   </div>
+       <div class="row">
+	      <div class="col-sm-12">
+   			<fieldset class="checkboxFieldset">							
+				<legend>Type d'aliment</legend>																	
+				<div data-ng-repeat ="item in lstPkgTypeOfFoodsF" class="col-sm-6">
+					<input type="checkbox" name="product_pkgTypeOfFoods" data-ng-model="item.isSelected" 
+					 id="pkgTypeOfFood_{{$index}}" value="{{item.id}}"/>
+					<label for="pkgTypeOfFood_{{$index}}" format-txt-to-html-substrate-product class="alignCheckboxLabel">{{item.name}}</label>
+<!--					 data-ng-checked="product.pkgTypeOfFoods.lkpCategoryId.indexOf(item.id) > -1"
+ 					 data-ng-click="toggleCheckboxes('lstPkgTypeOfFoods', $index, 'product.pkgTypeOfFoods.lkpCategoryId')" -->
+				</div>
+			</fieldset>
+	      </div>
+	   </div>
+       <div class="row">
+	      <div class="col-sm-12">
+   			<fieldset class="checkboxFieldset">							
+				<legend>Conditions d'utilisation</legend>																	
+				<div data-ng-repeat ="item in lstPkgConditionsF" class="col-sm-6">
+					<input type="checkbox" name="product_pkgConditions" data-ng-model="item.isSelected" 
+					id="pkgCondition_{{$index}}" value="{{item.id}}"/>
+					<label for="pkgCondition_{{$index}}" format-txt-to-html-substrate-product class="alignCheckboxLabel">{{item.name}}</label>
+<!-- 					 data-ng-checked="product.pkgConditions.lkpCategoryId.indexOf(item.id) > -1"
+data-ng-click="toggleCheckboxes('lstPkgConditions', $index, 'product.pkgConditions.lkpCategoryId')" -->
+				</div>
+			</fieldset>
+			<div data-ng-if="lstPkgConditionsF[lstPkgConditionsF.length -1].isSelected" class="form-group col-md-12">
+				<label for="otherConditionOfUse" class="required"><span class="field-name">Autres conditions d'utilisation</span> : </label>
+				<input type="text" name="otherConditionOfUse" id="otherConditionOfUse" data-ng-model="product.other.otherConditionOfUse" required size="60">
+			</div>
+	      </div>
+	   </div>
+       <div class="row">
+	      <div class="col-sm-12">
+   			<fieldset class="checkboxFieldset">							
+				<legend>Contient</legend>																	
+				<div data-ng-repeat ="item in lstPkgContainsF" class="col-sm-12">
+					<input type="checkbox" name="product_pkgContains" data-ng-model="item.isSelected"  
+					id="pkgContain_{{$index}}" value="{{item.id}}"/>
+					<label for="pkgContain_{{$index}}" format-txt-to-html-substrate-product class="alignCheckboxLabel">{{item.name}}</label>
+<!--					 data-ng-checked="product.pkgContains.lkpCategoryId.indexOf(item.id) > -1"
+ 					 data-ng-click="toggleCheckboxes('lstPkgContains', $index, 'product.pkgContains.lkpCategoryId')" -->
+				</div>
+			</fieldset>
+	      </div>
+	   </div>
+    </div>
 	
-	<div id="productCharacteristics"  data-ng-if="submission.lkpCaseTypeId == 707006 ">
+	<div id="productCharacteristics"  data-ng-if="submission.lkpCaseTypeId == 707003 ">
        <h2>Ingrédients du produit  – Section 3B</h2>
        <p>
 Entrez un ingrédient par ligne en utilisant le nom commercial, la nomenclature de l'Union internationale de chimie pure et appliquée (IUPAC) ou le numéro du Chemical Abstracts Service (CAS). Veuillez vérifier l'orthographe, la ponctuation et les espaces supplémentaires. Si vous saisissez la concentration exacte, saisissez la même valeur dans les champs « % de concentration inférieure » et « % de concentration supérieure ». Cochez « Peut contenir » si l'ingrédient est variable. 
