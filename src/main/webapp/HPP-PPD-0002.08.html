@@ -38,17 +38,19 @@
 <!-- <script type="text/javascript" -->
 <!-- 	src="https://www.canada.ca/etc/designs/canada/cdts/gcweb/v4_0_39/js/jquery/2.1.4/jquery.min.js" -->
 <!-- > </script> -->
-<script type="text/javascript"
-	src="https://www.canada.ca/etc/designs/canada/cdts/gcweb/v4_0_39/cdts/compiled/soyutils.js"></script>
-<script type="text/javascript"
-	src="https://www.canada.ca/etc/designs/canada/cdts/gcweb/v4_0_39/cdts/compiled/wet-fr.js"></script>
+		<script src="https://www.canada.ca/etc/designs/canada/cdts/gcweb/v5_0_0/wet-boew/js/jquery/2.2.4/jquery.min.js"></script>
+		<script src="https://www.canada.ca/etc/designs/canada/cdts/gcweb/v5_0_0/wet-boew/js/deps/jquery.validate.min.js"></script>
+		<script type="text/javascript" src="https://www.canada.ca/etc/designs/canada/cdts/gcweb/v5_0_0/cdts/compiled/soyutils.js"></script>
+		<script type="text/javascript" src="https://www.canada.ca/etc/designs/canada/cdts/gcweb/v5_0_0/cdts/compiled/wet-en.js"></script>
 
 <link rel="stylesheet" href="css/radarForms.css">
 <style>
 .radar-alert-info {
-	background: #d7faff;
+	background: #d7faff !important;
 	border-color: #269abc;
 	color: #000;
+	margin-left: 0px !important;
+	border-left: 0px !important;
 }
 .radar-alert-info>:first-child:before {
     color: #269abc;
@@ -268,7 +270,7 @@
 								data-ng-model="submitter.lstProvince" required
 								data-ng-change="populateObjectProperty('submitter.lstProvince', 'submitter.provinceRegion')">
 								<option value="">S&eacute;lectionnez une province ou un territoire</option>
-								<option data-ng-repeat="obj in lstProvincesF" value="{{obj.id}}" data-ng-selected="{{obj.id == submitter.provinceRegion}}">{{obj.name}}</option>
+								<option data-ng-repeat="obj in lstProvincesF" value="{{obj.id}}" data-ng-selected="{{obj.id == submitter.lstProvince}}">{{obj.name}}</option>
 							</select>
 						</div>
 					</div>
@@ -477,7 +479,7 @@
 									name="agent_lstProvince" data-ng-model="agent.lstProvince" required
 									data-ng-change="populateObjectProperty('agent.lstProvince', 'agent.provinceRegion')">
 									<option value="">S&eacute;lectionnez une province ou un territoire</option>
-									<option data-ng-repeat="obj in lstProvincesF" value="{{obj.id}}" data-ng-selected="{{obj.id == agent.provinceRegion}}">{{obj.name}}</option>
+									<option data-ng-repeat="obj in lstProvincesF" value="{{obj.id}}" data-ng-selected="{{obj.id == agent.lstProvince}}">{{obj.name}}</option>
 								</select>
 							</div>
 							<div data-ng-if="agent.lstCountry=='États-Unis'">
@@ -1315,20 +1317,6 @@
 												<div class="col-md-12">&nbsp;</div>
 											</div>
 											<div class="row">
-												<div class="col-md-12">
-													<div class="form-group">
-														<label for="product_subtanceMixture_{{$parent.$index}}_{{$index}}" class="required">
-															<span class="field-name">Le produit est-il une substance ou un mélange</span> ?<strong class="required">(obligatoire)</strong></label>
-														<select class="form-control" id="product_subtanceMixture_{{$parent.$index}}_{{$index}}"
-															name="product_subtanceMixture_{{$parent.$index}}_{{$index}}" size="1"
-															data-ng-model="claim.product.substanceMixture" >
-															<option value="">Sélectionner</option>
-															<option data-ng-repeat="obj in lstPrdctSubstancesF" value="{{obj.id}}" data-ng-selected="obj.id==ingredient.substanceMixture">{{obj.name}}</option>
-														</select>
-													</div>
-												</div>
-											</div>
-											<div class="row">
 												<div class="panel panel-primary"
 													data-ng-repeat="ingredient in claim.product.ingredients.ingredient track by $index"
 													data-on-finish-render-ingredients>
@@ -1505,20 +1493,6 @@
 																</div>
 															</div>
 														</div>
-														<div class="row">
-															<div class="col-md-12">
-																<div class="form-group" data-ng-if="claim.product.substanceMixture == 724001">
-																	<label for="ingredients_ingredient_subtanceMixture_{{$parent.$index}}_{{$index}}" class="required">
-																		<span class="field-name">L'ingrédient est-il la substance ou une impureté, un solvant stabilisant ou un additif stabilisant</span> ? <strong class="required">(obligatoire)</strong></label>
-																	<select class="form-control" id="ingredients_ingredient_subtanceMixture_{{$parent.$index}}_{{$index}}"
-																		name="ingredients_ingredient_subtanceMixture_{{$parent.$index}}_{{$index}}" size="1" required
-																		data-ng-model="ingredient.substanceMixture" >
-																		<option value="">Sélectionner</option>
-																		<option data-ng-repeat="obj in lstIngrdntSubstancesF" value="{{obj.id}}" data-ng-selected="obj.id==ingredient.substanceMixture">{{obj.name}}</option>
-																	</select>
-																</div>
-															</div>
-														</div>
 														<div class="row alert radar-alert-info">
 															<div class="col-md-9 pull-left" style="font-size:14px;line-height:18px;">
 																<ol style="list-style-type: disc;">
@@ -1530,7 +1504,7 @@
 																		<li>La plage de concentration réelle, entrée dans le champ % de concentration inférieur et le champ % de concentration supérieur.</li>
 																	</ol>
 																	
-																	<li>La plage soumise ne doit pas être une plage que vous utilisez pour protéger une concentration ou une plage de concentration considérée comme un RCC sur la FDS.</li>
+																	<li>La plage soumise ne doit pas être une plage prescrite par le RPD que vous utilisez pour protéger une concentration ou une plage de concentration, c'est-à-dire RCC, sur la FDS.</li>
 																</ol>
 															</div>
 														</div>
@@ -2031,7 +2005,30 @@
 	<script src="js/fileUpload/angular-file-upload.min.js"></script>
 	<script src="js/elastic/elastic.js"></script>
 	<script>
+
 		$(".wb-frmvld") .on( "wb-ready.wb-frmvld", function(event) {
+// 			validateGroup('required_group', 'An courriel or t&eacute;l&eacute;phone est obligatoire.');
+			//validateGroup('required_lower', 'Ce champ est obligatoire.');
+			//validateGroup('required_upper', 'Ce champ est obligatoire.');
+
+// 			var language = $("html").attr("lang");
+// 			validateEmail('emailValidationRequired', language);
+// 			validatePhone('phoneValidationRequired', language);
+// 			validateSignature();
+// 			validateUpperLimitMin();
+// 			validateClaimDocType();
+
+// 			(function resolveNullPrefix(){
+// 				var nodes = $('a[href^="null"]').each(function(index, node){
+// 					var temp = $(node).attr('href');
+// 					temp = temp.replace('null', '');
+// 					$(node).attr('href', temp);
+// 				});
+// 			})();
+// 			$.extend($.validator.messages, {
+// 			    max: $.validator.format( "Valeurs de limites inf&eacute;rieures de concentration non valides. La valeur nominale est utilis&eacute;e si la limite inf&eacute;rieure est vide. La somme des concentrations inf&eacute;rieures pour tous les ingr&eacute;dients saisis doit être <= {0}%." ),
+// 			    min: $.validator.format( "Valeurs de limites sup&eacute;rieures de concentration non valides. La valeur nominale est utilis&eacute;e si la limite sup&eacute;rieure est vide. La somme des concentrations sup&eacute;rieures pour tous les ingr&eacute;dients saisis doit être >= {0}%." )
+// 			});
 		});
 		$(document).ready(function(){
 			setTimeout(function() {
@@ -2042,6 +2039,7 @@
 				validateSignature();
 				validateUpperLimitMin();
 				validateClaimDocType();
+
 
 				(function resolveNullPrefix(){
 					var nodes = $('a[href^="null"]').each(function(index, node){
@@ -2057,18 +2055,6 @@
 			}, 3000);
 		});
 
-							(function resolveNullPrefix(){
-								var nodes = $('a[href^="null"]').each(function(index, node){
-									var temp = $(node).attr('href');
-									temp = temp.replace('null', '');
-									$(node).attr('href', temp);
-								});
-							})();
-							$.extend($.validator.messages, {
-							    max: $.validator.format( "Valeurs de limites inf&eacute;rieures de concentration non valides. La valeur nominale est utilis&eacute;e si la limite inf&eacute;rieure est vide. La somme des concentrations inf&eacute;rieures pour tous les ingr&eacute;dients saisis doit être <= {0}%." ),
-							    min: $.validator.format( "Valeurs de limites sup&eacute;rieures de concentration non valides. La valeur nominale est utilis&eacute;e si la limite sup&eacute;rieure est vide. La somme des concentrations sup&eacute;rieures pour tous les ingr&eacute;dients saisis doit être >= {0}%." )
-							});
-						});
 		function focusOnElement(id){
 			console.log("id: " + id);
 			if($('#'+id).length == 0 ){
