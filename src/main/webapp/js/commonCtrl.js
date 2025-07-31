@@ -3677,8 +3677,21 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 										scope.form.formLang= 512051;
 									}
 								}
+								if(language == 'fr'){
+									scope.ingredients.ingredient.forEach(function(item){
+										if(item.genericChemicalNameEn != "" && item.genericChemicalNameFr == undefined){
+											item.genericChemicalNameFr = item.genericChemicalNameEn;
+										} 
+									});
+								} else {
+									scope.ingredients.ingredient.forEach(function(item){
+										if(item.genericChemicalNameFr != "" && item.genericChemicalNameEn == undefine){
+											item.genericChemicalNameEn = item.genericChemicalNameFr;
+										} 
+									});
+								}
 							}
-						thisTemp.updateCheckBoxValue(scope, checkBoxArrays);
+							thisTemp.updateCheckBoxValue(scope, checkBoxArrays);
 						});
 
 
