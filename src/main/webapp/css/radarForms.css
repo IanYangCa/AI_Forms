@@ -18,6 +18,9 @@ fieldset.checkboxFieldset div label {
 .radar-hide {
 	display:none !important;
 }
+.nh-hide {
+	display:none !important;
+}
 
 #dialoxBox {
 	background-color:rgba(0, 0, 0, 0.3);
