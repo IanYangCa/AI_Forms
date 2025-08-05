@@ -1418,16 +1418,27 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
     };
     
     $scope.submitForm = function(event) {
-
-
-   	  if(!angular.element("#hcform").valid())
-     {
-    	 angular.element("#hcform").validate();
-     }
-     else
-     {
-    	 $scope.exportModel();
-  	 }
+		 $scope.hcform.$valid = false;
+		 $("#hcform").valid();
+		 var validator = $("#hcform").validate();
+ 		 var errors = validator.errorList;
+		  // Loop through all form controls
+		  angular.forEach(errors, function(error) {
+				var element = error.element;
+				var name = element.name;
+	
+				// Set custom validity in AngularJS
+				if ($scope.hcform[name]) {
+				  // Mark control as invalid with a custom key, e.g., 'jquery'
+				  $scope.hcform[name].$setValidity('jquery', false);
+				}
+		  });
+		 
+	   	 if(errors && errors.length > 0) {
+	    	 $("#hcform").validate();
+	     } else {
+	    	 $scope.exportModel();
+	  	 }
    	 	
       	event.preventDefault();
 
@@ -1515,13 +1526,10 @@ function validateDocumentTypes() {
 		msg=msgEn;
 	}
 	$.validator.addMethod("docTypeRequired", function() {	
-	
-	
-		var searchResult = $(".searchResult");
 		var checkDoc = false;
 		var language = $( "html" ).attr("lang");
-		angular.forEach(searchResult,function(element){
-			if("Restricted"==element.value || "Restreinte"==element.value || "DocRequired"==element.value){
+		angular.forEach($(".searchResult"),function(element){
+			if("Restricted"==element.value || "Restreinte"==element.value){
 				checkDoc = true;
 			}
 		});
@@ -1681,9 +1689,9 @@ function validateManufacturerContactInfo(){
 		var id = elementId.split('_')[1];
 
 		if ($("#contact_lkpContactContextId_"+id)[0].selectedOptions[0].text == 'Manufacturer' ||
-			$("#contact_lkpContactContextId_"+id)[0].selectedOptions[0].text == 'Fabricant' ||
+			$("#contact_lkpContactContextId_"+id)[0].selectedOptions[0].text == 'le fabricant' ||
 			$("#contact_lkpContactContextId_"+id)[0].selectedOptions[0].text == 'Importer' ||
-			$("#contact_lkpContactContextId_"+id)[0].selectedOptions[0].text == 'Importateur'){ //  Manufacturer/Importer
+			$("#contact_lkpContactContextId_"+id)[0].selectedOptions[0].text == 'l\'importateur'){ //  Manufacturer/Importer
 
 			var emailString   = $("#contact_email_"+id)[0].value.trim();
 			var phoneString   = $("#contact_telephoneNumber_"+id)[0].value.trim();
@@ -1736,7 +1744,7 @@ function validateLabelContactInfo(){
 		var id = elementId.split('_')[1];
 
 		if ($("#contact_lkpContactContextId_"+id)[0].selectedOptions[0].text == 'Label Contact' ||
-				$("#contact_lkpContactContextId_"+id)[0].selectedOptions[0].text == 'Coordonnées figurant sur l’étiquette'){ //  label contact type
+				$("#contact_lkpContactContextId_"+id)[0].selectedOptions[0].text == "Coordonnées figurant sur l’étiquette"){ //  label contact type
 
 			var emailString   = $("#contact_email_"+id)[0].value.trim();
 			var phoneString   = $("#contact_telephoneNumber_"+id)[0].value.trim();
@@ -1818,8 +1826,8 @@ function validateContactCountry(){
 			var contactType = selectedContactType.selectedOptions[0].text;
 			var countryType = selectedCountryType.selectedOptions[0].text;
 
-			if(contactType == "Manufacturer" || contactType == "Fabricant"
-				|| contactType == "Importer" || contactType =="Importateur"){
+			if(contactType == "Manufacturer" || contactType == "le fabricant"
+				|| contactType == "Importer" || contactType =="l'importateur"){
 				manufacturerOrImporterExists = true;
 				if(countryType == 'Canada'){
 					candianManufacturerOrImporterExists = true;
@@ -1950,7 +1958,7 @@ function validateFormulatorContactExists(){
 		while (i < contactList.length){
 			var contact = contactList[i];
 			if (contact.selectedOptions[0].text == 'Importer' ||
-					contact.selectedOptions[0].text == 'Importateur'){ //  Manufacturer contact type
+					contact.selectedOptions[0].text == "l'importateur"){ //  Manufacturer contact type
 				importerContactCounter ++;
 			}
 			i++;
@@ -1961,7 +1969,7 @@ function validateFormulatorContactExists(){
 			while (j < contactList.length){
 				var contact = contactList[j];
 				if (contact.selectedOptions[0].text == 'Formulator or Third Party Manufacturer' ||
-						contact.selectedOptions[0].text == 'Personne qui a formulé le cosmétique ou un fabricant tiers'){ //  Manufacturer contact type
+						contact.selectedOptions[0].text == 'le personne que a formulé le cosmétique ou un fabricant'){ //  Manufacturer contact type
 					formulatorContactCounter ++;
 				}
 				j++;
@@ -2000,7 +2008,7 @@ function validateLabelContactExists(){
 	}		
  
  
-	$.validator.addMethod("lableContactVerification", function(value, element) {	
+	$.validator.addMethod("lablelContactVerification", function(value, element) {	
  
 		var notificationType = $('#report_lkpPurposeId').val();	
 
@@ -2026,7 +2034,7 @@ function validateLabelContactExists(){
 		while (i < contactList.length){
 			var contact = contactList[i];
 			if (contact.selectedOptions[0].text == 'Label Contact' ||
-					contact.selectedOptions[0].text == 'Coordonnées figurant sur l’étiquette'){ //  label contact type
+					contact.selectedOptions[0].text == "coordonnées figurant sur l’étiquette"){ //  label contact type
 				labelContactCounter ++;
 			}
 			i++
@@ -2038,7 +2046,7 @@ function validateLabelContactExists(){
  
 	$(".labelContactTypeMsg").each(function () {
 		$(this).rules('add', {				
-			lableContactVerification:true,
+			lablelContactVerification:true,
 		});
 	});
 
