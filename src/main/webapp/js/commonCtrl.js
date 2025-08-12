@@ -3679,13 +3679,13 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 								}
 								if(language == 'fr'){
 									scope.ingredients.ingredient.forEach(function(item){
-										if(item.genericChemicalNameEn != "" && item.genericChemicalNameFr == undefined){
+										if(item.genericChemicalNameEn != "" && ! item.genericChemicalNameFr){
 											item.genericChemicalNameFr = item.genericChemicalNameEn;
 										} 
 									});
 								} else {
 									scope.ingredients.ingredient.forEach(function(item){
-										if(item.genericChemicalNameFr != "" && item.genericChemicalNameEn == undefine){
+										if(item.genericChemicalNameFr != "" && ! item.genericChemicalNameEn){
 											item.genericChemicalNameEn = item.genericChemicalNameFr;
 										} 
 									});
