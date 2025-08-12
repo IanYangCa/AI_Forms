@@ -382,24 +382,24 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 				var text = selected.options[selected.selectedIndex].text;
 				sameAsNode.innerHTML = text;
 				contact.sameAsNotifier = false;
-//				contact.lkpContactContextId=$scope.contacts.contact[0].lkpContactContextId;			
-				contact.organizationName=$scope.contacts.contact[0].organizationName;
-				contact.address=$scope.contacts.contact[0].address;
-				contact.city=$scope.contacts.contact[0].city;
-				contact.postalCode=$scope.contacts.contact[0].postalCode;
-				contact.lstCountry=$scope.contacts.contact[0].lstCountry;
-				contact.otherCountry=$scope.contacts.contact[0].otherCountry;
-				contact.country=$scope.contacts.contact[0].country;
-				contact.lstProvince=$scope.contacts.contact[0].lstProvince;
-				contact.lstState=$scope.contacts.contact[0].lstState;
-				contact.region=$scope.contacts.contact[0].region;
-				contact.provinceRegion=$scope.contacts.contact[0].provinceRegion;
-				contact.website=$scope.contacts.contact[0].website;
-				contact.personName=$scope.contacts.contact[0].personName;
-				contact.titleWithinOrganization=$scope.contacts.contact[0].titleWithinOrganization;
-				contact.email=$scope.contacts.contact[0].email;
-				contact.telephoneNumber=$scope.contacts.contact[0].telephoneNumber;
-				contact.faxNumber=$scope.contacts.contact[0].faxNumber;
+				contact.lkpContactContextId=$scope.contacts.contact[contact.sameAs].lkpContactContextId;			
+				contact.organizationName=$scope.contacts.contact[contact.sameAs].organizationName;
+				contact.address=$scope.contacts.contact[contact.sameAs].address;
+				contact.city=$scope.contacts.contact[contact.sameAs].city;
+				contact.postalCode=$scope.contacts.contact[contact.sameAs].postalCode;
+				contact.lstCountry=$scope.contacts.contact[contact.sameAs].lstCountry;
+				contact.otherCountry=$scope.contacts.contact[contact.sameAs].otherCountry;
+				contact.country=$scope.contacts.contact[contact.sameAs].country;
+				contact.lstProvince=$scope.contacts.contact[contact.sameAs].lstProvince;
+				contact.lstState=$scope.contacts.contact[contact.sameAs].lstState;
+				contact.region=$scope.contacts.contact[contact.sameAs].region;
+				contact.provinceRegion=$scope.contacts.contact[contact.sameAs].provinceRegion;
+				contact.website=$scope.contacts.contact[contact.sameAs].website;
+				contact.personName=$scope.contacts.contact[contact.sameAs].personName;
+				contact.titleWithinOrganization=$scope.contacts.contact[contact.sameAs].titleWithinOrganization;
+				contact.email=$scope.contacts.contact[contact.sameAs].email;
+				contact.telephoneNumber=$scope.contacts.contact[contact.sameAs].telephoneNumber;
+				contact.faxNumber=$scope.contacts.contact[contact.sameAs].faxNumber;
 			}
 		}
 		else
@@ -1501,6 +1501,22 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 		$('.limitUpperErrorValidation').val(totalUpperSum/PRECISION);
 	}
 
+	$scope.getRange = function(from, to){
+		console.log("from: " + from + " to: " + to);
+		var results = [];
+		for(var i=0; i < to; i++){
+			var temp = $("#contact_lkpContactContextId_"+i + " option:selected").text();
+			var value = $("#contact_lkpContactContextId_"+i + " option:selected").val();
+			if(value != ""){
+				console.log(i + " selected" + " " + temp);
+				results.push({"id": i, "name": temp});
+			} else {
+				results.push({"id": i, "name": "Contact "+(i+1)});
+			}
+			
+		}
+		return results;
+	}
     //----------------------------END OF IMPORT/EXPORT FUNCTIONS---------------------------------------------------------------------------
 }]);
 //-----------------------RADAR-3313-----------------------
