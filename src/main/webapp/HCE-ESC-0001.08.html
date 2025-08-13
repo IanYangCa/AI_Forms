@@ -233,15 +233,7 @@
 						<p>A question related to regulation, standard or requirement for a consumer product</p>
 					</div>
 					<div class="col-md-12" data-ng-if="submission.lkpCaseSubtypeId == -1">
-						<div class="form-group">
-							<label for="submission_optTestReq">A request for a laboratory test method listed below</label>
-							<select class="form-control" id="submission_optTestReq" name="submission_optTestReq"
-								data-ng-model="submission.optTestReq" >
-									<option value="">Select one</option>
-									<option data-ng-repeat="obj in lstTestReqs"
-										value="{{obj.id}}">{{obj.name}}</option>
-							</select>
-						</div>
+						<p>A request for a laboratory test method listed below</p>
 					</div>
 					<div class="col-md-12" data-ng-if="submission.lkpCaseSubtypeId == 629909">
 						<p>A general question related to consumer products that does not fall into any other category in this list</p>

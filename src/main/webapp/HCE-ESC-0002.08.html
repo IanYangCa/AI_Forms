@@ -238,15 +238,7 @@
 						<p>Une question liée à la réglementation, aux normes ou aux exigences pour un produit de consommation</p>
 					</div>
 					<div class="col-md-12" data-ng-if="submission.lkpCaseSubtypeId == -1">
-						<div class="form-group">
-							<label for="submission_optTestReq">Une demande de méthode d’essai en laboratoire listée ci-dessous</label>
-							<select class="form-control" id="submission_optTestReq" name="submission_optTestReq"
-								data-ng-model="submission.optTestReq" >
-									<option value="">Select one</option>
-									<option data-ng-repeat="obj in lstTestReqsF"
-										value="{{obj.id}}">{{obj.name}}</option>
-							</select>
-						</div>
+						<p>Une demande de méthode d’essai en laboratoire listée ci-dessous</p>
 					</div>
 					<div class="col-md-12" data-ng-if="submission.lkpCaseSubtypeId == 629909">
 						<p>Une question générale liée aux produits de consommation qui ne relève d'aucune autre catégorie de cette liste</p>
