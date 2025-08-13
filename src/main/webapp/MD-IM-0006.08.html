@@ -16,8 +16,10 @@ Produits de santé naturels; Sang; Produits sanguins; Semence; Tissus; Organes; 
 <meta name="dcterms.modified" title="W3CDTF" content="2017-05-16" />		
 		<!-- Meta data-->
 		<!-- Load closure template scripts -->
-		<script type="text/javascript" src="https://www.canada.ca/etc/designs/canada/cdts/gcweb/v4_0_39/cdts/compiled/soyutils.js"></script>
-		<script type="text/javascript" src="https://www.canada.ca/etc/designs/canada/cdts/gcweb/v4_0_39/cdts/compiled/wet-fr.js"></script>
+		<script src="https://www.canada.ca/etc/designs/canada/cdts/gcweb/v5_0_0/wet-boew/js/jquery/2.2.4/jquery.min.js"></script>
+		<script src="https://www.canada.ca/etc/designs/canada/cdts/gcweb/v5_0_0/wet-boew/js/deps/jquery.validate.min.js"></script>
+		<script type="text/javascript" src="https://www.canada.ca/etc/designs/canada/cdts/gcweb/v5_0_0/cdts/compiled/soyutils.js"></script>
+		<script type="text/javascript" src="https://www.canada.ca/etc/designs/canada/cdts/gcweb/v5_0_0/cdts/compiled/wet-en.js"></script>
 
 <link rel="stylesheet" href="css/radarForms.css">
 		<noscript>
@@ -252,8 +254,7 @@ Produits de santé naturels; Sang; Produits sanguins; Semence; Tissus; Organes; 
 									data-ng-change="populateObjectProperty('submitter.lstCountry', 'submitter.country');
                                             resetCountryRelatedFields('submitter.otherCountry', 'submitter.lstProvince', 'submitter.lstState', 'submitter.region', 'submitter.provinceRegion')">
 									<option value="">Sélectionnez un pays</option>
-									<option data-ng-repeat="obj in lstCountriesF"
-										value="{{obj.id}}" data-ng-selected="obj.id == submitter.lstCountry">{{obj.name}}</option>
+									<option data-ng-repeat="obj in lstCountriesF" value="{{obj.id}}" data-ng-selected="obj.id == submitter.lstCountry" >{{obj.name}}</option>
 								</select>
 							</div>
 						</div>
@@ -279,7 +280,7 @@ Produits de santé naturels; Sang; Produits sanguins; Semence; Tissus; Organes; 
 										data-ng-model="submitter.lstState"
 										data-ng-change="populateObjectProperty('submitter.lstState', 'submitter.provinceRegion')">
 										<option value="">Sélectionnez un état</option>
-										<option data-ng-repeat="obj in lstStatesF" value="{{obj.id}}">{{obj.name}}</option>
+										<option data-ng-repeat="obj in lstStatesF" value="{{obj.id}}" data-ng-selected="obj.id==submitter.lstState">{{obj.name}}</option>
 									</select>
 								</div>
 								<div data-ng-show="submitter.lstCountry=='Autre'">
@@ -1335,6 +1336,7 @@ Produits de santé naturels; Sang; Produits sanguins; Semence; Tissus; Organes; 
                                                              resetCountryRelatedFieldsNgRepeatSection('devices.device.manufacturer',$index,sectionIndex,'otherCountry.lstProvince.lstState.region.provinceRegion')"
 													data-ng-options="obj.id as obj.name for obj in lstCountriesF">
 													<option value="">Sélectionnez un pays</option>
+													<option data-ng-repeat="obj in lstCountriesF" value="{{obj.id}}" data-ng-selected="obj.id == device.manufacturer.lstCountry" >{{obj.name}}</option>
 												</select>
 											</div>
 										</div>
@@ -1367,8 +1369,8 @@ Produits de santé naturels; Sang; Produits sanguins; Semence; Tissus; Organes; 
 														data-ng-model="device.manufacturer.lstProvince"
 														data-ng-change="populateObjectPropertyNgRepeatSection('devices.device.manufacturer',$index,sectionIndex,'provinceRegion',device.manufacturer.lstProvince)"
 														data-ng-options="obj.id as obj.name for obj in lstProvincesF">
-														<option value="">Sélectionnez une province ou un
-															territoire</option>
+														<option value="">Sélectionnez une province ou un territoire</option>
+														<option data-ng-repeat="obj in lstProvincesF" value="{{obj.id}}" data-ng-selected="obj.id == device.manufacturer.lstProvince" >{{obj.name}}</option>
 													</select>
 												</div>
 												<div
@@ -1381,6 +1383,7 @@ Produits de santé naturels; Sang; Produits sanguins; Semence; Tissus; Organes; 
 														data-ng-change="populateObjectPropertyNgRepeatSection('devices.device.manufacturer',$index,sectionIndex,'provinceRegion',device.manufacturer.lstState)"
 														data-ng-options="obj.id as obj.name for obj in lstStatesF">
 														<option value="">Sélectionnez un état</option>
+														<option data-ng-repeat="obj in lstStatesF" value="{{obj.id}}" data-ng-selected="obj.id == device.manufacturer.lstState" >{{obj.name}}</option>
 													</select>
 												</div>
 											</div>
@@ -1663,6 +1666,7 @@ Produits de santé naturels; Sang; Produits sanguins; Semence; Tissus; Organes; 
                                                              resetCountryRelatedFieldsNgRepeatSection('devices.device.retailer',$index,sectionIndex,'otherCountry.lstProvince.lstState.region.provinceRegion')"
 													data-ng-options="obj.id as obj.name for obj in lstCountriesF">
 													<option value="">Sélectionnez un pays</option>
+													<option data-ng-repeat="obj in lstCountriesF" value="{{obj.id}}" data-ng-selected="obj.id == device.retailer.lstCountry" >{{obj.name}}</option>
 												</select>
 											</div>
 										</div>
@@ -1686,7 +1690,7 @@ Produits de santé naturels; Sang; Produits sanguins; Semence; Tissus; Organes; 
 														</div>
 													</div>
 												</div>
-												<div data-ng-show="device.retailer.lstCountry=='Canada'">
+												<div data-ng-if="device.retailer.lstCountry=='Canada'">
 													<label for="retailer_lstProvince_{{$index}}"><span
 														class="field-name">Province</span></label> <select
 														class="form-control" id="retailer_lstProvince_{{$index}}"
@@ -1694,8 +1698,8 @@ Produits de santé naturels; Sang; Produits sanguins; Semence; Tissus; Organes; 
 														data-ng-model="device.retailer.lstProvince"
 														data-ng-change="populateObjectPropertyNgRepeatSection('devices.device.retailer',$index,sectionIndex,'provinceRegion',device.retailer.lstProvince)"
 														data-ng-options="obj.id as obj.name for obj in lstProvincesF">
-														<option value="">Sélectionnez une province ou un
-															territoire</option>
+														<option value="">Sélectionnez une province ou un territoire</option>
+														<option data-ng-repeat="obj in lstProvincesF" value="{{obj.id}}" data-ng-selected="obj.id == device.retailer.lstProvince" >{{obj.name}}</option>
 													</select>
 												</div>
 												<div data-ng-show="device.retailer.lstCountry=='États-Unis'">
@@ -1707,6 +1711,7 @@ Produits de santé naturels; Sang; Produits sanguins; Semence; Tissus; Organes; 
 														data-ng-change="populateObjectPropertyNgRepeatSection('devices.device.retailer',$index,sectionIndex,'provinceRegion',device.retailer.lstState)"
 														data-ng-options="obj.id as obj.name for obj in lstStatesF">
 														<option value="">Sélectionnez un état</option>
+														<option data-ng-repeat="obj in lstStatesF" value="{{obj.id}}" data-ng-selected="obj.id == device.retailer.lstState" >{{obj.name}}</option>
 													</select>
 												</div>
 											</div>
@@ -1886,7 +1891,7 @@ Produits de santé naturels; Sang; Produits sanguins; Semence; Tissus; Organes; 
 				var defPreFooter = document.getElementById("def-preFooter");
 				defPreFooter.outerHTML = wet.builder.preFooter({
 					cdnEnv: "prod",
-					dateModified : "2024-06-20"
+					dateModified : "2025-05-12"
 				});
 			</script>
 		</main>
@@ -1919,10 +1924,18 @@ Produits de santé naturels; Sang; Produits sanguins; Semence; Tissus; Organes; 
 <script src="js/elastic/elastic.js"></script>
 <script>
 $(".wb-frmvld").on("wb-ready.wb-frmvld", function (event) {
-	  var language = $( "html" ).attr("lang");
-	validateDeviceCaseNumber("0", "Mauvais format pour ce champ. Utilisez ce format: ex. 2014-000001.");
-	validateEmail('emailValidation', language);
-	validateMaxDate('maxDate', "Cette date ne peut pas être dans l’avenir");
+// 	  var language = $( "html" ).attr("lang");
+// 	validateDeviceCaseNumber("0", "Mauvais format pour ce champ. Utilisez ce format: ex. 2014-000001.");
+// 	validateEmail('emailValidation', language);
+// 	validateMaxDate('maxDate', "Cette date ne peut pas être dans l’avenir");
+});
+$(document).ready(function(){
+	setTimeout(function() {
+		  var language = $( "html" ).attr("lang");
+			validateDeviceCaseNumber("0", "Mauvais format pour ce champ. Utilisez ce format: ex. 2014-000001.");
+			validateEmail('emailValidation', language);
+			validateMaxDate('maxDate', "Cette date ne peut pas être dans l’avenir");
+	}, 3000);
 });
 </script>
 <!--<![endif]-->
