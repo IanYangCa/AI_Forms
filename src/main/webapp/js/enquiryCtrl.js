@@ -467,9 +467,9 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 		];
 
 	$scope.lstProgrammeConsumer = [
-		{"id":"629907", "name":"Information"},
+		{"id":"732000", "name":"Documentation Request"},
 		{"id":"629910", "name":"Recalls"},
-		{"id":"629909", "name":"Other "},
+		{"id":"629909", "name":"General Information Request"},
 		{"id":"629911", "name":"Regulatory Requirements/Standards"},
 		{"id":"-1", "name":"Test Method Request"},
 		{"id":"725001", "name":"Cosmetic Question"},
@@ -478,9 +478,9 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 		{"id":"725002", "name":"Product Labelling Question"}
 	];
 	$scope.lstProgrammeConsumerF = [
-		{"id":"629907", "name":"Information"},
+		{"id":"732000", "name":"Demande de documentation"},
 		{"id":"629910", "name":"Rappels"},
-		{"id":"629909", "name":"Autre"},
+		{"id":"629909", "name":"Demande d'informations générales"},
 		{"id":"629911", "name":"Exigences réglementaires / normes"},
 		{"id":"-1", "name":"Test Method Request"},
 		{"id":"725001", "name":"Cosmetic Question"},
@@ -642,9 +642,48 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 	$scope.lstDocumentTypesFoodF= [
 		{"id": "52023", "name": "Correspondance"},                
 		{"id": "52089", "name": "Autres documents"}
-		];	
+		];
 
-	//----------------------------END OF LIST----------------------------------------------------------------------------------------
+	$scope.lstCosmeticQs = [
+		{"id":"1", "name":"General Cosmetic Enquiry"},
+		{"id":"2", "name":"Cosmetic Notification Follow-up"}
+	];
+	$scope.lstCosmeticQsF = [
+		{"id":"1", "name":"Question générale sur les cosmétiques"},
+		{"id":"2", "name":"Suivi sur une déclaration de cosmétique"}
+	];
+
+	$scope.lstDocumentReqs = [
+		{"id:":"1","name":"	Advanced Notice of Importation (ANI)"},
+		{"id:":"2","name":"Children’s Sleepwear Flammability Guidelines"},
+		{"id:":"3","name":"Corded Window Covering Related Documents"},
+		{"id:":"4","name":"Instrument Choice Framework"},
+		{"id:":"5","name":"Importing, exporting or transhipping consumer products and cosmetics for commercial purposes"},
+		{"id:":"6","name":"Risk Assessment Framework"},
+		{"id:":"7","name":"Industry Guide to Second-hand Products"},
+		{"id:":"8","name":"Toys Age Classification Guidelines"},
+		{"id:":"9","name":"Other"}
+	];
+	$scope.lstDocumentReqsF = [
+		{"id:":"1","name":"	Préavis d’importation"},
+		{"id:":"2","name":"Vêtements de nuit pour enfants : Lignes directrices concernant les exigences en matière d’inflammabilité"},
+		{"id:":"3","name":"Documents relatifs aux couvre fenêtres à cordes"},
+		{"id:":"4","name":"Cadre régissant le choix des instruments"},
+		{"id:":"5","name":"L'importation, l'exportation ou le transbordement de produits de consommation et de cosmétiques à des fins commerciales"},
+		{"id:":"6","name":"Cadre d'évaluation des risques"},
+		{"id:":"7","name":"Guide destiné à l'industrie sur les produits usagés"},
+		{"id:":"8","name":"Guide de classification par âge pour les jouets"},
+		{"id:":"9","name":"Autre"}
+	];
+	
+	$scope.lstTestReqs = [
+		{"id":"","name":""}
+	];
+	$scope.lstTestReqsF = [
+		{"id":"","name":""}
+	];
+
+		//----------------------------END OF LIST----------------------------------------------------------------------------------------
 
 	//----------------------------START OF HANDLING REPORT SECTION---------------------------------------------------------------------------
 
@@ -784,6 +823,11 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 			$scope.exportModel();
 		};
 	};
+	$scope.checkPoint = function(ele, value){
+		console.log("check me");
+		return true;
+	};
+
 	//----------------------------END OF IMPORT/EXPORT FUNCTIONS---------------------------------------------------------------------------
 }]);
 function validateTotalNumberDocuments(groupClassName,errorMessage) {

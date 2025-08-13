@@ -117,8 +117,7 @@
 			enctype="multipart/form-data" accept-charset="UTF-8"
 			autocomplete="off" novalidate data-ng-submit="submitForm()">
 			<p>
-				<small>Protected when completed and received by Health
-					Canada. Treasury Board Secretariat Government Security Policy.</small>
+				<small>Protected when completed and received by Health Canada in accordance with the <a href="https://www.tbs-sct.canada.ca/pol/doc-eng.aspx?id=16578" target="blank">Policy on Government Security</a> from the Treasury Board Secretariat.</small>
 			</p>
 			<div class="report">
 				<h2>Submission - Section 1</h2>
@@ -126,6 +125,10 @@
 					<small>To use this form you must identify for which Health Canada Program this enquiry is intended for and the type of enquiry:
 					</small>
 				</p>
+						<a href="https://www.canada.ca/en/health-canada/services/consumer-product-safety/report-incident.html" target="blank">Consumer Product Safety</a>
+						<ul><li>
+						For questions and information related to toys, childcare articles, household products, baby products, cosmetics, consumer chemicals, textiles, sport or garden products, second-hand products or consumer goods. 
+						</li></ul>
 						Food Directorate
 						<ul>
 						<li><small>Pre-market Food Submission Enquiry - For questions related to submissions to the Food Directorate (e.g. food additives, infant formulas, human milk fortifiers, novel foods, supplemented foods, caffeinated energy drinks, foods for special dietary use, etc.). Questions will be send to the Submission Management and Information Unit (SMIU).</small></li>
@@ -172,8 +175,80 @@
 						</div>
 					</div>
 				</div>
-				<div class="row form-group" data-ng-if="submission.lkpCaseSubtypeId == -1">
-					 <div class="col-md-12">
+				<div class="row" data-ng-show="submission.prgrmId == 1 && submission.lkpCaseSubtypeId != 0">
+					<div class="col-md-12" data-ng-if="submission.lkpCaseSubtypeId == 725001">
+						<div class="form-group">
+							<label for="">A question related to a cosmetic</label>
+							<select class="form-control" id="submission_optCosmeticQs" name="submission_lkpCaseSubtypeId"
+								data-ng-model="submission.optCosmeticQ" >
+									<option value="">Select one</option>
+									<option data-ng-repeat="obj in lstCosmeticQs"
+										value="{{obj.id}}">{{obj.name}}</option>
+							</select>
+						</div>
+					</div>
+					<div class="col-md-12" data-ng-if="submission.lkpCaseSubtypeId == 725001 && submission.optCosmeticQ == 1">
+						<p>A general question, such as those related to requirements outlined in the Cosmetic Regulations, including notification or labelling, ingredient and/or classification. To submit a complaint about a cosmetic, please complete the <a href="https://www.canada.ca/en/health-canada/services/consumer-product-safety/report-incident.html" target="blank">incident form</a>.
+ 						</p>
+					</div>
+					<div class="col-md-12" data-ng-if="submission.lkpCaseSubtypeId == 725001 && submission.optCosmeticQ == 2">
+						<p>A question related to a cosmetic notification submitted to Health Canada, a change in name and/or address, a discontinuation, or reporting technical issues with the online cosmetic notification form.
+ 						</p>
+					</div>
+					<div class="col-md-12" data-ng-if="submission.lkpCaseSubtypeId == 732000">
+			            <fieldset class="checkboxFieldset">    
+			                <legend>
+			                    <span class="field-name">A request for a document listed below</span>
+			                </legend>
+			                <div data-ng-repeat="item in lstDocumentReqs" >
+			                  <div class="col-md-12">
+							    <input type="checkbox" data-ng-model="item.isSelected" id="docReqs_{{$index}}" name="docReqs"
+							           data-ng-value="{{item.id}}" >
+								  <label for="docReqs_{{$index}}" class="alignCheckboxLabel">{{item.name}} </label>
+							  </div>
+							</div>
+			            </fieldset>
+						<div class="col-md-12" data-ng-show="lstDocumentReqs[8].isSelected && checkPoint(lstDocumentRegs[8],'')">
+							<div class="form-group">
+								<label for="submission_optDocumentOther" class="required"><span class="field-name">Other documentation</span></label>
+								<input type="text" class="form-control" name="submission_optDocumentOther" id="submission_optDocumentOther" data-ng-model="submission.optDocumentOther">
+							</div>
+							<br/>
+						</div>
+					</div>
+					<div class="col-md-12" data-ng-if="submission.lkpCaseSubtypeId == 629905">
+						<p>A question related to products stopped at border crossing or requirements for products to enter into Canada</p>
+					</div>
+					<div class="col-md-12" data-ng-if="submission.lkpCaseSubtypeId == 725002">
+						<p>A question related to existing product labelling or labelling requirements</p>
+					</div>
+					<div class="col-md-12" data-ng-if="submission.lkpCaseSubtypeId == 629910">
+						<p>A question related to a recalled product. Recalls are carried out to remove consumer products that may pose a risk such as a danger to human health or safety</p>
+						<div class="form-group">
+							<label for="submission.recallIdNo">Recall Identification number </label>
+							<input type="number" class="form-control" name="submission_recallIdNo" id="submission_recallIdNo" data-ng-model="submission.recallIdNo">
+						</div>
+					</div>
+					<div class="col-md-12" data-ng-if="submission.lkpCaseSubtypeId == 629911">
+						<p>A question related to regulation, standard or requirement for a consumer product</p>
+					</div>
+					<div class="col-md-12" data-ng-if="submission.lkpCaseSubtypeId == -1">
+						<div class="form-group">
+							<label for="submission_optTestReq">A request for a laboratory test method listed below</label>
+							<select class="form-control" id="submission_optTestReq" name="submission_optTestReq"
+								data-ng-model="submission.optTestReq" >
+									<option value="">Select one</option>
+									<option data-ng-repeat="obj in lstTestReqs"
+										value="{{obj.id}}">{{obj.name}}</option>
+							</select>
+						</div>
+					</div>
+					<div class="col-md-12" data-ng-if="submission.lkpCaseSubtypeId == 629909">
+						<p>A general question related to consumer products that does not fall into any other category in this list</p>
+					</div>
+				</div>
+					<div class="row form-group" data-ng-if="submission.lkpCaseSubtypeId == -1">
+					 	<div class="col-md-12">
 			            <fieldset class="checkboxFieldset">    
 			                <legend class="required" data-ng-if="!isDiscontinueSale()">
 			                    <span class="field-name">Chemistry</span>
@@ -181,36 +256,33 @@
 			                </legend>
 			                <div data-ng-repeat="item in lstTestMethodChemistrys" style="font-size:75%;">
 			                  <div class="col-md-12">
-							    <input type="checkbox" 
-							           data-ng-model="item.isSelected"
-							           id="testMethodChemistry_{{$index}}"
-							           name="testMethods"  required
+							    <input type="checkbox" data-ng-model="item.isSelected" id="testMethodChemistry_{{$index}}" name="testMethods"
 							           data-ng-value="{{item.id}}" >
 								  <label for="testMethodChemistry_{{$index}}" class="alignCheckboxLabel">{{item.name}}
 								  </label>
 							  </div>
 							</div>
 			            </fieldset>
-		        	</div>
-					 <div class="col-md-12">
-			            <fieldset class="checkboxFieldset">    
-			                <legend class="required">
-			                    <span class="field-name">Or Flammability</span>
-			                </legend>
-			                <div data-ng-repeat="item in lstTestMethodFlammabilitys" style="font-size:75%;">
-			                  <div class="col-md-12">
-							    <input type="checkbox" 
-							           data-ng-model="item.isSelected"
-							           id="testMethodFlammability_{{$index}}"
-							           name="testMethods"  required
-							           data-ng-value="{{item.id}}" >
-								  <label for="testMethodFlammability_{{$index}}" class="alignCheckboxLabel">{{item.name}}
-								  </label>
-							  </div>
-							</div>
-			            </fieldset>
-		        	</div>
-					 <div class="col-md-12">
+		        		</div>
+					 	<div class="col-md-12">
+			            	<fieldset class="checkboxFieldset">    
+				                <legend class="required">
+				                    <span class="field-name">Or Flammability</span>
+				                </legend>
+				                <div data-ng-repeat="item in lstTestMethodFlammabilitys" style="font-size:75%;">
+				                  <div class="col-md-12">
+								    <input type="checkbox" 
+								           data-ng-model="item.isSelected"
+								           id="testMethodFlammability_{{$index}}"
+								           name="testMethods"  required
+								           data-ng-value="{{item.id}}" >
+									  <label for="testMethodFlammability_{{$index}}" class="alignCheckboxLabel">{{item.name}}
+									  </label>
+								  </div>
+								</div>
+				            </fieldset>
+			        	</div>
+						 <div class="col-md-12">
 			            <fieldset class="checkboxFieldset">    
 			                <legend class="required">
 			                    <span class="field-name">Or Mechanical</span>
@@ -228,17 +300,16 @@
 							</div>
 			            </fieldset>
 		        	</div>
-		        	<div ><br></div>
-		        </div>
+		        		<div ><br></div>
+		        	</div>
 				
 				<div class="row">
 					<div class="col-md-6 pull-left">
 						<div class="form-group">
-							<label for="report_hasRelatedCase" class="required"><span
-								class="field-name"> Is this question a follow up to a previous case or enquiry? </span> <strong class="required">(required)</strong></label> <select
-								class="form-control" id="report_hasRelatedCase" aria-required="true"
-								name="report_hasRelatedCase" data-ng-model="report.hasRelatedCase" 
-								required>
+							<label for="report_hasRelatedCase">
+								<span class="field-name"> Is this question a follow up to a previous case or enquiry? </span> </label> 
+							<select class="form-control" id="report_hasRelatedCase" aria-required="true"
+								name="report_hasRelatedCase" data-ng-model="report.hasRelatedCase" required>
 								<option value="">Select Yes or No</option>
 								<option data-ng-repeat="obj in lstHasRelatedCase" value="{{obj.id}}">{{obj.name}}</option>
 							</select>

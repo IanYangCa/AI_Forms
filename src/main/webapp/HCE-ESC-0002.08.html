@@ -112,15 +112,14 @@
 		</div>
 	</div>
 	<main role="main" property="mainContentOfPage" class="container">
-	<h1 property="name" id="wb-cont">Formulaire d'enquête</h1>
+	<h1 property="name" id="wb-cont">Formulaire de requête</h1>
 	<div class="wb-frmvld" data-common-message-display data-set-text-enq>
 
 		<form role="form" name="hcform" action="#" method="post" id="hcform"
 			enctype="multipart/form-data" accept-charset="UTF-8"
 			autocomplete="off" novalidate data-ng-submit="submitForm()">
 			<p>
-				<small>Protégé une fois rempli et soumis à Santé Canada.
-					Politique sur la sécurité, du Secrétariat du Conseil du Trésor.</small>
+				<small>Protégé une fois rempli et soumis à Santé Canada conformément à la <a href="https://www.tbs-sct.canada.ca/pol/doc-fra.aspx?id=16578" target="blank">Politique sur la sécurité du gouvernement</a> du Secrétariat du Conseil du Trésor.</small>
 			</p>
 			<div class="report">
 				<h2>Soumission - Section 1</h2>
@@ -128,6 +127,10 @@
 					<small>Pour utiliser ce formulaire, vous devez indiquer à quel programme de Santé Canada cette demande est destinée et le type de demande :
 					</small>
 				</p>
+				    <a href="https://www.canada.ca/fr/sante-canada/services/securite-produits-consommation/signaler-incident.html" target="blank">Sécurité des produits de consommation</a>
+				    <ul><li>
+				    Pour des questions et des informations relatives aux jouets, aux articles de soins pour enfants, aux produits ménagers, aux produits pour bébés, aux cosmétiques, aux produits chimiques de consommation, aux textiles, aux produits de sport ou de jardin, aux produits usagés ou aux biens de consommation.
+				    </li></ul>
 					Direction des aliments
 					<ul>
 					<li><small>Demande de renseignements sur les soumissions préalables à la mise en marché des aliments - Pour les questions relatives aux soumissions à la Direction des aliments (p. ex. additifs alimentaires, préparations pour nourrissons, fortifiants du lait maternel, nouveaux aliments, aliments complémentaires, boissons énergisantes à base de caféine et aliments diététiques spéciaux). Les questions seront envoyées à l'Unité de la gestion de l’Information (UGDI).</small></li>
@@ -175,9 +178,81 @@
 							</div>
 						</div>
 					</div>
-
-
 				</div>
+
+				<div class="row" data-ng-show="submission.prgrmId == 1 && submission.lkpCaseSubtypeId != 0">
+					<div class="col-md-12" data-ng-if="submission.lkpCaseSubtypeId == 725001">
+						<div class="form-group">
+							<label for="">Question générale sur les cosmétiques</label>
+							<select class="form-control" id="submission_optCosmeticQs" name="submission_lkpCaseSubtypeId"
+								data-ng-model="submission.optCosmeticQ" >
+									<option value="">sélectionnez-en un</option>
+									<option data-ng-repeat="obj in lstCosmeticQsF"
+										value="{{obj.id}}">{{obj.name}}</option>
+							</select>
+						</div>
+					</div>
+					<div class="col-md-12" data-ng-if="submission.lkpCaseSubtypeId == 725001 && submission.optCosmeticQ == 1">
+						<p>Une question générale, telle que celles liées aux exigences décrites dans les Règlements sur les cosmétiques, y compris la déclaration ou l'étiquetage, les ingrédients et/ou la classification. Pour soumettre une plainte concernant un cosmétique, veuillez remplir le <a href="https://www.canada.ca/fr/sante-canada/services/securite-produits-consommation/signaler-incident.html" target="blank">formulaire d'incident</a>.
+ 						</p>
+					</div>
+					<div class="col-md-12" data-ng-if="submission.lkpCaseSubtypeId == 725001 && submission.optCosmeticQ == 2">
+						<p>Une question liée à une déclaration de cosmétique soumise à Santé Canada, un changement de nom et/ou d'adresse, un arrêt de vente, ou la signalisation de problèmes techniques avec le formulaire de déclaration de cosmétique en ligne.
+ 						</p>
+					</div>
+					<div class="col-md-12" data-ng-if="submission.lkpCaseSubtypeId == 732000">
+			            <fieldset class="checkboxFieldset">    
+			                <legend>
+			                    <span class="field-name">Une demande de document listé ci-dessous</span>
+			                </legend>
+			                <div data-ng-repeat="item in lstDocumentReqsF" >
+			                  <div class="col-md-12">
+							    <input type="checkbox" data-ng-model="item.isSelected" id="docReqs_{{$index}}" name="docReqs"
+							           data-ng-value="{{item.id}}" >
+								  <label for="docReqs_{{$index}}" class="alignCheckboxLabel">{{item.name}} </label>
+							  </div>
+							</div>
+			            </fieldset>
+						<div class="col-md-12" data-ng-show="lstDocumentReqs[8].isSelected && checkPoint(lstDocumentRegs[8],'')">
+							<div class="form-group">
+								<label for="submission_optDocumentOther" class="required"><span class="field-name">Autre document</span></label>
+								<input type="text" class="form-control" name="submission_optDocumentOther" id="submission_optDocumentOther" data-ng-model="submission.optDocumentOther">
+							</div>
+							<br/>
+						</div>
+					</div>
+					<div class="col-md-12" data-ng-if="submission.lkpCaseSubtypeId == 629905">
+						<p>Une question liée aux produits arrêtés à la frontière ou aux exigences pour que les produits entrent au Canada</p>
+					</div>
+					<div class="col-md-12" data-ng-if="submission.lkpCaseSubtypeId == 725002">
+						<p>Une question liée à l'étiquetage des produits existants ou aux exigences d'étiquetage</p>
+					</div>
+					<div class="col-md-12" data-ng-if="submission.lkpCaseSubtypeId == 629910">
+						<p>Une question liée à un produit rappelé. Les rappels sont effectués pour retirer les produits de consommation qui peuvent présenter un risque tel qu'un danger pour la santé ou la sécurité humaine.</p>
+						<div class="form-group">
+							<label for="submission.recallIdNo">Numéro d’identification du rappel</label>
+							<input type="number" class="form-control" name="submission_recallIdNo" id="submission_recallIdNo" data-ng-model="submission.recallIdNo">
+						</div>
+					</div>
+					<div class="col-md-12" data-ng-if="submission.lkpCaseSubtypeId == 629911">
+						<p>Une question liée à la réglementation, aux normes ou aux exigences pour un produit de consommation</p>
+					</div>
+					<div class="col-md-12" data-ng-if="submission.lkpCaseSubtypeId == -1">
+						<div class="form-group">
+							<label for="submission_optTestReq">Une demande de méthode d’essai en laboratoire listée ci-dessous</label>
+							<select class="form-control" id="submission_optTestReq" name="submission_optTestReq"
+								data-ng-model="submission.optTestReq" >
+									<option value="">Select one</option>
+									<option data-ng-repeat="obj in lstTestReqsF"
+										value="{{obj.id}}">{{obj.name}}</option>
+							</select>
+						</div>
+					</div>
+					<div class="col-md-12" data-ng-if="submission.lkpCaseSubtypeId == 629909">
+						<p>Une question générale liée aux produits de consommation qui ne relève d'aucune autre catégorie de cette liste</p>
+					</div>
+				</div>
+				
 				<div class="row form-group" data-ng-if="submission.lkpCaseSubtypeId == -1">
 					 <div class="col-md-12">
 			            <fieldset class="checkboxFieldset">    
@@ -240,9 +315,9 @@
 				<div class="row">
 					<div class="col-md-6 pull-left">
 						<div class="form-group">
-							<label for="report_hasRelatedCase" class="required" ><span
+							<label for="report_hasRelatedCase"><span
 								class="field-name"> S'agit-il d'un suivi d’un cas ou d'une demande d'information préexistante? </span> 
-								<strong class="required">(obligatoire)</strong></label>
+								</label>
 							<select class="form-control" id="report_hasRelatedCase" aria-required="true"
 								name="report_hasRelatedCase" data-ng-model="report.hasRelatedCase"
 								required>
