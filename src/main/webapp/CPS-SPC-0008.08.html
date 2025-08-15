@@ -678,8 +678,7 @@
 							<span data-ng-if="$index > 0">
 								<label for="contact_sameAs_{{$index}}" >&#160;Même que</label>
 								<select type="checkbox" id="contact_sameAs_{{$index}}"  name="contact_sameAs_{{$index}}" data-ng-model="contact.sameAs" data-ng-change="sameNotifierChange($index,submitter,contact)"
-								 data-ng-options="obj.id as obj.name for obj in getRange(1,$index)"
-								>
+								 data-ng-options="obj.id as obj.name for obj in getRanges($index)" >
 								<option value="">Sélectionnez personne-ressource</option>
 								</select>
 							</span>
@@ -687,7 +686,7 @@
 							<div class="col-md-6 "> 
 								<div class="form-group"><label for="contact_lkpContactContextId_{{$index}}" class="required"> <span class="field-name">Type de personne-ressource</span> <strong class="required">(obligatoire)</strong></label>
 					    			<select class="form-control contactType_validation contact_type" id="contact_lkpContactContextId_{{$index}}" name="contact_lkpContactContextId_{{$index}}"
-					    					data-ng-model="contact.lkpContactContextId"
+					    					data-ng-model="contact.lkpContactContextId"  data-ng-change="updateOptions($index)"
 					    					data-ng-options="obj.id as obj.name for obj in lstContactTypesF_cn" required>
 					  						<option value="">Sélectionnez un type de personne-ressource</option>
 									</select>

@@ -3540,26 +3540,20 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 	                                return value;
 	                            });
 							
-                          
-                        scope.$apply(function () {
-                        	
-                            // Set repeat blocks
-                            for (var name in scope.repeatSections) {
-                                var sectionNames = scope.repeatSections[name];
-                                var repeater = getArbitraryProperty(scope, sectionNames);
-                                var newData = getArbitraryProperty(jsonDoc, sectionNames);
-                                repeater.splice(0,repeater.length);
-                                for (var item in newData) {
-                                    var tyco = newData[item];
-                                    repeater.push(newData[item]);
-                                }
-                            }
-                        });
+                         scope.$apply(function () {
+							// Set repeat blocks
+							for (var name in scope.repeatSections) {
+							    var sectionNames = scope.repeatSections[name];
+							    var repeater = getArbitraryProperty(scope, sectionNames);
+							    var newData = getArbitraryProperty(jsonDoc, sectionNames);
+							    repeater.splice(0,repeater.length);
+							    for (var item in newData) {
+							        var tyco = newData[item];
+							        repeater.push(newData[item]);
+							    }
+							}
 
-                        scope.$digest(); 
-
-                        scope.$apply(function () {
-                        	//processing load data from file cause problem
+							                        	//processing load data from file cause problem
                         	if(jsonDoc && jsonDoc.claims != undefined && jsonDoc.claims != null){
                         		jsonDoc.claims.claim.forEach(
                         				function(item){
@@ -3683,17 +3677,32 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 											item.genericChemicalNameFr = item.genericChemicalNameEn;
 										} 
 									});
+									scope.contacts.contact.forEach(function(contact,index){
+										scope.lstContactTypes_cn.forEach(function(item){
+											if(item.id == contact.lkpContactContextId){
+												scope.options[index].name = item.name;
+											}
+										});
+									});
 								} else {
 									scope.ingredients.ingredient.forEach(function(item){
 										if(item.genericChemicalNameFr != "" && ! item.genericChemicalNameEn){
 											item.genericChemicalNameEn = item.genericChemicalNameFr;
 										} 
 									});
+									scope.contacts.contact.forEach(function(contact,index){
+										scope.lstContactTypes_cn.forEach(function(item){
+											if(item.id == contact.lkpContactContextId){
+												scope.options[index].name = item.name;
+											}
+										});
+									});
 								}
 							}
 							thisTemp.updateCheckBoxValue(scope, checkBoxArrays);
 						});
 
+//						scope.$digest(); 
 
 	                        // This message is only used for update of medical
 							// forms to inform the user of the reportType id
@@ -3748,7 +3757,7 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 								scope.informationBoxTitle = language == 'fr' ? "Avertissement" : "Warning";
 								alertMsg2 = alertMsg2 + extra_msg;
 								scope.alertMsgs = alertMsg2.split("<br>");
-								scope.$apply();
+//								scope.$apply();
 								wb.doc.trigger( "open.wb-lbx", [ [ { src: "#importAlertPopup", type: "inline"} ],true ]);
 								scope.skipTo = 2;
     						}
@@ -5118,7 +5127,10 @@ function hasFullPostalAddress(index){
 		provinceStateString = $("#contact_lstProvince_"+index)[0].selectedOptions[0].text.trim();
 	}
 	if(countryString == "United States" || countryString == "États-Unis"){
-		provinceStateString = $("#contact_lstState_"+index)[0].selectedOptions[0].text.trim();
+		var temp = $("#contact_lstState_"+index)[0].selectedOptions[0];
+		if(temp && temp.text){
+			provinceStateString = temp.text.trim();
+		}
 	}
 	if(countryString =="Other" ||  countryString == "Autre"){
 		countryString = $("#contact_otherCountry_"+index)[0].value.trim();

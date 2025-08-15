@@ -640,7 +640,7 @@
 					name="invalidCountryMsg" readonly
 					id="invalidCountryMsg"/>
 
-    		<div class="panel panel-primary" data-ng-repeat="contact in contacts.contact track by $index" data-on-finish-render-contacts>
+    		<div class="panel panel-primary" data-ng-repeat="contact in contacts.contact track by $index" >
 	   			<div class="panel-heading"><h3 class="panel-title">Contact {{$index + 1}} </h3></div>
 	   			<div class="panel-body">
 	   				<div class="row">
@@ -656,10 +656,9 @@
 									
 							<span data-ng-if="$index > 0">
 								<label for="contact_sameAs_{{$index}}" >&#160;Same as</label>
-								<select type="checkbox" id="contact_sameAs_{{$index}}"  name="contact_sameAs_{{$index}}" data-ng-model="contact.sameAs" data-ng-change="sameNotifierChange($index,submitter,contact)"
-								 data-ng-options="obj.id as obj.name for obj in getRange(1,$index)"
-								>
-								<option value="">Select contact</option>
+								<select type="checkbox" id="contact_sameAs_{{$index}}"  name="contact_sameAs_{{$index}}" data-ng-model="contact.sameAs" data-ng-change="sameNotifierChange($index,submitter,contact)" >
+									<option value="">Select contact</option>
+		  							<option data-ng-repeat="obj in getRanges($index)" value="{{obj.id}}">{{obj.name}}</option>
 								</select>
 							</span>
 							
@@ -667,7 +666,7 @@
 						<div class="col-md-6 "> 
 							<div class="form-group"><label for="contact_lkpContactContextId_{{$index}}" class="required"><span class="field-name">Contact Type</span> <strong class="required">(required)</strong></label>
 				    			 <select class="form-control contactType_validation contact_type" id="contact_lkpContactContextId_{{$index}}" name="contact_lkpContactContextId_{{$index}}"
-				    					 data-ng-model="contact.lkpContactContextId"
+				    					 data-ng-model="contact.lkpContactContextId"  data-ng-change="updateOptions($index)"
 				    					 data-ng-options="obj.id as obj.name for obj in lstContactTypes_cn" required>
 				  						 <option value="">Select Contact Type</option>
 								 </select>

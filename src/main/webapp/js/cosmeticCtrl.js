@@ -134,8 +134,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 	    $scope.caseNoTemp=mapLstNo["caseNo"];
 	    $scope.formIdTemp=mapLstNo["formId"];
 		$scope.validateIngredientDuplicated="";
-
-
+		$scope.options = [{id: 1, name: 'Contact 1'}, {id: 2, name: 'Contact 2'}, {id: 3, name: 'Contact 3'}, {id: 4, name: 'Contact 4'}, {id: 5, name: 'Contact 5'}, {id: 6, name: 'Contact 6'}, {id: 7, name: 'Contact 7'}, {id: 8, name: 'Contact 8'}, {id: 9, name: 'Contact 9'}, {id: 10, name: 'Contact 10'}];
 
     if(angular.element('#caseNoSubmissionNo').length)
 	   	{
@@ -377,29 +376,25 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 				contact.telephoneNumber=submitter.telephoneNumber;
 				contact.faxNumber=submitter.faxNumber;
 			} else {
-				var sameAsNode = document.getElementById("sameAs_" + index);
-				var selected = document.getElementById("contact_lkpContactContextId_0");
-				var text = selected.options[selected.selectedIndex].text;
-				sameAsNode.innerHTML = text;
 				contact.sameAsNotifier = false;
-				contact.lkpContactContextId=$scope.contacts.contact[contact.sameAs].lkpContactContextId;			
-				contact.organizationName=$scope.contacts.contact[contact.sameAs].organizationName;
-				contact.address=$scope.contacts.contact[contact.sameAs].address;
-				contact.city=$scope.contacts.contact[contact.sameAs].city;
-				contact.postalCode=$scope.contacts.contact[contact.sameAs].postalCode;
-				contact.lstCountry=$scope.contacts.contact[contact.sameAs].lstCountry;
-				contact.otherCountry=$scope.contacts.contact[contact.sameAs].otherCountry;
-				contact.country=$scope.contacts.contact[contact.sameAs].country;
-				contact.lstProvince=$scope.contacts.contact[contact.sameAs].lstProvince;
-				contact.lstState=$scope.contacts.contact[contact.sameAs].lstState;
-				contact.region=$scope.contacts.contact[contact.sameAs].region;
-				contact.provinceRegion=$scope.contacts.contact[contact.sameAs].provinceRegion;
-				contact.website=$scope.contacts.contact[contact.sameAs].website;
-				contact.personName=$scope.contacts.contact[contact.sameAs].personName;
-				contact.titleWithinOrganization=$scope.contacts.contact[contact.sameAs].titleWithinOrganization;
-				contact.email=$scope.contacts.contact[contact.sameAs].email;
-				contact.telephoneNumber=$scope.contacts.contact[contact.sameAs].telephoneNumber;
-				contact.faxNumber=$scope.contacts.contact[contact.sameAs].faxNumber;
+				contact.lkpContactContextId=$scope.contacts.contact[contact.sameAs-1].lkpContactContextId;			
+				contact.organizationName=$scope.contacts.contact[contact.sameAs-1].organizationName;
+				contact.address=$scope.contacts.contact[contact.sameAs-1].address;
+				contact.city=$scope.contacts.contact[contact.sameAs-1].city;
+				contact.postalCode=$scope.contacts.contact[contact.sameAs-1].postalCode;
+				contact.lstCountry=$scope.contacts.contact[contact.sameAs-1].lstCountry;
+				contact.otherCountry=$scope.contacts.contact[contact.sameAs-1].otherCountry;
+				contact.country=$scope.contacts.contact[contact.sameAs-1].country;
+				contact.lstProvince=$scope.contacts.contact[contact.sameAs-1].lstProvince;
+				contact.lstState=$scope.contacts.contact[contact.sameAs-1].lstState;
+				contact.region=$scope.contacts.contact[contact.sameAs-1].region;
+				contact.provinceRegion=$scope.contacts.contact[contact.sameAs-1].provinceRegion;
+				contact.website=$scope.contacts.contact[contact.sameAs-1].website;
+				contact.personName=$scope.contacts.contact[contact.sameAs-1].personName;
+				contact.titleWithinOrganization=$scope.contacts.contact[contact.sameAs-1].titleWithinOrganization;
+				contact.email=$scope.contacts.contact[contact.sameAs-1].email;
+				contact.telephoneNumber=$scope.contacts.contact[contact.sameAs-1].telephoneNumber;
+				contact.faxNumber=$scope.contacts.contact[contact.sameAs-1].faxNumber;
 			}
 		}
 		else
@@ -738,7 +733,6 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 			lkpIngredientValidationIds=$scope.lkpIngredientValidationIdsF;
 			conditionType=data.conditions[0].cosTextFr;
 		}
-    	$scope.$apply(function() {    		
     		angular.forEach($scope.ingredients.ingredient, function(value, key) 
     		{
     		    if(key==index)
@@ -757,7 +751,6 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 						value.errorMessage="";
     		    }
     		});
-    	});    	
     };
     $scope.showSearchResult = false;
     $scope.findIngredient = function(contain, searchFor, index){
@@ -1349,7 +1342,8 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 		var checkBoxArrays = 
 			[ {'section': 'product.areas', 'fields': {'name':'lkpProductCategoryId'},'scopeArrayE': 'areaProducts', 'scopeArrayF':'areaProductsF'},
 			  {'section': 'product.prdctForms', 'fields': {'name':'lkpProductCategoryId'},'scopeArrayE':'formProducts','scopeArrayF':'formProductsF'},
-			  {'section': 'product.prdctFunctions', 'fields': {'name':'lkpProductCategoryId'},'scopeArrayE':'functionProducts','scopeArrayF':'functionProductsF'}];	
+			  {'section': 'product.prdctFunctions', 'fields': {'name':'lkpProductCategoryId'},'scopeArrayE':'functionProducts','scopeArrayF':'functionProductsF'}
+		  ];	
 	
         commonCtrlMethods.formDataImport($scope,checkBoxArrays);
         
@@ -1501,21 +1495,14 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 		$('.limitUpperErrorValidation').val(totalUpperSum/PRECISION);
 	}
 
-	$scope.getRange = function(from, to){
-		console.log("from: " + from + " to: " + to);
-		var results = [];
-		for(var i=0; i < to; i++){
-			var temp = $("#contact_lkpContactContextId_"+i + " option:selected").text();
-			var value = $("#contact_lkpContactContextId_"+i + " option:selected").val();
-			if(value != ""){
-				console.log(i + " selected" + " " + temp);
-				results.push({"id": i, "name": temp});
-			} else {
-				results.push({"id": i, "name": "Contact "+(i+1)});
-			}
-			
-		}
-		return results;
+	$scope.getRanges = function( to){
+		return $scope.options.filter(function(item) {
+				  return item.id <= to;
+				}); 
+	}
+	$scope.updateOptions = function(i){
+		var temp = $("#contact_lkpContactContextId_"+i + " option:selected").text();
+		$scope.options[i].name = temp;
 	}
     //----------------------------END OF IMPORT/EXPORT FUNCTIONS---------------------------------------------------------------------------
 }]);
@@ -1712,7 +1699,11 @@ function validateManufacturerContactInfo(){
 			var emailString   = $("#contact_email_"+id)[0].value.trim();
 			var phoneString   = $("#contact_telephoneNumber_"+id)[0].value.trim();
 			var websiteString = $("#contact_website_"+id)[0].value.trim();
-			var contactCountry = $("#contact_lstCountry_"+id)[0].selectedOptions[0].text;
+			var contactCountry = "";
+			var temp = $("#contact_lstCountry_"+id)[0].selectedOptions[0];
+			if(temp && temp.text){
+				contactCountry = temp.text;
+			}
 	
 			if( contactCountry == 'Canada' && !hasFullPostalAddress(id)){
 				return false;
