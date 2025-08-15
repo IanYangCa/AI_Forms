@@ -320,7 +320,6 @@
 			                    <span class="field-name">Type de produit</span>
 			                </legend>                                                                
 			                <div data-ng-repeat="areaType in areaTypeListF">
-			                  <div data-ng-if="!isDiscontinueSale()">
 			                  <div data-ng-if="areaType.id == product.lkpProductTypeId" class="col-md-12">
 								  <label for="product_type_lkpProductTypeId_{{$indexS}}" data-format-txt-to-html-area-type class="alignCheckboxLabel">                   
 								    <input type="radio" data-ng-required="!isDiscontinueSale()"
@@ -341,7 +340,6 @@
 								           data-ng-value="{{areaType.id}}" >	
 								  </label>
 							  </div>
-							</div>
 			            </fieldset>
 		        	</div>
 		        </div>
