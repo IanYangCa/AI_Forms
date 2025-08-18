@@ -920,8 +920,40 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
     };
 
     $scope.exportModel = function () {
-        var language = $("html").attr("lang");       
-   	 	var reportPurposeObject;   	 	
+		var language = $("html").attr("lang");
+		if(language=="en")
+		{
+		 	SubstratesObject=$scope.lstPkgSubstrates;
+			TechnicalEffectsObject=$scope.lstPkgTechnicalEffects;    		 
+		 	FoodsObject=$scope.lstPkgTypeOfFoods;
+			ConditionsObject=$scope.lstPkgConditions;
+			ContainsObject=$scope.lstPkgContains;
+			MaterialObject=$scope.lstTypeOfMaterial;
+			FinishedObject=$scope.lstTypeOfFinishedFormulated;
+		}
+		else if(language="fr")    	 {
+			SubstratesObject=$scope.lstPkgSubstratesF;
+			TechnicalEffectsObject=$scope.lstPkgTechnicalEffectsF;    		 
+			FoodsObject=$scope.lstPkgTypeOfFoodsF;
+			ConditionsObject=$scope.lstPkgConditionsF;
+			ContainsObject=$scope.lstPkgContainsF;
+			MaterialObject=$scope.lstTypeOfMaterialF;
+			FinishedObject=$scope.lstTypeOfFinishedFormulatedF;
+		}
+		$scope.product.pkgSubstrates.lkpCategoryId=[];
+		$scope.product.pkgTechnicalEffects.lkpCategoryId=[];
+		$scope.product.pkgTypeOfFoods.lkpCategoryId=[];
+		$scope.product.pkgConditions.lkpCategoryId=[];
+		$scope.product.pkgContains.lkpCategoryId=[];
+		$scope.product.typeOfMaterial.lkpCategoryId=[];
+		$scope.product.typeOfFinishedFormulated.lkpCategoryId=[];
+		$scope.addCategoryForXml(SubstratesObject,$scope.product.pkgSubstrates.lkpCategoryId);
+		$scope.addCategoryForXml(TechnicalEffectsObject,$scope.product.pkgTechnicalEffects.lkpCategoryId);
+		$scope.addCategoryForXml(FoodsObject,$scope.product.pkgTypeOfFoods.lkpCategoryId);
+		$scope.addCategoryForXml(ConditionsObject,$scope.product.pkgConditions.lkpCategoryId);
+		$scope.addCategoryForXml(ContainsObject,$scope.product.pkgContains.lkpCategoryId);
+		$scope.addCategoryForXml(MaterialObject,$scope.product.typeOfMaterial.lkpCategoryId);
+		$scope.addCategoryForXml(FinishedObject,$scope.product.typeOfFinishedFormulated.lkpCategoryId);
    	 	$scope.saveHiddenFieldValues();
    	 	var xmlDoc = commonCtrlMethods.submitFormData($scope.exportSections,
         											  $scope.exportExclusions,
