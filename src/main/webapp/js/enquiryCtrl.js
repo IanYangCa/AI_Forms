@@ -13,12 +13,9 @@ formApp.directive('checkProgram', function() {
 				var showDocumentTypeMessageObject="";
 				var language = $("html").attr("lang");
 				scope.submission.testMethods = {'lkpCategoryId':[]};
-				if (language == "en") 
-				{
+				if (language == "en") {
 					showDocumentTypeMessageObject = scope.documentTypeMessagesArray;
-				} 
-				else 
-				{	   	 		
+				} else {
 					showDocumentTypeMessageObject = scope.documentTypeMessagesArrayF;
 				}
 				if(scope.submission.prgrmId!="" && scope.submission.prgrmId!=null && scope.submission.prgrmId!=undefined)
@@ -115,6 +112,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 	$scope.language = $( "html" ).attr("lang");
 	$scope.alertCloseBtn = $scope.language == 'fr' ? "D'accord" : 'Ok';
 	$scope.alertCloseBtnDesc =  $scope.language == 'fr' ? 'Fermer la boîte de dialogue' : 'Close dialog box';
+
 	$scope.processDocumentType=function(index)
 	{
 		var language = $("html").attr("lang");
@@ -588,6 +586,14 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 		{"id": "52089", "name": "Autres documents"}
 		];
 
+	$scope.lstDocumentTypesHP= [
+		{"id":"", "name":""},
+		{"id":"", "name":""}
+	];
+	$scope.lstDocumentTypesHPF= [
+		{"id":"", "name":""},
+		{"id":"", "name":""}
+	];
 	$scope.lstCosmeticQs = [
 		{"id":"1", "name":"General Cosmetic Enquiry"},
 		{"id":"2", "name":"Cosmetic Notification Follow-up"}

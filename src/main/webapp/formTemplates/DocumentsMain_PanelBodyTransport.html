@@ -1,8 +1,8 @@
 <div class="form-group"><label for="file_dataurl"><span class="field-name">{{fileNameMsg}}</span></label>
-      <div ng-show="{{!canUseMSSaveorOpenBlobMthd}}">
+      <div data-ng-show="!canUseMSSaveorOpenBlobMthd">
             <a id="document_fileDataUrl_{{$index}}" click-default-document-section="{{document.fileDataUrl}}::{{document.fileName}}" href=""  download="{{document.fileName}}">{{document.fileName}}</a><span class="field-name"> ({{document.fileSize/1000000}} {{fileUnit}})</span>  
       </div>
-      <div ng-show="{{canUseMSSaveorOpenBlobMthd}}">                                                                 
+      <div data-ng-show="canUseMSSaveorOpenBlobMthd">                                                                 
       	<a id="document_fileDataUrl_{{$index}}" prevent-right-click-default-document-section="{{document.fileDataUrl}}::{{document.fileName}}" href="" >{{document.fileName}}</a><span class="field-name"> ({{document.fileSize/1000000}} {{fileUnit}})</span>  
       </div>
 </div>                            
@@ -13,8 +13,7 @@
 			</section>
         <div class="form-group col-md-10" data-ng-show="lstDocumentTypes1 && lstDocumentTypes1.length > 0">
           <select class="form-control" id="document_documentType_primary_{{$index}}" name="document_documentType_{{$index}}" ng-model="document.lkpInfoResourceTypeId1" required
-			 data-ng-options="obj.id as obj.name for obj in lstDocumentTypes1"
-			 >
+			 data-ng-options="obj.id as obj.name for obj in lstDocumentTypes1" >
              <option value="">{{selectDocumentType}}</option>
           </select>
         </div>
@@ -45,5 +44,5 @@
       			</div>
       		</div>
        </div>
-       <div ng-show="{{documents.document.length > 0}}"><button type="button" ng-disabled="isAutoFill" class="btn btn-md btn-danger pull-right" confirm-click="deleteDocument($index,document.fileSize)" ng-confirm-box="{{deleteDocumentMsg}}:{{$index + 1}}">{{removeSingleDocument}} {{$index +1}}</button></div>
+       <div data-ng-show="documents.document.length > 0"><button type="button" data-ng-disabled="isAutoFill" class="btn btn-md btn-danger pull-right" confirm-click="deleteDocument($index,document.fileSize)" data-ng-confirm-box="{{deleteDocumentMsg}}:{{$index + 1}}">{{removeSingleDocument}} {{$index +1}}</button></div>
                             

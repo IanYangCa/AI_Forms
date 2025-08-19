@@ -475,7 +475,10 @@ angular.module('commonCtrl').directive('setTextEnq', function (commonCtrlMessage
 				$scope.documentAttachBullet2Trans='Click on the "Browse"/"Choose Files" button to select one or many documents.';
 				$scope.documentAttachBullet3Trans='Give each document a title and select a document type from the drop-down list.';
 				$scope.documentBoxTitle = 'Document';
-			$scope.howToSaveFormMsgMain2='We also recommend that you save a readable copy of your form (e.g. "Print to PDF" from the webpage) should you wish to share the ' + formList['HCE-ESC-0001.08'].formName + ' with third parties.';
+				$scope.howToSaveFormMsgMain1='You can save a copy of your form in the .HCXS file format (default). The .HCXS file is proprietary to Health Canada intended to save the information inputted into the form, not the actual form itself, and cannot be accessed outside the form. The .HCXS files can only be viewed by uploading them into Section 7 of a blank form.';
+				$scope.howToSaveFormMsgMain2='Health Canada recommends you save a PDF version of your form (e.g. "Print to PDF" from the webpage) as this format will allow you to recall and see the information as it was entered into the form without having to access the information again via the online form. In addition, should you wish, you could share the PDF version of the form with third parties.';
+				$scope.howToSaveFormMsgMain3='As you must use the Case and Submission number(s) when communicating with Health Canada about your file, it is a good idea to include either of them/one of them in the file name when saving your form.Bottom of Form';
+				
 			}
 			else if(language=="fr")
 			{
@@ -513,7 +516,9 @@ angular.module('commonCtrl').directive('setTextEnq', function (commonCtrlMessage
 				$scope.documentAttachBullet2Trans='Cliquez sur le bouton « Parcourir » ou « Sélect. fichiers » pour sélectionner un ou plusieurs documents. ';
 				$scope.documentAttachBullet3Trans='Veuillez nommer le document de même que sélectionner un type de document du menu déroulant.';
 				$scope.documentBoxTitle = 'Document';
-			$scope.howToSaveFormMsgMain2='Nous vous recommandons également d’enregistrer une copie lisible de votre formulaire (p. ex. « Imprimer au format PDF » à partir de la page Web) si vous souhaitez partager votre ' + formList['HCE-ESC-0002.08'].formName + ' avec des tiers.';
+				$scope.howToSaveFormMsgMain1="Vous pouvez enregistrer une copie de votre formulaire au format de fichier .HCXS (par défaut). Le fichier .HCXS appartient à Santé Canada et vise à sauvegarder l’information saisi dans le formulaire, et non le formulaire lui-même, et ne peut pas être consulté en dehors du formulaire. Les fichiers .HCXS ne peuvent être consultés qu’en les téléchargeant dans la section 7 d’un formulaire vierge.";
+				$scope.howToSaveFormMsgMain2="Santé Canada vous recommande de sauvegarder une version PDF de votre formulaire (p. ex., « Imprimer en format PDF » à partir de la page Web), car ce format vous permettra de vous rappeler et de voir l’information comme elle a été entrée dans le formulaire sans avoir à accéder de nouveau à l’information au moyen du formulaire en ligne. De plus, si vous le souhaitez, vous pouvez partager la version PDF du formulaire avec des tiers.";
+				$scope.howToSaveFormMsgMain3="Comme vous devez utiliser le(s) numéro(s) de cas et de soumission lorsque vous communiquez avec Santé Canada au sujet de votre dossier, il est judicieux d’inclure l’un ou l’autre dans le nom du fichier lors de la sauvegarde de votre formulaire.";
 			}
 		}
 	}

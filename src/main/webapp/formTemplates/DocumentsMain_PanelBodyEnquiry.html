@@ -13,10 +13,11 @@
 	                                 <select class="form-control" id="document_documentType_{{$index}}" name="document_documentType_{{$index}}" data-ng-model="document.lkpInfoResourceTypeId" required data-ng-change="processDocumentType($index)">
 	                                        <option data-ng-if="submission.prgrmId ==null" value="">{{selectProgramText}}</option>
 											<option data-ng-repeat="obj in lstDocumentTypesF"
-												data-ng-if="submission.prgrmId==2"
+												
 												data-ng-selected="document.lkpInfoResourceTypeId == obj.id"
 												value="{{obj.id}}">{{obj.name}}</option>
 	                                 </select>	
+	                                 <!-- data-ng-if="submission.prgrmId==2" -->
                                  </div>
                             </div>
                             <div class="row">
@@ -33,7 +34,7 @@
                            			</div>
                            		</div>
                             </div>
-                            <div data-ng-show="{{documents.document.length > 0}}">
+                            <div data-ng-show="documents.document.length > 0">
                             <button type="button" data-ng-disabled="isAutoFill" 
                             		class="btn btn-md btn-danger pull-right"
                             		data-ng-click="deleteComponent('document', $index, -1, document.fileSize);" > 
