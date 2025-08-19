@@ -477,7 +477,7 @@ angular.module('commonCtrl').directive('setTextEnq', function (commonCtrlMessage
 				$scope.documentBoxTitle = 'Document';
 				$scope.howToSaveFormMsgMain1='You can save a copy of your form in the .HCXS file format (default). The .HCXS file is proprietary to Health Canada intended to save the information inputted into the form, not the actual form itself, and cannot be accessed outside the form. The .HCXS files can only be viewed by uploading them into Section 7 of a blank form.';
 				$scope.howToSaveFormMsgMain2='Health Canada recommends you save a PDF version of your form (e.g. "Print to PDF" from the webpage) as this format will allow you to recall and see the information as it was entered into the form without having to access the information again via the online form. In addition, should you wish, you could share the PDF version of the form with third parties.';
-				$scope.howToSaveFormMsgMain3='As you must use the Case and Submission number(s) when communicating with Health Canada about your file, it is a good idea to include either of them/one of them in the file name when saving your form.Bottom of Form';
+				$scope.howToSaveFormMsgMain3='As you must use the Case and Submission number(s) when communicating with Health Canada about your file, it is a good idea to include either of them/one of them in the file name when saving your form.';
 				
 			}
 			else if(language=="fr")
