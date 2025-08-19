@@ -1501,8 +1501,13 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 				}); 
 	}
 	$scope.updateOptions = function(i){
+		var language = $( "html" ).attr("lang");    	 
+		var options = "Contact " + (i+1) + " -- ";
+		if(language == 'fr'){
+			options = "Personne-ressource " + (i+1) + " -- ";
+		}
 		var temp = $("#contact_lkpContactContextId_"+i + " option:selected").text();
-		$scope.options[i].name = temp;
+		$scope.options[i].name = options + temp;
 	}
     //----------------------------END OF IMPORT/EXPORT FUNCTIONS---------------------------------------------------------------------------
 }]);
