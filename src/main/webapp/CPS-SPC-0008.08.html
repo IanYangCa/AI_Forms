@@ -921,7 +921,7 @@
 						   		<div class="form-group">
 						   			<label for="ingredient_ingredientName_{{$index}}" data-ng-class="{'required':! ingredient.genericChemicalNameFr || ingredient.genericChemicalNameFr==''}">
 						   				<span class="field-name">Nom INCI</span> 
-						   				<strong data-ng-class="{'required':! ingredient.genericChemicalNameFr || ingredient.genericChemicalNameFr==''}">(obligatoire)</strong>
+						   				<strong data-ng-class="{'required':! ingredient.genericChemicalNameFr || ingredient.genericChemicalNameFr=='', 'ng-hide':ingredient.genericChemicalNameFr && ingredient.genericChemicalNameFr!=''}">(obligatoire)</strong>
 					   				</label>
 					    			<input type="text" class="form-control word-wrap hidden-print validateIngredientDuplicated" id="ingredient_ingredientName_{{$index}}" name="ingredient_ingredientName_{{$index}}" 
 				    				       data-ng-model="ingredient.ingredientName" data-ng-readonly="ingredient.genericChemicalNameFr && ingredient.genericChemicalNameFr != ''" placeholder="Nom INCI"  size="80">
@@ -973,7 +973,7 @@
 						   		<div class="form-group">
 						   			<label for="ingredient_otherChemicalName_{{$index}}" data-ng-class="{'required':! ingredient.ingredientName || ingredient.ingredientName==''}">
 							   			<span class="field-name"> Autre nom chimique</span>
-							   			<strong data-ng-class="{'required':! ingredient.ingredientName || ingredient.ingredientName==''}">(obligatoire)</strong>
+							   			<strong data-ng-class="{'required':! ingredient.ingredientName || ingredient.ingredientName=='', 'ng-hide':ingredient.ingredientName && ingredient.ingredientName!=''}">(obligatoire)</strong>
 						   			</label>
 					    				<input type="text" class="form-control word-wrap hidden-print validateIngredientDuplicated" data-msd-elastic id="ingredient_otherChemicalName_{{$index}}" name="ingredient_otherChemicalName_{{$index}}" 
 					    				       data-ng-model="ingredient.genericChemicalNameFr" data-ng-readonly="ingredient.ingredientName && ingredient.ingredientName!=''" placeholder="Nom de l'ingrédient" size="100" maxlength="2000"
