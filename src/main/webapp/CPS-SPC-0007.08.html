@@ -899,11 +899,11 @@
 			   		<div class="row">
 			   			<div class="col-md-9 "> 
 					   		<div class="form-group">
-					   			<label for="ingredient_ingredientName_{{$index}}" class="required"><span class="field-name">INCI Name</span> 
-					   				<strong class="required">(required)</strong>
+					   			<label for="ingredient_ingredientName_{{$index}}" data-ng-class="{'required':! ingredient.genericChemicalNameEn || ingredient.genericChemicalNameEn==''}"><span class="field-name">INCI Name</span> 
+					   				<strong class="required" data-ng-if='! ingredient.genericChemicalNameEn || ingredient.genericChemicalNameEn==""'>(required)</strong>
 				   				</label>
 					    			<input type="text" class="form-control word-wrap hidden-print validateIngredientDuplicated" id="ingredient_ingredientName_{{$index}}" name="ingredient_ingredientName_{{$index}}" 
-				    				       data-ng-model="ingredient.ingredientName" data-ng-required="ingredient.genericChemicalNameEn == null || ingredient.genericChemicalNameEn == ''" placeholder="INCI Name"  size="80">
+				    				       data-ng-model="ingredient.ingredientName" data-ng-readonly="ingredient.genericChemicalNameEn && ingredient.genericChemicalNameEn != ''" placeholder="INCI Name"  size="80">
 					    			<div class="panel panel-default visible-print">
                               	       	<div class="panel-body">
                                     	    <p id="ingredient_ingredientName_{{$index}}_txt" class="visible-print">{{ingredient.ingredientName}}</p>
@@ -954,12 +954,12 @@
 			   		<div class="row">
 			   			<div class="col-md-9 "> 
 					   		<div class="form-group">
-					   			<label for="ingredient_otherChemicalName_{{$index}}" class="required">
+					   			<label for="ingredient_otherChemicalName_{{$index}}" data-ng-class="{'required':! ingredient.ingredientName || ingredient.ingredientName==''}">
 					   				<span class="field-name">Other Chemical Name</span> 
-					   				<strong class="required">(required)</strong>
+					   				<strong data-ng-class="{'required':! ingredient.ingredientName|| ingredient.ingredientName==''}">(required)</strong>
 				   				</label>
 				    				<input type="text" class="form-control word-wrap hidden-print validateIngredientDuplicated" data-msd-elastic id="ingredient_otherChemicalName_{{$index}}" name="ingredient_otherChemicalName_{{$index}}" 
-				    				       data-ng-model="ingredient.genericChemicalNameEn" data-ng-required="ingredient.ingredientName == ''" 
+				    				       data-ng-model="ingredient.genericChemicalNameEn" data-ng-readonly="ingredient.ingredientName && ingredient.ingredientName!=''" 
 				    				       placeholder="Other Chemical Name" size="150" maxlength="256"
 				    				       data-ng-change="copyText(ingredient.genericChemicalNameEn, 'ingredient_otherChemicalName_{{$index}}')">
 					    			<div class="panel panel-default visible-print">

@@ -940,12 +940,19 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 			MaterialObject=$scope.lstTypeOfMaterialF;
 			FinishedObject=$scope.lstTypeOfFinishedFormulatedF;
 		}
+		if(! $scope.product.pkgSubstrates) $scope.product.pkgSubstrates = {};
 		$scope.product.pkgSubstrates.lkpCategoryId=[];
+		if(! $scope.product.pkgTechnicalEffects) $scope.product.pkgTechnicalEffects = {};
 		$scope.product.pkgTechnicalEffects.lkpCategoryId=[];
+		if(! $scope.product.pkgTypeOfFoods) $scope.product.pkgTypeOfFoods = {};
 		$scope.product.pkgTypeOfFoods.lkpCategoryId=[];
+		if(! $scope.product.pkgConditions) $scope.product.pkgConditions = {};
 		$scope.product.pkgConditions.lkpCategoryId=[];
+		if(! $scope.product.pkgContains) $scope.product.pkgContains = {};
 		$scope.product.pkgContains.lkpCategoryId=[];
+		if(! $scope.product.typeOfMaterial) $scope.product.typeOfMaterial = {};
 		$scope.product.typeOfMaterial.lkpCategoryId=[];
+		if(! $scope.product.typeOfFinishedFormulated) $scope.product.typeOfFinishedFormulated = {};
 		$scope.product.typeOfFinishedFormulated.lkpCategoryId=[];
 		$scope.addCategoryForXml(SubstratesObject,$scope.product.pkgSubstrates.lkpCategoryId);
 		$scope.addCategoryForXml(TechnicalEffectsObject,$scope.product.pkgTechnicalEffects.lkpCategoryId);
