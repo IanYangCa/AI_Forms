@@ -1,9 +1,9 @@
 
                             <div class="form-group"><strong><span class="field-name">{{fileNameMsg}}</span></strong>
-                                 <div ng-show="{{!canUseMSSaveorOpenBlobMthd}}">
+                                 <div ng-show="!canUseMSSaveorOpenBlobMthd">
                                        <a id="document_fileDataUrl_{{$index}}" data-click-default-document-section="{{document.fileDataUrl}}::{{document.fileName}}" href=""  download="{{document.fileName}}">{{document.fileName}}</a><span class="field-name"> ({{document.fileSize/1000000}} {{fileUnit}})</span>  
                                  </div>
-                                 <div data-ng-show="{{canUseMSSaveorOpenBlobMthd}}">                                                                 
+                                 <div data-ng-show="canUseMSSaveorOpenBlobMthd">                                                                 
                                      <a id="document_fileDataUrl_{{$index}}" data-prevent-right-click-default-document-section="{{document.fileDataUrl}}::{{document.fileName}}" href="" >{{document.fileName}}</a><span class="field-name"> ({{document.fileSize/1000000}} {{fileUnit}})</span>  
                                  </div>                                
                             </div>                            
@@ -27,6 +27,6 @@
                                     </div>
                             	</div>
                             </div>
-                            <div data-ng-show="{{documents.document.length > 0}}"><button type="button" data-ng-disabled="isAutoFill" class="btn btn-md btn-danger pull-right" confirm-click="deleteDocument($index,document.fileSize)" data-ng-confirm-box="{{deleteDocumentMsg}}:{{$index + 1}}">{{removeSingleDocument}} {{$index +1}}</button></div>
+                            <div data-ng-show="documents.document.length > 0"><button type="button" data-ng-disabled="isAutoFill" class="btn btn-md btn-danger pull-right" confirm-click="deleteDocument($index,document.fileSize)" data-ng-confirm-box="{{deleteDocumentMsg}}:{{$index + 1}}">{{removeSingleDocument}} {{$index +1}}</button></div>
                             
                           
