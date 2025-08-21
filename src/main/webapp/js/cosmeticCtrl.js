@@ -1509,6 +1509,10 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 		var temp = $("#contact_lkpContactContextId_"+i + " option:selected").text();
 		$scope.options[i].name = options + temp;
 	}
+	$scope.checkPoint = function(value){
+		//console.log("check me" + value);
+		return true;
+	};
     //----------------------------END OF IMPORT/EXPORT FUNCTIONS---------------------------------------------------------------------------
 }]);
 //-----------------------RADAR-3313-----------------------
