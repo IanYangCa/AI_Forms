@@ -472,7 +472,6 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 		{"id":"629910", "name":"Recalled Product Question"},
 		{"id":"629911", "name":"Regulatory Requirements/Standards"},
 		{"id":"-1", "name":"Test Method Request"},
-		{"id":"629913", "name":"Request for Presentation/Outreach Event"},
 		{"id":"629909", "name":"General Information Request"}
 	];
 	$scope.lstProgrammeConsumerF = [
@@ -481,9 +480,8 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 		{"id":"725001", "name":"Question sur les cosmétiques"},
 		{"id":"629911", "name":"Question sur les exigences réglementatires / normes"},
 		{"id":"629910", "name":"Question sur un produit rappelé"},
-		{"id":"629913", "name":"Request for Presentation/Outreach Event"},
 		{"id":"629905", "name":"Suivi d’une décision douanière/frontalière"},
-		{"id":"-1", "name":"Une demande de méthode d’essai"},
+		{"id":"-1", "name":"Demande de méthode d'essai"},
 		{"id":"629909", "name":"Demande d'informations générales"}
 	];
 	$scope.lstTestMethodChemistrys = [
@@ -538,7 +536,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 		{'id':'614887','name':'(F19) Test method for lighters Effective 2025-04-11'}
 	];
 	$scope.lstTestMethodFlammabilitysF = [
-		{'id':'614885','name':'I(F02) Inflammabilité des jouets (poupées, jouets en peluche et jouets mous) Mise en vigueur 2024-11-22'},
+		{'id':'614885','name':'(F02) Inflammabilité des jouets (poupées, jouets en peluche et jouets mous) Mise en vigueur 2024-11-22'},
 		{'id':'614886','name':'(F17) Inflammabilité des vêtements de nuit amples pour enfants Mise en vigueur 2025-06-10'},
 		{'id':'614887','name':"(F19) Méthode d'essai des briquets Mise en vigueur 2025-04-11"}
 	];
@@ -604,25 +602,25 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 	];
 
 	$scope.lstDocumentReqs = [
-		{"id:":"1","name":"	Advanced Notice of Importation (ANI)"},
+		{"id:":"1","name":"Advanced Notice of Importation (ANI)"},
 		{"id:":"2","name":"Children’s Sleepwear Flammability Guidelines"},
 		{"id:":"3","name":"Corded Window Covering Related Documents"},
-		{"id:":"4","name":"Instrument Choice Framework"},
 		{"id:":"5","name":"Importing, exporting or transhipping consumer products and cosmetics for commercial purposes"},
-		{"id:":"6","name":"Risk Assessment Framework"},
 		{"id:":"7","name":"Industry Guide to Second-hand Products"},
+		{"id:":"4","name":"Instrument Choice Framework"},
+		{"id:":"6","name":"Risk Assessment Framework"},
 		{"id:":"8","name":"Toys Age Classification Guidelines"},
 		{"id:":"9","name":"Other"}
 	];
 	$scope.lstDocumentReqsF = [
-		{"id:":"1","name":"	Préavis d’importation"},
-		{"id:":"2","name":"Vêtements de nuit pour enfants : Lignes directrices concernant les exigences en matière d’inflammabilité"},
-		{"id:":"3","name":"Documents relatifs aux couvre fenêtres à cordes"},
-		{"id:":"4","name":"Cadre régissant le choix des instruments"},
-		{"id:":"5","name":"L'importation, l'exportation ou le transbordement de produits de consommation et de cosmétiques à des fins commerciales"},
 		{"id:":"6","name":"Cadre d'évaluation des risques"},
-		{"id:":"7","name":"Guide destiné à l'industrie sur les produits usagés"},
+		{"id:":"4","name":"Cadre régissant le choix des instruments"},
+		{"id:":"3","name":"Documents relatifs aux couvre fenêtres à cordes"},
 		{"id:":"8","name":"Guide de classification par âge pour les jouets"},
+		{"id:":"7","name":"Guide destiné à l'industrie sur les produits usagés"},
+		{"id:":"5","name":"L'importation, l'exportation ou le transbordement de produits de consommation et de cosmétiques à des fins commerciales"},
+		{"id:":"1","name":"Préavis d’importation"},
+		{"id:":"2","name":"Vêtements de nuit pour enfants : Lignes directrices concernant les exigences en matière d’inflammabilité"},
 		{"id:":"9","name":"Autre"}
 	];
 	$scope.lstContactTypes = [

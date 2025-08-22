@@ -166,14 +166,14 @@
 								<select class="form-control" id="submission_lkpCaseSubtypeId"
 									name="submission_lkpCaseSubtypeId" data-ng-class="{'radar-hide': submission.prgrmId!=1}"
 									data-ng-model="submission.lkpCaseSubtypeId" required>
-									<option value="">Sélectionez Programme</option>
+									<option value="">Sélectionnez le type de demande</option>
 									<option data-ng-repeat="obj in lstProgrammeConsumerF"
 										value="{{obj.id}}">{{obj.name}}</option>
 								</select>
 								<select class="form-control" id="submission_lkpCaseSubtypeId"
 									name="submission_lkpCaseSubtypeId" data-ng-class="{'radar-hide': submission.prgrmId!=2}"
 									data-ng-model="submission.lkpCaseSubtypeId" required>
-									<option value="">Sélectionez Programme</option>
+									<option value="">Sélectionnez le type de demande</option>
 									<option data-ng-repeat="obj in lstProgrammeIdFoodF"
 										value="{{obj.id}}">{{obj.name}}</option>
 								</select>
@@ -188,7 +188,7 @@
 							<label for="submission_optCosmeticQs">Question générale sur les cosmétiques</label>
 							<select class="form-control" id="submission_optCosmeticQs" name="submission_lkpCaseSubtypeId"
 								data-ng-model="submission.optCosmeticQ" >
-									<option value="">sélectionnez-en un</option>
+									<option value="">Sélectionnez-en un</option>
 									<option data-ng-repeat="obj in lstCosmeticQsF"
 										value="{{obj.id}}">{{obj.name}}</option>
 							</select>
