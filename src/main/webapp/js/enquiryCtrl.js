@@ -465,26 +465,26 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 		];
 
 	$scope.lstProgrammeConsumer = [
+		{"id":"725001", "name":"Cosmetic Question"},
 		{"id":"732000", "name":"Documentation Request"},
-		{"id":"629910", "name":"Recalls"},
-		{"id":"629909", "name":"General Information Request"},
+		{"id":"629905", "name":"Follow-Up On Customs/Border Decision"},
+		{"id":"725002", "name":"Product Labelling Question"},
+		{"id":"629910", "name":"Recalled Product Question"},
 		{"id":"629911", "name":"Regulatory Requirements/Standards"},
 		{"id":"-1", "name":"Test Method Request"},
-		{"id":"725001", "name":"Cosmetic Question"},
-		{"id":"629905", "name":"Follow-Up On Customs/Border Decision"},
 		{"id":"629913", "name":"Request for Presentation/Outreach Event"},
-		{"id":"725002", "name":"Product Labelling Question"}
+		{"id":"629909", "name":"General Information Request"}
 	];
 	$scope.lstProgrammeConsumerF = [
 		{"id":"732000", "name":"Demande de documentation"},
-		{"id":"629910", "name":"Rappels"},
-		{"id":"629909", "name":"Demande d'informations générales"},
-		{"id":"629911", "name":"Exigences réglementaires / normes"},
-		{"id":"-1", "name":"Test Method Request"},
-		{"id":"725001", "name":"Cosmetic Question"},
-		{"id":"629905", "name":"Follow-Up On Customs/Border Decision"},
+		{"id":"725002", "name":"Question sur l'étiquetage des produits"},
+		{"id":"725001", "name":"Question sur les cosmétiques"},
+		{"id":"629911", "name":"Question sur les exigences réglementatires / normes"},
+		{"id":"629910", "name":"Question sur un produit rappelé"},
 		{"id":"629913", "name":"Request for Presentation/Outreach Event"},
-		{"id":"725002", "name":"Product Labelling Question"}
+		{"id":"629905", "name":"Suivi d’une décision douanière/frontalière"},
+		{"id":"-1", "name":"Une demande de méthode d’essai"},
+		{"id":"629909", "name":"Demande d'informations générales"}
 	];
 	$scope.lstTestMethodChemistrys = [
 		{'id':'612859','name':'(C02.2.2) Determination of Total Lead in Surface Coating Materials in Consumer Products by Inductively Coupled Plasma Optical Emission Spectroscopy (ICP-OES) Effective 2024-11-27'},
@@ -625,7 +625,26 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 		{"id:":"8","name":"Guide de classification par âge pour les jouets"},
 		{"id:":"9","name":"Autre"}
 	];
-	
+	$scope.lstContactTypes = [
+		{"id":"51746", "name":"Consumer"},
+		{"id":"51748", "name":"Distributor"},
+		{"id":"51751", "name":"Manufacturer"},
+		{"id":"51749", "name":"Importer"},
+		{"id":"51766", "name":"Laboratory"},
+		{"id":"51768", "name":"Other Government Department"},
+		{"id":"51753", "name":"Notifier"},
+		{"id":"51769", "name":"Other"}
+	];
+	$scope.lstContactTypesF = [
+		{"id":"51768", "name":"Autre ministère"},
+		{"id":"51746", "name":"Consommateur"},
+		{"id":"51753", "name":"Déclarant"},
+		{"id":"51748", "name":"Distributeur"},
+		{"id":"51751", "name":"Fabricant"},
+		{"id":"51749", "name":"Importateur"},
+		{"id":"51766", "name":"Laboratoire"},
+		{"id":"51769", "name":"Autre"}
+	];
 		//----------------------------END OF LIST----------------------------------------------------------------------------------------
 
 	//----------------------------START OF HANDLING REPORT SECTION---------------------------------------------------------------------------
@@ -730,7 +749,8 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 		$scope.submission.lkpCaseTypeId=629903;
 		$scope.submission.subjectDefId=1;
 		$scope.submission.lkpSubmissionTypeId=1534;
-		$scope.submitter.lkpContactContextId=51752;
+		if($scope.prgrmId == 2)
+			$scope.submitter.lkpContactContextId=51752;
 	}
 
 	$scope.exportModel = function () {
@@ -766,8 +786,8 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 			$scope.exportModel();
 		};
 	};
-	$scope.checkPoint = function(ele, value){
-		console.log("check me");
+	$scope.checkPoint = function(value){
+		console.log("check me " + value);
 		return true;
 	};
 

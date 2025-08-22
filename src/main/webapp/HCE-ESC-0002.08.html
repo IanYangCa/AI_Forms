@@ -128,7 +128,7 @@
 					<small>Pour utiliser ce formulaire, vous devez indiquer à quel programme de Santé Canada cette demande est destinée et le type de demande :
 					</small>
 				</p>
-				    <a href="https://www.canada.ca/fr/sante-canada/services/securite-produits-consommation/signaler-incident.html" target="blank">Sécurité des produits de consommation</a>
+				    <a href="https://www.canada.ca/fr/sante-canada/services/securite-produits-consommation/signaler-incident.html" target="blank">Rapport d'incident concernant un produit de consommation</a>
 				    <ul><li>
 				    Pour des questions et des informations relatives aux jouets, aux articles de soins pour enfants, aux produits ménagers, aux produits pour bébés, aux cosmétiques, aux produits chimiques de consommation, aux textiles, aux produits de sport ou de jardin, aux produits usagés ou aux biens de consommation.
 					<br/><strong>IMPORTANT:</strong> Utilisez le formulaire de Rapport d'incident concernant un produit de consommation pour signaler un problème de santé ou de sécurité lié à un produit de consommation ou à un cosmétique.
@@ -161,7 +161,7 @@
 								<select class="form-control" id="submission_lkpCaseSubtypeId"
 									name="submission_lkpCaseSubtypeId" data-ng-class="{'radar-hide': submission.prgrmId!=''}"
 									data-ng-model="submission.lkpCaseSubtypeId" required>
-									<option value="">Sélectionez Programme</option>
+									<option value="">Sélectionnez le type de demande</option>
 								</select>
 								<select class="form-control" id="submission_lkpCaseSubtypeId"
 									name="submission_lkpCaseSubtypeId" data-ng-class="{'radar-hide': submission.prgrmId!=1}"
@@ -185,7 +185,7 @@
 				<div class="row" data-ng-show="submission.prgrmId == 1 && submission.lkpCaseSubtypeId != 0">
 					<div class="col-md-12" data-ng-if="submission.lkpCaseSubtypeId == 725001">
 						<div class="form-group">
-							<label for="">Question générale sur les cosmétiques</label>
+							<label for="submission_optCosmeticQs">Question générale sur les cosmétiques</label>
 							<select class="form-control" id="submission_optCosmeticQs" name="submission_lkpCaseSubtypeId"
 								data-ng-model="submission.optCosmeticQ" >
 									<option value="">sélectionnez-en un</option>
@@ -215,7 +215,7 @@
 							  </div>
 							</div>
 			            </fieldset>
-						<div class="col-md-12" data-ng-show="lstDocumentReqs[8].isSelected && checkPoint(lstDocumentRegs[8],'')">
+						<div class="col-md-12" data-ng-show="lstDocumentReqsF[8].isSelected && checkPoint(lstDocumentRegsF[8],'')">
 							<div class="form-group">
 								<label for="submission_optDocumentOther" class="required"><span class="field-name">Autre document</span></label>
 								<input type="text" class="form-control" name="submission_optDocumentOther" id="submission_optDocumentOther" data-ng-model="submission.optDocumentOther">
@@ -254,7 +254,7 @@
 			                    <span class="field-name">Méthodes de chimie</span>
 			                    <strong class="required">(required)</strong>
 			                </legend>
-			                <div data-ng-repeat="item in lstTestMethodChemistrys" style="font-size:75%;">
+			                <div data-ng-repeat="item in lstTestMethodChemistrysF" style="font-size:75%;">
 			                  <div class="col-md-12">
 							    <input type="checkbox" 
 							           data-ng-model="item.isSelected"
@@ -272,7 +272,7 @@
 			                <legend class="required">
 			                    <span class="field-name">Ou Méthodes d'inflammabilité</span>
 			                </legend>
-			                <div data-ng-repeat="item in lstTestMethodFlammabilitys" style="font-size:75%;">
+			                <div data-ng-repeat="item in lstTestMethodFlammabilitysF" style="font-size:75%;">
 			                  <div class="col-md-12">
 							    <input type="checkbox" 
 							           data-ng-model="item.isSelected"
@@ -290,7 +290,7 @@
 			                <legend class="required">
 			                    <span class="field-name">Ou Méthodes d'ingénierie mécanique</span>
 			                </legend>
-			                <div data-ng-repeat="item in lstTestMethodMechanicals" style="font-size:75%;">
+			                <div data-ng-repeat="item in lstTestMethodMechanicalsF" style="font-size:75%;">
 			                  <div class="col-md-12">
 							    <input type="checkbox" 
 							           data-ng-model="item.isSelected"
@@ -323,9 +323,11 @@
 					</div>
 					<div class="col-md-6 pull-left">
 						<div class="form-group" data-ng-show="report.hasRelatedCase=='true'">
-							<label for="report_relatedCaseNo" class="required" ><span
-								class="field-name">Nº de cas</span> <strong class="required">(obligatoire)</strong></label>
-							<input class="form-control" id="report_relatedCaseNo" aria-required="true"
+							<label for="report_relatedCaseNo" class="required" data-ng-if="submission.prgrmId == 2">
+								<span class="field-name">Nº de cas</span> <strong class="required">(obligatoire)</strong></label>
+							<label for="report_relatedCaseNo" data-ng-if="submission.prgrmId == 1">
+								<span class="field-name">Nº de cas</span></label>
+							<input class="form-control" id="report_relatedCaseNo" data-ng-required="submission.prgrmId == 2"
 								name="report_relatedCaseNo" data-ng-model="report.relatedCaseNo" type="text"
 								maxlength="11" onkeypress="return noEnter(event)" />
 						</div>
@@ -335,7 +337,7 @@
 
 			<div class="submitter">
 				<h2>Auteur de la soumission - Section 2</h2>
-				<div class="row">
+				<div class="row" data-ng-if="submission.prgrmId == 2">
 					<div class="col-md-6 pull-left">
 						<div class="form-group">
 							<label for="submitter_organizationName"><span
@@ -348,7 +350,7 @@
 								data-ng-model="submitter.organizationName" rows="1" cols="60"
 								maxlength="60"
 								data-ng-change="copyText(submitter.organizationName, 'submitter_organizationName')">
-	    			</textarea>
+	    					</textarea>
 							<div class="panel panel-default visible-print">
 								<div class="panel-body">
 									<p id="submitter_organizationName_txt" class="visible-print">{{submitter.organizationName}}</p>
@@ -366,6 +368,35 @@
 								size="60" maxlength="50">
 						</div>
 					</div>
+				</div>
+				<div class="row"  data-ng-if="submission.prgrmId == 1">
+					<div class="col-md-6 pull-left">
+						<div class="form-group">
+							<label for="submitter_personName" class="required" ><span
+								class="field-name">Nom (prénom et nom)</span> <strong
+								class="required">(obligatoire)</strong></label>
+							<textarea class="form-control word-wrap hidden-print"  data-msd-elastic
+								id="submitter_personName" name="submitter_personName"
+								data-ng-model="submitter.personName" required rows="1" cols="60"
+								maxlength="50" aria-required="true"
+								data-ng-change="copyText(submitter.personName, 'submitter_personName')">
+	    					</textarea>
+							<div class="panel panel-default visible-print">
+								<div class="panel-body">
+									<p id="submitter_personName_txt" class="visible-print">{{submitter.personName}}</p>
+								</div>
+							</div>
+						</div>
+					</div>
+					<div class="col-md-6 "> 
+						<div class="form-group"><label for="submitter_lkpContactContextId" class="required"> <span class="field-name">Type de personne-ressource</span> <strong class="required">(obligatoire)</strong></label>
+			    			<select class="form-control" id="submitter_lkpContactContextId" name="submitter_lkpContactContextId"
+			    					data-ng-model="submitter.lkpContactContextId"
+			    					data-ng-options="obj.id as obj.name for obj in lstContactTypesF" required>
+			  						<option value="">Sélectionnez un type de personne-ressource</option>
+							</select>
+						</div>
+				    </div>
 				</div>
 				<div class="row">
 					<div class="col-md-6 pull-left">
@@ -391,7 +422,7 @@
 								id="submitter_city" name="submitter_city"
 								data-ng-model="submitter.city" rows="1" cols="60" maxlength="50"
 								data-ng-change="copyText(submitter.city, 'submitter_city')">
-	    			</textarea>
+	    					</textarea>
 							<div class="panel panel-default visible-print">
 								<div class="panel-body">
 									<p id="submitter_city_txt" class="visible-print">{{submitter.city}}</p>
@@ -412,10 +443,12 @@
 					</div>
 					<div class="col-md-6 pull-left">
 						<div class="form-group">
-							<label for="submitter_lstCountry"><span
-								class="field-name">Pays</span></label> <select class="form-control"
-								id="submitter_lstCountry" name="submitter_lstCountry"
-								data-ng-model="submitter.lstCountry"
+							<label for="submitter_lstCountry" class="required" data-ng-if="submission.prgrmId == 1">
+								<span class="field-name">Pays</span> <strong class="required">(obligatoire)</strong></label> 
+							<label for="submitter_lstCountry" data-ng-if="submission.prgrmId == 2">
+								<span class="field-name">Pays</span></label> 
+							<select class="form-control" id="submitter_lstCountry" name="submitter_lstCountry"
+								data-ng-model="submitter.lstCountry" data-ng-required="submission.prgrmId == 1"
 								data-ng-change="populateObjectProperty('submitter.lstCountry', 'submitter.country');
                                                    resetCountryRelatedFields('submitter.otherCountry', 'submitter.lstProvince', 'submitter.lstState', 'submitter.region', 'submitter.provinceRegion')">
 								<option value="">Sélectionnez un pays</option>
@@ -428,10 +461,12 @@
 					<div class="col-md-6 pull-left">
 						<div class="form-group">
 							<div data-ng-show="submitter.lstCountry=='Canada'">
-								<label for="submitter_lstProvince"><span
-									class="field-name">Province</span></label> <select class="form-control"
-									id="submitter_lstProvince" name="submitter_lstProvince"
-									data-ng-model="submitter.lstProvince"
+								<label for="submitter_lstProvince" class="required" data-ng-if="submission.prgrmId == 1">
+									<span class="field-name">Province</span> <strong class="required">(obligatoire)</strong></label> 
+								<label for="submitter_lstProvince" data-ng-if="submission.prgrmId == 2">
+									<span class="field-name">Province</span></label> 
+								<select class="form-control" id="submitter_lstProvince" name="submitter_lstProvince"
+									data-ng-model="submitter.lstProvince" data-ng-required="submission.prgrmId == 1"
 									data-ng-change="populateObjectProperty('submitter.lstProvince', 'submitter.provinceRegion')">
 									<option value="">Sélectionnez une province ou un
 										territoire</option>
@@ -439,19 +474,24 @@
 								</select>
 							</div>
 							<div data-ng-if="submitter.lstCountry=='États-Unis'">
-								<label for="submitter_lstState"><span class="field-name">État</span></label>
+								<label for="submitter_lstState" class="required" data-ng-if="submission.prgrmId == 1">
+									<span class="field-name">État</span> <strong class="required">(obligatoire)</strong></label>
+								<label for="submitter_lstState" data-ng-if="submission.prgrmId == 2">
+									<span class="field-name">État</span></label>
 								<select class="form-control" id="submitter_lstState"
-									name="submitter_lstState" data-ng-model="submitter.lstState"
+									name="submitter_lstState" data-ng-model="submitter.lstState" data-ng-required="submission.prgrmId == 1"
 									data-ng-change="populateObjectProperty('submitter.lstState', 'submitter.provinceRegion')">
 									<option value="">Sélectionnez un état</option>
 									<option data-ng-repeat="obj in lstStatesF" value="{{obj.id}}">{{obj.name}}</option>
 								</select>
 							</div>
 							<div data-ng-if="submitter.lstCountry=='Autre'">
-								<label for="submitter_otherCountry"><span
-									class="field-name">Autre pays</span></label>
+								<label for="submitter_otherCountry" class="required" data-ng-if="submission.prgrmId == 1">
+									<span class="field-name">Autre pays</span> <strong class="required">(obligatoire)</strong></label>
+								<label for="submitter_otherCountry" data-ng-if="submission.prgrmId == 2">
+									<span class="field-name">Autre pays</span></label>
 								<textarea class="form-control word-wrap hidden-print" data-msd-elastic
-									 id="submitter_otherCountry"
+									 id="submitter_otherCountry" data-ng-required="submission.prgrmId == 1"
 									name="submitter_otherCountry" data-ng-model="submitter.otherCountry"
 									data-ng-change="populateCounty('submitter.lstCountry', 'submitter.otherCountry', 'submitter.country'); 
                                               copyText(submitter.otherCountry, 'submitter_otherCountry');"
@@ -468,14 +508,17 @@
 					<div class="col-md-6 pull-left">
 						<div class="form-group">
 							<div data-ng-if="submitter.lstCountry=='Autre'">
-								<label for="submitter_region"><span class="field-name">Région</span></label>
+								<label for="submitter_region" class="required" data-ng-if="submission.prgrmId == 1">
+									<span class="field-name">Région</span> <strong class="required">(obligatoire)</strong></label>
+								<label for="submitter_region" data-ng-if="submission.prgrmId == 2">
+									<span class="field-name">Région</span></label>
 								<textarea class="form-control word-wrap hidden-print" data-msd-elastic
 									 id="submitter_region" name="submitter_region"
-									data-ng-model="submitter.region"
+									data-ng-model="submitter.region" data-ng-required="submission.prgrmId == 1"
 									data-ng-change="populateObjectProperty('submitter.region', 'submitter.provinceRegion'); 
                                                 copyText(submitter.region, 'submitter_region');"
 									rows="1" cols="60" maxlength="50">
-                            </textarea>
+                            	</textarea>
 								<div class="panel panel-default visible-print">
 									<div class="panel-body">
 										<p id="submitter_region_txt" class="visible-print">{{submitter.region}}</p>
@@ -486,7 +529,7 @@
 					</div>
 				</div>
 				<div class="row">
-					<div class="col-md-6 pull-left">
+					<div class="col-md-6 pull-left"  data-ng-if="submission.prgrmId == 2">
 						<div class="form-group">
 							<label for="submitter_personName" class="required" ><span
 								class="field-name">Nom (prénom et nom)</span> <strong
@@ -496,7 +539,7 @@
 								data-ng-model="submitter.personName" required rows="1" cols="60"
 								maxlength="50" aria-required="true"
 								data-ng-change="copyText(submitter.personName, 'submitter_personName')">
-	    			</textarea>
+	    					</textarea>
 							<div class="panel panel-default visible-print">
 								<div class="panel-body">
 									<p id="submitter_personName_txt" class="visible-print">{{submitter.personName}}</p>
@@ -521,8 +564,6 @@
 							</div>
 						</div>
 					</div>
-				</div>
-				<div class="row">
 					<div class="col-md-6">
 						<div class="form-group">
 							<label for="submitter_telephoneNumber"><span
