@@ -476,12 +476,12 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 	];
 	$scope.lstProgrammeConsumerF = [
 		{"id":"732000", "name":"Demande de documentation"},
+		{"id":"-1", "name":"Demande de méthode d'essai"},
 		{"id":"725002", "name":"Question sur l'étiquetage des produits"},
 		{"id":"725001", "name":"Question sur les cosmétiques"},
 		{"id":"629911", "name":"Question sur les exigences réglementatires / normes"},
 		{"id":"629910", "name":"Question sur un produit rappelé"},
 		{"id":"629905", "name":"Suivi d’une décision douanière/frontalière"},
-		{"id":"-1", "name":"Demande de méthode d'essai"},
 		{"id":"629909", "name":"Demande d'informations générales"}
 	];
 	$scope.lstTestMethodChemistrys = [
