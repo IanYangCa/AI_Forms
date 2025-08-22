@@ -626,11 +626,11 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 	$scope.lstContactTypes = [
 		{"id":"51746", "name":"Consumer"},
 		{"id":"51748", "name":"Distributor"},
-		{"id":"51751", "name":"Manufacturer"},
 		{"id":"51749", "name":"Importer"},
 		{"id":"51766", "name":"Laboratory"},
-		{"id":"51768", "name":"Other Government Department"},
+		{"id":"51751", "name":"Manufacturer"},
 		{"id":"51753", "name":"Notifier"},
+		{"id":"51768", "name":"Other Government Department"},
 		{"id":"51769", "name":"Other"}
 	];
 	$scope.lstContactTypesF = [

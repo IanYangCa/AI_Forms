@@ -325,7 +325,7 @@
 
 			<div class="submitter">
 				<h2>Who is submitting - Section 2</h2>
-				<div class="row" data-ng-if="submission.prgrmId == 2">
+				<div class="row" data-ng-if="submission.prgrmId == '' || submission.prgrmId == 2">
 					<div class="col-md-6 pull-left">
 						<div class="form-group">
 							<label for="submitter_organizationName">
@@ -503,7 +503,7 @@
 					</div>
 				</div>
 				<div class="row">
-					<div class="col-md-6 pull-left" data-ng-if="submission.prgrmId == 2">
+					<div class="col-md-6 pull-left" data-ng-if="submission.prgrmId == '' || submission.prgrmId == 2">
 						<div class="form-group">
 							<label for="submitter_personName" class="required" ><span
 								class="field-name">Name (first name and last name)</span> <strong

@@ -185,7 +185,7 @@
 				<div class="row" data-ng-show="submission.prgrmId == 1 && submission.lkpCaseSubtypeId != 0">
 					<div class="col-md-12" data-ng-if="submission.lkpCaseSubtypeId == 725001">
 						<div class="form-group">
-							<label for="submission_optCosmeticQs">Question générale sur les cosmétiques</label>
+							<label for="submission_optCosmeticQs">Une question liée à un cosmétique</label>
 							<select class="form-control" id="submission_optCosmeticQs" name="submission_lkpCaseSubtypeId"
 								data-ng-model="submission.optCosmeticQ" >
 									<option value="">Sélectionnez-en un</option>
@@ -337,7 +337,7 @@
 
 			<div class="submitter">
 				<h2>Auteur de la soumission - Section 2</h2>
-				<div class="row" data-ng-if="submission.prgrmId == 2">
+				<div class="row" data-ng-if="submission.prgrmId == '' || submission.prgrmId == 2">
 					<div class="col-md-6 pull-left">
 						<div class="form-group">
 							<label for="submitter_organizationName"><span
@@ -529,7 +529,7 @@
 					</div>
 				</div>
 				<div class="row">
-					<div class="col-md-6 pull-left"  data-ng-if="submission.prgrmId == 2">
+					<div class="col-md-6 pull-left"  data-ng-if="submission.prgrmId == '' || submission.prgrmId == 2">
 						<div class="form-group">
 							<label for="submitter_personName" class="required" ><span
 								class="field-name">Nom (prénom et nom)</span> <strong
