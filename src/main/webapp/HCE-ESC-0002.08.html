@@ -337,7 +337,38 @@
 
 			<div class="submitter">
 				<h2>Auteur de la soumission - Section 2</h2>
-				<div class="row" data-ng-if="submission.prgrmId == '' || submission.prgrmId == 2">
+				<div class="row">
+					<div class="col-md-6 " data-ng-if="submission.prgrmId == 1 " > 
+						<div class="form-group"><label for="submitter_lkpContactContextId" class="required"> <span class="field-name">Type de personne-ressource</span> <strong class="required">(obligatoire)</strong></label>
+			    			<select class="form-control" id="submitter_lkpContactContextId" name="submitter_lkpContactContextId"
+			    					data-ng-model="submitter.lkpContactContextId"
+			    					data-ng-options="obj.id as obj.name for obj in lstContactTypesF" required>
+			  						<option value="">Sélectionnez un type de personne-ressource</option>
+							</select>
+						</div>
+				    </div>
+				</div>
+				<div class="row" data-ng-if="submitter.lkpContactContextId == 51746">
+					<div class="col-md-6 pull-left">
+						<div class="form-group">
+							<label for="submitter_personName" class="required" ><span
+								class="field-name">Nom (prénom et nom)</span> <strong
+								class="required">(obligatoire)</strong></label>
+							<textarea class="form-control word-wrap hidden-print"  data-msd-elastic
+								id="submitter_personName" name="submitter_personName"
+								data-ng-model="submitter.personName" required rows="1" cols="60"
+								maxlength="50" aria-required="true"
+								data-ng-change="copyText(submitter.personName, 'submitter_personName')">
+	    					</textarea>
+							<div class="panel panel-default visible-print">
+								<div class="panel-body">
+									<p id="submitter_personName_txt" class="visible-print">{{submitter.personName}}</p>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+				<div class="row" data-ng-if="submitter.lkpContactContextId != 51746">
 					<div class="col-md-6 pull-left">
 						<div class="form-group">
 							<label for="submitter_organizationName"><span
@@ -368,35 +399,6 @@
 								size="60" maxlength="50">
 						</div>
 					</div>
-				</div>
-				<div class="row"  data-ng-if="submission.prgrmId == 1">
-					<div class="col-md-6 pull-left">
-						<div class="form-group">
-							<label for="submitter_personName" class="required" ><span
-								class="field-name">Nom (prénom et nom)</span> <strong
-								class="required">(obligatoire)</strong></label>
-							<textarea class="form-control word-wrap hidden-print"  data-msd-elastic
-								id="submitter_personName" name="submitter_personName"
-								data-ng-model="submitter.personName" required rows="1" cols="60"
-								maxlength="50" aria-required="true"
-								data-ng-change="copyText(submitter.personName, 'submitter_personName')">
-	    					</textarea>
-							<div class="panel panel-default visible-print">
-								<div class="panel-body">
-									<p id="submitter_personName_txt" class="visible-print">{{submitter.personName}}</p>
-								</div>
-							</div>
-						</div>
-					</div>
-					<div class="col-md-6 "> 
-						<div class="form-group"><label for="submitter_lkpContactContextId" class="required"> <span class="field-name">Type de personne-ressource</span> <strong class="required">(obligatoire)</strong></label>
-			    			<select class="form-control" id="submitter_lkpContactContextId" name="submitter_lkpContactContextId"
-			    					data-ng-model="submitter.lkpContactContextId"
-			    					data-ng-options="obj.id as obj.name for obj in lstContactTypesF" required>
-			  						<option value="">Sélectionnez un type de personne-ressource</option>
-							</select>
-						</div>
-				    </div>
 				</div>
 				<div class="row">
 					<div class="col-md-6 pull-left">
@@ -529,7 +531,7 @@
 					</div>
 				</div>
 				<div class="row">
-					<div class="col-md-6 pull-left"  data-ng-if="submission.prgrmId == '' || submission.prgrmId == 2">
+					<div class="col-md-6 pull-left" data-ng-if="submitter.lkpContactContextId != 51746">
 						<div class="form-group">
 							<label for="submitter_personName" class="required" ><span
 								class="field-name">Nom (prénom et nom)</span> <strong
