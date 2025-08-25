@@ -660,31 +660,50 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 		'product',
 		'documents'];
 
-	$scope.exportExclusions = [{'section': 'submitter', 'fields': [{'name': 'lstCountry'}, {'name': 'otherCountry'}, {'name': 'lstProvince'}, {'name':'lstState'}, {'name': 'region'}]}, 
+	$scope.exportExclusions = [
+		{'section': 'submitter', 'fields': [{'name': 'lstCountry'}, {'name': 'otherCountry'}, {'name': 'lstProvince'}, {'name':'lstState'}, {'name': 'region'}]}, 
 		{'section': 'form', 'fields': [{'name': 'instructions'}, {'name': 'assignCaseNo'}, {'name': 'submissionNo'},{'name':'formEnvironment'}]},
-		{'section': 'documents.document', 'fields': [{'name': 'fileDataUrl'},{'name':'fileSize'}]}];
+		{'section': 'submission', 'fields': [{'name': 'testMethods'}]},
+		{'section': 'documents.document', 'fields': [{'name': 'fileDataUrl'},{'name':'fileSize'}]}
+	];
 
 	$scope.nameSpace="http://www.hc-sc.gc.ca/schema/HCE-ESC-0001.08";
 	var checkBoxArrays = 
-		[ {'section': 'submission.testMethods', 'fields': {'name':'lkpCategoryId'},'scopeArrayE': 'lstTestMethodChemistrys', 'scopeArrayF':'lstTestMethodChemistrysF'},
+		[ {'section': 'submission.docReqs', 'fields': {'name':'lkpCategoryId'},'scopeArrayE': 'lstDocumentReqs', 'scopeArrayF':'lstDocumentReqsF'},
+		  {'section': 'submission.testMethods', 'fields': {'name':'lkpCategoryId'},'scopeArrayE': 'lstTestMethodChemistrys', 'scopeArrayF':'lstTestMethodChemistrysF'},
 		  {'section': 'submission.testMethods', 'fields': {'name':'lkpCategoryId'},'scopeArrayE':'lstTestMethodFlammabilitys','scopeArrayF':'lstTestMethodFlammabilitysF'},
-		  {'section': 'submission.testMethods', 'fields': {'name':'lkpCategoryId'},'scopeArrayE':'lstTestMethodMechanicals','scopeArrayF':'lstTestMethodMechanicalsF'}];	
+		  {'section': 'submission.testMethods', 'fields': {'name':'lkpCategoryId'},'scopeArrayE':'lstTestMethodMechanicals','scopeArrayF':'lstTestMethodMechanicalsF'}
+	  ];	
 
 	$scope.formDataChange = function() {
 		var language = $("html").attr("lang");
 		$scope.saveHiddenFieldValues();
-		if(!$scope.submission.testMethods){
-			$scope.submission.testMethods = {};
+		if(!$scope.submission.docReqs){
+			$scope.submission.docReqs = {};
 		}
-		$scope.submission.testMethods.lkpCategoryId = [];
+		if(!$scope.submission.testMethodChemicals){
+			$scope.submission.testMethodChemicals = {};
+		}
+		if(!$scope.submission.testMethodFlammabilitys){
+			$scope.submission.testMethodFlammabilitys = {};
+		}
+		if(!$scope.submission.testMethodMechanicals){
+			$scope.submission.testMethodMechanicals = {};
+		}
+		$scope.submission.docReqs.lkpCategoryId = [];
+		$scope.submission.testMethodChemicals.lkpCategoryId = [];
+		$scope.submission.testMethodFlammabilitys.lkpCategoryId = [];
+		$scope.submission.testMethodMechanicals.lkpCategoryId = [];
 		if(language == 'fr'){
-			$scope.addCategory($scope.lstTestMethodChemistrysF, $scope.submission.testMethods.lkpCategoryId);
-			$scope.addCategory($scope.lstTestMethodFlammabilitysF, $scope.submission.testMethods.lkpCategoryId);
-			$scope.addCategory($scope.lstTestMethodMechanicalsF, $scope.submission.testMethods.lkpCategoryId);
+			$scope.addCategory($scope.lstDocumentReqsF, $scope.submission.docReqs.lkpCategoryId);
+			$scope.addCategory($scope.lstTestMethodChemistrysF, $scope.submission.testMethodChemicals.lkpCategoryId);
+			$scope.addCategory($scope.lstTestMethodFlammabilitysF, $scope.submission.testMethodFlammabilitys.lkpCategoryId);
+			$scope.addCategory($scope.lstTestMethodMechanicalsF, $scope.submission.testMethodMechanicals.lkpCategoryId);
 		} else {
-			$scope.addCategory($scope.lstTestMethodChemistrys, $scope.submission.testMethods.lkpCategoryId);
-			$scope.addCategory($scope.lstTestMethodFlammabilitys, $scope.submission.testMethods.lkpCategoryId);
-			$scope.addCategory($scope.lstTestMethodMechanicals, $scope.submission.testMethods.lkpCategoryId);
+			$scope.addCategory($scope.lstDocumentReqs, $scope.submission.docReqs.lkpCategoryId);
+			$scope.addCategory($scope.lstTestMethodChemistrys, $scope.submission.testMethodChemicals.lkpCategoryId);
+			$scope.addCategory($scope.lstTestMethodFlammabilitys, $scope.submission.testMethodFlammabilitys.lkpCategoryId);
+			$scope.addCategory($scope.lstTestMethodMechanicals, $scope.submission.testMethodMechanicals.lkpCategoryId);
 		}
 		commonCtrlMethods.updateFormSaveUrlNOTIEBrowser($scope.exportSections,
 				$scope.exportExclusions,

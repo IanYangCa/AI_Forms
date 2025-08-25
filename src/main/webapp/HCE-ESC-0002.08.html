@@ -210,7 +210,7 @@
 			                <div data-ng-repeat="item in lstDocumentReqsF" >
 			                  <div class="col-md-12">
 							    <input type="checkbox" data-ng-model="item.isSelected" id="docReqs_{{$index}}" name="docReqs"
-							           data-ng-value="{{item.id}}" >
+							           data-ng-value="{{item.id}}"  data-ng-model="submission.docReqs">
 								  <label for="docReqs_{{$index}}" class="alignCheckboxLabel">{{item.name}} </label>
 							  </div>
 							</div>

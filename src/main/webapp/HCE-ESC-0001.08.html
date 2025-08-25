@@ -183,8 +183,7 @@
 							<select class="form-control" id="submission_optCosmeticQs" name="submission_lkpCaseSubtypeId"
 								data-ng-model="submission.optCosmeticQ" >
 									<option value="">Select one</option>
-									<option data-ng-repeat="obj in lstCosmeticQs"
-										value="{{obj.id}}">{{obj.name}}</option>
+									<option data-ng-repeat="obj in lstCosmeticQs" value="{{obj.id}}">{{obj.name}}</option>
 							</select>
 						</div>
 					</div>
@@ -204,7 +203,7 @@
 			                <div data-ng-repeat="item in lstDocumentReqs" >
 			                  <div class="col-md-12">
 							    <input type="checkbox" data-ng-model="item.isSelected" id="docReqs_{{$index}}" name="docReqs"
-							           data-ng-value="{{item.id}}" >
+							           data-ng-value="{{item.id}}" data-ng-model="submission.docReqs">
 								  <label for="docReqs_{{$index}}" class="alignCheckboxLabel">{{item.name}} </label>
 							  </div>
 							</div>
@@ -259,14 +258,12 @@
 		        		</div>
 					 	<div class="col-md-12">
 			            	<fieldset class="checkboxFieldset">    
-				                <legend class="required">
+				                <legend>
 				                    <span class="field-name">Or Flammability</span>
 				                </legend>
 				                <div data-ng-repeat="item in lstTestMethodFlammabilitys" style="font-size:75%;">
 				                  <div class="col-md-12">
-								    <input type="checkbox" 
-								           data-ng-model="item.isSelected"
-								           id="testMethodFlammability_{{$index}}"
+								    <input type="checkbox" data-ng-model="item.isSelected" id="testMethodFlammability_{{$index}}"
 								           name="testMethods"  required
 								           data-ng-value="{{item.id}}" >
 									  <label for="testMethodFlammability_{{$index}}" class="alignCheckboxLabel">{{item.name}}
