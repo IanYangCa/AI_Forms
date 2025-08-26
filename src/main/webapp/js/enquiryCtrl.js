@@ -485,60 +485,60 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 		{"id":"629909", "name":"Demande d'informations générales"}
 	];
 	$scope.lstTestMethodChemistrys = [
-		{'id':'612859','name':'(C02.2.2) Determination of Total Lead in Surface Coating Materials in Consumer Products by Inductively Coupled Plasma Optical Emission Spectroscopy (ICP-OES) Effective 2024-11-27'},
-		{'id':'623901','name':'(C02.3.1) Determination of Total Lead and Cadmium in Plastic Consumer Products by Inductively Coupled Plasma Optical Emission Spectroscopy (ICP-OES) Effective 2021-02-22'},
-		{'id':'623902','name':'(C02.4.1) Determination of Total Lead and Cadmium in Metallic Consumer Products by Inductively Coupled Plasma Optical Emission Spectroscopy (ICP-OES) Effective 2019-03-15'},
-		{'id':'623903','name':'(C05) Determination of Total Metals in Cosmetic Samples by Closed-Vessel Microwave Digestion and ICP-MS Analysis Effective 2022-06-08'},
-		{'id':'612861','name':'(C07) Determination of Total Mercury in Surface Coating Materials, Applied Coatings, and Cosmetic Samples by Direct Mercury Analyzer Wide Range (DMA 80 WR) Effective 2023-07-19'},
+		{'id':'623901','name':'(C02.2.2) Determination of Total Lead in Surface Coating Materials in Consumer Products by Inductively Coupled Plasma Optical Emission Spectroscopy (ICP-OES) Effective 2024-11-27'},
+		{'id':'623902','name':'(C02.3.1) Determination of Total Lead and Cadmium in Plastic Consumer Products by Inductively Coupled Plasma Optical Emission Spectroscopy (ICP-OES) Effective 2021-02-22'},
+		{'id':'612862','name':'(C02.4.1) Determination of Total Lead and Cadmium in Metallic Consumer Products by Inductively Coupled Plasma Optical Emission Spectroscopy (ICP-OES) Effective 2019-03-15'},
+		{'id':'612867','name':'(C05) Determination of Total Metals in Cosmetic Samples by Closed-Vessel Microwave Digestion and ICP-MS Analysis Effective 2022-06-08'},
+		{'id':'612868','name':'(C07) Determination of Total Mercury in Surface Coating Materials, Applied Coatings, and Cosmetic Samples by Direct Mercury Analyzer Wide Range (DMA 80 WR) Effective 2023-07-19'},
 		{'id':'612862','name':'(C08.1) Determination of Migratable Arsenic (As), Barium (Ba), Cadmium (Cd), Antimony (Sb), and Selenium (Se) in Applied Surface Coating Materials by ICP-OES Effective 2022-10-18'},
-		{'id':'623904','name':'(C09) Determination of Leachable Lead in Kettles by ICP-MS Effective 2024-09-27'},
-		{'id':'612867','name':'(C10.1)Determination of Migratable Lead and Cadmium from Glazed Ceramics and Glassware by ICP-OES Effective 2024-01-04'},
-		{'id':'612868','name':'(C11.1) Determination of α-pinene, D-Limonene and α-terpineol in Consumer Products by Gas Chromatography-Mass Spectrometry (GC-MS) Effective 2020-07-08'},
-		{'id':'669355','name':'(C11.2) Determination of Ethylene Glycol and Di-Ethylene Glycol in Consumer Products by Gas Chromatography-Mass Spectrometry (GC-MS) Effective 2020-08-10'},
-		{'id':'612870','name':'(C13.1) Determination of the pH of Cosmetics and Similar Consumer Products using the PC-Titrate Instrument Effective 2021-05-05'},
-		{'id':'711013','name':'(C14.2) Determination of Acid and Alkali Reserves of Consumer Products by Titration Effective 2020-06-29'},
-		{'id':'612872','name':'(C23) Determination of the Flame Projection and Flashback of Consumer Products Enclosed in Pressurized Containers Effective 2021-05-13'},
-		{'id':'612873','name':'(C23.1) Determination of the Flame Projection and Flashback of Consumer Products Enclosed in Pump-Spray Containers Effective 2021-05-13'},
-		{'id':'612874','name':'(C23.2) Determination of the Flame Projection and Flashback of Cosmetic Products Effective 2021-05-13'},
-		{'id':'612877','name':'(C27) Automatic Determination of the Kinematic Viscosity of Transparent and Opaque Liquids by miniAV Automatic Viscometer Effective 2021-04-22'},
-		{'id':'623906','name':'(C29) Determination of Leakage in Child Resistant Containers Effective 2021-06-09'},
-		{'id':'612879','name':'(C30) Determination of Boric Acid and Salts of Boric Acid in Toys by ICP-MS Effective 2019-12-13'},
-		{'id':'612883','name':'(C34.3) Determination of Phthalates in Polyvinyl Chloride Consumer Products by GC/EI-MS Effective 2025-01-24'},
-		{'id':'612884','name':'(C38.1) Determination of Tris (2-Chloroethyl) Phosphate (TCEP) in Polyurethane Children\'s Products and Similar Consumer Products by Accelerated Solvent Extraction (ASE) and GC-MS (C38.1) Effective 2024-06-28'},
-		{'id':'612885','name':'(C42) Determination of para-Phenylenediamine (PPD) in cosmetics and similar consumer products by GC-MS Effective 2023-03-16'}
+		{'id':'612870','name':'(C09) Determination of Leachable Lead in Kettles by ICP-MS Effective 2024-09-27'},
+		{'id':'711013','name':'(C10.1)Determination of Migratable Lead and Cadmium from Glazed Ceramics and Glassware by ICP-OES Effective 2024-01-04'}***,
+		{'id':'612872','name':'(C11.1) Determination of α-pinene, D-Limonene and α-terpineol in Consumer Products by Gas Chromatography-Mass Spectrometry (GC-MS) Effective 2020-07-08'},
+		{'id':'612873','name':'(C11.2) Determination of Ethylene Glycol and Di-Ethylene Glycol in Consumer Products by Gas Chromatography-Mass Spectrometry (GC-MS) Effective 2020-08-10'},
+		{'id':'623906','name':'(C13.1) Determination of the pH of Cosmetics and Similar Consumer Products using the PC-Titrate Instrument Effective 2021-05-05'},
+		{'id':'612874','name':'(C14.2) Determination of Acid and Alkali Reserves of Consumer Products by Titration Effective 2020-06-29'},
+		{'id':'612886','name':'(C23) Determination of the Flame Projection and Flashback of Consumer Products Enclosed in Pressurized Containers Effective 2021-05-13'},
+		{'id':'612887','name':'(C23.1) Determination of the Flame Projection and Flashback of Consumer Products Enclosed in Pump-Spray Containers Effective 2021-05-13'},
+		{'id':'612888','name':'(C23.2) Determination of the Flame Projection and Flashback of Cosmetic Products Effective 2021-05-13'},
+		{'id':'612893','name':'(C27) Automatic Determination of the Kinematic Viscosity of Transparent and Opaque Liquids by miniAV Automatic Viscometer Effective 2021-04-22'},
+		{'id':'623896','name':'(C29) Determination of Leakage in Child Resistant Containers Effective 2021-06-09'},
+		{'id':'612897','name':'(C30) Determination of Boric Acid and Salts of Boric Acid in Toys by ICP-MS Effective 2019-12-13'},
+		{'id':'614855','name':'(C34.3) Determination of Phthalates in Polyvinyl Chloride Consumer Products by GC/EI-MS Effective 2025-01-24'},
+		{'id':'614860','name':'(C38.1) Determination of Tris (2-Chloroethyl) Phosphate (TCEP) in Polyurethane Children\'s Products and Similar Consumer Products by Accelerated Solvent Extraction (ASE) and GC-MS (C38.1) Effective 2024-06-28'},
+		{'id':'614865','name':'(C42) Determination of para-Phenylenediamine (PPD) in cosmetics and similar consumer products by GC-MS Effective 2023-03-16'}
 	];
 	$scope.lstTestMethodChemistrysF = [
-		{'id':'612859','name':'(C02.2.2) Détermination de la teneur totale en plomb de matériaux de revêtement de surface sur les produits de consommation par spectroscopie d\'émission optique à plasma à couplage inductif ICP-OES Mise en vigueur 2024-11-27'},
-		{'id':'623901','name':"(C02.3.1) Détermination du plomb et du cadmium totaux dans les produits de consommation en plastique par spectroscopie d'émission optique à plasma à couplage inductif (ICP-OES) Mise en vigueur 2021-02-22"},
-		{'id':'623902','name':"(C02.4.1) Détermination de la quantité totale de plomb et de cadmium dans les produits de consommation métalliques par Spectroscopie d'émission optique à plasma à couplage inductif (ICP-OES) Mise en vigueur 2019-03-15"},
-		{'id':'623903','name':"(C05) Détermination de la teneur totale en métaux dans les produits cosmétiques par digestion par micro-ondes en récipient hermétique et analyse par ICP-MS. En vigueur 2022-06-08"},
-		{'id':'612861','name':"(C07) Détermination de la teneur totale en mercure des matériaux de revêtement de surface, des revêtements appliqués et des échantillons de cosmétiques par analyseur de mercure direct à large éventail (DMA 80 WR) Mise en vigueur 2023-07-19"},
+		{'id':'623901','name':'(C02.2.2) Détermination de la teneur totale en plomb de matériaux de revêtement de surface sur les produits de consommation par spectroscopie d\'émission optique à plasma à couplage inductif ICP-OES Mise en vigueur 2024-11-27'},
+		{'id':'623902','name':"(C02.3.1) Détermination du plomb et du cadmium totaux dans les produits de consommation en plastique par spectroscopie d'émission optique à plasma à couplage inductif (ICP-OES) Mise en vigueur 2021-02-22"},
+		{'id':'612862','name':"(C02.4.1) Détermination de la quantité totale de plomb et de cadmium dans les produits de consommation métalliques par Spectroscopie d'émission optique à plasma à couplage inductif (ICP-OES) Mise en vigueur 2019-03-15"},
+		{'id':'612867','name':"(C05) Détermination de la teneur totale en métaux dans les produits cosmétiques par digestion par micro-ondes en récipient hermétique et analyse par ICP-MS. En vigueur 2022-06-08"},
+		{'id':'612868','name':"(C07) Détermination de la teneur totale en mercure des matériaux de revêtement de surface, des revêtements appliqués et des échantillons de cosmétiques par analyseur de mercure direct à large éventail (DMA 80 WR) Mise en vigueur 2023-07-19"},
 		{'id':'612862','name':"(C08.1) Détermination de la migration chimique de l'arsenic (As), du baryum (Ba), du cadmium (Cd), de l'antimoine (Sb) et du sélénium (Se) dans les revêtements appliqués avec un ICP-OES Mise en vigueur 2022-10-18"},
-		{'id':'623904','name':"(C09) Mesure du plomb lixiviable dans les bouilloires par ICP-MS Mise en vigueur 2024-09-27"},
-		{'id':'612867','name':'(C10.1) Détermination de la quantité de plomb et de cadmium migrables dans les produits céramiques émaillés et les produits de verre par spectrométrie d\'absorption atomique de flamme Mise en vigueur 2024-01-04'},
-		{'id':'612868','name':'(C11.1) Analyse de l\'alpha-pinène, du D-limonène et de l\'alpha-terpinéol dans les produits de consommation par chromatographie en phase gazeuse-spectrométrie de masse (GC-MS), à l\'aide d\'extraction en phase solide Mise en vigueur 2020-07-08'},
-		{'id':'669355','name':"(C11.2) Analyse de l'éthylène glycol et du diéthylène glycol dans produits de consommation par chromatographie en phase gazeuse-spectrométrie de masse GC-MS Mise en vigueur 2020-08-10"},
-		{'id':'612870','name':'(C13.1) Détermination du pH des cosmétiques et des produits de consommation similaires à l\'aide de l\'instrument PC-Titrate Mise en vigueur 2021-05-05'},
-		{'id':'711013','name':"(C14.2) Détermination des réserves acides et alcalines des Produits de consommation par titrage Mise en vigueur 2020-06-29"},
-		{'id':'612872','name':"(C23) Détermination de la longueur de la projection de la flamme et du retour de flamme des produits de consommation emballés dans des contenants sous pression Mise en vigueur 2021-05-13"},
-		{'id':'612873','name':"(C23.1) Analyse de la projection de la flamme et du retour de flamme des produits de consommation contenus dans un atomiseur Mise en vigueur 2021-05-13"},
-		{'id':'612874','name':"(C23.2) Analyse de la projection de la flamme et du retour de flamme des produits cosmétiques Mise en vigueur 2021-05-13"},
-		{'id':'612877','name':'(C27) Mesure de la viscosité cinématique des liquides transparents et opaques par viscosimètre automatique miniAV Mise en vigueur 2021-04-22'},
-		{'id':'623906','name':"(C29) Analyse des fuites dans les emballages de sécurité pour les enfants Mise en vigueur 2021-06-09"},
-		{'id':'612879','name':'(C30) Analyse de l\'acide borique et des sels d\'acide borique dans les jouets Mise en vigueur 2019-12-13'},
-		{'id':'612883','name':'(C34.3) Détermination de la teneur en esters de phtalate des produits de consommation à base de poly(chlorure de vinyle) par GC-/EI-MS Mise en vigueur 2025-01-24'},
-		{'id':'612884','name':"(C38.1) Détermination de la teneur de tris (2-chloroéthyle) phosphate dans les produits pour enfants en polyuréthane et des produits de consommation similaires par extraction accélérée de solvant et GC-MS Mise en vigueur 2024-06-28"},
-		{'id':'612885','name':"(C42) Détermination de la para-Phénylènediamine (PPD) dans les cosmétiques et produits de consommation similaires par analyse GC-MS Mise en vigueur 2023-03-16"}
+		{'id':'612870','name':"(C09) Mesure du plomb lixiviable dans les bouilloires par ICP-MS Mise en vigueur 2024-09-27"},
+		{'id':'711013','name':'(C10.1) Détermination de la quantité de plomb et de cadmium migrables dans les produits céramiques émaillés et les produits de verre par spectrométrie d\'absorption atomique de flamme Mise en vigueur 2024-01-04'},
+		{'id':'612872','name':'(C11.1) Analyse de l\'alpha-pinène, du D-limonène et de l\'alpha-terpinéol dans les produits de consommation par chromatographie en phase gazeuse-spectrométrie de masse (GC-MS), à l\'aide d\'extraction en phase solide Mise en vigueur 2020-07-08'},
+		{'id':'612873','name':"(C11.2) Analyse de l'éthylène glycol et du diéthylène glycol dans produits de consommation par chromatographie en phase gazeuse-spectrométrie de masse GC-MS Mise en vigueur 2020-08-10"},
+		{'id':'623906','name':'(C13.1) Détermination du pH des cosmétiques et des produits de consommation similaires à l\'aide de l\'instrument PC-Titrate Mise en vigueur 2021-05-05'},
+		{'id':'612874','name':"(C14.2) Détermination des réserves acides et alcalines des Produits de consommation par titrage Mise en vigueur 2020-06-29"},
+		{'id':'612886','name':"(C23) Détermination de la longueur de la projection de la flamme et du retour de flamme des produits de consommation emballés dans des contenants sous pression Mise en vigueur 2021-05-13"},
+		{'id':'612887','name':"(C23.1) Analyse de la projection de la flamme et du retour de flamme des produits de consommation contenus dans un atomiseur Mise en vigueur 2021-05-13"},
+		{'id':'612888','name':"(C23.2) Analyse de la projection de la flamme et du retour de flamme des produits cosmétiques Mise en vigueur 2021-05-13"},
+		{'id':'612893','name':'(C27) Mesure de la viscosité cinématique des liquides transparents et opaques par viscosimètre automatique miniAV Mise en vigueur 2021-04-22'},
+		{'id':'623896','name':"(C29) Analyse des fuites dans les emballages de sécurité pour les enfants Mise en vigueur 2021-06-09"},
+		{'id':'612897','name':'(C30) Analyse de l\'acide borique et des sels d\'acide borique dans les jouets Mise en vigueur 2019-12-13'},
+		{'id':'614855','name':'(C34.3) Détermination de la teneur en esters de phtalate des produits de consommation à base de poly(chlorure de vinyle) par GC-/EI-MS Mise en vigueur 2025-01-24'},
+		{'id':'614860','name':"(C38.1) Détermination de la teneur de tris (2-chloroéthyle) phosphate dans les produits pour enfants en polyuréthane et des produits de consommation similaires par extraction accélérée de solvant et GC-MS Mise en vigueur 2024-06-28"},
+		{'id':'614865','name':"(C42) Détermination de la para-Phénylènediamine (PPD) dans les cosmétiques et produits de consommation similaires par analyse GC-MS Mise en vigueur 2023-03-16"}
 	];
 	$scope.lstTestMethodFlammabilitys = [
-		{'id':'614885','name':'(F02) Flammability of toys (dolls, plush toys, and soft toys) Effective 2024-11-22'},
-		{'id':'614886','name':'(F17) Flammability of loose-fitting children\'s sleepwear Effective 2025-06-10'},
-		{'id':'614887','name':'(F19) Test method for lighters Effective 2025-04-11'}
+		{'id':'614886','name':'(F02) Flammability of toys (dolls, plush toys, and soft toys) Effective 2024-11-22'},
+		{'id':'614891','name':'(F17) Flammability of loose-fitting children\'s sleepwear Effective 2025-06-10'},
+		{'id':'614892','name':'(F19) Test method for lighters Effective 2025-04-11'}
 	];
 	$scope.lstTestMethodFlammabilitysF = [
-		{'id':'614885','name':'(F02) Inflammabilité des jouets (poupées, jouets en peluche et jouets mous) Mise en vigueur 2024-11-22'},
-		{'id':'614886','name':'(F17) Inflammabilité des vêtements de nuit amples pour enfants Mise en vigueur 2025-06-10'},
-		{'id':'614887','name':"(F19) Méthode d'essai des briquets Mise en vigueur 2025-04-11"}
+		{'id':'614886','name':'(F02) Inflammabilité des jouets (poupées, jouets en peluche et jouets mous) Mise en vigueur 2024-11-22'},
+		{'id':'614891','name':'(F17) Inflammabilité des vêtements de nuit amples pour enfants Mise en vigueur 2025-06-10'},
+		{'id':'614892','name':"(F19) Méthode d'essai des briquets Mise en vigueur 2025-04-11"}
 	];
 	$scope.lstTestMethodMechanicals = [
 		{'id':'614894','name':'(M00.1) Small Components (consumer product including its components, parts or accessories) Effective 2024-02-26'},
@@ -555,7 +555,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 		{'id':'614905','name':'(M12.2) Cradles Effective 2023-12-28'},
 		{'id':'614906','name':'(M12.3) Bassinets Effective 2023-12-28'},
 		{'id':'664954','name':'(M12.4) Accessories and Stands Effective 2023-12-28'},
-		{'id':'614908','name':'(M22) Corded Window Coverings Effective 2023-10-25 '}
+		{'id':'632900','name':'(M22) Corded Window Coverings Effective 2023-10-25'}
 	];
 	$scope.lstTestMethodMechanicalsF = [
 		{'id':'614894','name':'(M00.1) Petites pièces (produit de consommation incluant ses composants, pièces ou accessoires) Mise en vigueur 2024-02-26'},
@@ -572,7 +572,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 		{'id':'614905','name':'(M12.2) Berceaux Mise en vigueur 2023-12-28'},
 		{'id':'614906','name':'(M12.3) Moïses Mise en vigueur 2023-12-28'},
 		{'id':'664954','name':'(M12.4) Accessoires et soutiens Mise en vigueur 2023-12-28'},
-		{'id':'614908','name':'(M22) Couvre fenêtres à cordes Mise en vigueur 2023-10-25'}
+		{'id':'632900','name':'(M22) Couvre fenêtres à cordes Mise en vigueur 2023-10-25'}
 	];
 	$scope.lstDocumentTypesFood= [
 		{"id": "52023", "name": "Correspondence"},                
