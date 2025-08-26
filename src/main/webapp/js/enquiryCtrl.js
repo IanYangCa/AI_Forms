@@ -490,7 +490,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 		{'id':'612862','name':'(C02.4.1) Determination of Total Lead and Cadmium in Metallic Consumer Products by Inductively Coupled Plasma Optical Emission Spectroscopy (ICP-OES) Effective 2019-03-15'},
 		{'id':'612867','name':'(C05) Determination of Total Metals in Cosmetic Samples by Closed-Vessel Microwave Digestion and ICP-MS Analysis Effective 2022-06-08'},
 		{'id':'612868','name':'(C07) Determination of Total Mercury in Surface Coating Materials, Applied Coatings, and Cosmetic Samples by Direct Mercury Analyzer Wide Range (DMA 80 WR) Effective 2023-07-19'},
-		{'id':'612862','name':'(C08.1) Determination of Migratable Arsenic (As), Barium (Ba), Cadmium (Cd), Antimony (Sb), and Selenium (Se) in Applied Surface Coating Materials by ICP-OES Effective 2022-10-18'},
+		{'id':'669355','name':'(C08.1) Determination of Migratable Arsenic (As), Barium (Ba), Cadmium (Cd), Antimony (Sb), and Selenium (Se) in Applied Surface Coating Materials by ICP-OES Effective 2022-10-18'},
 		{'id':'612870','name':'(C09) Determination of Leachable Lead in Kettles by ICP-MS Effective 2024-09-27'},
 		{'id':'711013','name':'(C10.1)Determination of Migratable Lead and Cadmium from Glazed Ceramics and Glassware by ICP-OES Effective 2024-01-04'},
 		{'id':'612872','name':'(C11.1) Determination of α-pinene, D-Limonene and α-terpineol in Consumer Products by Gas Chromatography-Mass Spectrometry (GC-MS) Effective 2020-07-08'},
@@ -513,7 +513,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 		{'id':'612862','name':"(C02.4.1) Détermination de la quantité totale de plomb et de cadmium dans les produits de consommation métalliques par Spectroscopie d'émission optique à plasma à couplage inductif (ICP-OES) Mise en vigueur 2019-03-15"},
 		{'id':'612867','name':"(C05) Détermination de la teneur totale en métaux dans les produits cosmétiques par digestion par micro-ondes en récipient hermétique et analyse par ICP-MS. En vigueur 2022-06-08"},
 		{'id':'612868','name':"(C07) Détermination de la teneur totale en mercure des matériaux de revêtement de surface, des revêtements appliqués et des échantillons de cosmétiques par analyseur de mercure direct à large éventail (DMA 80 WR) Mise en vigueur 2023-07-19"},
-		{'id':'612862','name':"(C08.1) Détermination de la migration chimique de l'arsenic (As), du baryum (Ba), du cadmium (Cd), de l'antimoine (Sb) et du sélénium (Se) dans les revêtements appliqués avec un ICP-OES Mise en vigueur 2022-10-18"},
+		{'id':'669355','name':"(C08.1) Détermination de la migration chimique de l'arsenic (As), du baryum (Ba), du cadmium (Cd), de l'antimoine (Sb) et du sélénium (Se) dans les revêtements appliqués avec un ICP-OES Mise en vigueur 2022-10-18"},
 		{'id':'612870','name':"(C09) Mesure du plomb lixiviable dans les bouilloires par ICP-MS Mise en vigueur 2024-09-27"},
 		{'id':'711013','name':'(C10.1) Détermination de la quantité de plomb et de cadmium migrables dans les produits céramiques émaillés et les produits de verre par spectrométrie d\'absorption atomique de flamme Mise en vigueur 2024-01-04'},
 		{'id':'612872','name':'(C11.1) Analyse de l\'alpha-pinène, du D-limonène et de l\'alpha-terpinéol dans les produits de consommation par chromatographie en phase gazeuse-spectrométrie de masse (GC-MS), à l\'aide d\'extraction en phase solide Mise en vigueur 2020-07-08'},
@@ -602,26 +602,26 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 	];
 
 	$scope.lstDocumentReqs = [
-		{"id:":"1","name":"Advanced Notice of Importation (ANI)"},
-		{"id:":"2","name":"Children’s Sleepwear Flammability Guidelines"},
-		{"id:":"3","name":"Corded Window Covering Related Documents"},
-		{"id:":"5","name":"Importing, exporting or transhipping consumer products and cosmetics for commercial purposes"},
-		{"id:":"7","name":"Industry Guide to Second-hand Products"},
-		{"id:":"4","name":"Instrument Choice Framework"},
-		{"id:":"6","name":"Risk Assessment Framework"},
-		{"id:":"8","name":"Toys Age Classification Guidelines"},
-		{"id:":"9","name":"Other"}
+		{"id":"1","name":"Advanced Notice of Importation (ANI)"},
+		{"id":"2","name":"Children’s Sleepwear Flammability Guidelines"},
+		{"id":"3","name":"Corded Window Covering Related Documents"},
+		{"id":"5","name":"Importing, exporting or transhipping consumer products and cosmetics for commercial purposes"},
+		{"id":"7","name":"Industry Guide to Second-hand Products"},
+		{"id":"4","name":"Instrument Choice Framework"},
+		{"id":"6","name":"Risk Assessment Framework"},
+		{"id":"8","name":"Toys Age Classification Guidelines"},
+		{"id":"9","name":"Other"}
 	];
 	$scope.lstDocumentReqsF = [
-		{"id:":"6","name":"Cadre d'évaluation des risques"},
-		{"id:":"4","name":"Cadre régissant le choix des instruments"},
-		{"id:":"3","name":"Documents relatifs aux couvre fenêtres à cordes"},
-		{"id:":"8","name":"Guide de classification par âge pour les jouets"},
-		{"id:":"7","name":"Guide destiné à l'industrie sur les produits usagés"},
-		{"id:":"5","name":"L'importation, l'exportation ou le transbordement de produits de consommation et de cosmétiques à des fins commerciales"},
-		{"id:":"1","name":"Préavis d’importation"},
-		{"id:":"2","name":"Vêtements de nuit pour enfants : Lignes directrices concernant les exigences en matière d’inflammabilité"},
-		{"id:":"9","name":"Autre"}
+		{"id":"6","name":"Cadre d'évaluation des risques"},
+		{"id":"4","name":"Cadre régissant le choix des instruments"},
+		{"id":"3","name":"Documents relatifs aux couvre fenêtres à cordes"},
+		{"id":"8","name":"Guide de classification par âge pour les jouets"},
+		{"id":"7","name":"Guide destiné à l'industrie sur les produits usagés"},
+		{"id":"5","name":"L'importation, l'exportation ou le transbordement de produits de consommation et de cosmétiques à des fins commerciales"},
+		{"id":"1","name":"Préavis d’importation"},
+		{"id":"2","name":"Vêtements de nuit pour enfants : Lignes directrices concernant les exigences en matière d’inflammabilité"},
+		{"id":"9","name":"Autre"}
 	];
 	$scope.lstContactTypes = [
 		{"id":"51746", "name":"Consumer"},
@@ -663,6 +663,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 	$scope.exportExclusions = [
 		{'section': 'submitter', 'fields': [{'name': 'lstCountry'}, {'name': 'otherCountry'}, {'name': 'lstProvince'}, {'name':'lstState'}, {'name': 'region'}]}, 
 		{'section': 'form', 'fields': [{'name': 'instructions'}, {'name': 'assignCaseNo'}, {'name': 'submissionNo'},{'name':'formEnvironment'}]},
+		{'section': 'report', 'fields': [{'name': 'caseNo'}]},
 		{'section': 'submission', 'fields': [{'name': 'testMethods'}]},
 		{'section': 'documents.document', 'fields': [{'name': 'fileDataUrl'},{'name':'fileSize'}]}
 	];
@@ -670,9 +671,9 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 	$scope.nameSpace="http://www.hc-sc.gc.ca/schema/HCE-ESC-0001.08";
 	var checkBoxArrays = 
 		[ {'section': 'submission.docReqs', 'fields': {'name':'lkpCategoryId'},'scopeArrayE': 'lstDocumentReqs', 'scopeArrayF':'lstDocumentReqsF'},
-		  {'section': 'submission.testMethods', 'fields': {'name':'lkpCategoryId'},'scopeArrayE': 'lstTestMethodChemistrys', 'scopeArrayF':'lstTestMethodChemistrysF'},
-		  {'section': 'submission.testMethods', 'fields': {'name':'lkpCategoryId'},'scopeArrayE':'lstTestMethodFlammabilitys','scopeArrayF':'lstTestMethodFlammabilitysF'},
-		  {'section': 'submission.testMethods', 'fields': {'name':'lkpCategoryId'},'scopeArrayE':'lstTestMethodMechanicals','scopeArrayF':'lstTestMethodMechanicalsF'}
+		  {'section': 'submission.testMethodChemicals', 'fields': {'name':'lkpCategoryId'},'scopeArrayE': 'lstTestMethodChemistrys', 'scopeArrayF':'lstTestMethodChemistrysF'},
+		  {'section': 'submission.testMethodFlammabilitys', 'fields': {'name':'lkpCategoryId'},'scopeArrayE':'lstTestMethodFlammabilitys','scopeArrayF':'lstTestMethodFlammabilitysF'},
+		  {'section': 'submission.testMethodMechanicals', 'fields': {'name':'lkpCategoryId'},'scopeArrayE':'lstTestMethodMechanicals','scopeArrayF':'lstTestMethodMechanicalsF'}
 	  ];	
 
 	$scope.formDataChange = function() {
@@ -768,30 +769,92 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 		$scope.submission.lkpSubmissionTypeId=1534;
 		if($scope.prgrmId == 2)
 			$scope.submitter.lkpContactContextId=51752;
+		if($scope.submission.lkpCaseSubtypeId == -1){
+			$scope.submission.optDocumentOther = null;
+			$scope.submission.optCosmeticQ = null;
+			$scope.submission.docReqs = null;
+			$scope.submission.optDocumentOther = null;
+			$scope.submission.testMethods = null;
+			$scope.clearSelected($scope.lstDocumentReqs);
+			$scope.clearSelected($scope.lstDocumentReqsF);
+		} else if($scope.submission.lkpCaseSubtypeId == 732000){
+			$scope.submission.optCosmeticQ = null;
+			$scope.submission.testMethods = null;
+			$scope.submission.testMethodChemicals = null;
+			$scope.submission.testMethodFlammabilitys = null;
+			$scope.submission.testMethodMechanicals = null;
+			$scope.clearSelected($scope.lstTestMethodChemistrys);
+			$scope.clearSelected($scope.lstTestMethodChemistrysF);
+			$scope.clearSelected($scope.lstTestMethodFlammabilitys);
+			$scope.clearSelected($scope.lstTestMethodFlammabilitysF);
+			$scope.clearSelected($scope.lstTestMethodMechanicals);
+			$scope.clearSelected($scope.lstTestMethodMechanicalsF);
+		} else if($scope.submission.lkpCaseSubtypeId == 725001){
+			$scope.submission.optDocumentOther = null;
+			$scope.submission.docReqs = null;
+			$scope.submission.testMethods = null;
+			$scope.submission.testMethodChemicals = null;
+			$scope.submission.testMethodFlammabilitys = null;
+			$scope.submission.testMethodMechanicals = null;
+			$scope.clearSelected($scope.lstDocumentReqs);
+			$scope.clearSelected($scope.lstDocumentReqsF);
+			$scope.clearSelected($scope.lstTestMethodChemistrys);
+			$scope.clearSelected($scope.lstTestMethodChemistrysF);
+			$scope.clearSelected($scope.lstTestMethodFlammabilitys);
+			$scope.clearSelected($scope.lstTestMethodFlammabilitysF);
+			$scope.clearSelected($scope.lstTestMethodMechanicals);
+			$scope.clearSelected($scope.lstTestMethodMechanicalsF);
+		} else {
+			$scope.submission.optDocumentOther = null;
+			$scope.submission.optCosmeticQ = null;
+			$scope.submission.docReqs = null;
+			$scope.submission.testMethods = null;
+			$scope.submission.testMethodChemicals = null;
+			$scope.submission.testMethodFlammabilitys = null;
+			$scope.submission.testMethodMechanicals = null;
+			$scope.clearSelected($scope.lstDocumentReqs);
+			$scope.clearSelected($scope.lstDocumentReqsF);
+			$scope.clearSelected($scope.lstTestMethodChemistrys);
+			$scope.clearSelected($scope.lstTestMethodChemistrysF);
+			$scope.clearSelected($scope.lstTestMethodFlammabilitys);
+			$scope.clearSelected($scope.lstTestMethodFlammabilitysF);
+			$scope.clearSelected($scope.lstTestMethodMechanicals);
+			$scope.clearSelected($scope.lstTestMethodMechanicalsF);
+		}
 	}
 
 	$scope.exportModel = function () {
 		var language = $("html").attr("lang");
-		var nameSpace="";
-		if(! $scope.submission.testMethods){
-			$scope.submission.testMethods = {};
+		var nameSpace = $scope.nameSpace;
+		$scope.saveHiddenFieldValues();
+		if(! $scope.submission.docReqs){
+			$scope.submission.docReqs = {};
 		}
-		$scope.submission.testMethods.lkpCategoryId = [];
+		if(! $scope.submission.testMethodChemicals){
+			$scope.submission.testMethodChemicals = {};
+		}
+		if(! $scope.submission.testMethodFlammabilitys){
+			$scope.submission.testMethodFlammabilitys = {};
+		}
+		if(! $scope.submission.testMethodMechanicals){
+			$scope.submission.testMethodMechanicals = {};
+		}
+		$scope.submission.docReqs.lkpCategoryId = [];
+		$scope.submission.testMethodChemicals.lkpCategoryId = [];
+		$scope.submission.testMethodFlammabilitys.lkpCategoryId = [];
+		$scope.submission.testMethodMechanicals.lkpCategoryId = [];
 		if (language=="en")
 		{
-			nameSpace = $scope.nameSpace;
-			$scope.addCategory($scope.lstTestMethodChemistrys, $scope.submission.testMethods.lkpCategoryId);
-			$scope.addCategory($scope.lstTestMethodFlammabilitys, $scope.submission.testMethods.lkpCategoryId);
-			$scope.addCategory($scope.lstTestMethodMechanicals, $scope.submission.testMethods.lkpCategoryId);
+			$scope.addCategory($scope.lstTestMethodChemistrys, $scope.submission.testMethodChemicals.lkpCategoryId);
+			$scope.addCategory($scope.lstTestMethodFlammabilitys, $scope.submission.testMethodFlammabilitys.lkpCategoryId);
+			$scope.addCategory($scope.lstTestMethodMechanicals, $scope.submission.testMethodMechanicals.lkpCategoryId);
 		}
 		else if (language="fr")
 		{
-			nameSpace = $scope.nameSpace;     		
-			$scope.addCategory($scope.lstTestMethodChemistrysF, $scope.submission.testMethods.lkpCategoryId);
-			$scope.addCategory($scope.lstTestMethodFlammabilitysF, $scope.submission.testMethods.lkpCategoryId);
-			$scope.addCategory($scope.lstTestMethodMechanicalsF, $scope.submission.testMethods.lkpCategoryId);
+			$scope.addCategory($scope.lstTestMethodChemistrysF, $scope.submission.testMethodChemicals.lkpCategoryId);
+			$scope.addCategory($scope.lstTestMethodFlammabilitysF, $scope.submission.testMethodFlammabilitys.lkpCategoryId);
+			$scope.addCategory($scope.lstTestMethodMechanicalsF, $scope.submission.testMethodMechanicals.lkpCategoryId);
 		}
-		$scope.saveHiddenFieldValues();
 		var xmlDoc = commonCtrlMethods.submitFormData(
 				$scope.exportSections,
 				$scope.exportExclusions,
@@ -807,7 +870,13 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 		console.log("check me " + value);
 		return true;
 	};
-
+	$scope.clearSelected = function(dropdownlist){
+		angular.forEach(dropdownlist, function(item) {
+		    if(item.isSelected) {
+		    	item.isSelected = false;
+		    }
+		});	
+	}
 	//----------------------------END OF IMPORT/EXPORT FUNCTIONS---------------------------------------------------------------------------
 }]);
 function validateTotalNumberDocuments(groupClassName,errorMessage) {
