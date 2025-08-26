@@ -843,14 +843,13 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 		$scope.submission.testMethodChemicals.lkpCategoryId = [];
 		$scope.submission.testMethodFlammabilitys.lkpCategoryId = [];
 		$scope.submission.testMethodMechanicals.lkpCategoryId = [];
-		if (language=="en")
-		{
+		if (language=="en") {
+			$scope.addCategory($scope.lstDocumentReqs, $scope.submission.docReqs.lkpCategoryId);
 			$scope.addCategory($scope.lstTestMethodChemistrys, $scope.submission.testMethodChemicals.lkpCategoryId);
 			$scope.addCategory($scope.lstTestMethodFlammabilitys, $scope.submission.testMethodFlammabilitys.lkpCategoryId);
 			$scope.addCategory($scope.lstTestMethodMechanicals, $scope.submission.testMethodMechanicals.lkpCategoryId);
-		}
-		else if (language="fr")
-		{
+		} else if (language="fr") {
+			$scope.addCategory($scope.lstDocumentReqsF, $scope.submission.docReqs.lkpCategoryId);
 			$scope.addCategory($scope.lstTestMethodChemistrysF, $scope.submission.testMethodChemicals.lkpCategoryId);
 			$scope.addCategory($scope.lstTestMethodFlammabilitysF, $scope.submission.testMethodFlammabilitys.lkpCategoryId);
 			$scope.addCategory($scope.lstTestMethodMechanicalsF, $scope.submission.testMethodMechanicals.lkpCategoryId);
