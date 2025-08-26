@@ -492,7 +492,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 		{'id':'612868','name':'(C07) Determination of Total Mercury in Surface Coating Materials, Applied Coatings, and Cosmetic Samples by Direct Mercury Analyzer Wide Range (DMA 80 WR) Effective 2023-07-19'},
 		{'id':'612862','name':'(C08.1) Determination of Migratable Arsenic (As), Barium (Ba), Cadmium (Cd), Antimony (Sb), and Selenium (Se) in Applied Surface Coating Materials by ICP-OES Effective 2022-10-18'},
 		{'id':'612870','name':'(C09) Determination of Leachable Lead in Kettles by ICP-MS Effective 2024-09-27'},
-		{'id':'711013','name':'(C10.1)Determination of Migratable Lead and Cadmium from Glazed Ceramics and Glassware by ICP-OES Effective 2024-01-04'}***,
+		{'id':'711013','name':'(C10.1)Determination of Migratable Lead and Cadmium from Glazed Ceramics and Glassware by ICP-OES Effective 2024-01-04'},
 		{'id':'612872','name':'(C11.1) Determination of α-pinene, D-Limonene and α-terpineol in Consumer Products by Gas Chromatography-Mass Spectrometry (GC-MS) Effective 2020-07-08'},
 		{'id':'612873','name':'(C11.2) Determination of Ethylene Glycol and Di-Ethylene Glycol in Consumer Products by Gas Chromatography-Mass Spectrometry (GC-MS) Effective 2020-08-10'},
 		{'id':'623906','name':'(C13.1) Determination of the pH of Cosmetics and Similar Consumer Products using the PC-Titrate Instrument Effective 2021-05-05'},
