@@ -203,7 +203,7 @@
 			                <div data-ng-repeat="item in lstDocumentReqs" >
 			                  <div class="col-md-12">
 							    <input type="checkbox" data-ng-model="item.isSelected" id="docReqs_{{$index}}" name="docReqs"
-							           data-ng-value="{{item.id}}" data-ng-model="submission.docReqs">
+							           data-ng-value="{{item.id}}">
 								  <label for="docReqs_{{$index}}" class="alignCheckboxLabel">{{item.name}} </label>
 							  </div>
 							</div>
@@ -296,8 +296,8 @@
 				<div class="row">
 					<div class="col-md-6 pull-left">
 						<div class="form-group">
-							<label for="report_hasRelatedCase">
-								<span class="field-name"> Is this question a follow up to a previous case or enquiry? </span> </label> 
+							<label for="report_hasRelatedCase" class="required">
+								<span class="field-name"> Is this question a follow up to a previous case or enquiry? </span> <strong class="required">(required)</strong> </label> 
 							<select class="form-control" id="report_hasRelatedCase" aria-required="true"
 								name="report_hasRelatedCase" data-ng-model="report.hasRelatedCase" required>
 								<option value="">Select Yes or No</option>
