@@ -21,6 +21,13 @@ fieldset.checkboxFieldset div label {
 .ng-hide {
 	display:none !important;
 }
+.radar-select {
+  max-width: 300px;
+  overflow: hidden;
+  white-space: pre;
+  text-overflow: ellipsis;
+  -webkit-appearance: none;
+}
 
 #dialoxBox {
 	background-color:rgba(0, 0, 0, 0.3);

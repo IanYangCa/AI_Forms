@@ -656,7 +656,7 @@
 									
 							<span data-ng-if="$index > 0">
 								<label for="contact_sameAs_{{$index}}" >&#160;Same as</label>
-								<select type="checkbox" id="contact_sameAs_{{$index}}"  name="contact_sameAs_{{$index}}" data-ng-model="contact.sameAs" data-ng-change="sameNotifierChange($index,submitter,contact)" >
+								<select type="checkbox" id="contact_sameAs_{{$index}}"  name="contact_sameAs_{{$index}}" data-ng-model="contact.sameAs" data-ng-change="sameNotifierChange($index,submitter,contact)"  class="radar-select">
 									<option value="">Select contact</option>
 		  							<option data-ng-repeat="obj in getRanges($index)" value="{{obj.id}}">{{obj.name}}</option>
 								</select>
