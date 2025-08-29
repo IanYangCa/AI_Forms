@@ -960,7 +960,8 @@ data-ng-click="toggleCheckboxes('lstPkgConditions', $index, 'product.pkgConditio
 	<div id="productCharacteristics"  data-ng-if="submission.lkpCaseTypeId == 707003 ">
        <h2>Ingrédients du produit  – Section 3B</h2>
        <p>
-Entrez un ingrédient par ligne en utilisant le nom commercial, la nomenclature de l'Union internationale de chimie pure et appliquée (IUPAC) ou le numéro du Chemical Abstracts Service (CAS). Veuillez vérifier l'orthographe, la ponctuation et les espaces supplémentaires. Si vous saisissez la concentration exacte, saisissez la même valeur dans les champs « % de concentration inférieure » et « % de concentration supérieure ». Cochez « Peut contenir » si l'ingrédient est variable. 
+Entrez un ingrédient par ligne en utilisant le nom commercial, la nomenclature de l'Union internationale de chimie pure et appliquée (IUPAC) ou le numéro du Chemical Abstracts Service (CAS). Veuillez vérifier l'orthographe, la ponctuation et les espaces supplémentaires. Si vous saisissez la concentration exacte, saisissez la même valeur dans les champs « % de concentration inférieure » et « % de concentration supérieure ». 
+Cochez « Peut contenir » si une substance est présente dans le produit comme une impureté, un résidu ou une substance dérivée. 
       </p>
        <div class="panel panel-primary" data-ng-repeat="ingredient in ingredients.ingredient track by $index" on-finish-render-ingredients>
 	   		<div class="panel-heading"><h3 class="panel-title">Ingredient {{$index + 1}}</h3></div>
@@ -970,7 +971,7 @@ Entrez un ingrédient par ligne en utilisant le nom commercial, la nomenclature 
 			   			<label for="ingredient_ingredientName_{{$index}}" class="required"><span class="field-name">Nom ou numéro CAS</span> 
 			   			<strong class="required">(obligatoire)</strong></label>
 	    				<textarea class="form-control word-wrap hidden-print " msd-elastic id="ingredient_ingredientName_{{$index}}" name="ingredient_ingredientName_{{$index}}" 
-	    				       data-ng-model="ingredient.ingredientName" data-ng-required="ingredient.otherChemicalName == ''" placeholder="Ingredient Name or CAS Number" rows="1" cols="150" maxlength="2000"
+	    				       data-ng-model="ingredient.ingredientName" data-ng-required="ingredient.otherChemicalName == ''" placeholder="Nom ou numéro CAS" rows="1" cols="150" maxlength="2000"
 	    				       data-ng-change="copyText(ingredient.ingredientName, 'ingredient_ingredientName_{{$index}}')">
 		    			</textarea>
 		   			</div>
@@ -980,7 +981,7 @@ Entrez un ingrédient par ligne en utilisant le nom commercial, la nomenclature 
 			   			<label for="ingredient_ingredientName_{{$index}}" class="required"><span class="field-name">Nom du fournisseur</span> 
 			   			<strong class="required">(obligatoire)</strong></label>
 	    				<textarea class="form-control word-wrap hidden-print " msd-elastic id="ingredient_supplierName_{{$index}}" name="ingredient_supplierName_{{$index}}" 
-	    				       data-ng-model="ingredient.supplierName"  placeholder="Supplier Name" rows="1" cols="150" maxlength="2000"
+	    				       data-ng-model="ingredient.supplierName"  placeholder="Nom du fournisseur" rows="1" cols="150" maxlength="2000"
 	    				       data-ng-change="copyText(ingredient.supplierName, 'ingredient_supplierName_{{$index}}')">
 		    			</textarea>
 		   			</div>

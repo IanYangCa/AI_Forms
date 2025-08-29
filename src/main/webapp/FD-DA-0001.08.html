@@ -987,7 +987,8 @@ data-ng-click="toggleCheckboxes('lstPkgConditions', $index, 'product.pkgConditio
 	<div id="productCharacteristics"  data-ng-if="submission.lkpCaseTypeId == 707003 ">
        <h2>Product Ingredients – Section 3B</h2>
        <p>
-Enter one ingredient per line using the trade name, the International Union of Pure and Applied Chemistry (IUPAC) nomenclature or Chemical Abstracts Service (CAS) number. Please check the spelling, punctuation, and for extra spaces. If entering the exact concentration, enter the same value in both the “Lower Concentration %” and “Upper Concentration %” fields. Check “May Contain” if the presence of the ingredient is variable.
+Enter one ingredient per line using the trade name, the International Union of Pure and Applied Chemistry (IUPAC) nomenclature or Chemical Abstracts Service (CAS) number. Please check the spelling, punctuation, and for extra spaces. If entering the exact concentration, enter the same value in both the “Lower Concentration %” and “Upper Concentration %” fields. 
+Check “May Contain” if a substance is present in the product as an impurity, a residue, or a by-product.
        </p>
        <div class="panel panel-primary" data-ng-repeat="ingredient in ingredients.ingredient track by $index" on-finish-render-ingredients>
 	   		<div class="panel-heading"><h3 class="panel-title">Ingredient {{$index + 1}}</h3></div>
