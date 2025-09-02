@@ -215,6 +215,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 					$scope[name] = jsonDoc[name];
 				}    		     
 			}//end of for
+			commonCtrlMethods.updateCheckBoxValue($scope, checkBoxArrays);
 		}).then(function(){ 		
 			//new
 			angular.element('#uuid').remove();
@@ -663,7 +664,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 	$scope.exportExclusions = [
 		{'section': 'submitter', 'fields': [{'name': 'lstCountry'}, {'name': 'otherCountry'}, {'name': 'lstProvince'}, {'name':'lstState'}, {'name': 'region'}]}, 
 		{'section': 'form', 'fields': [{'name': 'instructions'}, {'name': 'assignCaseNo'}, {'name': 'submissionNo'},{'name':'formEnvironment'}]},
-		{'section': 'report', 'fields': [{'name': 'caseNo'}]},
+		{'section': 'report', 'fields': [{'name': 'caseNo'},{'name':'lkpPurposeId'}]},
 		{'section': 'submission', 'fields': [{'name': 'testMethods'}]},
 		{'section': 'documents.document', 'fields': [{'name': 'fileDataUrl'},{'name':'fileSize'}]}
 	];
@@ -671,6 +672,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 	$scope.nameSpace="http://www.hc-sc.gc.ca/schema/HCE-ESC-0001.08";
 	var checkBoxArrays = 
 		[ {'section': 'submission.docReqs', 'fields': {'name':'lkpCategoryId'},'scopeArrayE': 'lstDocumentReqs', 'scopeArrayF':'lstDocumentReqsF'},
+		  {'section': 'submission.optCosmeticQ', 'fields': {'name':'lkpCategoryId'},'scopeArrayE': 'lstCosmeticQs', 'scopeArrayF':'lstCosmeticQsF'},
 		  {'section': 'submission.testMethodChemicals', 'fields': {'name':'lkpCategoryId'},'scopeArrayE': 'lstTestMethodChemistrys', 'scopeArrayF':'lstTestMethodChemistrysF'},
 		  {'section': 'submission.testMethodFlammabilitys', 'fields': {'name':'lkpCategoryId'},'scopeArrayE':'lstTestMethodFlammabilitys','scopeArrayF':'lstTestMethodFlammabilitysF'},
 		  {'section': 'submission.testMethodMechanicals', 'fields': {'name':'lkpCategoryId'},'scopeArrayE':'lstTestMethodMechanicals','scopeArrayF':'lstTestMethodMechanicalsF'}

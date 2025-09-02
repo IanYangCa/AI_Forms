@@ -232,8 +232,8 @@
 					<div class="col-md-12" data-ng-if="submission.lkpCaseSubtypeId == 629910">
 						<p>Une question liée à un produit rappelé. Les rappels sont effectués pour retirer les produits de consommation qui peuvent présenter un risque tel qu'un danger pour la santé ou la sécurité humaine.</p>
 						<div class="form-group">
-							<label for="submission.recallIdNo">Numéro d’identification du rappel</label>
-							<input type="number" class="form-control" name="submission_recallIdNo" id="submission_recallIdNo" data-ng-model="submission.recallIdNo">
+							<label for="submission_recallIdNo">Numéro d’identification du rappel</label>
+							<input type="text" class="form-control" name="submission_recallIdNo" id="submission_recallIdNo" data-ng-model="submission.recallIdNo">
 						</div>
 					</div>
 					<div class="col-md-12" data-ng-if="submission.lkpCaseSubtypeId == 629911">
@@ -472,7 +472,7 @@
 									data-ng-change="populateObjectProperty('submitter.lstProvince', 'submitter.provinceRegion')">
 									<option value="">Sélectionnez une province ou un
 										territoire</option>
-									<option data-ng-repeat="obj in lstProvincesF" value="{{obj.id}}">{{obj.name}}</option>
+									<option data-ng-repeat="obj in lstProvincesF" value="{{obj.id}}" data-ng-selected="obj.id == submitter.lstProvince">{{obj.name}}</option>
 								</select>
 							</div>
 							<div data-ng-if="submitter.lstCountry=='États-Unis'">
@@ -484,7 +484,7 @@
 									name="submitter_lstState" data-ng-model="submitter.lstState" data-ng-required="submission.prgrmId == 1"
 									data-ng-change="populateObjectProperty('submitter.lstState', 'submitter.provinceRegion')">
 									<option value="">Sélectionnez un état</option>
-									<option data-ng-repeat="obj in lstStatesF" value="{{obj.id}}">{{obj.name}}</option>
+									<option data-ng-repeat="obj in lstStatesF" value="{{obj.id}}" data-ng-selected="obj.id == submitter.lstState">{{obj.name}}</option>
 								</select>
 							</div>
 							<div data-ng-if="submitter.lstCountry=='Autre'">
