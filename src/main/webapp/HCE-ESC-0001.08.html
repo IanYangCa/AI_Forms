@@ -183,7 +183,7 @@
 							<select class="form-control" id="submission_optCosmeticQs" name="submission_lkpCaseSubtypeId"
 								data-ng-model="submission.optCosmeticQ" >
 									<option value="">Select one</option>
-									<option data-ng-repeat="obj in lstCosmeticQs" value="{{obj.id}}">{{obj.name}}</option>
+									<option data-ng-repeat="obj in lstCosmeticQs" value="{{obj.id}}" data-ng-selected="obj.id == submission.optCosmeticQ">{{obj.name}}</option>
 							</select>
 						</div>
 					</div>

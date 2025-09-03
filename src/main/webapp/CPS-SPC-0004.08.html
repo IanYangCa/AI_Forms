@@ -444,7 +444,7 @@
                                 </div>
                              </div>
                     </div>
-                    <div ng-show="{{incident.affectedPersons.affectedPerson.length > 1}}">
+                    <div ng-show="incident.affectedPersons.affectedPerson.length > 1">
                         <button type="button" ng-disabled="isAutoFill" class="btn btn-lg btn-danger pull-right" confirm-click="deleteAffectedPerson($index)" ng-confirm-box="{{deleteAffectedPersonMsgF}}:{{$index + 1}}">Enlever personne # {{$index + 1}}</button>
                     </div>
               </div>

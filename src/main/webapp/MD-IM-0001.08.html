@@ -726,7 +726,7 @@
                                 </div>
                             </div>                            
                         </div>                  
-                        <div ng-show="{{incident.affectedPersons.affectedPerson.length > 1}}">
+                        <div ng-show="incident.affectedPersons.affectedPerson.length > 1">
 	                    	<button type="button" ng-disabled="isAutoFill" class="btn btn-lg btn-danger pull-right" confirm-click="deleteAffectedPerson($index)" ng-confirm-box="{{deleteAffectedPersonMsg}}:{{$index + 1}}">Remove Person # {{$index + 1}}
 	                   		</button>
 	                    </div>
@@ -1321,7 +1321,7 @@
 						   		</div>
 						   	</div>
 						   	<div>			        		             			  			
-			        	       	<div ng-show="{{device.organizations.organization.length > 1}}">
+			        	       	<div ng-show="device.organizations.organization.length > 1">
 			        	       		<button type="button" ng-disabled="isAutoFill" class="btn btn-lg btn-danger pull-right" confirm-click="deleteOrganization($index,$parent.$index)" ng-confirm-box="{{deleteOrganizationMsg}}:{{$index + 1}},{{deleteDeviceMsg}}:{{$parent.$index+1}}">Remove Organization # {{$index + 1}}</button>
 				        	  	</div>
 				     	   </div>			   		  	   		   		  
@@ -1331,7 +1331,7 @@
 				   	 <div>
 				   		  <div>
 			        		   <button type="button" ng-disabled="isAutoFill" id="organization_addOrganization_{{$index}}" class="btn btn-lg btn-primary pull-left" ng-click="addOrganization($index)">Add Organization</button>           			  			
-				        	       <div ng-show="{{devices.device.length > 1}} && report.lkpReportTypeId!='52387'"><button type="button" ng-disabled="isAutoFill" class="btn btn-lg btn-danger pull-right" confirm-click="deleteDevice($index)" ng-confirm-box="{{deleteDeviceMultiSubSectionMsg}}:{{$index + 1}}">Remove Device # {{$index + 1}}</button></div>
+				        	       <div ng-show="devices.device.length > 1 && report.lkpReportTypeId!='52387'"><button type="button" ng-disabled="isAutoFill" class="btn btn-lg btn-danger pull-right" confirm-click="deleteDevice($index)" ng-confirm-box="{{deleteDeviceMultiSubSectionMsg}}:{{$index + 1}}">Remove Device # {{$index + 1}}</button></div>
 				          </div>
 			         </div>		 
           		</div>

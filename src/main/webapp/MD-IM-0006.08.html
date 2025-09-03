@@ -1229,7 +1229,7 @@ Produits de santé naturels; Sang; Produits sanguins; Semence; Tissus; Organes; 
 								</div>
 								<div class="panel-body"
 									data-ng-show="device.availableProductInfo == 1501">
-									<div class="row" data-ng-show="{{$index + 1}} > 1">
+									<div class="row" data-ng-show="$index + 1 > 1">
 										<div class="col-md-6 pull-left">
 											<div class="form-group">
 												<label for="device_productSameManufacturer_{{$index}}"><span
@@ -1538,7 +1538,7 @@ Produits de santé naturels; Sang; Produits sanguins; Semence; Tissus; Organes; 
 								</div>
 								<div class="panel-body"
 									data-ng-show="device.productAvailablePurchaseInfo == 1501">
-									<div class="row" data-ng-show="{{$index}} == 0">
+									<div class="row" data-ng-show="$index == 0">
 										<div class="col-md-6 pull-left">
 											<div class="form-group">
 												<label
@@ -1559,7 +1559,7 @@ Produits de santé naturels; Sang; Produits sanguins; Semence; Tissus; Organes; 
 											</div>
 										</div>
 									</div>
-									<div class="row" data-ng-show="{{$index}} > 0">
+									<div class="row" data-ng-show="$index > 0">
 										<div class="col-md-6 pull-left">
 											<div class="form-group">
 												<label
@@ -1848,7 +1848,7 @@ Produits de santé naturels; Sang; Produits sanguins; Semence; Tissus; Organes; 
 							</div>
 							<div class="row">
 								<div class="form-group">
-									<div data-ng-show="{{devices.device.length > 1}}">
+									<div data-ng-show="devices.device.length > 1">
 										<button type="button" data-ng-disabled="isAutoFill"
 											class="btn btn-lg btn-danger pull-right"
 											data-ng-click="deleteDevice($index)"

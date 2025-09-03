@@ -952,7 +952,7 @@
                                  </div>
                            </div>    
 						   <div>			        		             			  			
-			        	       	<div ng-show="{{device.organizations.organization.length > 1}}"><button type="button" ng-disabled="isAutoFill" class="btn btn-lg btn-danger pull-right" confirm-click="deleteOrganization($index,$parent.$index)" ng-confirm-box="{{deleteImporterMsg}}:{{$index + 1}},{{deleteDeviceMsg}}:{{$parent.$index+1}}">Remove Importer # {{$index + 1}}</button>
+			        	       	<div ng-show="device.organizations.organization.length > 1"><button type="button" ng-disabled="isAutoFill" class="btn btn-lg btn-danger pull-right" confirm-click="deleteOrganization($index,$parent.$index)" ng-confirm-box="{{deleteImporterMsg}}:{{$index + 1}},{{deleteDeviceMsg}}:{{$parent.$index+1}}">Remove Importer # {{$index + 1}}</button>
 				        	  	</div>
 				     	   </div>			   		  	   		   		  
 			   		  </div>			   		
@@ -964,7 +964,7 @@
 				   		      <div ng-show="submitter.lkpContactContextId==51751 || submitter.lkpContactContextId==550603 || submitter.lkpContactContextId==550602">
 			        		      <button type="button" ng-disabled="isAutoFill" id="organization_addOrganization_{{$index}}" class="btn btn-lg btn-primary pull-left" ng-click="addOrganization($index)">Add Importer</button>
 			        		   </div>           			  			
-			        	       <div ng-show="{{devices.device.length > 1}} && report.lkpReportTypeId!='52387'">
+			        	       <div ng-show="devices.device.length > 1 && report.lkpReportTypeId!='52387'">
 			        	       		<button type="button" ng-disabled="isAutoFill" class="btn btn-lg btn-danger pull-right" confirm-click="deleteDevice($index)" ng-confirm-box="{{deleteDeviceMultiSubSectionMsg}}:{{$index + 1}}">Remove Device # {{$index + 1}}</button>
 				        	  </div>
 				          </div>
