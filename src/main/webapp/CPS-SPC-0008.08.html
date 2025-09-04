@@ -40,8 +40,8 @@
 		<!-- Load closure template scripts -->
 		<script src="https://www.canada.ca/etc/designs/canada/cdts/gcweb/v5_0_0/wet-boew/js/jquery/2.2.4/jquery.min.js"></script>
 		<script src="https://www.canada.ca/etc/designs/canada/cdts/gcweb/v5_0_0/wet-boew/js/deps/jquery.validate.min.js"></script>
-		<script type="text/javascript" src="https://www.canada.ca/etc/designs/canada/cdts/gcweb/v5_0_0/cdts/compiled/soyutils.js" ></script>
-		<script type="text/javascript" src="https://www.canada.ca/etc/designs/canada/cdts/gcweb/v5_0_0/cdts/compiled/wet-en.js" ></script>
+		<script src="https://www.canada.ca/etc/designs/canada/cdts/gcweb/v5_0_0/cdts/compiled/soyutils.js" ></script>
+		<script src="https://www.canada.ca/etc/designs/canada/cdts/gcweb/v5_0_0/cdts/compiled/wet-en.js" ></script>
 
 <link rel="stylesheet" href="css/radarForms.css">
 		<noscript>
@@ -50,7 +50,7 @@
 			<!--#include virtual="gcweb/v4_0_39/cdts/static/refTop.html" -->
 		</noscript>
 		<!-- Write closure template -->
-		<script type="text/javascript">
+		<script >
 			document.write(wet.builder.refTop({
 				cdnEnv: "prod"
 			}));
@@ -64,7 +64,7 @@
 			<!--#include virtual="gcweb/v4_0_39/cdts/static/top-en.html" -->
 		</div>
 		<!-- Write closure template -->
-		<script type="text/javascript">
+		<script >
 			var defTop = document.getElementById("def-top");
 			defTop.outerHTML = wet.builder.top({
 				cdnEnv: "prod",
@@ -127,7 +127,8 @@
 	  					 </div>					
 					</div>					
 					<div class="col-md-6 ">
-						<div class="form-group" data-ng-if="report.lkpPurposeId==545622 || report.lkpPurposeId==545625"><label for="report_regulatoryIdentifier"><span class="field-name"><span title="Un numéro de cosmétique est un identifiant unique à 8 chiffres attribué par Santé Canada. Une fois la déclaration de cosmétique traitée, un numéro de cosmétique sera attribué puis envoyé au déclarant par courriel. Si vous n’avez pas encore reçu le numéro de cosmétique pour ce produit, le champ du formulaire pour une modification ou un arrêt de vente peut être laissé vide et le numéro sera ajouté par un agent de Santé Canada.">Nº de cosmétique (nombre d'un à huit chiffres)</span></label>
+						<div class="form-group" data-ng-if="report.lkpPurposeId==545622 || report.lkpPurposeId==545625">
+							<label for="report_regulatoryIdentifier"><span class="field-name" title="Un numéro de cosmétique est un identifiant unique à 8 chiffres attribué par Santé Canada. Une fois la déclaration de cosmétique traitée, un numéro de cosmétique sera attribué puis envoyé au déclarant par courriel. Si vous n’avez pas encore reçu le numéro de cosmétique pour ce produit, le champ du formulaire pour une modification ou un arrêt de vente peut être laissé vide et le numéro sera ajouté par un agent de Santé Canada.">Nº de cosmétique (nombre d'un à huit chiffres)</span></label>
 	            			<input class="form-control" id="report_regulatoryIdentifier" name="report_regulatoryIdentifier" data-ng-model="report.regulatoryIdentifier" type="text"
 	            				placeholder="ex.00002654" data-rule-digits="true" maxlength="8" onkeypress="return noEnter(event)"/>
 	        			</div>					
@@ -158,7 +159,6 @@
 		    			
 		    			<input type="text" class="form-control word-wrap hidden-print" data-msd-elastic id="product_productBrandName" name="product_productBrandName" data-ng-model="product.productBrandName" required 
 		    			      placeholder="Nom de marque primaire et nom commun du produit" size="100" maxlength="100" data-ng-change="copyText(product.productBrandName, 'product_productBrandName')">
-		    			</input>
 		    			<div class="panel panel-default visible-print">
                               <div class="panel-body">
                               	   <p id="product_productBrandName_txt" class="visible-print">{{product.productBrandName}}</p>                                   
@@ -259,7 +259,7 @@
 		                    Vous pouvez également utiliser ce champ pour identifier les produits cosmétiques emballés ensemble. 
 		                    Dans ce cas, vous devriez indiquer le nom et le numéro de cosmétique du ou des produits avec lesquels il est emballé.
 		                </p>
-		   				<div id="characterRemaining"><small>Caractères restants : <span>{{750-product.productDescription.length}}</span></small></div>
+		   				<div id="characterRemaining1"><small>Caractères restants : <span>{{750-product.productDescription.length}}</span></small></div>
 		    			<textarea class="form-control word-wrap hidden-print" data-msd-elastic id="product_productDescription" name="product_productDescription" data-ng-model="product.productDescription" 
 		    				       data-ng-trim="true" placeholder="Description du produit" rows="5" cols="150" maxlength="750"
 		    				       data-ng-change="copyText(product.productDescription, 'product_productDescription')">
@@ -275,7 +275,7 @@
        		<div class="row">
 	   			<div class="col-sm-10"> 
 	    			<div class="form-group"><label for="product_directionsOfUse"><span class="field-name">Mode d’emploi (tel qu’il apparaît sur l’étiquette)</span></label><br>
-		   				<div id="characterRemaining"><small>Caractères restants : <span>{{2000-product.directionsOfUse.length}}</span></small></div>
+		   				<div id="characterRemaining2"><small>Caractères restants : <span>{{2000-product.directionsOfUse.length}}</span></small></div>
 		    			<textarea class="form-control word-wrap hidden-print" data-msd-elastic id="product_directionsOfUse" name="product_directionsOfUse" 
 		    				        data-ng-model="product.directionsOfUse" data-ng-trim="false" placeholder="Mode d’emploi"
 		    				         rows="5" cols="150" maxlength="2000" data-ng-change="copyText(product.directionsOfUse, 'product_directionsOfUse')">
@@ -433,7 +433,6 @@
 			    		 <input type="text" class="form-control word-wrap hidden-print" data-msd-elastic id="submitter_organizationName" name="submitter_organizationName" 
 			    			         data-ng-model="submitter.organizationName" placeholder="Nom de l'entreprise" size="60" maxlength="60" required
 			    			         data-ng-change="copyText(submitter.organizationName, 'submitter_organizationName')">
-			    		 </input>
 			    		 <div class="panel panel-default visible-print">
                               <div class="panel-body">
                                     <p id="submitter_organizationName_txt" class="visible-print">{{submitter.organizationName}}</p>
@@ -567,7 +566,6 @@
 			    		 <input type="text" class="form-control word-wrap hidden-print" data-msd-elastic id="submitter_personName" name="submitter_personName" 
 			    		        data-ng-model="submitter.personName" required placeholder="Nom de la personne-ressource" size="60" maxlength="50"
 			    		        data-ng-change="copyText(submitter.personName, 'submitter_personName')">
-			    		 </input>
 			    		 <div class="panel panel-default visible-print">
                                <div class="panel-body">
                                     <p id="submitter_personName_txt" class="visible-print">{{submitter.personName}}</p>
@@ -619,8 +617,7 @@
 			     <div class="row">
 				   		<div class="col-md-6">
 				    		<div class="form-group"><label for="form_languageId"><span class="field-name">Langue de correspondance préférée</span> </label>
-		                            <select class="form-control" id="form_languageId" name="form_languageId" data-ng-model="form.formLang" 
-		                                    default="512052">
+		                            <select class="form-control" id="form_languageId" name="form_languageId" data-ng-model="form.formLang" >
 										<option ng-repeat="obj in lstLanguageF" data-ng-selected="512052 == obj.id" value="{{obj.id}}">{{obj.name}}</option>
 		                            </select>
 		
@@ -906,7 +903,7 @@
 	   		  <label for="section5"><h2><span class="field-name">Ingrédients - Section 5</span></h2></label>
 	   			<p>Indiquez un ingrédient par ligne en utilisant la Nomenclature internationale des ingrédients cosmétiques (INCI) dans la mesure du possible. Vous trouverez plus d’information sur les noms INCI sur le site Web du <a href="https://incipedia.personalcarecouncil.org/" target="_blank">Personal Care Products Council</a>. Entrez au moins trois caractères dans le champ Nom INCI, sélectionnez l’opérateur « Commence par » ou « Contient » et cliquez sur le bouton « Trouver le nom INCI ». Sélectionnez l’ingrédient sur la liste qui est présent dans le produit déclaré.</p> 
 
-				<p>Un ingrédient qui n’a pas de nom INCI ou qui n’est pas trouvé lors de l’utilisation du bouton « Trouver le nom INCI » doit être entré en utilisant son nom chimique dans le champ « Autre nom chimique ». Vous devez indiquer tous les ingrédients de ce produit déclaré. Conformément au <i>Règlement sur les cosmétiques</i>, la liste complète des ingrédients et leur concentration ou plage de concentration doivent être fournies.  La soumission d’un nom autre qu’un nom INCI peut entraîner des retards dans le traitement de votre déclaration de cosmétique.</p> 
+				<p>Un ingrédient qui n’a pas de nom INCI ou qui n’est pas trouvé lors de l’utilisation du bouton « Trouver le nom INCI » doit être entré en utilisant son nom chimique dans le champ « Si aucun nom INCI existe, l'autre nom chimique ». Vous devez indiquer tous les ingrédients de ce produit déclaré. Conformément au <i>Règlement sur les cosmétiques</i>, la liste complète des ingrédients et leur concentration ou plage de concentration doivent être fournies.  La soumission d’un nom autre qu’un nom INCI peut entraîner des retards dans le traitement de votre déclaration de cosmétique.</p> 
 
 				<p>Après avoir entré le nom de l’ingrédient, cliquez sur le bouton « Rechercher l’ingrédient » pour valider l’ingrédient. Le statut de l’ingrédient apparaîtra dans le champ « Résultat de la recherche ». Toute condition qui s’applique à l’ingrédient apparaîtra dans le champ « Condition d’utilisation ». Si le statut de l’ingrédient est « Inconnu » ou « Non trouvé », vérifiez l’orthographe, la ponctuation et les espaces supplémentaires.</p> 
 
@@ -973,13 +970,10 @@
 				   			</div>
 				   		</div>
 				   		<div class="row">
-				   			<div class="col-md-9 "> 
+				   			<div class="col-md-9 ">
 						   		<div class="form-group">
 						   			<label for="ingredient_otherChemicalName_{{$index}}" class="required" data-ng-if="! ingredient.ingredientName || ingredient.ingredientName==''">
 							   			<span class="field-name">Si aucun nom INCI existe, l'autre nom chimique</span> <strong class="required">(obligatoire)</strong>
-						   			</label>
-						   			<label for="ingredient_otherChemicalName_{{$index}}"  data-ng-if="! ingredient.ingredientName && ingredient.ingredientName!=''">
-							   			<span class="field-name"> Autre nom chimique</span>
 						   			</label>
 					    				<input type="text" class="form-control word-wrap hidden-print validateIngredientDuplicated" data-msd-elastic id="ingredient_otherChemicalName_{{$index}}" name="ingredient_otherChemicalName_{{$index}}" 
 					    				       data-ng-model="ingredient.genericChemicalNameFr" data-ng-readonly="ingredient.ingredientName && ingredient.ingredientName!=''" 
@@ -991,6 +985,20 @@
                                        	     </div>
                               	 	    </div>
 					    		 </div>
+						   		<div class="form-group" data-ng-if="! ingredient.ingredientName && ingredient.ingredientName!=''">
+						   			<label for="ingredient_otherChemicalName_{{$index}}" >
+							   			<span class="field-name">Si aucun nom INCI existe, l'autre nom chimique</span>
+						   			</label>
+					    				<input type="text" class="form-control word-wrap hidden-print validateIngredientDuplicated" data-msd-elastic id="ingredient_otherChemicalName_{{$index}}" name="ingredient_otherChemicalName_{{$index}}" 
+					    				       data-ng-model="ingredient.genericChemicalNameFr" data-ng-readonly="ingredient.ingredientName && ingredient.ingredientName!=''" 
+					    				       placeholder="Nom de l'ingrédient" size="100" maxlength="2000" data-ng-required=" ! ingredient.ingredientName || ingredient.ingredientName ==''" 
+					    				       data-ng-change="copyText(ingredient.genericChemicalNameFr, 'ingredient_ingredientName_{{$index}}')">
+						    			<div class="panel panel-default visible-print">
+                              	       	     <div class="panel-body">
+                                    	         <p id="ingredient_otherChemicalName_{{$index}}_txt" class="visible-print">{{ingredient.genericChemicalNameFr}}</p>
+                                       	     </div>
+                              	 	    </div>
+						   		</div>
 					    	</div>
 	            	 	</div>
 	            	 	<div class="row">	
@@ -1007,7 +1015,7 @@
 	            	 	<div class="row">	
 					    	<div class="col-md-6 ">				    		
 									<div class="form-group"><label for="ingredient_allergen_{{$index}}"><span class="field-name">Allergène de parfum</span></label>
-											<input type="checkbox" id="ingredient_allergen_{{$index}}" name="ingredient_allergen" 
+											<input type="checkbox" id="ingredient_allergen_{{$index}}" name="ingredient_allergen" data-ng-checked="ingredient.allergen == 1"
 											data-ng-model="ingredient.allergen" data-ng-true-value="'1'" data-ng-false-value="'0'"  class="may_contain" 
 											data-ng-change="updateLowerUpperlimit()"
 											/>
@@ -1164,7 +1172,7 @@
 				<!--#include virtual="gcweb/v4_0_39/cdts/static/preFooter-en.html" -->
 			</div>
 			<!-- Write closure template -->
-			<script type="text/javascript">
+			<script >
 				var defPreFooter = document.getElementById("def-preFooter");
 				defPreFooter.outerHTML = wet.builder.preFooter({
 					cdnEnv: "prod",
@@ -1179,14 +1187,14 @@
 			<!--#include virtual="gcweb/v4_0_39/cdts/static/footer-en.html" -->
 		</div>
 		<!-- Write closure template -->
-		<script type="text/javascript">
+		<script >
 			var defFooter = document.getElementById("def-footer");
 			defFooter.outerHTML = wet.builder.footer({
 				cdnEnv: "prod"
 			});
 		</script>
 		<!-- Write closure template -->
-		<script type="text/javascript">
+		<script>
 			document.write(wet.builder.refFooter({
 				cdnEnv: "prod"
 			}));

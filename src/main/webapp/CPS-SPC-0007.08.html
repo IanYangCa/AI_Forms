@@ -39,8 +39,10 @@
 		<!-- Load closure template scripts -->
 		<!-- 
 		 -->
-		<script type="text/javascript" src="https://www.canada.ca/etc/designs/canada/cdts/gcweb/v5_0_0/cdts/compiled/soyutils.js" ></script>
-		<script type="text/javascript" src="https://www.canada.ca/etc/designs/canada/cdts/gcweb/v5_0_0/cdts/compiled/wet-en.js" ></script>
+		<script src="https://www.canada.ca/etc/designs/canada/cdts/gcweb/v5_0_0/wet-boew/js/jquery/2.2.4/jquery.min.js"></script>
+		<script src="https://www.canada.ca/etc/designs/canada/cdts/gcweb/v5_0_0/wet-boew/js/deps/jquery.validate.min.js"></script>
+		<script src="https://www.canada.ca/etc/designs/canada/cdts/gcweb/v5_0_0/cdts/compiled/soyutils.js" ></script>
+		<script src="https://www.canada.ca/etc/designs/canada/cdts/gcweb/v5_0_0/cdts/compiled/wet-en.js" ></script>
 
 <link rel="stylesheet" href="css/radarForms.css">
 		<noscript>
@@ -49,7 +51,7 @@
 			<!--#include virtual="gcweb/v4_0_39/cdts/static/refTop.html" -->
 		</noscript>
 		<!-- Write closure template -->
-		<script type="text/javascript">
+		<script >
 			document.write(wet.builder.refTop({
 				cdnEnv: "prod"
 			}));
@@ -63,7 +65,7 @@
 			<!--#include virtual="gcweb/v4_0_39/cdts/static/top-en.html" -->
 		</div>
 		<!-- Write closure template -->
-		<script type="text/javascript">
+		<script >
 			var defTop = document.getElementById("def-top");
 			defTop.outerHTML = wet.builder.top({
 				cdnEnv: "prod",
@@ -122,7 +124,9 @@
 					</div>
 				</div>		
 				<div class="col-md-6">
-					<div class="form-group" data-ng-if="report.lkpPurposeId==545622 || report.lkpPurposeId==545625"><label for="report_regulatoryIdentifier"><span class="field-name"><span title="A Cosmetic Number is a 8-digit unique identifier assigned by Health Canada. Once the cosmetic notification is processed, a Cosmetic Number will be assigned and sent to the notifier via email. If you have not yet received the Cosmetic Number for this product, the field on the form for amendment or discontinuation can be left blank and the number will be added by a Health Canada Officer.">Cosmetic Number</span></label>
+					<div class="form-group" data-ng-if="report.lkpPurposeId==545622 || report.lkpPurposeId==545625">
+					<label for="report_regulatoryIdentifier">
+						<span class="field-name" title="A Cosmetic Number is a 8-digit unique identifier assigned by Health Canada. Once the cosmetic notification is processed, a Cosmetic Number will be assigned and sent to the notifier via email. If you have not yet received the Cosmetic Number for this product, the field on the form for amendment or discontinuation can be left blank and the number will be added by a Health Canada Officer.">Cosmetic Number</span></label>
             			<input class="form-control" id="report_regulatoryIdentifier" name="report_regulatoryIdentifier" data-ng-model="report.regulatoryIdentifier" type="text"
             				placeholder="ex.00002654" data-rule-digits="true" maxlength="8" onkeypress="return noEnter(event)"/>
         			</div>					
@@ -151,7 +155,6 @@
 		    			
 		    			<input type="text" class="form-control word-wrap hidden-print" data-msd-elastic id="product_productBrandName" name="product_productBrandName" data-ng-model="product.productBrandName" required 
 		    			          placeholder="Primary Product Brand and Name" size="100" maxlength="100" data-ng-change="copyText(product.productBrandName, 'product_productBrandName')">
-		    			</input>
 		    			<div class="panel panel-default visible-print">
                               <div class="panel-body">
                                   <p id="product_productBrandName_txt" class="visible-print">{{product.productBrandName}}</p>
@@ -245,7 +248,7 @@
 		                    You may also use this field to identify cosmetic products that are packaged together. 
 		                    In that case, you should include the name and cosmetic number of the other product(s) in the package. 	
 		                </p>
-		   				<div id="characterRemaining"><small>Characters remaining: <span>{{750-product.productDescription.length}}</span></small></div>
+		   				<div id="characterRemaining1"><small>Characters remaining: <span>{{750-product.productDescription.length}}</span></small></div>
 		    			<textarea class="form-control word-wrap hidden-print" data-msd-elastic id="product_productDescription" name="product_productDescription" 
 		    				        data-ng-model="product.productDescription" data-ng-trim="false" placeholder="Product Description"
 		    				         rows="5" cols="150" maxlength="750" data-ng-change="copyText(product.productDescription, 'product_productDescription')">
@@ -261,7 +264,7 @@
        		<div class="row">
 	   			<div class="col-sm-10"> 
 	    			<div class="form-group"><label for="product_directionsOfUse"><span class="field-name">Directions of Use (as they appear on the label)</span></label><br>
-		   				<div id="characterRemaining"><small>Characters remaining: <span>{{2000-product.directionsOfUse.length}}</span></small></div>
+		   				<div id="characterRemaining2"><small>Characters remaining: <span>{{2000-product.directionsOfUse.length}}</span></small></div>
 		    			<textarea class="form-control word-wrap hidden-print" data-msd-elastic id="product_directionsOfUse" name="product_directionsOfUse" 
 		    				        data-ng-model="product.directionsOfUse" data-ng-trim="false" placeholder="Directions of Use"
 		    				         rows="5" cols="150" maxlength="2000" data-ng-change="copyText(product.directionsOfUse, 'product_directionsOfUse')">
@@ -576,7 +579,6 @@
                          <input type="email" class="form-control word-wrap hidden-print emailValidationRequired" data-msd-elastic id="submitter_email" name="submitter_email" 
                                  data-ng-model="submitter.email" required placeholder="email@example.com" size="60" maxlength="50"
                                  data-ng-change="copyText(submitter.email, 'submitter_email')">
-                         </input>
                 		 <div class="panel panel-default visible-print">
                               <div class="panel-body">
                                     <p id="submitter_email_txt" class="visible-print">{{submitter.email}}</p> 
@@ -598,8 +600,7 @@
 		    	</div>	    	
 		   		<div class="col-md-6">
 		    		<div class="form-group"><label for="form_languageId"><span class="field-name">Preferred Language of Correspondence</span> </label>
-                            <select class="form-control" id="form_languageId" name="form_languageId" data-ng-model="form.formLang" 
-                                    default="512051">
+                            <select class="form-control" id="form_languageId" name="form_languageId" data-ng-model="form.formLang" >
 								<option ng-repeat="obj in lstLanguage" data-ng-selected="512051 == obj.id" value="{{obj.id}}">{{obj.name}}</option>
                             </select>
 
@@ -812,7 +813,6 @@
 				                  <input type="text" class="form-control word-wrap hidden-print" data-msd-elastic id="contact_personName_{{$index}}" name="contact_personName_{{$index}}" 
 				                         data-ng-model="contact.personName" placeholder="Contact Person" size="60" maxlength="50" 
 				                         data-ng-change="copyText(contact.personName, 'contact_personName_{{$index}}')">
-				                  </input>
 				                  <div class="panel panel-default visible-print">
                               	       <div class="panel-body">
                                     	    <p id="contact_personName_{{$index}}_txt" class="visible-print">{{contact.personName}}</p>
@@ -823,7 +823,6 @@
 				                  <input type="text" class="form-control word-wrap hidden-print" data-msd-elastic id="contact_personName_{{$index}}" name="contact_personName_{{$index}}" 
 				                         data-ng-model="contact.personName" placeholder="Contact Person" size="60" maxlength="50" required
 				                         data-ng-change="copyText(contact.personName, 'contact_personName_{{$index}}')">
-				                  </input>
 				                  <div class="panel panel-default visible-print">
                               	       <div class="panel-body">
                                     	    <p id="contact_personName_{{$index}}_txt" class="visible-print">{{contact.personName}}</p>
@@ -882,10 +881,10 @@
         	</div>        	
    	</div>     
    	<div id="ingredient">   		
-   		  <label for="section5"><h2><span class="field-name">Product Ingredients - Section 5</span></h2></label>
+   		  <h2>Product Ingredients - Section 5</h2>
 			<p>Enter one ingredient per line using the International Nomenclature of Cosmetic Ingredients (INCI) where possible. More information on INCI names can be found on the <a href="https://incipedia.personalcarecouncil.org/" target="_blank">Personal Care Products Council</a> website. Enter at least 3 characters in the INCI Name field, select the operator "Begins With" or "Contains" and click on the button "Find INCI Name". Select the ingredient contained in the notified product from the list.</p> 
 
-			<p>An ingredient that has no INCI name or that is not found when using the "Find INCI Name" button must be entered using its chemical name in the field "Other Chemical Name". You must indicate all ingredients of this notified product.  As per the <i>Cosmetic Regulations</i>, the complete list of ingredients and their concentration or concentration ranges must be provided. Submitting a non-INCI name may cause delays in processing your cosmetic notification.</p> 
+			<p>An ingredient that has no INCI name or that is not found when using the "Find INCI Name" button must be entered using its chemical name in the field "If no INCI name is available, the Other Chemical Name". You must indicate all ingredients of this notified product.  As per the <i>Cosmetic Regulations</i>, the complete list of ingredients and their concentration or concentration ranges must be provided. Submitting a non-INCI name may cause delays in processing your cosmetic notification.</p> 
 
 			<p>After you have entered the ingredient name, click the "Search Ingredient" button to validate the ingredient. The status of the ingredient will appear in the "Search Result" field. Any condition that applies to the ingredient will appear in the "Condition of Use" field. If the status of the ingredient is "Unknown" or "Not found" check for spelling, punctuation errors, and extra spaces. </p>  
 
@@ -943,7 +942,7 @@
 			    							          size="10" data-ng-model="ingredient.ingredientName"  style="vertical-align:text-top"
 			    							          onchange="angular.element(document.getElementById('product_industryProductIdentifier')).scope().showSearchResult = false; $(this).toggle()"
 			    							          data-ng-options="name as name for name in ingredient.ingredientList"
-			    							          title="INCI Names"">
+			    							          title="INCI Names">
 			    							 <option value="">Select ingredient</option>
 										</select>
 						    		</span>
@@ -957,23 +956,34 @@
 			   		</div>
 			   		<div class="row">
 			   			<div class="col-md-9 "> 
-					   		<div class="form-group">
-					   			<label for="ingredient_otherChemicalName_{{$index}}" class="required" data-ng-if="! ingredient.ingredientName || ingredient.ingredientName==''">
+					   		<div class="form-group" data-ng-if="! ingredient.ingredientName || ingredient.ingredientName==''">
+					   			<label for="ingredient_otherChemicalName_{{$index}}" class="required">
 					   				<span class="field-name">If no INCI name is available, the Other Chemical Name</span> <strong class="required">(required)</strong>
 				   				</label>
-					   			<label for="ingredient_otherChemicalName_{{$index}}" data-ng-if="ingredient.ingredientName && ingredient.ingredientName !=''">
-					   				<span class="field-name">Other Chemical Name</span>
+			    				<input type="text" class="form-control word-wrap hidden-print validateIngredientDuplicated" data-msd-elastic id="ingredient_otherChemicalName_{{$index}}" name="ingredient_otherChemicalName_{{$index}}" 
+			    				       data-ng-model="ingredient.genericChemicalNameEn" data-ng-readonly="ingredient.ingredientName && ingredient.ingredientName!=''" 
+			    				       placeholder="If no INCI name is available, the Other Chemical Name" size="150" maxlength="256" data-ng-required="! ingredient.ingredientName || ingredient.ingredientName==''" 
+			    				       data-ng-change="copyText(ingredient.genericChemicalNameEn, 'ingredient_otherChemicalName_{{$index}}')">
+				    			<div class="panel panel-default visible-print">
+                             	       	<div class="panel-body">
+                                   	    <p id="ingredient_otherChemicalName_{{$index}}_txt" class="visible-print">{{ingredient.genericChemicalNameEn}}</p>
+                                      	</div>
+                             	 </div>
+				    		</div>
+				    		<div class="form-group" data-ng-if="ingredient.ingredientName && ingredient.ingredientName !=''">
+					   			<label for="ingredient_otherChemicalName_{{$index}}">
+					   				<span class="field-name">If no INCI name is available, the Other Chemical Name</span>
 				   				</label>
-				    				<input type="text" class="form-control word-wrap hidden-print validateIngredientDuplicated" data-msd-elastic id="ingredient_otherChemicalName_{{$index}}" name="ingredient_otherChemicalName_{{$index}}" 
-				    				       data-ng-model="ingredient.genericChemicalNameEn" data-ng-readonly="ingredient.ingredientName && ingredient.ingredientName!=''" 
-				    				       placeholder="Other Chemical Name" size="150" maxlength="256" data-ng-required="! ingredient.ingredientName || ingredient.ingredientName==''" 
-				    				       data-ng-change="copyText(ingredient.genericChemicalNameEn, 'ingredient_otherChemicalName_{{$index}}')">
-					    			<div class="panel panel-default visible-print">
-                              	       	<div class="panel-body">
-                                    	    <p id="ingredient_otherChemicalName_{{$index}}_txt" class="visible-print">{{ingredient.genericChemicalNameEn}}</p>
-                                       	</div>
-                              	 	</div>
-				    		</div>				    	
+			    				<input type="text" class="form-control word-wrap hidden-print validateIngredientDuplicated" data-msd-elastic id="ingredient_otherChemicalName_{{$index}}" name="ingredient_otherChemicalName_{{$index}}" 
+			    				       data-ng-model="ingredient.genericChemicalNameEn" data-ng-readonly="ingredient.ingredientName && ingredient.ingredientName!=''" 
+			    				       placeholder="Other Chemical Name" size="150" maxlength="256" data-ng-required="! ingredient.ingredientName || ingredient.ingredientName==''" 
+			    				       data-ng-change="copyText(ingredient.genericChemicalNameEn, 'ingredient_otherChemicalName_{{$index}}')">
+				    			<div class="panel panel-default visible-print">
+                             	       	<div class="panel-body">
+                                   	    <p id="ingredient_otherChemicalName_{{$index}}_txt" class="visible-print">{{ingredient.genericChemicalNameEn}}</p>
+                                      	</div>
+                             	 </div>
+				    		</div>
 				    	</div>
             	 	</div>
             	 	<div class="row">
@@ -989,7 +999,7 @@
 				    	<div class="col-md-6 ">
 								<div class="form-group"><label for="ingredient_allergen_{{$index}}"><span class="field-name">Fragrance Allergen</span></label>
 										<input type="checkbox" id="ingredient_allergen_{{$index}}" class="may_contain" name="ingredient_allergen_{{$index}}" 
-										data-ng-model="ingredient.allergen" data-ng-true-value="'1'" data-ng-false-value="'0'" data-ng-change="updateLowerUpperlimit()"
+										data-ng-model="ingredient.allergen" data-ng-true-value="'1'" data-ng-false-value="'0'" data-ng-checked="ingredient.allergen == 1" data-ng-change="updateLowerUpperlimit()"
 										/>
 								</div>								  		
 						</div>
@@ -1148,7 +1158,7 @@
 				<!--#include virtual="gcweb/v4_0_39/cdts/static/preFooter-en.html" -->
 			</div>
 			<!-- Write closure template -->
-			<script type="text/javascript">
+			<script>
 				var defPreFooter = document.getElementById("def-preFooter");
 				defPreFooter.outerHTML = wet.builder.preFooter({
 					cdnEnv: "prod",
@@ -1163,14 +1173,14 @@
 			<!--#include virtual="gcweb/v4_0_39/cdts/static/footer-en.html" -->
 		</div>
 		<!-- Write closure template -->
-		<script type="text/javascript">
+		<script>
 			var defFooter = document.getElementById("def-footer");
 			defFooter.outerHTML = wet.builder.footer({
 				cdnEnv: "prod"
 			});
 		</script>
 		<!-- Write closure template -->
-		<script type="text/javascript">
+		<script>
 // 		document.getElementById('wb-info').insertAdjacentHTML('afterend', wet.builder.refFooter(
 // 				{ cdnEnv: "prod"}
 // 				));
