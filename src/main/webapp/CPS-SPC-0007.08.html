@@ -976,7 +976,7 @@
 				   				</label>
 			    				<input type="text" class="form-control word-wrap hidden-print validateIngredientDuplicated" data-msd-elastic id="ingredient_otherChemicalName_{{$index}}" name="ingredient_otherChemicalName_{{$index}}" 
 			    				       data-ng-model="ingredient.genericChemicalNameEn" data-ng-readonly="ingredient.ingredientName && ingredient.ingredientName!=''" 
-			    				       placeholder="Other Chemical Name" size="150" maxlength="256" data-ng-required="! ingredient.ingredientName || ingredient.ingredientName==''" 
+			    				       placeholder="If no INCI name is available, the Other Chemical Name" size="150" maxlength="256" data-ng-required="! ingredient.ingredientName || ingredient.ingredientName==''" 
 			    				       data-ng-change="copyText(ingredient.genericChemicalNameEn, 'ingredient_otherChemicalName_{{$index}}')">
 				    			<div class="panel panel-default visible-print">
                              	       	<div class="panel-body">
