@@ -2091,7 +2091,7 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 				var formId="";
 				var mapLst = {}
 
-				if(angular.element('#caseNoSubmissionNo').length)
+				if(angular.element('#caseNoSubmissionNo') && angular.element('#caseNoSubmissionNo').length)
 					{
 					var caseNoSubmissionNo=null;
 					caseNoSubmissionNo=angular.element('#caseNoSubmissionNo').html();
