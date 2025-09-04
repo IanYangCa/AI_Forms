@@ -562,10 +562,10 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
     
     //NOTE: lkpIngredientValidationId is defaulted to "not validated"  (520068)
     //When the search ingredient button is not selected and the form is submitted this will ensure that lkpIngredientValidationId has a value
-    $scope.ingredients.ingredient = [{'ingredientName':'','lkpIngredientValidationId':'520068', 'mayContain': '0','contain':'false','ingredientList':[]}];
+    $scope.ingredients.ingredient = [{'ingredientName':'','lkpIngredientValidationId':'520068', 'mayContain': '0','allergen': '0','contain':'false','ingredientList':[]}];
     
     $scope.addIngredient = function () {
-       $scope.ingredients.ingredient.push({'ingredientName':'','lkpIngredientValidationId':'520068', 'mayContain': '0', 'contain':'false'});
+       $scope.ingredients.ingredient.push({'ingredientName':'','lkpIngredientValidationId':'520068', 'mayContain': '0', 'allergen': '0', 'contain':'false'});
     };
     
     $scope.deleteIngredient = function (index) {
@@ -1478,8 +1478,8 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 			var valueTmpMin="";
 			var valueTmpMax="";
 			var exactVal = "";
-			if(($scope.ingredients.ingredient[i].mayContain != null && $scope.ingredients.ingredient[i].mayContain != '1' && $scope.ingredients.ingredient[i].mayContain != 1 )
-			||	( $scope.ingredients.ingredient[i].allergen != null && $scope.ingredients.ingredient[i].allergen != '1' && $scope.ingredients.ingredient[i].allergen != 1 )
+			if(( $scope.ingredients.ingredient[i].mayContain != '1' && $scope.ingredients.ingredient[i].mayContain != 1 )
+			&&	( $scope.ingredients.ingredient[i].allergen != '1' && $scope.ingredients.ingredient[i].allergen != 1 )
 			){
 				valueTmpMax=$scope.ingredients.ingredient[i].lowerlimit;
 			}
