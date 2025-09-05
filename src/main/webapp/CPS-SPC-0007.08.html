@@ -620,6 +620,7 @@
 				<p>Check the "Same as Notifier" box if applicable.</p>
 				<p>Refer to the <a href="https://www.canada.ca/en/health-canada/services/consumer-product-safety/cosmetics/notification-cosmetics/guidance-document-complete-cosmetic-notification-form.html" target="_blank">Guide for Cosmetic Notifications</a> for further guidance.</p>
 				<p>Click on the “Add Contact” button to add the contact information for any additional contacts such as manufacturers, formulators or third-party manufacturers. Note that the contact type for the “Formulator or Third Party Manufacturer” must be included whenever applicable and will be required if you are an importer.</p>
+				<p>To select the contact information already entered, click “Select contact”, and choose from the drop-down list. Then, in the field “Contact Type”, select the appropriate contact type.</p>
 				<p>Click on the “Remove Contact” button to remove a contact.</p>
 
     		</div>
@@ -884,13 +885,15 @@
    		  <h2>Product Ingredients - Section 5</h2>
 			<p>Enter one ingredient per line using the International Nomenclature of Cosmetic Ingredients (INCI) where possible. More information on INCI names can be found on the <a href="https://incipedia.personalcarecouncil.org/" target="_blank">Personal Care Products Council</a> website. Enter at least 3 characters in the INCI Name field, select the operator "Begins With" or "Contains" and click on the button "Find INCI Name". Select the ingredient contained in the notified product from the list.</p> 
 
-			<p>An ingredient that has no INCI name or that is not found when using the "Find INCI Name" button must be entered using its chemical name in the field "If no INCI name is available, the Other Chemical Name". You must indicate all ingredients of this notified product.  As per the <i>Cosmetic Regulations</i>, the complete list of ingredients and their concentration or concentration ranges must be provided. Submitting a non-INCI name may cause delays in processing your cosmetic notification.</p> 
+			<p>An ingredient that has no INCI name or that is not found when using the "Find INCI Name" button must be entered using its chemical name in the field "If no INCI name is available, the Chemical Name". You must indicate all ingredients of this notified product.  As per the <i>Cosmetic Regulations</i>, the complete list of ingredients and their concentration or concentration ranges must be provided. Submitting a non-INCI name may cause delays in processing your cosmetic notification.</p> 
 
 			<p>After you have entered the ingredient name, click the "Search Ingredient" button to validate the ingredient. The status of the ingredient will appear in the "Search Result" field. Any condition that applies to the ingredient will appear in the "Condition of Use" field. If the status of the ingredient is "Unknown" or "Not found" check for spelling, punctuation errors, and extra spaces. </p>  
 
 			<p>If entering the exact concentration, enter the concentration in the "Exact concentration" field. You may also select a range code from the drop-down list and the lower and upper concentrations will be automatically entered. </p>  
 
 			<p>Check "May Contain" only if the ingredient is variable. It should not be selected for all ingredients.</p>
+			
+			<p>Check "Fragrance Allergen" when it applies to the specific ingredient. It should not be selected for all ingredients.</p>
 					
 			<div class="panel panel-primary" data-ng-repeat="ingredient in ingredients.ingredient track by $index"data-on-finish-render-ingredients>
 	   			<div class="panel-heading"><h3 class="panel-title">Ingredient {{$index + 1}}</h3></div>
