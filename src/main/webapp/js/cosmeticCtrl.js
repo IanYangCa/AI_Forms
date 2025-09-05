@@ -1478,8 +1478,8 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 			var valueTmpMin="";
 			var valueTmpMax="";
 			var exactVal = "";
-			if(( $scope.ingredients.ingredient[i].mayContain != '1' && $scope.ingredients.ingredient[i].mayContain != 1 )
-			&&	( $scope.ingredients.ingredient[i].allergen != '1' && $scope.ingredients.ingredient[i].allergen != 1 )
+			if( $scope.ingredients.ingredient[i].mayContain != '1' && $scope.ingredients.ingredient[i].mayContain != 1 
+				&& $scope.ingredients.ingredient[i].allergen != '1' && $scope.ingredients.ingredient[i].allergen != 1 
 			){
 				valueTmpMax=$scope.ingredients.ingredient[i].lowerlimit;
 			}
@@ -1487,7 +1487,9 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 			exactVal=$scope.ingredients.ingredient[i].nominallimit;
 			totalLowerSum += parseInt(valueTmpMax*PRECISION) || 0;
 			totalUpperSum += parseInt(valueTmpMin*PRECISION) || 0;
-			if($scope.ingredients.ingredient[i].mayContain && $scope.ingredients.ingredient[i].mayContain != '1'){
+			if(	$scope.ingredients.ingredient[i].mayContain != '1' && $scope.ingredients.ingredient[i].mayContain != 1 
+				&&	$scope.ingredients.ingredient[i].allergen != '1' && $scope.ingredients.ingredient[i].allergen != 1 
+			){
 				totalLowerSum += parseInt(exactVal*PRECISION) || 0;
 			}
 			totalUpperSum += parseInt(exactVal*PRECISION) || 0;
