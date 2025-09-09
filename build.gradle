@@ -32,16 +32,26 @@ targetCompatibility = 11
         outputs.upToDateWhen { false }
     }
 
-repositories {
-    maven {
-        url radar_repository_uri
-        credentials {
-            username radar_repository_username
-            password radar_repository_password
+    
+repositories
+{
+		mavenCentral()
+       	maven 
+       	{
+       		url radar_repository_uri
+           	credentials 
+           	{
+              	username radar_repository_username
+                password radar_repository_password
+            }
+                       
+            metadataSources 
+            {
+            	artifact()       	
+        	}
         }
-    }
 }
 
 dependencies {
-    implementation 'javax.servlet:javax.servlet-api:3.1.0'
+    providedCompile 'javax.servlet:javax.servlet-api:3.1.0'
 }
