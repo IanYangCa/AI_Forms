@@ -1542,7 +1542,10 @@ function validateDocumentTypes() {
 	} else {
 		msg=msgEn;
 	}
-	$.validator.addMethod("docTypeRequired", function() {	
+	$.validator.addMethod("docTypeRequired", function() {
+		if($("#report_lkpPurposeId").val()==545625){
+			return true;
+		}
 		var checkDoc = false;
 		var language = $( "html" ).attr("lang");
 		angular.forEach($(".searchResult"),function(element){
