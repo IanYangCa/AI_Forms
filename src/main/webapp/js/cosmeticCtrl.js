@@ -681,6 +681,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 			$scope.callAjax(other, '', index,language);
 		}
          $scope.setIngredientsFromCosmeticValidation(data,index,language);
+		 $scope.$apply();
     };
     
     //Ajax error method
