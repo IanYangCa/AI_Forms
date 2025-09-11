@@ -1649,7 +1649,7 @@ function validateConcentrationLimits() {
 			
 			var valueTmpMax="";
 			var exactVal = "";
-			if(!mayContains[i].checked && ! mayContains[i+1].checked){
+			if(!mayContains[i*2].checked && ! mayContains[i*2+1].checked){
 				if(language=="fr") {
 					valueTmpMax=lowerLimits[i].value.replace(/\,/g,".").replace(/\s+/g, '');
 				} else {
@@ -1663,7 +1663,7 @@ function validateConcentrationLimits() {
 			} 
 			totalSum += parseFloat(valueTmpMax) || 0;
 			totalSum += parseFloat(exactVal) || 0;
-		    i++;i++
+		    i++;
 		}
 		
 		totalSum = totalSum.toFixed(6);
