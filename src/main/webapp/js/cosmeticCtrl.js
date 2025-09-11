@@ -1649,7 +1649,7 @@ function validateConcentrationLimits() {
 			
 			var valueTmpMax="";
 			var exactVal = "";
-			if(!mayContains[i].checked || mayContains[i].checked){
+			if(!mayContains[i].checked || mayContains[i+1].checked){
 				if(language=="fr") {
 					valueTmpMax=lowerLimits[i].value.replace(/\,/g,".").replace(/\s+/g, '');
 				} else {
