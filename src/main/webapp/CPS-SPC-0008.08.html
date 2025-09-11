@@ -320,7 +320,7 @@
 			                    <span class="field-name">Type de produit</span>
 			                </legend>                                                                
 			                <div data-ng-repeat="areaType in areaTypeListF">
-			                  <div data-ng-if="areaType.id == product.lkpProductTypeId" class="col-md-12">
+			                  <div data-ng-if="!isDiscontinueSale() && areaType.id == product.lkpProductTypeId" class="col-md-12">
 								  <label for="product_type_lkpProductTypeId_{{$indexS}}" data-format-txt-to-html-area-type class="alignCheckboxLabel">                   
 								    <input type="radio" data-ng-required="!isDiscontinueSale()"
 								           data-ng-model="product.lkpProductTypeId" 
@@ -330,9 +330,19 @@
 								           data-ng-value="{{areaType.id}}" >	
 								  </label>
 							  </div>
-			                  <div data-ng-if="areaType.id != product.lkpProductTypeId" class="col-md-12">
+			                  <div data-ng-if="!isDiscontinueSale() && areaType.id != product.lkpProductTypeId" class="col-md-12">
 								  <label for="product_type_lkpProductTypeId_{{$index}}" data-format-txt-to-html-area-type class="alignCheckboxLabel">                   
 								    <input type="radio"  data-ng-required="!isDiscontinueSale()"
+								           data-ng-model="product.lkpProductTypeId" 
+								           id="product_type_lkpProductTypeId_{{$index}}"
+								           name="product_type_lkpProductTypeId"
+								           onclick="angular.element(document.getElementById('report_lkpPurposeId')).scope().populateObjectPropertyByValue($(this).val(), 'product.lkpProductTypeId')"
+								           data-ng-value="{{areaType.id}}" >	
+								  </label>
+							  </div>
+			                  <div data-ng-if="isDiscontinueSale()" class="col-md-12">
+								  <label for="product_type_lkpProductTypeId_{{$index}}" data-format-txt-to-html-area-type class="alignCheckboxLabel">                   
+								    <input type="radio"  data-ng-checked="areaType.id == product.lkpProductTypeId"
 								           data-ng-model="product.lkpProductTypeId" 
 								           id="product_type_lkpProductTypeId_{{$index}}"
 								           name="product_type_lkpProductTypeId"
