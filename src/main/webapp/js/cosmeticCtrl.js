@@ -1549,13 +1549,15 @@ function validateDocumentTypes() {
 		var checkDoc = false;
 		var language = $( "html" ).attr("lang");
 		angular.forEach($(".searchResult"),function(element){
-			if("Restricted"==element.value || "Restreinte"==element.value){
+			if("Restricted"==element.value || "Restreinte"==element.value || "Prohibited" == element.value || "Interdit" == element.value){
 				checkDoc = true;
 			}
 		});
 		if(checkDoc){
 			checkDoc = false;
+			var docs = $(".documentType");
 			angular.forEach($(".documentType"),function(element){
+				console.log("element: " ); console.log(element.value);
 				if(language == 'fr' && element.value && (element.value == 1 || element.value== 2)){
 					checkDoc = true;
 				} else if(language == 'en' && element.value && (element.value == 4 || element.value==5)){
@@ -1647,7 +1649,7 @@ function validateConcentrationLimits() {
 			
 			var valueTmpMax="";
 			var exactVal = "";
-			if(!mayContains[i].checked){
+			if(!mayContains[i].checked || mayContains[i].checked){
 				if(language=="fr") {
 					valueTmpMax=lowerLimits[i].value.replace(/\,/g,".").replace(/\s+/g, '');
 				} else {
@@ -1661,7 +1663,7 @@ function validateConcentrationLimits() {
 			} 
 			totalSum += parseFloat(valueTmpMax) || 0;
 			totalSum += parseFloat(exactVal) || 0;
-		    i++;
+		    i++;i++
 		}
 		
 		totalSum = totalSum.toFixed(6);
