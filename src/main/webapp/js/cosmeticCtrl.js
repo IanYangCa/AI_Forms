@@ -1548,8 +1548,8 @@ function validateDocumentTypes() {
 		}
 		var checkDoc = false;
 		var language = $( "html" ).attr("lang");
-		angular.forEach($(".searchResult"),function(element){
-			if("Restricted"==element.value || "Restreinte"==element.value || "Prohibited" == element.value || "Interdit" == element.value){
+		angular.forEach($(".searchResultDocReq"),function(element){
+			if("DocRequired" == element.value){
 				checkDoc = true;
 			}
 		});
@@ -1649,7 +1649,7 @@ function validateConcentrationLimits() {
 			
 			var valueTmpMax="";
 			var exactVal = "";
-			if(!mayContains[i].checked || mayContains[i+1].checked){
+			if(!mayContains[i].checked && ! mayContains[i+1].checked){
 				if(language=="fr") {
 					valueTmpMax=lowerLimits[i].value.replace(/\,/g,".").replace(/\s+/g, '');
 				} else {
