@@ -3416,6 +3416,11 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 									});
 								}catch(e){
 									console.log("idList: " + idList);
+									$(idList).each(function() {
+										if (outerThis.id == this) {
+											outerThis.isSelected = true;
+										}
+									});
 								}
 							});
 						});
@@ -3707,7 +3712,7 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 							thisTemp.updateCheckBoxValue(scope, checkBoxArrays);
 						});
 
-//						scope.$digest(); 
+						scope.$digest(); 
 
 	                        // This message is only used for update of medical
 							// forms to inform the user of the reportType id
