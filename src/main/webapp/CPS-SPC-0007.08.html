@@ -611,7 +611,7 @@
 		   		<div class="col-md-6">
 		    		<div class="form-group"><label for="form_languageId"><span class="field-name">Preferred Language of Correspondence</span> </label>
                             <select class="form-control" id="form_languageId" name="form_languageId" data-ng-model="form.formLang" >
-								<option ng-repeat="obj in lstLanguage" data-ng-selected="512051 == obj.id" value="{{obj.id}}">{{obj.name}}</option>
+								<option data-ng-repeat="obj in lstLanguage" data-ng-selected="form.formLang == obj.id" value="{{obj.id}}">{{obj.name}}</option>
                             </select>
 
                	 	</div>	    		
@@ -1101,7 +1101,7 @@
 							    </div>
 						    	<div class="col-md-6 ">
 								    <div class="form-group">
-								    	 <input class="form-control searchResult" type="text" style="visibility:hidden;" id="ingredient_docRequired_{{$index}}" name="ingredient_docRequired_{{$index}}" data-ng-model="ingredient.docRequired"/>
+								    	 <input class="form-control searchResultDocReq" type="text" style="visibility:hidden;" id="ingredient_docRequired_{{$index}}" name="ingredient_docRequired_{{$index}}" data-ng-model="ingredient.docRequired"/>
 							    	</div>
 							    </div>
 							</div>

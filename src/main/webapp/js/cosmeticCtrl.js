@@ -1063,7 +1063,9 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 	 	$scope.report = {};
 	 	$scope.submission={signatureDate: submissionToday};
 		$scope.form={};
-		$scope.submitter={};		
+		$scope.submitter={};
+		$scope.language = $( "html" ).attr("lang");
+		$scope.form.formLang = $scope.language == 'fr' ? 512052 : 512051;	
 		//END OF SUBMISSION REPORT AND FORM
 		
     //----------------------------START OF CALLING COMMON FUNCTIONS---------------------------------------------------------------------------
@@ -1326,9 +1328,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
      		formIdentifier="CPS-SPC-0008.08";
      		instructions = "Pour consulter ce formulaire, veuillez visiter https://canadiensensante.gc.ca/apps/radar/CPS-SPC-0008.08.html et allez à la dernière section pour charger le formulaire.";
   	 	} 
-	 if(!$scope.form.formLang){
-     	$scope.form.formLang = languageId;
-     }
+	 $scope.form.formLang = languageId;
      $scope.form.instructions=instructions;
      $scope.form.formIdentifier=formIdentifier;
    	 $scope.submission.prgrmId=1;
@@ -1555,7 +1555,6 @@ function validateDocumentTypes() {
 		});
 		if(checkDoc){
 			checkDoc = false;
-			var docs = $(".documentType");
 			angular.forEach($(".documentType"),function(element){
 				console.log("element: " ); console.log(element.value);
 				if(language == 'fr' && element.value && (element.value == 1 || element.value== 2)){

@@ -628,7 +628,7 @@
 				   		<div class="col-md-6">
 				    		<div class="form-group"><label for="form_languageId"><span class="field-name">Langue de correspondance préférée</span> </label>
 		                            <select class="form-control" id="form_languageId" name="form_languageId" data-ng-model="form.formLang" >
-										<option ng-repeat="obj in lstLanguageF" data-ng-selected="512052 == obj.id" value="{{obj.id}}">{{obj.name}}</option>
+										<option data-ng-repeat="obj in lstLanguageF" data-ng-selected="512052 == obj.id" value="{{obj.id}}">{{obj.name}}</option>
 		                            </select>
 		
 		               	 	</div>	    		
@@ -685,7 +685,7 @@
 									<br>		
 							<span data-ng-if="$index > 0">
 								<label for="contact_sameAs_{{$index}}" >&#160;Même que</label>
-								<select type="checkbox" id="contact_sameAs_{{$index}}"  name="contact_sameAs_{{$index}}" data-ng-model="contact.sameAs" data-ng-change="sameNotifierChange($index,submitter,contact)" class="radar-select">
+								<select id="contact_sameAs_{{$index}}"  name="contact_sameAs_{{$index}}" data-ng-model="contact.sameAs" data-ng-change="sameNotifierChange($index,submitter,contact)" class="radar-select">
 <!-- 								 data-ng-options="obj.id as obj.name for obj in getRanges($index)" class="radar-select"> -->
 									<option value="">Sélectionnez personne-ressource</option>
 									<option data-ng-repeat="obj in getRanges($index)" value="{{obj.id}}">{{obj.name}}</option>
@@ -947,7 +947,7 @@
 					    		 </div>
 					    	</div>
 					    	<div class="col-md-3 pull-right"> 	
-					    		<div><button type="button" data-ng-disabled="isAutoFill" class="btn btn-lg btn-primary pull-right" data-ng-click="searchIngredient(ingredient.ingredientName,ingredient.genericChemicalNameFr,$index)">Rechercher l'ingrédient
+					    		<div><button type="button" data-ng-disabled="isAutoFill" class="btn btn-lg btn-primary pull-right searchButton" data-ng-click="searchIngredient(ingredient.ingredientName,ingredient.genericChemicalNameFr,$index)">Rechercher l'ingrédient
 			            	 		</button>
 			            	 	</div>
 			            	</div>
@@ -1113,7 +1113,7 @@
 								    	</div>
 								    	<div class="col-md-6 ">
 										    <div class="form-group">
-										    	 <input class="form-control searchResult" type="text" style="visibility:hidden;" id="ingredient_docRequired_{{$index}}" name="ingredient_docRequired_{{$index}}" data-ng-model="ingredient.docRequired"/>
+										    	 <input class="form-control searchResultDocReq" type="text" style="visibility:hidden;" id="ingredient_docRequired_{{$index}}" name="ingredient_docRequired_{{$index}}" data-ng-model="ingredient.docRequired"/>
 									    	</div>
 									    </div>
 								    </div>
