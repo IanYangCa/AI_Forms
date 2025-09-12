@@ -6,7 +6,7 @@ sourceCompatibility = 11
 targetCompatibility = 11
 
     group = 'hc.radar.forms'
-    version = '8.8.1'
+    version = 'master'
 
     tasks.withType(Jar) {
         manifest {
@@ -32,14 +32,24 @@ targetCompatibility = 11
         outputs.upToDateWhen { false }
     }
 
-repositories {
-    maven {
-        url radar_repository_uri
-        credentials {
-            username radar_repository_username
-            password radar_repository_password
+    
+repositories
+{
+		mavenCentral()
+       	maven 
+       	{
+       		url radar_repository_uri
+           	credentials 
+           	{
+              	username radar_repository_username
+                password radar_repository_password
+            }
+                       
+            metadataSources 
+            {
+            	artifact()       	
+        	}
         }
-    }
 }
 
 dependencies {

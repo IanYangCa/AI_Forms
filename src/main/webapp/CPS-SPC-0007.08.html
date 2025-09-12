@@ -310,7 +310,7 @@
 			                    <span class="field-name">Type of Product</span>
 			                </legend>                                                                
 			                <div data-ng-repeat="areaType in areaTypeList">
-			                  <div data-ng-if="areaType.id == product.lkpProductTypeId" class="col-md-12">
+			                  <div data-ng-if="!isDiscontinueSale() && areaType.id == product.lkpProductTypeId" class="col-md-12">
 								  <label for="product_type_lkpProductTypeId_{{$index}}" data-format-txt-to-html-area-type class="alignCheckboxLabel">  
 									    <input type="radio" data-ng-required="!isDiscontinueSale()"
 									           data-ng-model="product.lkpProductTypeId" data-ng-required="!isDiscontinueSale()"
@@ -319,10 +319,20 @@
 									           onclick="angular.element(document.getElementById('report_lkpPurposeId')).scope().populateObjectPropertyByValue($(this).val(), 'product.lkpProductTypeId')"
 									           data-ng-value="{{areaType.id}}" >
 								  </label>
-							  </div>          
-						      <div data-ng-if="areaType.id != product.lkpProductTypeId" class="col-md-12">
+							  </div>
+						      <div data-ng-if="!isDiscontinueSale() && areaType.id != product.lkpProductTypeId" class="col-md-12">
 								  <label for="product_type_lkpProductTypeId_{{$index}}" data-format-txt-to-html-area-type class="alignCheckboxLabel">  
 									    <input type="radio" data-ng-required="!isDiscontinueSale()"
+									           data-ng-model="product.lkpProductTypeId" 
+									           id="product_type_lkpProductTypeId_{{$index}}"
+									           name="product_type_lkpProductTypeId"
+									           onclick="angular.element(document.getElementById('report_lkpPurposeId')).scope().populateObjectPropertyByValue($(this).val(), 'product.lkpProductTypeId')"
+									           data-ng-value="{{areaType.id}}" >	
+							  	 </label>
+							  </div>
+						      <div data-ng-if="isDiscontinueSale()" class="col-md-12">
+								  <label for="product_type_lkpProductTypeId_{{$index}}" data-format-txt-to-html-area-type class="alignCheckboxLabel">  
+									    <input type="radio" data-ng-checked="areaType.id == product.lkpProductTypeId"
 									           data-ng-model="product.lkpProductTypeId" 
 									           id="product_type_lkpProductTypeId_{{$index}}"
 									           name="product_type_lkpProductTypeId"
@@ -601,7 +611,7 @@
 		   		<div class="col-md-6">
 		    		<div class="form-group"><label for="form_languageId"><span class="field-name">Preferred Language of Correspondence</span> </label>
                             <select class="form-control" id="form_languageId" name="form_languageId" data-ng-model="form.formLang" >
-								<option ng-repeat="obj in lstLanguage" data-ng-selected="512051 == obj.id" value="{{obj.id}}">{{obj.name}}</option>
+								<option data-ng-repeat="obj in lstLanguage" data-ng-selected="form.formLang == obj.id" value="{{obj.id}}">{{obj.name}}</option>
                             </select>
 
                	 	</div>	    		
@@ -1091,7 +1101,7 @@
 							    </div>
 						    	<div class="col-md-6 ">
 								    <div class="form-group">
-								    	 <input class="form-control searchResult" type="text" style="visibility:hidden;" id="ingredient_docRequired_{{$index}}" name="ingredient_docRequired_{{$index}}" data-ng-model="ingredient.docRequired"/>
+								    	 <input class="form-control searchResultDocReq" type="text" style="visibility:hidden;" id="ingredient_docRequired_{{$index}}" name="ingredient_docRequired_{{$index}}" data-ng-model="ingredient.docRequired"/>
 							    	</div>
 							    </div>
 							</div>

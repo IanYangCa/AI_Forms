@@ -681,6 +681,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 			$scope.callAjax(other, '', index,language);
 		}
          $scope.setIngredientsFromCosmeticValidation(data,index,language);
+		 $scope.$apply();
     };
     
     //Ajax error method
@@ -1062,7 +1063,9 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 	 	$scope.report = {};
 	 	$scope.submission={signatureDate: submissionToday};
 		$scope.form={};
-		$scope.submitter={};		
+		$scope.submitter={};
+		$scope.language = $( "html" ).attr("lang");
+		$scope.form.formLang = $scope.language == 'fr' ? 512052 : 512051;	
 		//END OF SUBMISSION REPORT AND FORM
 		
     //----------------------------START OF CALLING COMMON FUNCTIONS---------------------------------------------------------------------------
@@ -1325,9 +1328,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
      		formIdentifier="CPS-SPC-0008.08";
      		instructions = "Pour consulter ce formulaire, veuillez visiter https://canadiensensante.gc.ca/apps/radar/CPS-SPC-0008.08.html et allez à la dernière section pour charger le formulaire.";
   	 	} 
-	 if(!$scope.form.formLang){
-     	$scope.form.formLang = languageId;
-     }
+	 $scope.form.formLang = languageId;
      $scope.form.instructions=instructions;
      $scope.form.formIdentifier=formIdentifier;
    	 $scope.submission.prgrmId=1;
@@ -1541,17 +1542,21 @@ function validateDocumentTypes() {
 	} else {
 		msg=msgEn;
 	}
-	$.validator.addMethod("docTypeRequired", function() {	
+	$.validator.addMethod("docTypeRequired", function() {
+		if($("#report_lkpPurposeId").val()==545625){
+			return true;
+		}
 		var checkDoc = false;
 		var language = $( "html" ).attr("lang");
-		angular.forEach($(".searchResult"),function(element){
-			if("Restricted"==element.value || "Restreinte"==element.value){
+		angular.forEach($(".searchResultDocReq"),function(element){
+			if("DocRequired" == element.value){
 				checkDoc = true;
 			}
 		});
 		if(checkDoc){
 			checkDoc = false;
 			angular.forEach($(".documentType"),function(element){
+				console.log("element: " ); console.log(element.value);
 				if(language == 'fr' && element.value && (element.value == 1 || element.value== 2)){
 					checkDoc = true;
 				} else if(language == 'en' && element.value && (element.value == 4 || element.value==5)){
@@ -1643,7 +1648,7 @@ function validateConcentrationLimits() {
 			
 			var valueTmpMax="";
 			var exactVal = "";
-			if(!mayContains[i].checked){
+			if(!mayContains[i*2].checked && ! mayContains[i*2+1].checked){
 				if(language=="fr") {
 					valueTmpMax=lowerLimits[i].value.replace(/\,/g,".").replace(/\s+/g, '');
 				} else {
