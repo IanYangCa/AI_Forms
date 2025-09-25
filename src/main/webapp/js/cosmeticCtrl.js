@@ -1556,7 +1556,6 @@ function validateDocumentTypes() {
 		if(checkDoc){
 			checkDoc = false;
 			angular.forEach($(".documentType"),function(element){
-				console.log("element: " ); console.log(element.value);
 				if(language == 'fr' && element.value && (element.value == 1 || element.value== 2)){
 					checkDoc = true;
 				} else if(language == 'en' && element.value && (element.value == 4 || element.value==5)){
@@ -2001,9 +2000,9 @@ function validateFormulatorContactExists(){
 			}
 		}
 */
-		var formulatorExistsOrNotRequired = (importerContactCounter == 0 &&  formulatorContactCounter == 0 )
-			|| (importerContactCounter > 0 && formulatorContactCounter > 0 );
- 		return formulatorExistsOrNotRequired;
+		var formulatorExistsOrNotRequired = (importerContactCounter > 0 &&  formulatorContactCounter == 0 );
+//			|| (importerContactCounter > 0 && formulatorContactCounter > 0 );
+ 		return ! formulatorExistsOrNotRequired;
 
 	}, formulatorContactMissing);
  

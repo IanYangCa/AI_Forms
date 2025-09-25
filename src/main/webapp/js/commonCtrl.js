@@ -4271,7 +4271,7 @@ function validateCaseNumber(caseNoId, errorMessage) {
 function validateEmail(groupClassName, language) {
 	var language = $( "html" ).attr("lang");
 	var msgEnEmail="Please enter a valid email (email@example.com)."
-	var msgFrEmail="Veuillez fournir une courriel valide (email@example.com)."
+	var msgFrEmail="Veuillez fournir un courriel valide."
 	var msgEmail="";
 	
 	if(language=="en")
