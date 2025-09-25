@@ -1709,9 +1709,9 @@ function validateManufacturerContactInfo(){
 		var id = elementId.split('_')[1];
 
 		if ($("#contact_lkpContactContextId_"+id)[0].selectedOptions[0].text == 'Manufacturer' ||
-			$("#contact_lkpContactContextId_"+id)[0].selectedOptions[0].text == 'le fabricant' ||
+			$("#contact_lkpContactContextId_"+id)[0].selectedOptions[0].text == 'Fabricant' ||
 			$("#contact_lkpContactContextId_"+id)[0].selectedOptions[0].text == 'Importer' ||
-			$("#contact_lkpContactContextId_"+id)[0].selectedOptions[0].text == 'l\'importateur'){ //  Manufacturer/Importer
+			$("#contact_lkpContactContextId_"+id)[0].selectedOptions[0].text == 'Importateur'){ //  Manufacturer/Importer
 
 			var emailString   = $("#contact_email_"+id)[0].value.trim();
 			var phoneString   = $("#contact_telephoneNumber_"+id)[0].value.trim();
