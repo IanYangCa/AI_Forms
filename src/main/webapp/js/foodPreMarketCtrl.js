@@ -972,7 +972,17 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
    	 		$scope.exportModel();
    	 	};
     };
-    $scope.reportTypeChange = function (){
+    $scope.reportTypeChange = function (level){
+		if(level == 0){
+			$scope.submission.lkpCaseSubtypeId = "";
+		}
+		$scope.submitter={};
+		$scope.petitioner={};
+		$scope.ingredients = {};
+		$scope.ingredients.ingredient = [{}];
+		$scope.documents.document=[{}];
+		$scope.$apply();
+
 /*		var language = $("html").attr("lang");
 		if($scope.submission.lkpCaseTypeId == 707003){
 			DocumentMainTitle = 'Documents - Section 6';
