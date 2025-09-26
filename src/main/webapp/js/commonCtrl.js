@@ -4283,8 +4283,11 @@ function validateEmail(groupClassName, language) {
 
 	}
 	
-	$.validator.addMethod("emailFormat", function(value, element, regexpr) {	
-	    return (value == "" && element.className.indexOf('required_group') > -1) || regexpr.test(value);
+	$.validator.addMethod("emailFormat", function(value, element, regexpr) {
+		if(value != ""){
+			return regexpr.test(value);
+		}
+	    return ! element.required;
 	}, msgEmail);	
 	
 	if(groupClassName=="emailValidation")
