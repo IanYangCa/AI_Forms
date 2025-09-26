@@ -852,11 +852,16 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 		}
 		var categoryIds = obj["lkpCategoryId"];
 		if(! categoryIds){
+			angular.forEach(dropdownLst, function(item){
+				item.isSelected = false;
+			});
 			return ;
 		}
 		angular.forEach(dropdownLst, function(item){
 			if(categoryIds.indexOf(item.id) != -1){
 				item.isSelected = true;
+			} else {
+				item.isSelected = false;
 			}
 		});
 		obj["lkpCategoryId"] = categoryIds.split(",");
@@ -916,6 +921,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
     }
     
     $scope.importFormData = function() {
+		$scope.product = {};
     	commonCtrlMethods.formDataImport($scope);
     };
 
@@ -981,6 +987,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 		$scope.ingredients = {};
 		$scope.ingredients.ingredient = [{}];
 		$scope.documents.document=[{}];
+		$scope.product = {};
 		$scope.$apply();
 
 /*		var language = $("html").attr("lang");
