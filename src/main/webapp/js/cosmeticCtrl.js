@@ -1767,8 +1767,8 @@ function validateLabelContactInfo(){
 
 		var id = elementId.split('_')[1];
 
-		if ($("#contact_lkpContactContextId_"+id)[0].selectedOptions[0].text == 'Label Contact' ||
-				$("#contact_lkpContactContextId_"+id)[0].selectedOptions[0].text == "Coordonnées figurant sur l’étiquette"){ //  label contact type
+		if ($("#contact_lkpContactContextId_"+id+" option:selected").text() == 'Label Contact' ||
+				$("#contact_lkpContactContextId_"+id+" option:selected").text() == "Coordonnées figurant sur l'étiquette"){ //  label contact type
 
 			var emailString   = $("#contact_email_"+id)[0].value.trim();
 			var phoneString   = $("#contact_telephoneNumber_"+id)[0].value.trim();

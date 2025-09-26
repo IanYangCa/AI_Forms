@@ -1253,6 +1253,7 @@ $(document).ready(function(){
 		});
 	}, 3000);
 	$('#submitForm').on("click",function(event){
+		validateSignature();
 		validateLabelContactExists();
 		validateManufacturerContactExists();
 		validateFormulatorContactExists();
