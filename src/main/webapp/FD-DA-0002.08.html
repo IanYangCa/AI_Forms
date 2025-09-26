@@ -244,7 +244,7 @@
                                      ng-change="populateObjectProperty('submitter.lstCountry', 'submitter.country');
                                                             resetCountryRelatedFields('submitter.otherCountry', 'submitter.lstProvince', 'submitter.lstState', 'submitter.region', 'submitter.provinceRegion')" check-country>
                                      <option value="">Sélectionnez un pays</option>
-                                     <option ng-repeat="obj in lstCountriesF" value="{{obj.id}}">{{obj.name}}</option>
+                                     <option ng-repeat="obj in lstCountriesF" value="{{obj.id}}" data-ng-selected="obj.id == submitter.lstCountry">{{obj.name}}</option>
                              </select>
                         </div>
                     </div>                    
@@ -272,14 +272,14 @@
                                 <select class="form-control" id="submitter_lstProvince" name="submitter_lstProvince" ng-model="submitter.lstProvince"
                                         ng-change="populateObjectProperty('submitter.lstProvince', 'submitter.provinceRegion')">
                                     <option value="">Sélectionnez une province ou un territoire</option>
-                                    <option ng-repeat="obj in lstProvincesF" value="{{obj.id}}">{{obj.name}}</option>
+                                    <option ng-repeat="obj in lstProvincesF" value="{{obj.id}}" data-ng-selected="obj.id == submitter.lstProvince">{{obj.name}}</option>
                                 </select>
                         </div>
                         <div data-ng-if="submitter.lstCountry=='États-Unis'"><label for="submitter_lstState" class="required"><span class="field-name">État</span> <strong class="required">(obligatoire)</strong></label>
                                 <select class="form-control" id="submitter_lstState" name="submitter_lstState" ng-model="submitter.lstState"
                                         ng-change="populateObjectProperty('submitter.lstState', 'submitter.provinceRegion')">
                                     <option value="">Sélectionnez un état</option>
-                                    <option ng-repeat="obj in lstStatesF" value="{{obj.id}}">{{obj.name}}</option>
+                                    <option ng-repeat="obj in lstStatesF" value="{{obj.id}}" data-ng-selected="obj.id == submitter.lstState">{{obj.name}}</option>
                                 </select>
                         </div>
                         <div data-ng-if="submitter.lstCountry=='Autre'"><label for="submitter_region" class="required"><span class="field-name">Région</span> <strong class="required">(obligatoire)</strong></label>
@@ -418,7 +418,7 @@
                                       ng-change="populateObjectProperty('petitioner.lstCountry', 'petitioner.country');
                                                  resetCountryRelatedFields('petitioner.otherCountry', 'petitioner.lstProvince', 'petitioner.lstState', 'petitioner.region', 'petitioner.provinceRegion')" check-country>
                                        <option value="">Sélectionnez un pays</option>
-                                       <option ng-repeat="obj in lstCountriesF" value="{{obj.id}}">{{obj.name}}</option>
+                                       <option ng-repeat="obj in lstCountriesF" value="{{obj.id}}" data-ng-selected="obj.id == petitioner.lstCountry">{{obj.name}}</option>
                               </select>
                         </div>
                     </div>
@@ -446,14 +446,14 @@
                                 <select class="form-control" id="petitioner_lstProvince" name="petitioner_lstProvince" ng-model="petitioner.lstProvince"
                                         ng-change="populateObjectProperty('petitioner.lstProvince', 'petitioner.provinceRegion')">
                                     <option value="">Sélectionnez une province ou un territoire</option>
-                                    <option ng-repeat="obj in lstProvincesF" value="{{obj.id}}">{{obj.name}}</option>
+                                    <option ng-repeat="obj in lstProvincesF" value="{{obj.id}}" data-ng-selected="obj.id == petitioner.lstProvince">{{obj.name}}</option>
                                 </select>
                         </div>
                         <div data-ng-if="petitioner.lstCountry=='États-Unis'"><label for="petitioner_lstState" class="required"><span class="field-name">État</span> <strong class="required">(obligatoire)</strong></label>
                                 <select class="form-control" id="petitioner_lstState" name="petitioner_lstState" ng-model="petitioner.lstState"
                                         ng-change="populateObjectProperty('petitioner.lstState', 'petitioner.provinceRegion')">
                                     <option value="">Sélectionnez un état</option>
-                                    <option ng-repeat="obj in lstStatesF" value="{{obj.id}}">{{obj.name}}</option>
+                                    <option ng-repeat="obj in lstStatesF" value="{{obj.id}}" data-ng-selected="obj.id == petitioner.lstState">{{obj.name}}</option>
                                 </select>
                         </div>
                         <div data-ng-if="petitioner.lstCountry=='Autre'"><label for="petitioner_region" class="required"><span class="field-name">Région</span> <strong class="required">(obligatoire)</strong></label>
