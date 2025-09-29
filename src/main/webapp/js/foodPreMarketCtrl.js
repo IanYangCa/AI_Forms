@@ -847,10 +847,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 		$scope.setDropdownChecked(MaterialObject, $scope.product.typeOfMaterial);
 	}
 	$scope.setDropdownChecked = function(dropdownLst, obj){
-		if(! obj){
-			return ;
-		}
-		var categoryIds = obj["lkpCategoryId"];
+		var categoryIds = obj ? obj["lkpCategoryId"] : null;
 		if(! categoryIds){
 			angular.forEach(dropdownLst, function(item){
 				item.isSelected = false;
@@ -986,9 +983,8 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 		$scope.petitioner={};
 		$scope.ingredients = {};
 		$scope.ingredients.ingredient = [{}];
-		$scope.documents.document=[{}];
 		$scope.product = {};
-		$scope.$apply();
+		$scope.callback();
 
 /*		var language = $("html").attr("lang");
 		if($scope.submission.lkpCaseTypeId == 707003){
