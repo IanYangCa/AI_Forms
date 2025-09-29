@@ -1167,16 +1167,19 @@ function validateConcentrationLimits() {
 
 		var totalSum = 0;
 		var lowerLimits = $('.lowerLimit_validation');
+		var mayContains = $('.may_contain');
 	
 		let i = 0;
 	
 		while (i < lowerLimits.length) {
 			
 			var valueTmpMax="";
-			if(language=="fr") {
-				valueTmpMax=lowerLimits[i].value.replace(/\,/g,".").replace(/\s+/g, '');
-			} else {
-				valueTmpMax=lowerLimits[i].value.replace(/\,/g,"").replace(/\s+/g, '');
+			if(!mayContains[i].checked){
+				if(language=="fr") {
+					valueTmpMax=lowerLimits[i].value.replace(/\,/g,".").replace(/\s+/g, '');
+				} else {
+					valueTmpMax=lowerLimits[i].value.replace(/\,/g,"").replace(/\s+/g, '');
+				}
 			}
 			totalSum += parseFloat(valueTmpMax) || 0;
 		    i++;

@@ -101,7 +101,7 @@
                 <div class="col-md-6 pull-left">
                     <div class="form-group"><label for="submission_lkpCaseTypeId" class="required"><span class="field-name">Type de produit </span> <strong class="required">(obligatoire)</strong></label> 
                             <select class="form-control" check-food-type id="submission_lkpCaseTypeId" name="submission_lkpCaseTypeId" 
-                            	data-ng-change="reportTypeChange(0)"
+                            	data-ng-change="reportTypeChange(0)" data-checkFoodType
                             	data-ng-model="submission.lkpCaseTypeId" required>
                                 <option value="">Sélectionner le type de produit</option>
                                 <option ng-repeat="obj in lstFoodTypesF" value="{{obj.id}}">{{obj.name}}</option>
