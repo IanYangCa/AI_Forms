@@ -983,7 +983,9 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 		$scope.petitioner={};
 		$scope.ingredients = {};
 		$scope.ingredients.ingredient = [{}];
+		var temp = $scope.product.lkpProductTypeId;
 		$scope.product = {};
+		$scope.product.lkpProductTypeId = temp;
 		$scope.callback();
 
 /*		var language = $("html").attr("lang");
