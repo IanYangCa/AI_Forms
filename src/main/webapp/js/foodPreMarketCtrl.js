@@ -214,7 +214,8 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 	    		    	$scope[name] = jsonDoc[name];
 	    		     }    		     
 	    		}//end of for
-	    		}).then(function(){ 		
+	    		}).then(function(){
+					$scope.callback();	
 	    			//new
 	    			angular.element('#uuid').remove();
 	    			  $scope.isAutoFill=false; 
@@ -971,9 +972,32 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
     };
     
     $scope.submitForm = function() {
-   	 	$("#hcform").data("validator").settings.submitHandler = function () {
-   	 		$scope.exportModel();
-   	 	};
+			 $scope.hcform.$valid = false;
+			 $("#hcform").valid();
+			 var validator = $("#hcform").validate();
+			 var errors = validator.errorList;
+			  // Loop through all form controls
+			  angular.forEach(errors, function(error) {
+					var element = error.element;
+					var name = element.name;
+
+					// Set custom validity in AngularJS
+					if ($scope.hcform[name]) {
+					  // Mark control as invalid with a custom key, e.g., 'jquery'
+					  $scope.hcform[name].$setValidity('jquery', false);
+					}
+			  });
+			 
+		   	 if(errors && errors.length > 0) {
+		    	 $("#hcform").validate();
+		     } else {
+		    	 $scope.exportModel();
+		  	 }
+		 	
+		  	event.preventDefault();
+//   	 	$("#hcform").data("validator").settings.submitHandler = function () {
+//   	 		$scope.exportModel();
+//   	 	};
     };
     $scope.reportTypeChange = function (level){
 		if(level == 0){

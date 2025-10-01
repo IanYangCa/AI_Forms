@@ -4962,6 +4962,7 @@ function createCustomAlert(txt) {
 		var desiredWidth  = Math.min(viewportWidth * 0.4, 450);
 		
 		mObj = document.getElementById('dialoxBox');
+		if(!mObj.style) mObj.style = {};
 		mObj.style.width = desiredWidth + "px";
 		mObj = document.getElementById('boxMsg');
 		if(viewportWidth < 450){
