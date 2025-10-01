@@ -997,7 +997,7 @@ Check “May Contain” if a substance is present in the product as an impurity,
 			   			<label for="ingredient_ingredientName_{{$index}}" class="required"><span class="field-name">Name or CAS Number</span> 
 			   			<strong class="required">(required)</strong></label>
 	    				<textarea class="form-control word-wrap hidden-print " msd-elastic id="ingredient_ingredientName_{{$index}}" name="ingredient_ingredientName_{{$index}}" 
-	    				       data-ng-model="ingredient.ingredientName" data-ng-required="ingredient.otherChemicalName == ''" placeholder="Ingredient Name or CAS Number" rows="1" cols="150" maxlength="2000"
+	    				       data-ng-model="ingredient.ingredientName" required placeholder="Ingredient Name or CAS Number" rows="1" cols="150" maxlength="2000"
 	    				       data-ng-change="copyText(ingredient.ingredientName, 'ingredient_ingredientName_{{$index}}')">
 		    			</textarea>
 		   			</div>
