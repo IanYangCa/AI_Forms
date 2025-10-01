@@ -978,7 +978,7 @@ Cochez « Peut contenir » si une substance est présente dans le produit comme 
 			   			<label for="ingredient_ingredientName_{{$index}}" class="required"><span class="field-name">Nom du fournisseur</span> 
 			   			<strong class="required">(obligatoire)</strong></label>
 	    				<textarea class="form-control word-wrap hidden-print " msd-elastic id="ingredient_supplierName_{{$index}}" name="ingredient_supplierName_{{$index}}" 
-	    				       data-ng-model="ingredient.supplierName"  placeholder="Nom du fournisseur" rows="1" cols="150" maxlength="2000"
+	    				       data-ng-model="ingredient.supplierName"  placeholder="Nom du fournisseur" rows="1" cols="150" maxlength="2000" required
 	    				       data-ng-change="copyText(ingredient.supplierName, 'ingredient_supplierName_{{$index}}')">
 		    			</textarea>
 		   			</div>

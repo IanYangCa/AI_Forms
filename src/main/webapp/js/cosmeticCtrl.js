@@ -1225,9 +1225,9 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 
 	$scope.exportExclusions = [
        	                 {'section': 'submitter', 'fields': [{'name':'lstCountry'},
-       	                 {'name':'otherCountry'},{'name':'lstProvince'},{'name':'lstState'},{'name':'hiddenProvinceRegion'},{'name':'region'}]},
+       	                 	{'name':'otherCountry'},{'name':'lstProvince'},{'name':'lstState'},{'name':'hiddenProvinceRegion'},{'name':'region'}]},
        	                 {'section': 'contacts.contact', 'fields': [{'name':'lstCountry'}, {'name':'sameAsNotifier'},{'name':'sameAs'},
-       	                 {'name':'otherCountry'},{'name':'lstProvince'},{'name':'lstState'},{'name':'hiddenProvinceRegion'},{'name':'region'}]},
+       	                 	{'name':'otherCountry'},{'name':'lstProvince'},{'name':'lstState'},{'name':'hiddenProvinceRegion'},{'name':'region'}]},
        	                 {'section': 'ingredients.ingredient', 'fields': [{'name':'lkpIngredientValidationIdStr'},{'name':'errorMessage'},{'name':'contain'},{'name':'ingredientList'},{'name':'docRequired'}]}, 
        	                 {'section': 'form', 'fields': [{'name': 'instructions'}, {'name': 'assignCaseNo'}, {'name': 'submissionNo'},{'name':'formEnvironment'}]},
        	                 {'section': 'documents.document', 'fields': [{'name': 'fileDataUrl'},{'name':'fileSize'}]}];
@@ -1383,14 +1383,11 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
     	 var formObject;
     	 var functionObject;
      	 
-    	 if(language=="en")
-    	 {
+    	 if(language=="en") {
     		 areaObject=$scope.areaProducts;
         	 formObject=$scope.formProducts;
         	 functionObject=$scope.functionProducts;    		 
-    	 }
-    	 else if(language="fr")    	 {
-    		 
+    	 } else if(language="fr") {
     		 areaObject=$scope.areaProductsF;
         	 formObject=$scope.formProductsF;
         	 functionObject=$scope.functionProductsF;
@@ -1406,6 +1403,22 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
     	 $scope.addCategoryForXml(formObject,$scope.product.prdctForms.lkpProductCategoryId);
     	 $scope.addCategoryForXml(functionObject,$scope.product.prdctFunctions.lkpProductCategoryId);  
     	 $scope.saveHiddenFieldValues();
+		 //load the saved data and make provinceRegion is empty
+		 if($scope.submitter.country == "Canada"){
+			$scope.submitter.provinceRegion = $scope.submitter.lstProvince;
+		 } else if($scope.submitter.country == "United States" || $scope.submitter.country == "États-Unis"){
+			$scope.submitter.provinceRegion = $scope.submitter.lstState;
+		 }
+		 if($scope.contacts. contact && $scope.contacts. contact.length > 0){
+			$scope.contacts. contact.forEach(function(item){
+				if(item.country == "Canada"){
+					item.provinceRegion = item.lstProvince;
+				} else if(item.country == "United States" || item.country == "États-Unis"){
+					item.provinceRegion = item.lstState;
+				}
+				
+			});
+		 }
 		 var xmlDoc = commonCtrlMethods.submitFormData(
 	   				$scope.exportSections,
 	   				$scope.exportExclusions,
