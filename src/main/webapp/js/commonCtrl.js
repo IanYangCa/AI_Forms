@@ -4271,7 +4271,7 @@ function validateCaseNumber(caseNoId, errorMessage) {
 function validateEmail(groupClassName, language) {
 	var language = $( "html" ).attr("lang");
 	var msgEnEmail="Please enter a valid email (email@example.com)."
-	var msgFrEmail="Veuillez fournir une courriel valide (email@example.com)."
+	var msgFrEmail="Veuillez fournir un courriel valide."
 	var msgEmail="";
 	
 	if(language=="en")
@@ -4283,8 +4283,11 @@ function validateEmail(groupClassName, language) {
 
 	}
 	
-	$.validator.addMethod("emailFormat", function(value, element, regexpr) {	
-	    return this.optional(element) || regexpr.test(value);
+	$.validator.addMethod("emailFormat", function(value, element, regexpr) {
+		if(value != ""){
+			return regexpr.test(value);
+		}
+	    return ! element.required;
 	}, msgEmail);	
 	
 	if(groupClassName=="emailValidation")
@@ -4959,6 +4962,7 @@ function createCustomAlert(txt) {
 		var desiredWidth  = Math.min(viewportWidth * 0.4, 450);
 		
 		mObj = document.getElementById('dialoxBox');
+		if(!mObj.style) mObj.style = {};
 		mObj.style.width = desiredWidth + "px";
 		mObj = document.getElementById('boxMsg');
 		if(viewportWidth < 450){

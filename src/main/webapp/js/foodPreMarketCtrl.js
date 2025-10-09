@@ -214,7 +214,8 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 	    		    	$scope[name] = jsonDoc[name];
 	    		     }    		     
 	    		}//end of for
-	    		}).then(function(){ 		
+	    		}).then(function(){
+					$scope.callback();	
 	    			//new
 	    			angular.element('#uuid').remove();
 	    			  $scope.isAutoFill=false; 
@@ -847,16 +848,18 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 		$scope.setDropdownChecked(MaterialObject, $scope.product.typeOfMaterial);
 	}
 	$scope.setDropdownChecked = function(dropdownLst, obj){
-		if(! obj){
-			return ;
-		}
-		var categoryIds = obj["lkpCategoryId"];
+		var categoryIds = obj ? obj["lkpCategoryId"] : null;
 		if(! categoryIds){
+			angular.forEach(dropdownLst, function(item){
+				item.isSelected = false;
+			});
 			return ;
 		}
 		angular.forEach(dropdownLst, function(item){
 			if(categoryIds.indexOf(item.id) != -1){
 				item.isSelected = true;
+			} else {
+				item.isSelected = false;
 			}
 		});
 		obj["lkpCategoryId"] = categoryIds.split(",");
@@ -916,6 +919,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
     }
     
     $scope.importFormData = function() {
+		$scope.product = {};
     	commonCtrlMethods.formDataImport($scope);
     };
 
@@ -968,11 +972,46 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
     };
     
     $scope.submitForm = function() {
-   	 	$("#hcform").data("validator").settings.submitHandler = function () {
-   	 		$scope.exportModel();
-   	 	};
+			 $scope.hcform.$valid = false;
+			 $("#hcform").valid();
+			 var validator = $("#hcform").validate();
+			 var errors = validator.errorList;
+			  // Loop through all form controls
+			  angular.forEach(errors, function(error) {
+					var element = error.element;
+					var name = element.name;
+
+					// Set custom validity in AngularJS
+					if ($scope.hcform[name]) {
+					  // Mark control as invalid with a custom key, e.g., 'jquery'
+					  $scope.hcform[name].$setValidity('jquery', false);
+					}
+			  });
+			 
+		   	 if(errors && errors.length > 0) {
+		    	 $("#hcform").validate();
+		     } else {
+		    	 $scope.exportModel();
+		  	 }
+		 	
+		  	event.preventDefault();
+//   	 	$("#hcform").data("validator").settings.submitHandler = function () {
+//   	 		$scope.exportModel();
+//   	 	};
     };
-    $scope.reportTypeChange = function (){
+    $scope.reportTypeChange = function (level){
+		if(level == 0){
+			$scope.submission.lkpCaseSubtypeId = "";
+		}
+		$scope.submitter={};
+		$scope.petitioner={};
+		$scope.ingredients = {};
+		$scope.ingredients.ingredient = [{}];
+		var temp = $scope.product.lkpProductTypeId;
+		$scope.product = {};
+		$scope.product.lkpProductTypeId = temp;
+		$scope.callback();
+
 /*		var language = $("html").attr("lang");
 		if($scope.submission.lkpCaseTypeId == 707003){
 			DocumentMainTitle = 'Documents - Section 6';
@@ -1154,16 +1193,19 @@ function validateConcentrationLimits() {
 
 		var totalSum = 0;
 		var lowerLimits = $('.lowerLimit_validation');
+		var mayContains = $('.may_contain');
 	
 		let i = 0;
 	
 		while (i < lowerLimits.length) {
 			
 			var valueTmpMax="";
-			if(language=="fr") {
-				valueTmpMax=lowerLimits[i].value.replace(/\,/g,".").replace(/\s+/g, '');
-			} else {
-				valueTmpMax=lowerLimits[i].value.replace(/\,/g,"").replace(/\s+/g, '');
+			if(!mayContains[i].checked){
+				if(language=="fr") {
+					valueTmpMax=lowerLimits[i].value.replace(/\,/g,".").replace(/\s+/g, '');
+				} else {
+					valueTmpMax=lowerLimits[i].value.replace(/\,/g,"").replace(/\s+/g, '');
+				}
 			}
 			totalSum += parseFloat(valueTmpMax) || 0;
 		    i++;

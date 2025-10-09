@@ -553,10 +553,10 @@
 							<label for="submitter_email" class="required" ><span
 								class="field-name">Courriel </span> (ex. email@example.com) <strong class="required">(obligatoire)</strong></label>
 							<textarea
-								class="form-control word-wrap hidden-print emailValidation required_group"
+								class="form-control word-wrap hidden-print emailValidation"
 								 id="submitter_email" name="submitter_email" data-msd-elastic
 								data-ng-model="submitter.email" rows="1" cols="60" maxlength="50"
-								data-ng-change="copyText(submitter.email, 'submitter_email')" aria-required="true">
+								data-ng-change="copyText(submitter.email, 'submitter_email')" required="true">
                      </textarea>
 							<div class="panel panel-default visible-print">
 								<div class="panel-body">
