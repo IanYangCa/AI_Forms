@@ -2109,6 +2109,10 @@
 				$('#'+ele3+index).removeAttr('required');
 			}
 		}
+		$('#submitForm').on("click",function(event){
+			var language = $("html").attr("lang");
+			validateEmail('emailValidationRequired', language);
+		});
 	</script>
 	<!--<![endif]-->
 	<!--[if lt IE 9]>
