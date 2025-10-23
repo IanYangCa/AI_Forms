@@ -867,11 +867,11 @@
 								<div class="col-md-6">
 									<div class="form-group">
 										<label for="form_assignCaseNo_{{$index}}"><span
-											class="field-name data-ng-binding">Case Number</span></label> 
+											class="field-name data-ng-binding">Linked Case Number</span></label> 
 										<input class="form-control"
-											type="text" id="form_assignCaseNo_{{$index}}"
-											name="form_assignCaseNo" data-ng-model="claim.assignCaseNo"
-											value="" readonly="readonly">
+											type="text" id="form_linkedCaseNo_{{$index}}"
+											name="form_linkedCaseNo" data-ng-model="claim.linkedCaseNo"
+											value="{{$claim.assignCaseNo}}" readonly="readonly">
 									</div>
 								</div>
 							</div>

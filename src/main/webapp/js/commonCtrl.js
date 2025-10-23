@@ -3578,7 +3578,7 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
                         						ingredient.nominallimit = !ingredient.nominallimit ? '' : Number(ingredient.nominallimit);
                         						ingredient.upperlimit = !ingredient.upperlimit ? '' : Number(ingredient.upperlimit);
                         					});
-											if(item.product.prdctForms){
+											if(item.product.prdctForms && item.product.prdctForms.length > 0){
 	                        					if(Array.isArray(item.product.prdctForms.lkpProductCategoryId)){
 	                            					item.product.prdctForms.lkpProductCategoryId.forEach(function(value,index){
 	                            						item.product.prdctForms.lkpProductCategoryId[index] = value.toString();
@@ -3589,7 +3589,7 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 	                        						item.product.prdctForms.lkpProductCategoryId = filterForms;
 	                        					}
 	                        				}
-											if(item.product.prdctFunctions){
+											if(item.product.prdctFunctions && item.product.prdctFunctions.length > 0){
 	                        					if(Array.isArray(item.product.prdctFunctions.lkpProductCategoryId)){
 		                        					item.product.prdctFunctions.lkpProductCategoryId.forEach(function(value,index){
 		                        						item.product.prdctFunctions.lkpProductCategoryId[index] = value.toString();

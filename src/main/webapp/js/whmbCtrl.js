@@ -1578,6 +1578,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 							$scope.claims.claim[i].assignCaseNo = '';
 						} else if('594897' == $scope.claims.claim[i].lkpReportTypeId){
 							$scope.submission.totalRefile++
+							$scope.claims.claim[i].linkedCaseNo = $scope.claims.claim[i].assignCaseNo;
 						}
 					}
 					var scale = 1;
@@ -1722,7 +1723,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 					{'name':'otherCountry'},{'name':'lstProvince'},{'name':'lstState'},{'name':'hiddenProvinceRegion'},{'name':'region'}]},
 				{'section': 'form', 'fields': [{'name': 'instructions'}, {'name': 'assignCaseNo'}, {'name': 'submissionNo'},{'name':'formEnvironment'}]},
 				{'section': 'documents.document', 'fields': [{'name': 'fileDataUrl'},{'name':'fileSize'}]},
-				{'section': 'claims.claim', 'fields': [{'name': 'documentError'}]},
+				{'section': 'claims.claim', 'fields': [{'name': 'documentError'},{'name':'assignCaseNo'}]},
 				{'section': 'claims.claim.product', 'fields':[{'name': 'upperConcentration_errorMessage'},{'name':'lowerConcentration_errorMessage'}]},
 				{'section': 'claims.claim.documents.document', 'fields': [{'name': 'fileDataUrl'},{'name':'fileSize'}]},
 				{'section': 'claims.claim.contacts.contact', 'fields': [{'name': 'lstCountry'},{'name':'lstProvince'},{'name':'lstState'}]}
@@ -1844,7 +1845,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 						if(claim.product.prdctFunctions){
 							var functions = claim.product.prdctFunctions.lkpProductCategoryId;
 							var filteredFunctions = [];
-							for(var j=0; j<functions.length; j++){
+							for(var j=0; j<functions && functions.length; j++){
 								for(var i = 0; i<$scope.functionProducts.length; i++){
 									if($scope.functionProducts[i].id == functions[j]){
 										filteredFunctions.push(functions[j]);
@@ -1856,7 +1857,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 						if(claim.product.prdctForms){
 							var forms = claim.product.prdctForms.lkpProductCategoryId;
 							var filteredForms = [];
-							for(var j=0; j<forms.length; j++){
+							for(var j=0; j<forms && forms.length; j++){
 								for(var i = 0; i<$scope.formProducts.length; i++){
 									if($scope.formProducts[i].id == forms[j]){
 										filteredForms.push(forms[j]);
