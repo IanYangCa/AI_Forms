@@ -475,7 +475,10 @@ angular.module('commonCtrl').directive('setTextEnq', function (commonCtrlMessage
 				$scope.documentAttachBullet2Trans='Click on the "Browse"/"Choose Files" button to select one or many documents.';
 				$scope.documentAttachBullet3Trans='Give each document a title and select a document type from the drop-down list.';
 				$scope.documentBoxTitle = 'Document';
-			$scope.howToSaveFormMsgMain2='We also recommend that you save a readable copy of your form (e.g. "Print to PDF" from the webpage) should you wish to share the ' + formList['HCE-ESC-0001.08'].formName + ' with third parties.';
+				$scope.howToSaveFormMsgMain1='You can save a copy of your form in the .HCXS file format (default). The .HCXS file is proprietary to Health Canada intended to save the information inputted into the form, not the actual form itself, and cannot be accessed outside the form. The .HCXS files can only be viewed by uploading them into Section 7 of a blank form.';
+				$scope.howToSaveFormMsgMain2='Health Canada recommends you save a PDF version of your form (e.g. "Print to PDF" from the webpage) as this format will allow you to recall and see the information as it was entered into the form without having to access the information again via the online form. In addition, should you wish, you could share the PDF version of the form with third parties.';
+				$scope.howToSaveFormMsgMain3='As you must use the Case and Submission number(s) when communicating with Health Canada about your file, it is a good idea to include either of them/one of them in the file name when saving your form.';
+				
 			}
 			else if(language=="fr")
 			{
@@ -513,7 +516,9 @@ angular.module('commonCtrl').directive('setTextEnq', function (commonCtrlMessage
 				$scope.documentAttachBullet2Trans='Cliquez sur le bouton « Parcourir » ou « Sélect. fichiers » pour sélectionner un ou plusieurs documents. ';
 				$scope.documentAttachBullet3Trans='Veuillez nommer le document de même que sélectionner un type de document du menu déroulant.';
 				$scope.documentBoxTitle = 'Document';
-			$scope.howToSaveFormMsgMain2='Nous vous recommandons également d’enregistrer une copie lisible de votre formulaire (p. ex. « Imprimer au format PDF » à partir de la page Web) si vous souhaitez partager votre ' + formList['HCE-ESC-0002.08'].formName + ' avec des tiers.';
+				$scope.howToSaveFormMsgMain1="Vous pouvez enregistrer une copie de votre formulaire au format de fichier .HCXS (par défaut). Le fichier .HCXS appartient à Santé Canada et vise à sauvegarder l’information saisi dans le formulaire, et non le formulaire lui-même, et ne peut pas être consulté en dehors du formulaire. Les fichiers .HCXS ne peuvent être consultés qu’en les téléchargeant dans la section 7 d’un formulaire vierge.";
+				$scope.howToSaveFormMsgMain2="Santé Canada vous recommande de sauvegarder une version PDF de votre formulaire (p. ex., « Imprimer en format PDF » à partir de la page Web), car ce format vous permettra de vous rappeler et de voir l’information comme elle a été entrée dans le formulaire sans avoir à accéder de nouveau à l’information au moyen du formulaire en ligne. De plus, si vous le souhaitez, vous pouvez partager la version PDF du formulaire avec des tiers.";
+				$scope.howToSaveFormMsgMain3="Comme vous devez utiliser le(s) numéro(s) de cas et de soumission lorsque vous communiquez avec Santé Canada au sujet de votre dossier, il est judicieux d’inclure l’un ou l’autre dans le nom du fichier lors de la sauvegarde de votre formulaire.";
 			}
 		}
 	}
@@ -2086,7 +2091,7 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 				var formId="";
 				var mapLst = {}
 
-				if(angular.element('#caseNoSubmissionNo').length)
+				if(angular.element('#caseNoSubmissionNo') && angular.element('#caseNoSubmissionNo').length)
 					{
 					var caseNoSubmissionNo=null;
 					caseNoSubmissionNo=angular.element('#caseNoSubmissionNo').html();
@@ -3411,6 +3416,11 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 									});
 								}catch(e){
 									console.log("idList: " + idList);
+									$(idList).each(function() {
+										if (outerThis.id == this) {
+											outerThis.isSelected = true;
+										}
+									});
 								}
 							});
 						});
@@ -3540,26 +3550,20 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 	                                return value;
 	                            });
 							
-                          
-                        scope.$apply(function () {
-                        	
-                            // Set repeat blocks
-                            for (var name in scope.repeatSections) {
-                                var sectionNames = scope.repeatSections[name];
-                                var repeater = getArbitraryProperty(scope, sectionNames);
-                                var newData = getArbitraryProperty(jsonDoc, sectionNames);
-                                repeater.splice(0,repeater.length);
-                                for (var item in newData) {
-                                    var tyco = newData[item];
-                                    repeater.push(newData[item]);
-                                }
-                            }
-                        });
+                         scope.$apply(function () {
+							// Set repeat blocks
+							for (var name in scope.repeatSections) {
+							    var sectionNames = scope.repeatSections[name];
+							    var repeater = getArbitraryProperty(scope, sectionNames);
+							    var newData = getArbitraryProperty(jsonDoc, sectionNames);
+							    repeater.splice(0,repeater.length);
+							    for (var item in newData) {
+							        var tyco = newData[item];
+							        repeater.push(newData[item]);
+							    }
+							}
 
-                        scope.$digest(); 
-
-                        scope.$apply(function () {
-                        	//processing load data from file cause problem
+							                        	//processing load data from file cause problem
                         	if(jsonDoc && jsonDoc.claims != undefined && jsonDoc.claims != null){
                         		jsonDoc.claims.claim.forEach(
                         				function(item){
@@ -3574,7 +3578,7 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
                         						ingredient.nominallimit = !ingredient.nominallimit ? '' : Number(ingredient.nominallimit);
                         						ingredient.upperlimit = !ingredient.upperlimit ? '' : Number(ingredient.upperlimit);
                         					});
-											if(item.product.prdctForms){
+											if(item.product.prdctForms && item.product.prdctForms.length > 0){
 	                        					if(Array.isArray(item.product.prdctForms.lkpProductCategoryId)){
 	                            					item.product.prdctForms.lkpProductCategoryId.forEach(function(value,index){
 	                            						item.product.prdctForms.lkpProductCategoryId[index] = value.toString();
@@ -3585,7 +3589,7 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 	                        						item.product.prdctForms.lkpProductCategoryId = filterForms;
 	                        					}
 	                        				}
-											if(item.product.prdctFunctions){
+											if(item.product.prdctFunctions && item.product.prdctFunctions.length > 0){
 	                        					if(Array.isArray(item.product.prdctFunctions.lkpProductCategoryId)){
 		                        					item.product.prdctFunctions.lkpProductCategoryId.forEach(function(value,index){
 		                        						item.product.prdctFunctions.lkpProductCategoryId[index] = value.toString();
@@ -3677,10 +3681,38 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 										scope.form.formLang= 512051;
 									}
 								}
+								if(language == 'fr'){
+									scope.ingredients.ingredient.forEach(function(item){
+										if(item.genericChemicalNameEn != "" && ! item.genericChemicalNameFr){
+											item.genericChemicalNameFr = item.genericChemicalNameEn;
+										} 
+									});
+									scope.contacts.contact.forEach(function(contact,index){
+										scope.lstContactTypes_cn.forEach(function(item){
+											if(item.id == contact.lkpContactContextId){
+												scope.options[index].name = item.name;
+											}
+										});
+									});
+								} else {
+									scope.ingredients.ingredient.forEach(function(item){
+										if(item.genericChemicalNameFr != "" && ! item.genericChemicalNameEn){
+											item.genericChemicalNameEn = item.genericChemicalNameFr;
+										} 
+									});
+									scope.contacts.contact.forEach(function(contact,index){
+										scope.lstContactTypes_cn.forEach(function(item){
+											if(item.id == contact.lkpContactContextId){
+												scope.options[index].name = item.name;
+											}
+										});
+									});
+								}
 							}
-						thisTemp.updateCheckBoxValue(scope, checkBoxArrays);
+							thisTemp.updateCheckBoxValue(scope, checkBoxArrays);
 						});
 
+						scope.$digest(); 
 
 	                        // This message is only used for update of medical
 							// forms to inform the user of the reportType id
@@ -3735,7 +3767,7 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 								scope.informationBoxTitle = language == 'fr' ? "Avertissement" : "Warning";
 								alertMsg2 = alertMsg2 + extra_msg;
 								scope.alertMsgs = alertMsg2.split("<br>");
-								scope.$apply();
+//								scope.$apply();
 								wb.doc.trigger( "open.wb-lbx", [ [ { src: "#importAlertPopup", type: "inline"} ],true ]);
 								scope.skipTo = 2;
     						}
@@ -4239,7 +4271,7 @@ function validateCaseNumber(caseNoId, errorMessage) {
 function validateEmail(groupClassName, language) {
 	var language = $( "html" ).attr("lang");
 	var msgEnEmail="Please enter a valid email (email@example.com)."
-	var msgFrEmail="Veuillez fournir une courriel valide (email@example.com)."
+	var msgFrEmail="Veuillez fournir un courriel valide."
 	var msgEmail="";
 	
 	if(language=="en")
@@ -4251,8 +4283,11 @@ function validateEmail(groupClassName, language) {
 
 	}
 	
-	$.validator.addMethod("emailFormat", function(value, element, regexpr) {	
-	    return this.optional(element) || regexpr.test(value);
+	$.validator.addMethod("emailFormat", function(value, element, regexpr) {
+		if(value != ""){
+			return regexpr.test(value);
+		}
+	    return ! element.required;
 	}, msgEmail);	
 	
 	if(groupClassName=="emailValidation")
@@ -4927,6 +4962,7 @@ function createCustomAlert(txt) {
 		var desiredWidth  = Math.min(viewportWidth * 0.4, 450);
 		
 		mObj = document.getElementById('dialoxBox');
+		if(!mObj.style) mObj.style = {};
 		mObj.style.width = desiredWidth + "px";
 		mObj = document.getElementById('boxMsg');
 		if(viewportWidth < 450){
@@ -5105,7 +5141,10 @@ function hasFullPostalAddress(index){
 		provinceStateString = $("#contact_lstProvince_"+index)[0].selectedOptions[0].text.trim();
 	}
 	if(countryString == "United States" || countryString == "États-Unis"){
-		provinceStateString = $("#contact_lstState_"+index)[0].selectedOptions[0].text.trim();
+		var temp = $("#contact_lstState_"+index)[0].selectedOptions[0];
+		if(temp && temp.text){
+			provinceStateString = temp.text.trim();
+		}
 	}
 	if(countryString =="Other" ||  countryString == "Autre"){
 		countryString = $("#contact_otherCountry_"+index)[0].value.trim();

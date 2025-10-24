@@ -1396,26 +1396,26 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 		   //594896:new, 594897:refile
 		   $scope.feeTable = [
 			   {'type':'594896','value':[
-				   ['Claims 1 to 15', 2067.98, 2158.97, 1033.99, 1079.49],
-				   ['Claims 16 to 25', 459.56, 479.78, 229.78, 239.89],
-				   ['Claims 26 and above', 229.77, 239.88, 114.89, 119.94]
+				   ['1 to 15', 2158.97, 2217.26, 1079.49, 1108.63],
+				   ['16 to 25', 479.78, 492.73, 239.89, 246.37],
+				   ['26 and above', 239.88, 246.36, 119.94, 123.18]
 			   ]},
 			   {'type':'594897','value':[
-				   ['Claims 1 to 15', 1654.39, 1727.18, 827.20, 863.59],
-				   ['Claims 16 to 25', 367.64, 383.82, 183.82, 191.91],
-				   ['Claims 26 and above', 183.82, 191.91, 91.91, 95.96]
+				   ['1 to 15', 1727.18, 1773.81, 863.59, 886.91],
+				   ['16 to 25', 383.82, 394.18, 191.91, 197.09],
+				   ['26 and above', 191.91, 197.09, 95.96, 98.55]
 			   ]}
 		   ];
 		   $scope.feeTableFr = [
 			   {'type':'594896','value':[
-				   ['1 à 15', 2067.98, 2158.97, 1033.99, 1079.49],
-				   ['16 à 25', 459.56, 479.78, 229.78, 239.89],
-				   ['26 et plus',229.77, 239.88, 114.89, 119.94]
+				   ['1 à 15', 2158.97, 2217.26, 1079.49, 1108.63],
+				   ['16 à 25', 479.78, 492.73, 239.89, 246.37],
+				   ['26 et plus', 239.88, 246.36, 119.94, 123.18]
 			   ]},
 			   {'type':'594897','value':[
-				   ['1 à 15', 1654.39, 1727.18, 827.20, 863.59],
-				   ['16 à 25', 367.64, 383.82, 183.82, 191.91],
-				   ['26 et plus', 183.82, 191.91, 91.91, 95.96]
+				   ['1 à 15', 1727.18, 1773.81, 863.59, 886.91],
+				   ['16 à 25', 383.82, 394.18, 191.91, 197.09],
+				   ['26 et plus', 191.91, 197.09, 95.96, 98.55]
 			   ]}
 		   ];
 		    $scope.lstRange=[
@@ -1578,6 +1578,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 							$scope.claims.claim[i].assignCaseNo = '';
 						} else if('594897' == $scope.claims.claim[i].lkpReportTypeId){
 							$scope.submission.totalRefile++
+							$scope.claims.claim[i].linkedCaseNo = $scope.claims.claim[i].assignCaseNo;
 						}
 					}
 					var scale = 1;
@@ -1600,7 +1601,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 							$scope.submission.totalFee += $scope.feeTable[1].value[1][scale] * 10;
 							$scope.submission.totalFee += $scope.feeTable[1].value[2][scale] * ($scope.submission.totalRefile - 25);
 						} else {
-							$scope.submission.totalFee += $scope.feeTable[1].value[0][scale] * ($scope.submission.totalRefile - 15);
+							$scope.submission.totalFee += $scope.feeTable[1].value[1][scale] * ($scope.submission.totalRefile - 15);
 						}
 					} else {
 						$scope.submission.totalFee += $scope.feeTable[1].value[0][scale] * $scope.submission.totalRefile
@@ -1722,7 +1723,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 					{'name':'otherCountry'},{'name':'lstProvince'},{'name':'lstState'},{'name':'hiddenProvinceRegion'},{'name':'region'}]},
 				{'section': 'form', 'fields': [{'name': 'instructions'}, {'name': 'assignCaseNo'}, {'name': 'submissionNo'},{'name':'formEnvironment'}]},
 				{'section': 'documents.document', 'fields': [{'name': 'fileDataUrl'},{'name':'fileSize'}]},
-				{'section': 'claims.claim', 'fields': [{'name': 'documentError'}]},
+				{'section': 'claims.claim', 'fields': [{'name': 'documentError'},{'name':'assignCaseNo'}]},
 				{'section': 'claims.claim.product', 'fields':[{'name': 'upperConcentration_errorMessage'},{'name':'lowerConcentration_errorMessage'}]},
 				{'section': 'claims.claim.documents.document', 'fields': [{'name': 'fileDataUrl'},{'name':'fileSize'}]},
 				{'section': 'claims.claim.contacts.contact', 'fields': [{'name': 'lstCountry'},{'name':'lstProvince'},{'name':'lstState'}]}
@@ -1844,7 +1845,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 						if(claim.product.prdctFunctions){
 							var functions = claim.product.prdctFunctions.lkpProductCategoryId;
 							var filteredFunctions = [];
-							for(var j=0; j<functions.length; j++){
+							for(var j=0; j<functions && functions.length; j++){
 								for(var i = 0; i<$scope.functionProducts.length; i++){
 									if($scope.functionProducts[i].id == functions[j]){
 										filteredFunctions.push(functions[j]);
@@ -1856,7 +1857,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 						if(claim.product.prdctForms){
 							var forms = claim.product.prdctForms.lkpProductCategoryId;
 							var filteredForms = [];
-							for(var j=0; j<forms.length; j++){
+							for(var j=0; j<forms && forms.length; j++){
 								for(var i = 0; i<$scope.formProducts.length; i++){
 									if($scope.formProducts[i].id == forms[j]){
 										filteredForms.push(forms[j]);
