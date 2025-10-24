@@ -264,7 +264,7 @@
 								name="submitter_lstState" data-ng-model="submitter.lstState" required
 								data-ng-change="populateObjectProperty('submitter.lstState', 'submitter.provinceRegion')">
 								<option value="">Select State</option>
-								<option data-ng-repeat="obj in lstStates" value="{{obj.id}}" data-ng-selected="{{obj.id == submitter.lstProvince}}">{{obj.name}}</option>
+								<option data-ng-repeat="obj in lstStates" value="{{obj.id}}" data-ng-selected="{{obj.id == submitter.lstState}}">{{obj.name}}</option>
 							</select>
 						</div>
 						<div data-ng-if="submitter.lstCountry=='Other'">

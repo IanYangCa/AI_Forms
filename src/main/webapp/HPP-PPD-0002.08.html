@@ -266,7 +266,7 @@
 								data-ng-model="submitter.lstProvince" required
 								data-ng-change="populateObjectProperty('submitter.lstProvince', 'submitter.provinceRegion')">
 								<option value="">S&eacute;lectionnez une province ou un territoire</option>
-								<option data-ng-repeat="obj in lstProvincesF" value="{{obj.id}}" data-ng-selected="{{obj.id == submitter.provinceRegion}}">{{obj.name}}</option>
+								<option data-ng-repeat="obj in lstProvincesF" value="{{obj.id}}" data-ng-selected="{{obj.id == submitter.lstProvince}}">{{obj.name}}</option>
 							</select>
 						</div>
 					</div>
@@ -475,7 +475,7 @@
 									name="agent_lstProvince" data-ng-model="agent.lstProvince" required
 									data-ng-change="populateObjectProperty('agent.lstProvince', 'agent.provinceRegion')">
 									<option value="">S&eacute;lectionnez une province ou un territoire</option>
-									<option data-ng-repeat="obj in lstProvincesF" value="{{obj.id}}" data-ng-selected="{{obj.id == agent.provinceRegion}}">{{obj.name}}</option>
+									<option data-ng-repeat="obj in lstProvincesF" value="{{obj.id}}" data-ng-selected="{{obj.id == agent.lstProvince}}">{{obj.name}}</option>
 								</select>
 							</div>
 							<div data-ng-if="agent.lstCountry=='États-Unis'">
