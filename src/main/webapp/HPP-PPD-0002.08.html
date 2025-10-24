@@ -38,10 +38,8 @@
 <!-- <script type="text/javascript" -->
 <!-- 	src="https://www.canada.ca/etc/designs/canada/cdts/gcweb/v4_0_39/js/jquery/2.1.4/jquery.min.js" -->
 <!-- > </script> -->
-<script type="text/javascript"
-	src="https://www.canada.ca/etc/designs/canada/cdts/gcweb/v4_0_39/cdts/compiled/soyutils.js"></script>
-<script type="text/javascript"
-	src="https://www.canada.ca/etc/designs/canada/cdts/gcweb/v4_0_39/cdts/compiled/wet-fr.js"></script>
+<script type="text/javascript" src="https://www.canada.ca/etc/designs/canada/cdts/gcweb/v4_0_39/cdts/compiled/soyutils.js"></script>
+<script type="text/javascript" src="https://www.canada.ca/etc/designs/canada/cdts/gcweb/v4_0_39/cdts/compiled/wet-fr.js"></script>
 
 <link rel="stylesheet" href="css/radarForms.css">
 <style>
@@ -2057,18 +2055,17 @@
 			}, 3000);
 		});
 
-							(function resolveNullPrefix(){
-								var nodes = $('a[href^="null"]').each(function(index, node){
-									var temp = $(node).attr('href');
-									temp = temp.replace('null', '');
-									$(node).attr('href', temp);
-								});
-							})();
-							$.extend($.validator.messages, {
-							    max: $.validator.format( "Valeurs de limites inf&eacute;rieures de concentration non valides. La valeur nominale est utilis&eacute;e si la limite inf&eacute;rieure est vide. La somme des concentrations inf&eacute;rieures pour tous les ingr&eacute;dients saisis doit être <= {0}%." ),
-							    min: $.validator.format( "Valeurs de limites sup&eacute;rieures de concentration non valides. La valeur nominale est utilis&eacute;e si la limite sup&eacute;rieure est vide. La somme des concentrations sup&eacute;rieures pour tous les ingr&eacute;dients saisis doit être >= {0}%." )
-							});
-						});
+		(function resolveNullPrefix(){
+			var nodes = $('a[href^="null"]').each(function(index, node){
+				var temp = $(node).attr('href');
+				temp = temp.replace('null', '');
+				$(node).attr('href', temp);
+			});
+		})();
+		$.extend($.validator.messages, {
+		    max: $.validator.format( "Valeurs de limites inf&eacute;rieures de concentration non valides. La valeur nominale est utilis&eacute;e si la limite inf&eacute;rieure est vide. La somme des concentrations inf&eacute;rieures pour tous les ingr&eacute;dients saisis doit être <= {0}%." ),
+		    min: $.validator.format( "Valeurs de limites sup&eacute;rieures de concentration non valides. La valeur nominale est utilis&eacute;e si la limite sup&eacute;rieure est vide. La somme des concentrations sup&eacute;rieures pour tous les ingr&eacute;dients saisis doit être >= {0}%." )
+		});
 		function focusOnElement(id){
 			console.log("id: " + id);
 			if($('#'+id).length == 0 ){
