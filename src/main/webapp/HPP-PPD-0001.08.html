@@ -1308,21 +1308,6 @@
 												<div class="col-md-12">&nbsp;</div>
 											</div>
 											<div class="row">
-												<div class="col-md-12">
-													<div class="form-group">
-														<label for="product_subtanceMixture_{{$parent.$index}}_{{$index}}" class="required">
-															<span class="field-name"> Is the product a substance or a mixture</span> ? <strong class="required">(required)</strong> </label>
-														<select class="form-control" id="product_subtanceMixture_{{$parent.$index}}_{{$index}}"
-															name="product_subtanceMixture_{{$parent.$index}}_{{$index}}" size="1" required
-															data-ng-model="claim.product.substanceMixture" >
-															<option value="">Select</option>
-															<option data-ng-repeat="obj in lstPrdctSubstances" value="{{obj.id}}" data-ng-selected="obj.id==ingredient.substanceMixture">{{obj.name}}</option>
-														</select>
-													</div>
-												</div>
-											</div>
-											<div class="row"><br> </div>
-											<div class="row">
 												<div class="panel panel-primary"
 													data-ng-repeat="ingredient in claim.product.ingredients.ingredient track by $index"
 													data-on-finish-render-ingredients>
@@ -1490,21 +1475,6 @@
 																</div>
 															</div>
 														</div>
-														<div class="row">
-															<div class="col-md-12">
-																<div class="form-group" data-ng-if="claim.product.substanceMixture == 724001">
-																	<label for="ingredients_ingredient_subtanceMixture_{{$parent.$index}}_{{$index}}" class="required">
-																		<span class="field-name">Is the ingredient the substance or an impurity, stabilizing solvent or stabilizing additive ? </span> <strong class="required">(required)</strong></label>
-																	<select class="form-control" id="ingredients_ingredient_subtanceMixture_{{$parent.$index}}_{{$index}}"
-																		name="ingredients_ingredient_subtanceMixture_{{$parent.$index}}_{{$index}}" size="1" required
-																		data-ng-model="ingredient.substanceMixture" >
-																		<option value="">Select</option>
-																		<option data-ng-repeat="obj in lstIngrdntSubstances" value="{{obj.id}}" data-ng-selected="obj.id==ingredient.substanceMixture">{{obj.name}}</option>
-																	</select>
-																</div>
-															</div>
-														</div>
-														<div class="row"><br> </div>
 														<div class="row alert radar-alert-info">
 															<div class="col-md-9 pull-left" style="font-size:14px;line-height:18px;">
 																<ol style="list-style-type: disc;">
@@ -1516,7 +1486,7 @@
 																		<li>The actual concentration range, entered in the lower concentration % field and the upper concentration % field.</li>
 																	</ol>
 																	
-																	<li>The range submitted should not be a range that you use to protect a concentration or concentration range that is CBI on the SDS.</li>
+																	<li>The range submitted should not be an HPR prescribed range that you use to protect a concentration or concentration range, that is CBI, on the SDS.</li>
 																</ol>
 															</div>
 														</div>

@@ -44,9 +44,11 @@
 <link rel="stylesheet" href="css/radarForms.css">
 <style>
 .radar-alert-info {
-	background: #d7faff;
+	background: #d7faff !important;
 	border-color: #269abc;
 	color: #000;
+	margin-left: 0px !important;
+	border-left: 0px !important;
 }
 .radar-alert-info>:first-child:before {
     color: #269abc;
@@ -1313,20 +1315,6 @@
 												<div class="col-md-12">&nbsp;</div>
 											</div>
 											<div class="row">
-												<div class="col-md-12">
-													<div class="form-group">
-														<label for="product_subtanceMixture_{{$parent.$index}}_{{$index}}" class="required">
-															<span class="field-name">Le produit est-il une substance ou un mélange</span> ?<strong class="required">(obligatoire)</strong></label>
-														<select class="form-control" id="product_subtanceMixture_{{$parent.$index}}_{{$index}}"
-															name="product_subtanceMixture_{{$parent.$index}}_{{$index}}" size="1"
-															data-ng-model="claim.product.substanceMixture" >
-															<option value="">Sélectionner</option>
-															<option data-ng-repeat="obj in lstPrdctSubstancesF" value="{{obj.id}}" data-ng-selected="obj.id==ingredient.substanceMixture">{{obj.name}}</option>
-														</select>
-													</div>
-												</div>
-											</div>
-											<div class="row">
 												<div class="panel panel-primary"
 													data-ng-repeat="ingredient in claim.product.ingredients.ingredient track by $index"
 													data-on-finish-render-ingredients>
@@ -1503,20 +1491,6 @@
 																</div>
 															</div>
 														</div>
-														<div class="row">
-															<div class="col-md-12">
-																<div class="form-group" data-ng-if="claim.product.substanceMixture == 724001">
-																	<label for="ingredients_ingredient_subtanceMixture_{{$parent.$index}}_{{$index}}" class="required">
-																		<span class="field-name">L'ingrédient est-il la substance ou une impureté, un solvant stabilisant ou un additif stabilisant</span> ? <strong class="required">(obligatoire)</strong></label>
-																	<select class="form-control" id="ingredients_ingredient_subtanceMixture_{{$parent.$index}}_{{$index}}"
-																		name="ingredients_ingredient_subtanceMixture_{{$parent.$index}}_{{$index}}" size="1" required
-																		data-ng-model="ingredient.substanceMixture" >
-																		<option value="">Sélectionner</option>
-																		<option data-ng-repeat="obj in lstIngrdntSubstancesF" value="{{obj.id}}" data-ng-selected="obj.id==ingredient.substanceMixture">{{obj.name}}</option>
-																	</select>
-																</div>
-															</div>
-														</div>
 														<div class="row alert radar-alert-info">
 															<div class="col-md-9 pull-left" style="font-size:14px;line-height:18px;">
 																<ol style="list-style-type: disc;">
@@ -1528,7 +1502,7 @@
 																		<li>La plage de concentration réelle, entrée dans le champ % de concentration inférieur et le champ % de concentration supérieur.</li>
 																	</ol>
 																	
-																	<li>La plage soumise ne doit pas être une plage que vous utilisez pour protéger une concentration ou une plage de concentration considérée comme un RCC sur la FDS.</li>
+																	<li>La plage soumise ne doit pas être une plage prescrite par le RPD que vous utilisez pour protéger une concentration ou une plage de concentration, c'est-à-dire RCC, sur la FDS.</li>
 																</ol>
 															</div>
 														</div>
