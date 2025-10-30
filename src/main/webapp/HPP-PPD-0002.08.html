@@ -133,9 +133,7 @@
 				vertu de la <i>Loi sur le ministère de la Santé</i> aux fins de l‘exécution de diverses activités de Santé Canada en matière de 
 				promotion et préservation de santé, notamment du suivi des tendances à cet égard.
 			</p>
-			<p>Les renseignements personnels que vous présentez sont protégés en vertu de la <i>Loi sur la protection des renseignements 
-				personnels</i> qui autorise la communication de tels renseignements dans certaines circonstances. Cette loi prévoit également que 
-				vous pouvez avoir accès à vos renseignements personnels et les modifier.
+			<p>À partir du 15 décembre 2025, tous les documents (les FDS et les étiquettes) soumis avec une demande <b>doivent</b> se conformer au <a href="" target="_blank"><i>Règlement sur les produits dangereux</i> (RPD)</a> modifié. Si votre demande de dérogation est assujettie à un examen approfondi de la conformité, la FDS (et l'étiquette, le cas échéant) soumise(s) sera (seront) examinée(s) par rapport aux exigences du RPD modifié.
 				
 			</p>
 			<!-- 
@@ -908,65 +906,6 @@
 							<div class="panel-body">
 								<div id="document_claim_{{$index}}">
 									<div data-common-documents-main-claim></div>
-								</div>
-							</div>
-
-							<div class="panel panel-primary">
-								<div class="panel-body">
-									<div class="row">
-										<div class="col-md-12">
-											<div class="form-group">
-					 							<fieldset class="chkbxrdio-grp">
-													<legend class="required"><span class="field-name ">La FDS et/ou l’étiquette du produit est conforme aux exigences de: </span><strong class="required">(obligatoire)</strong></legend> 								
-													<div class="col-md-12" style="line-height:23px;">
-													<label data-ng-if="claim.lkpHPRId == '679954'">
-														<input type="radio"
-															name="claim_hpr_{{$index}}" required
-															id="claim_former_hpr_{{$index}}"
-															data-ng-model="claim.lkpHPRId"
-															value="679954"
-															onchange="angular.element(document.getElementById('submission_acknowledge')).scope().toggleClaimRadio('lkpHPRId', $(this), value)"
-															checked
-														 >
-														<a href="https://laws-lois.justice.gc.ca/fra/reglements/DORS-2015-17/20200318/p1tt3xt3.html" target="_blank">La version antérieur du RPD</a> 
-													</label>
-													<label data-ng-if="claim.lkpHPRId != '679954'">
-														<input type="radio"
-															name="claim_hpr_{{$index}}" required
-															id="claim_former_hpr_{{$index}}"
-															data-ng-model="claim.lkpHPRId"
-															value="679954"
-															onchange="angular.element(document.getElementById('submission_acknowledge')).scope().toggleClaimRadio('lkpHPRId', $(this), value)"
-														 >
-														<a href="https://laws-lois.justice.gc.ca/fra/reglements/DORS-2015-17/20200318/p1tt3xt3.html" target="_blank">La version antérieur du RPD</a>
-													</label>
-													</div>
-													<div class="col-md-12" style="line-height:23px;">
-													<label data-ng-if="claim.lkpHPRId == '679955'">
-														<input type="radio"
-															name="claim_hpr_{{$index}}" required
-															id="claim_amendedHPR_{{$index}}"
-															data-ng-model="claim.lkpHPRId"
-															value="679955" checked
-															onchange="angular.element(document.getElementById('submission_acknowledge')).scope().toggleClaimRadio('lkpHPRId', $(this), value)"
-															>
-														<a href="https://laws-lois.justice.gc.ca/fra/reglements/DORS-2015-17/" target="_blank">Le RPD modifié</a>
-													</label>
-													<label data-ng-if="claim.lkpHPRId != '679955'">
-														<input type="radio"
-															name="claim_hpr_{{$index}}" required
-															id="claim_amendedHPR_{{$index}}"
-															data-ng-model="claim.lkpHPRId"
-															value="679955"
-															onchange="angular.element(document.getElementById('submission_acknowledge')).scope().toggleClaimRadio('lkpHPRId', $(this), value)"
-															>
-														<a href="https://laws-lois.justice.gc.ca/fra/reglements/DORS-2015-17/" target="_blank">Le RPD modifié</a>
-													</label>
-													</div>
-												</fieldset>
-											</div>
-										</div>
-									</div>
 								</div>
 							</div>
 

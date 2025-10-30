@@ -140,7 +140,7 @@
 				</li>
 				<li>Use the <a href="https://healthycanadians.gc.ca/apps/radar/HCT-TSC-0001.08.html" target="_blank">Transport Form</a> to submit additional documents relating to previously filed claims that have an active Case Number.
 				</li>
-				<li>For each product you are submitting, you will be asked to indicate which version of the <i>Hazardous Products Regulations</i> (HPR) the SDS and/or label aligns with. If you transition to using an SDS and/or label that aligns with the <a href="https://laws-lois.justice.gc.ca/eng/regulations/SOR-2015-17/" target="_blank">amended HPR</a> after you have submitted your application, please notify Health Canada and provide us with a copy of your updated SDS and/or label. Please consult our <a href="https://www.canada.ca/en/health-canada/services/environmental-workplace-health/occupational-health-safety/workplace-hazardous-materials-information-system/amendments-hazardous-products-regulations.html" target="_blank">WHMIS webpage on the HPR amendments and transition period.</a>
+				<li>As of December 15, 2025, all documents (SDSs and labels) submitted with an application <b>must</b> comply with the amended <a href="https://laws-lois.justice.gc.ca/eng/regulations/SOR-2015-17/" target="_blank"><i>Hazardous Products Regulations</i> (HPR)</a>. Should your claim for exemption be prioritized for an in-depth compliance review, the submitted SDS (and label, if applicable) will be assessed against the requirements under the amended HPR.
 				</li>
 			</ol>
 			</div>
@@ -907,64 +907,6 @@
 								</div>
 								</div>
 
-							<div class="panel panel-primary">
-								<div class="panel-body">
-									<div class="row">
-										<div class="col-md-12">
-											<div class="form-group">
-					 							<fieldset class="chkbxrdio-grp">
-													<legend class="required"><span class="field-name ">The product SDS and/or label aligns with requirements of the: </span><strong class="required">(required)</strong></legend> 								
-													<div class="col-md-12" style="line-height:23px;">
-													<label data-ng-if="claim.lkpHPRId == '679954'">
-														<input type="radio"
-															name="claim_hpr_{{$index}}" required
-															id="claim_former_hpr_{{$index}}"
-															data-ng-model="claim.lkpHPRId"
-															value="679954"
-															onchange="angular.element(document.getElementById('submission_acknowledge')).scope().toggleClaimRadio('lkpHPRId', $(this), value)"
-															checked
-														 >
-														<a href="https://laws-lois.justice.gc.ca/eng/regulations/SOR-2015-17/20200318/P1TT3xt3.html" target="_blank">Former HPR</a> 
-													</label>
-													<label data-ng-if="claim.lkpHPRId != '679954'">
-														<input type="radio"
-															name="claim_hpr_{{$index}}" required
-															id="claim_former_hpr_{{$index}}"
-															data-ng-model="claim.lkpHPRId"
-															value="679954"
-															onchange="angular.element(document.getElementById('submission_acknowledge')).scope().toggleClaimRadio('lkpHPRId', $(this), value)"
-														 >
-														<a href="https://laws-lois.justice.gc.ca/eng/regulations/SOR-2015-17/20200318/P1TT3xt3.html" target="_blank">Former HPR</a>
-													</label>
-													</div>
-													<div class="col-md-12" style="line-height:23px;">
-													<label data-ng-if="claim.lkpHPRId == '679955'">
-														<input type="radio"
-															name="claim_hpr_{{$index}}" required
-															id="claim_amendedHPR_{{$index}}"
-															data-ng-model="claim.lkpHPRId"
-															value="679955" checked
-															onchange="angular.element(document.getElementById('submission_acknowledge')).scope().toggleClaimRadio('lkpHPRId', $(this), value)"
-															>
-														<a href="https://laws-lois.justice.gc.ca/eng/regulations/SOR-2015-17/" target="_blank">Amended HPR</a>
-													</label>
-													<label data-ng-if="claim.lkpHPRId != '679955'">
-														<input type="radio"
-															name="claim_hpr_{{$index}}" required
-															id="claim_amendedHPR_{{$index}}"
-															data-ng-model="claim.lkpHPRId"
-															value="679955"
-															onchange="angular.element(document.getElementById('submission_acknowledge')).scope().toggleClaimRadio('lkpHPRId', $(this), value)"
-															>
-														<a href="https://laws-lois.justice.gc.ca/eng/regulations/SOR-2015-17/" target="_blank">Amended HPR</a>
-													</label>
-													</div>
-												</fieldset>
-											</div>
-										</div>
-									</div>
-								</div>
-							</div>
 
 							<!-- section 4 start for products section in section 3 -->
 							<div class="panel panel-primary">

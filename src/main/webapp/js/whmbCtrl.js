@@ -1227,17 +1227,11 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 				{"id": "700009", "name": "Label - Amended HPR (Bilingual)"},
 				{"id": "700010", "name": "Label - Amended HPR (English)"},
 				{"id": "700011", "name": "Label - Amended HPR (French)"},
-				{"id": "700012", "name": "Label - Former HPR (Bilingual)"},
-				{"id": "700013", "name": "Label - Former HPR (English)"},
-				{"id": "700014", "name": "Label - Former HPR (French)"},
 				{"id": "700015", "name": "Other Documents"},
 				{"id": "700016", "name": "Product Composition"},
 				{"id": "700017", "name": "Product SDS - Amended HPR (Bilingual)"},
 				{"id": "700018", "name": "Product SDS - Amended HPR (English)"},
 				{"id": "700019", "name": "Product SDS - Amended HPR (French)"},
-				{"id": "700020", "name": "Product SDS - Former HPR (Bilingual)"},
-				{"id": "700021", "name": "Product SDS - Former HPR (English)"},
-				{"id": "700022", "name": "Product SDS - Former HPR (French)"},
 				{"id": "700023", "name": "Toxicological Information"}
 			];
 		
