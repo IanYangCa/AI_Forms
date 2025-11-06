@@ -470,7 +470,7 @@
 								<strong class="required">(required)</strong></label>
 								<select class="form-control" id="agent_lstProvince" size="1"
 									name="agent_lstProvince" data-ng-model="agent.lstProvince" required
-									data-ng-change="populateObjectProperty('agent.lstProvince', 'agent.lstProvince')">
+									data-ng-change="populateObjectProperty('agent.lstProvince', 'agent.provinceRegion')">
 									<option value="">Select Province or Territory</option>
 									<option data-ng-repeat="obj in lstProvinces" value="{{obj.id}}" data-ng-selected="{{obj.id == agent.lstProvince}}">{{obj.name}}</option>
 								</select>
@@ -480,7 +480,7 @@
 								<strong class="required">(required)</strong></label>
 								<select class="form-control" id="agent_lstState" size="1"
 									name="agent_lstState" data-ng-model="agent.lstState" required
-									data-ng-change="populateObjectProperty('agent.lstState', 'agent.lstProvince')">
+									data-ng-change="populateObjectProperty('agent.lstState', 'agent.provinceRegion')">
 									<option value="">Select State</option>
 									<option data-ng-repeat="obj in lstStates" value="{{obj.id}}" data-ng-selected="{{obj.id == agent.lstState}}">{{obj.name}}</option>
 								</select>

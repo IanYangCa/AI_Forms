@@ -1891,6 +1891,24 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 			};
 
 		    $scope.submitForm = function($event) {
+				if(! $scope.submitter.provinceRegion){
+					if($scope.submitter.lstCountry == 'Other'){
+						$scope.submitter.provinceRegion = $scope.submitter.region
+					} else if($scope.submitter.lstCountry == 'Canada'){
+						$scope.submitter.provinceRegion = $scope.submitter.lstProvince;
+					} else {
+						$scope.submitter.provinceRegion = $scope.submitter.lstState;
+					}
+				}
+				if(! $scope.agent.provinceRegion){
+					if($scope.agent.lstCountry == 'Other'){
+						$scope.agent.provinceRegion = $scope.agent.region
+					} else if($scope.agent.lstCountry == 'Canada'){
+						$scope.agent.provinceRegion = $scope.submitter.lstProvince;
+					} else {
+						$scope.agent.provinceRegion = $scope.agent.lstState;
+					}
+				}
 		   	 	$("#hcform").data("validator").settings.submitHandler = function () {
 					if($scope.submission.isThirdParty == '1502'){
 						$scope.agent = {};

@@ -105,7 +105,7 @@
 <div id="version">
 	 <div class="row">
 	   		<div class="pull-right">
-	   			<input type="text" id="form_environnement" value="{{formEnvironment}}" size="10" ng-readonly="true" style="{{formEnvironmentstyleColor}}"><br>
+	   			<input type="text" id="form_environnement" value="{{formEnvironment}}" size="10" data-ng-readonly="true" style="{{formEnvironmentstyleColor}}"><br>
 	   		</div>
 	 </div>
 </div>	
@@ -308,7 +308,7 @@
 		            </div>
 					<div class="col-md-6 pull-right">
 		                <div class="form-group"><label for="submitter_titleWithinOrganization"><span class="field-name">Titre du poste</span></label>
-		                      <textarea class="form-control word-wrap hidden-print" msd-elastic id="submitter_titleWithinOrganization" name="submitter_titleWithinOrganization" data-ng-model="submitter.titleWithinOrganization" 
+		                      <textarea class="form-control word-wrap hidden-print" data-msd-elastic id="submitter_titleWithinOrganization" name="submitter_titleWithinOrganization" data-ng-model="submitter.titleWithinOrganization" 
 		                                placeholder="Title" rows="1" cols="60" maxlength="50" data-ng-change="copyText(submitter.titleWithinOrganization, 'submitter_titleWithinOrganization')">
 		                      </textarea>
 		                      <div class="panel panel-default visible-print">
@@ -1435,12 +1435,13 @@
 																<ol style="list-style-type: disc;">
 																	<li>Veuillez entrer les valeurs de concentration selon l'<b>une</b> des options suivantes :
 																	</li>
+																	<li>
 																	<ol style="list-style-type: circle;">
 																		<li>La valeur exacte de la concentration, saisie dans le champ pourcentage de concentration nominale; </li>
 																		<b>ou</b>
 																		<li>La plage de concentration réelle, entrée dans le champ % de concentration inférieur et le champ % de concentration supérieur.</li>
 																	</ol>
-																	
+																	</li>
 																	<li>La plage soumise ne doit pas être une plage prescrite par le RPD que vous utilisez pour protéger une concentration ou une plage de concentration, c'est-à-dire RCC, sur la FDS.</li>
 																</ol>
 															</div>
@@ -1696,7 +1697,7 @@
 										<select id="submission_isSmallBusiness_total" class="form-control col=md-7 text-right"
 											name="submission_isSmallBusiness" size="1"
 											data-ng-model="submission.isSmallBusiness" disabled>
-											<option value=""></option>
+											<option value="">&nbsp;</option>
 											<option value="1501">Oui</option>
 											<option value="1502">Non</option>
 										</select>
