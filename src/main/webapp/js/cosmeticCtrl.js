@@ -128,6 +128,7 @@ formApp.filter('getIngredientRangeById', function() {
 
 formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$timeout', 'commonCtrlMethods', 
                          function ($scope, $upload, $filter, $http, $timeout, commonCtrlMethods) {
+		$scope.language = $("html").attr("lang");	 
 		$scope.isAutoFill=false;
 		$scope.isSubmitProcessing = false;
 	    var mapLstNo =commonCtrlMethods.retrieveCaseNoAndSubmissionNo();
@@ -1445,6 +1446,16 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 	   	 if(errors && errors.length > 0) {
 	    	 $("#hcform").validate();
 	     } else {
+			//remove opposite chemical name
+			if($scope.ingredients.ingredient){
+				$scope.ingredients.ingredient.forEach(function(item){
+					if($scope.language == 'fr'){
+						item.genericChemicalNameEn = '';
+					} else {
+						item.genericChemicalNameFr = '';
+					}
+				});
+			}
 	    	 $scope.exportModel();
 	  	 }
    	 	
