@@ -229,12 +229,20 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 			$scope['agent'].lstCountry = $scope.agent.country;
 			if($scope.submitter.country == 'Canada'){
 				$scope['submitter'].lstProvince = $scope.submitter.provinceRegion;
-				$scope['agent'].lstProvince = $scope.agent.provinceRegion;
 			} else if ($scope.submitter.country == 'United States' || $scope.submitter.country == 'États-Unis'){
 				$scope['submitter'].lstState = $scope.submitter.provinceRegion;
+			} else {
+				$scope['submitter'].lstCountry = $scope.language == 'fr' ? 'Autre' : 'Other' ;
+				$scope['submitter'].otherCountry = $scope.submitter.country ;
+				$scope['submitter'].region = $scope.submitter.provinceRegion;
+			}
+			if($scope.agent.country == 'Canada'){
+				$scope['agent'].lstProvince = $scope.agent.provinceRegion;
+			} else if ($scope.agent.country == 'United States' || $scope.agent.country == 'États-Unis'){
 				$scope['agent'].lstState = $scope.agent.provinceRegion;
 			} else {
-				$scope['submitter'].region = $scope.submitter.provinceRegion;
+				$scope['agent'].lstCountry = $scope.language == 'fr' ? 'Autre' : 'Other' ;
+				$scope['agent'].otherCountry = $scope.agent.country ;
 				$scope['agent'].region = $scope.agent.provinceRegion;
 			}
 			validateMaxDate('maxDate',$scope.language);
