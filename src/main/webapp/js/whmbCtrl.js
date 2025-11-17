@@ -2140,9 +2140,10 @@ function validateClaimDocType(){
 						} else {
 							msgLst[check_val].val++;
 						}
-					} else if(['0','3','6',"11",'14'].includes(check_val)){
-						msgLst[check_val].val++;
 					}
+//					 else if(['0','3','6','7','8',"11"].includes(check_val)){
+//						msgLst[check_val].val++;
+//					}
 				} else {
 					if(['3','4','6',"7",'9','10'].includes(check_val) ){
 						if(msgLstF[msgLstF[check_val].rel].val >0){
@@ -2150,9 +2151,10 @@ function validateClaimDocType(){
 						} else {
 							msgLstF[check_val].val++;
 						}
-					} else if(['2','5','8',"11",'14'].includes(check_val)){
-						msgLstF[check_val].val++;
-					}
+					} 
+//					else if(['0','1','2','5','8',"11"].includes(check_val)){
+//						msgLstF[check_val].val++;
+//					}
 				}
 				
 			} else {
