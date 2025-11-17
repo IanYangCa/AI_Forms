@@ -2088,9 +2088,9 @@ function validateClaimDocType(){
 		   '3':{'val':0,'rel':'4,5', 'msgEn':'Label - Amended HPR (Bilingual)', 'msgFr':'Étiquette - RPD modifié (bilingue)'},
 		   '4':{'val':0,'rel':'5', 'msgEn':'Label - Amended HPR (French)', 'msgFr':'Étiquette - RPD modifié (français)'},
 		   '5':{'val':0,'rel':'4', 'msgEn':'Label - Amended HPR (English)', 'msgFr':'Étiquette - RPD modifié (anglais)'},
-		   '6':{'val':0,'rel':'7,8', 'msgEn':'Product SDS - Amended HPR (Bilingual)', 'msgFr':'FDS du produit - RPD modifié (bilingue)'},
-		   '7':{'val':0,'rel':'8', 'msgEn':'Product SDS - Amended HPR (French)', 'msgFr':'FDS du produit - RPD modifié (français)'},
-		   '8':{'val':0,'rel':'7', 'msgEn':'Product SDS - Amended HPR (English)', 'msgFr':'FDS du produit - RPD modifié (anglais)'}
+		   '8':{'val':0,'rel':'9,10', 'msgEn':'Product SDS - Amended HPR (Bilingual)', 'msgFr':'FDS du produit - RPD modifié (bilingue)'},
+		   '9':{'val':0,'rel':'10', 'msgEn':'Product SDS - Amended HPR (French)', 'msgFr':'FDS du produit - RPD modifié (français)'},
+		   '10':{'val':0,'rel':'9', 'msgEn':'Product SDS - Amended HPR (English)', 'msgFr':'FDS du produit - RPD modifié (anglais)'}
 			};
 		var msgLstF = {
 			'2':{'val':0,'rel':'3,4', 'msgEn':'Component SDS (Bilingual)', 'msgFr':'FDS du composant (bilingue)'},
@@ -2134,7 +2134,7 @@ function validateClaimDocType(){
 			if(doc_ele){
 				check_val = doc_ele.value;
 				if(language=="en"){
-					if(['1','4','7',"12",'15','2','5','8',"13",'16'].includes(check_val) ){
+					if(['1','2','4','5','9','10'].includes(check_val) ){
 						if(msgLst[msgLst[check_val].rel].val >0){
 							msgLst[msgLst[check_val].rel].val--;
 						} else {
@@ -2144,7 +2144,7 @@ function validateClaimDocType(){
 						msgLst[check_val].val++;
 					}
 				} else {
-					if(['3','4','6',"7",'9','10','12','13',"15",'16'].includes(check_val) ){
+					if(['3','4','6',"7",'9','10'].includes(check_val) ){
 						if(msgLstF[msgLstF[check_val].rel].val >0){
 							msgLstF[msgLstF[check_val].rel].val--;
 						} else {
