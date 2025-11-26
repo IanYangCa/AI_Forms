@@ -2158,7 +2158,7 @@ function validateClaimDocType(){
 			if(doc_ele){
 				check_val = doc_ele.value;
 				if(language=="en"){
-					if(['3','4','6','7','9','10','12','13','15','16].includes(check_val) ){
+					if(['3','4','6','7','9','10','12','13','15','16'].includes(check_val) ){
 						if(msgLst[msgLst[check_val].rel].val >0){
 							msgLst[msgLst[check_val].rel].val--;
 						} else {
