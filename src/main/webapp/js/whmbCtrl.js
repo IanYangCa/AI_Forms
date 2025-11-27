@@ -2140,7 +2140,7 @@ function validateClaimDocType(){
 						} else {
 							msgLst[check_val].val++;
 						}
-					} else if(['0','3','8','11','14'].inludes(check_val)){
+					} else if(['0','3','8','11','14'].includes(check_val)){
 						msgLstF[check_val].val++;
 					}
 				} else {
