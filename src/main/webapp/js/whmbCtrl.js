@@ -1235,17 +1235,11 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 				{"id": "700009", "name": "Label - Amended HPR (Bilingual)"},
 				{"id": "700010", "name": "Label - Amended HPR (English)"},
 				{"id": "700011", "name": "Label - Amended HPR (French)"},
-				{"id": "700012", "name": "Label - Former HPR (Bilingual)"},
-				{"id": "700013", "name": "Label - Former HPR (English)"},
-				{"id": "700014", "name": "Label - Former HPR (French)"},
 				{"id": "700015", "name": "Other Documents"},
 				{"id": "700016", "name": "Product Composition"},
 				{"id": "700017", "name": "Product SDS - Amended HPR (Bilingual)"},
 				{"id": "700018", "name": "Product SDS - Amended HPR (English)"},
 				{"id": "700019", "name": "Product SDS - Amended HPR (French)"},
-				{"id": "700020", "name": "Product SDS - Former HPR (Bilingual)"},
-				{"id": "700021", "name": "Product SDS - Former HPR (English)"},
-				{"id": "700022", "name": "Product SDS - Former HPR (French)"},
 				{"id": "700023", "name": "Toxicological Information"}
 			];
 		
@@ -1255,18 +1249,12 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 				{"id": "700009", "name": "Étiquette - RPD modifié (bilingue)"},
 				{"id": "700010", "name": "Étiquette - RPD modifié (anglais)"},
 				{"id": "700011", "name": "Étiquette - RPD modifié (français)"},
-				{"id": "700012", "name": "Étiquette - Version antérieure du RPD (bilingue)"},
-				{"id": "700013", "name": "Étiquette - Version antérieure du RPD (anglais)"},
-				{"id": "700014", "name": "Étiquette - Version antérieure du RPD (français)"},
 				{"id": "700004", "name": "FDS du composant (bilingue)"},
 				{"id": "700005", "name": "FDS du composant (anglais)"},
 				{"id": "700006", "name": "FDS du composant (français)"},
 				{"id": "700017", "name": "FDS du produit - RPD modifié (bilingue)"},
 				{"id": "700018", "name": "FDS du produit - RPD modifié (anglais)"},
 				{"id": "700019", "name": "FDS du produit - RPD modifié (français)"},
-				{"id": "700020", "name": "FDS du produit - Version antérieure du RPD (bilingue)"},
-				{"id": "700021", "name": "FDS du produit - Version antérieure du RPD (anglais)"}, 
-				{"id": "700022", "name": "FDS du produit - Version antérieure du RPD (français)"},
 				{"id": "700023", "name": "Information toxicologique"}
 			];
 /*			$scope.lstDocumentTypesWHMBInspection = [
