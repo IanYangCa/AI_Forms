@@ -1714,15 +1714,15 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 
 			$scope.exportExclusions = [
 				{'section': 'submitter', 'fields': [{'name':'lstCountry'},
-					{'name':'otherCountry'},{'name':'lstProvince'},{'name':'lstState'},{'name':'hiddenProvinceRegion'},{'name':'region'}]},
+					{'name':'otherCountry'},{'name':'hiddenProvinceRegion'},{'name':'region'}]},
 				{'section': 'agent', 'fields': [{'name':'lstCountry'},
-					{'name':'otherCountry'},{'name':'lstProvince'},{'name':'lstState'},{'name':'hiddenProvinceRegion'},{'name':'region'}]},
+					{'name':'otherCountry'},{'name':'hiddenProvinceRegion'},{'name':'region'}]},
 				{'section': 'form', 'fields': [{'name': 'instructions'}, {'name': 'assignCaseNo'}, {'name': 'submissionNo'},{'name':'formEnvironment'}]},
 				{'section': 'documents.document', 'fields': [{'name': 'fileDataUrl'},{'name':'fileSize'}]},
 				{'section': 'claims.claim', 'fields': [{'name': 'documentError'},{'name':'assignCaseNo'}]},
 				{'section': 'claims.claim.product', 'fields':[{'name': 'upperConcentration_errorMessage'},{'name':'lowerConcentration_errorMessage'}]},
 				{'section': 'claims.claim.documents.document', 'fields': [{'name': 'fileDataUrl'},{'name':'fileSize'}]},
-				{'section': 'claims.claim.contacts.contact', 'fields': [{'name': 'lstCountry'},{'name':'lstProvince'},{'name':'lstState'}]}
+				{'section': 'claims.claim.contacts.contact', 'fields': [{'name': 'lstCountry'}]}
 				];
 
 
