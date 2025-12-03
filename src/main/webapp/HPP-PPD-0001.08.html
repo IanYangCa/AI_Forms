@@ -253,7 +253,7 @@
 							<label for="submitter_lstProvince" class="required"><span class="field-name">Province</span> <strong class="required">(required)</strong></label>
 							<select class="form-control" id="submitter_lstProvince" name="submitter_lstProvince"
 								data-ng-model="submitter.lstProvince" size="1" required
-								data-ng-change="populateObjectProperty('submitter.lstProvince', 'submitter.provinceRegion')">
+								data-ng-change="submitter.provinceRegion = submitter.lstProvince">
 								<option value="">Select Province or Territory</option>
 								<option data-ng-repeat="obj in lstProvinces" value="{{obj.id}}" data-ng-selected="{{obj.id == submitter.lstProvince}}">{{obj.name}}</option>
 							</select>
@@ -262,7 +262,7 @@
 							<label for="submitter_lstState" class="required"><span class="field-name">State</span> <strong class="required">(required)</strong></label>
 							<select class="form-control" id="submitter_lstState" size="1"
 								name="submitter_lstState" data-ng-model="submitter.lstState" required
-								data-ng-change="populateObjectProperty('submitter.lstState', 'submitter.provinceRegion')">
+								data-ng-change="submitter.provinceRegion = submitter.lstState)">
 								<option value="">Select State</option>
 								<option data-ng-repeat="obj in lstStates" value="{{obj.id}}" data-ng-selected="{{obj.id == submitter.lstState}}">{{obj.name}}</option>
 							</select>
@@ -272,7 +272,7 @@
 							<textarea class="form-control word-wrap"
 								id="submitter_region" name="submitter_region"
 								data-ng-model="submitter.region" required
-								data-ng-change="populateObjectProperty('submitter.region', 'submitter.provinceRegion');"
+								data-ng-change="submitter.provinceRegion = submitter.region"
 								rows="1" cols="60" maxlength="50">
 	                        </textarea>
 						</div>
@@ -470,7 +470,7 @@
 								<strong class="required">(required)</strong></label>
 								<select class="form-control" id="agent_lstProvince" size="1"
 									name="agent_lstProvince" data-ng-model="agent.lstProvince" required
-									data-ng-change="populateObjectProperty('agent.lstProvince', 'agent.provinceRegion')">
+									data-ng-change="agent.provinceRegion = agent.lstProvince">
 									<option value="">Select Province or Territory</option>
 									<option data-ng-repeat="obj in lstProvinces" value="{{obj.id}}" data-ng-selected="{{obj.id == agent.lstProvince}}">{{obj.name}}</option>
 								</select>
@@ -480,7 +480,7 @@
 								<strong class="required">(required)</strong></label>
 								<select class="form-control" id="agent_lstState" size="1"
 									name="agent_lstState" data-ng-model="agent.lstState" required
-									data-ng-change="populateObjectProperty('agent.lstState', 'agent.provinceRegion')">
+									data-ng-change="agent.provinceRegion = agent.lstState')">
 									<option value="">Select State</option>
 									<option data-ng-repeat="obj in lstStates" value="{{obj.id}}" data-ng-selected="{{obj.id == agent.lstState}}">{{obj.name}}</option>
 								</select>
@@ -490,7 +490,7 @@
 								<strong class="required">(required)</strong></label>
 								<textarea class="form-control word-wrap"
 									id="agent_region" name="agent_region" data-ng-model="agent.region"
-									data-ng-change="populateObjectProperty('agent.region', 'agent.provinceRegion');"
+									data-ng-change="agent.provinceRegion = agent.region"
 									rows="1" cols="60" maxlength="50" required>
 		                        </textarea>
 							</div>
@@ -739,7 +739,7 @@
 											<label for="contact_lstProvince_{{$parent.$index}}_{{$index}}" class="required"><span class="field-name">Province</span> <strong class="required">(required)</strong></label>
 											<select class="form-control" id="contact_lstProvince_{{$parent.$index}}_{{$index}}" name="contact_lstProvince_{{$parent.$index}}_{{$index}}"
 												data-ng-model="contact.lstProvince" size="1" required
-												data-ng-change="populateObjectProperty('contact.lstProvince', 'contact.provinceRegion')">
+												data-ng-change="contact.provinceRegion = contact.lstProvince ">
 												<option value="">Select Province or Territory</option>
 												<option data-ng-repeat="obj in lstProvinces" value="{{obj.id}}" data-ng-selected="{{obj.id == contact.lstProvince}}">{{obj.name}}</option>
 											</select>
@@ -748,7 +748,7 @@
 											<label for="contact_lstState_{{$parent.$index}}_{{$index}}" class="required"><span class="field-name">State</span> <strong class="required">(required)</strong></label>
 											<select class="form-control" id="contact_lstState_{{$parent.$index}}_{{$index}}" size="1"
 												name="contact_lstState_{{$parent.$index}}_{{$index}}" data-ng-model="contact.lstState" required
-												data-ng-change="populateObjectProperty('contact.lstState', 'contact.provinceRegion')">
+												data-ng-change="contact.provinceRegion = contact.lstState">
 												<option value="">Select State</option>
 												<option data-ng-repeat="obj in lstStates" value="{{obj.id}}" data-ng-selected="{{obj.id == contact.provinceRegion}}">{{obj.name}}</option>
 											</select>
@@ -758,7 +758,7 @@
 											<textarea class="form-control word-wrap"
 												id="contact_region_{{$parent.$index}}_{{$index}}" name="contact_region_{{$parent.$index}}_{{$index}}"
 												data-ng-model="contact.region" required
-												data-ng-change="populateObjectProperty('contact.region', 'contact.provinceRegion');"
+												data-ng-change="contact.provinceRegion = contact.region"
 												rows="1" cols="60" maxlength="50">
 					                        </textarea>
 										</div>
@@ -1896,7 +1896,7 @@
 		var defPreFooter = document.getElementById("def-preFooter");
 		defPreFooter.outerHTML = wet.builder.preFooter({
 			cdnEnv : "prod",
-			dateModified : '2025-11-17'
+			dateModified : '2025-12-03'
 		});
 	</script> 
 
