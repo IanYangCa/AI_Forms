@@ -1589,7 +1589,7 @@
 				<p>Fees associated with claims for exemption under the HMIRA are
 					subject to an annual fee adjustment in accordance with the <i>Service
 					Fees Act (SFA)</i>. The fees below are valid for claims received until
-					March 31, 2026.</p>
+					March 31, <span id="nextYear"></span>.</p>
 				<div class="row" data-ng-if="! isMobile">
 					<h3>Summary of the Annual Adjusted Fees:</h3>
 					<table class="table table-bordered">
@@ -1605,10 +1605,10 @@
 									Number of Claims ( Filed at one time )
 								</th>
 								<th class="text-center" rowspan="2" scope="col" style="width:15%">
-									2024-2025 Fee Amount <br> (per claim)
+									<span id="previousYear"></span> - <span id="currentYear"></span> Fee Amount <br> (per claim)
 								</th>
 								<th class="text-center" rowspan="2" scope="col">
-									2025-2026 Adjusted Fee Amount <sup id="fn1-1-rf"><a class="fn-lnk" href="#fn1"><span
+									<span id="currentYear"></span> - <span id="nextYear"></span> Adjusted Fee Amount <sup id="fn1-1-rf"><a class="fn-lnk" href="#fn1"><span
 												class="wb-inv">Note</span>2</a></sup> <br> (per claim)
 								</th>
 								<th colspan="2" class="text-center" scope="colgroup">
@@ -1618,10 +1618,10 @@
 							</tr>
 							<tr class="bg-primary">
 								<th class="text-center" scope="col" style="width:15%">
-										2024-2025 Fee Amount <br> (per claim)
+									<span id="previousYear"></span> - <span id="currentYear"></span> Fee Amount <br> (per claim)
 								</th>
 								<th class="text-center" scope="col">
-									2025-2026 Adjusted
+									<span id="currentYear"></span> - <span id="nextYear"></span> Adjusted
 										Fee Amount <sup id="fn1-3-rf"><a class="fn-lnk" href="#fn1"><span
 												class="wb-inv">Note</span>2</a></sup> <br> (per claim)
 								</th>
@@ -1729,10 +1729,10 @@
 									Number of Claims ( Filed at one time )
 								</th>
 								<th class="text-center" scope="col" style="width:15%">
-									2024-2025 Fee Amount <br> (per claim)
+									<span id="previousYear"></span> - <span id="currentYear"></span> Fee Amount <br> (per claim)
 								</th>
 								<th class="text-center" scope="col">
-									2025-2026 Adjusted Fee Amount <sup id="fn1-1-rf"><a class="fn-lnk" href="#fn1"><span
+									<span id="currentYear"></span> - <span id="nextYear"></span> Adjusted Fee Amount <sup id="fn1-1-rf"><a class="fn-lnk" href="#fn1"><span
 												class="wb-inv">Note</span>2</a></sup> <br> (per claim)
 								</th>
 							</tr>
@@ -1806,10 +1806,10 @@
 							</tr>
 							<tr class="bg-primary">
 								<th class="text-center" scope="col" style="width:15%">
-										2024-2025 Fee Amount <br> (per claim)
+										<span id="previousYear"></span> - <span id="currentYear"></span> Fee Amount <br> (per claim)
 								</th>
 								<th class="text-center" scope="col">
-									2025-2026CPI Adjusted Fee Amount <sup id="fn1-3-rf"><a class="fn-lnk" href="#fn1">
+									<span id="currentYear"></span> - <span id="nextYear"></span> CPI Adjusted Fee Amount <sup id="fn1-3-rf"><a class="fn-lnk" href="#fn1">
 									<span class="wb-inv">Note</span>2</a></sup> <br> (per claim)
 								</th>
 							</tr>
@@ -1954,6 +1954,7 @@
 	<script src="js/fileUpload/angular-file-upload.min.js"></script>
 	<script src="js/elastic/elastic.js"></script>
 	<script>
+		var year = 2025;
 		$(".wb-frmvld") .on( "wb-ready.wb-frmvld", function(event) {
 						});
 		$(document).ready(function(){
@@ -1975,6 +1976,15 @@
 				$.extend($.validator.messages, {
 				    max: $.validator.format( "Invalid lower limit concentration values. Nominal value is used if lower concentration is blank. The total lower concentration for all the entered ingredients must be <=100%." ),
 				    min: $.validator.format( "Invalid upper concentration values. Nominal value is used if upper concentration is blank. The total upper concentration for all the entered ingredients must be >=100%." )
+				});
+				$('[id="previousYear"]').each(function () {
+				    $(this).text(year-1);
+				});
+				$('[id="currentYear"]').each(function () {
+				    $(this).text(year);
+				});
+				$('[id="nextYear"]').each(function () {
+				    $(this).text(year+1);
 				});
 			}, 3000);
 		});
