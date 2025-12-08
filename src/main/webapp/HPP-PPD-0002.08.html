@@ -1893,7 +1893,7 @@
 		var defPreFooter = document.getElementById("def-preFooter");
 		defPreFooter.outerHTML = wet.builder.preFooter({
 			cdnEnv : "prod",
-			dateModified : '2025-12-03'
+			dateModified : '2026-03-31'
 		});
 	</script>
 
@@ -1949,6 +1949,7 @@
 	<script src="js/fileUpload/angular-file-upload.min.js"></script>
 	<script src="js/elastic/elastic.js"></script>
 	<script>
+		var year = 2026;
 		$(".wb-frmvld") .on( "wb-ready.wb-frmvld", function(event) {
 		});
 		$(document).ready(function(){
@@ -1971,6 +1972,15 @@
 				$.extend($.validator.messages, {
 				    max: $.validator.format( "Valeurs de limites inf&eacute;rieures de concentration non valides. La valeur nominale est utilis&eacute;e si la limite inf&eacute;rieure est vide. La somme des concentrations inf&eacute;rieures pour tous les ingr&eacute;dients saisis doit être <= {0}%." ),
 				    min: $.validator.format( "Valeurs de limites sup&eacute;rieures de concentration non valides. La valeur nominale est utilis&eacute;e si la limite sup&eacute;rieure est vide. La somme des concentrations sup&eacute;rieures pour tous les ingr&eacute;dients saisis doit être >= {0}%." )
+				});
+				$('[id="previousYear"]').each(function () {
+				    $(this).text(year-1);
+				});
+				$('[id="currentYear"]').each(function () {
+				    $(this).text(year);
+				});
+				$('[id="nextYear"]').each(function () {
+				    $(this).text(year+1);
 				});
 			}, 3000);
 		});
