@@ -176,6 +176,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 	$scope.caseNoTemp=mapLstNo["caseNo"];
 	$scope.formIdTemp=mapLstNo["formId"];
 	$scope.language = $( "html" ).attr("lang");
+	$scope.feeTable = window.feeTable;
 	$scope.addNewElement = '';
 	$scope.alertCloseBtn = $scope.language == 'fr' ? "D'accord" : 'Ok';
 	$scope.alertCloseBtnDesc =  $scope.language == 'fr' ? 'Fermer la boîte de dialogue' : 'Close dialog box';
@@ -1390,30 +1391,6 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 				 {"id": "3", "name":"nameOfToxicologicalStudy", "text":"Nom d'une étude toxicologique"}
 			   ];
 		   //594896:new, 594897:refile
-		   $scope.feeTable = [
-			   {'type':'594896','value':[
-				   ['1 to 15', 2158.97, 2217.26, 1079.49, 1108.63],
-				   ['16 to 25', 479.78, 492.73, 239.89, 246.37],
-				   ['26 and above', 239.88, 246.36, 119.94, 123.18]
-			   ]},
-			   {'type':'594897','value':[
-				   ['1 to 15', 1727.18, 1773.81, 863.59, 886.91],
-				   ['16 to 25', 383.82, 394.18, 191.91, 197.09],
-				   ['26 and above', 191.91, 197.09, 95.96, 98.55]
-			   ]}
-		   ];
-		   $scope.feeTableFr = [
-			   {'type':'594896','value':[
-				   ['1 à 15', 2158.97, 2217.26, 1079.49, 1108.63],
-				   ['16 à 25', 479.78, 492.73, 239.89, 246.37],
-				   ['26 et plus', 239.88, 246.36, 119.94, 123.18]
-			   ]},
-			   {'type':'594897','value':[
-				   ['1 à 15', 1727.18, 1773.81, 863.59, 886.91],
-				   ['16 à 25', 383.82, 394.18, 191.91, 197.09],
-				   ['26 et plus', 191.91, 197.09, 95.96, 98.55]
-			   ]}
-		   ];
 		    $scope.lstRange=[
 		        {"id": "1", "name": "1 = 0.1 to 1%", "lower": "0.1", "upper":"1"},                
 		        {"id": "2", "name": "2 = 0.5 to 1.5%", "lower": "0.5", "upper":"1.5"},                
