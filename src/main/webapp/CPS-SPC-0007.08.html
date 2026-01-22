@@ -1212,13 +1212,6 @@
 <script src="js/elastic/elastic.js"></script>
 <script>
 $(".wb-frmvld").on("wb-ready.wb-frmvld", function (event) {
-//	  var language = $( "html" ).attr("lang");
-//	validateEmail('emailValidationRequired', language);
-//	validateEmail('emailValidation', language);
-//	validateNumberDecimalsIngredLimit('ingredLimit_validation',language);
-//	validateLabelContactExists();
-//	validateFormulatorContactExists();
-//	validateSignature();
 });
 $(document).ready(function(){
 	var language = $( "html" ).attr("lang");
@@ -1244,14 +1237,12 @@ $(document).ready(function(){
 				var expiresDel = "=; max-age=0; path=/;"
 				var expires = "; expires=" + (new Date(Date.now() + 600000)).toUTCString() + "; path=/;";
 			   const cookies = document.cookie.split(';');
-			   console.log(cookies);
 			   var jsons = ''
 			   if(cookies && cookies.length > 0){
 				   cookies.forEach((cookie) => {
 						jsons += cookie.trim() + ',';
 				   });
 				   jsons = jsons.split(',');
-				   console.log(jsons);
 				   //delete cookies
 				   jsons.forEach((cookie) => {
 						var items = cookie.split('=');
