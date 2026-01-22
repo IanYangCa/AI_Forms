@@ -1414,6 +1414,10 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 				   ['26 et plus', 191.91, 197.09, 95.96, 98.55]
 			   ]}
 		   ];
+		   if(window.feeTable){
+				$scope.feeTable = window.feeTable;
+		   }
+
 		    $scope.lstRange=[
 		        {"id": "1", "name": "1 = 0.1 to 1%", "lower": "0.1", "upper":"1"},                
 		        {"id": "2", "name": "2 = 0.5 to 1.5%", "lower": "0.5", "upper":"1.5"},                

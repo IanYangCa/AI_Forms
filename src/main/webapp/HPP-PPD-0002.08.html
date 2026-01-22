@@ -918,6 +918,65 @@
 								</div>
 							</div>
 
+							<div class="panel panel-primary">
+								<div class="panel-body">
+									<div class="row">
+										<div class="col-md-12">
+											<div class="form-group">
+					 							<fieldset class="chkbxrdio-grp">
+													<legend class="required"><span class="field-name ">La FDS et/ou l’étiquette du produit est conforme aux exigences de: </span><strong class="required">(obligatoire)</strong></legend> 								
+													<div class="col-md-12" style="line-height:23px;">
+													<label data-ng-if="claim.lkpHPRId == '679954'">
+														<input type="radio"
+															name="claim_hpr_{{$index}}" required
+															id="claim_former_hpr_{{$index}}"
+															data-ng-model="claim.lkpHPRId"
+															value="679954"
+															onchange="angular.element(document.getElementById('submission_acknowledge')).scope().toggleClaimRadio('lkpHPRId', $(this), value)"
+															checked
+														 >
+														<a href="https://laws-lois.justice.gc.ca/fra/reglements/DORS-2015-17/20200318/p1tt3xt3.html" target="_blank">La version antérieur du RPD</a> 
+													</label>
+													<label data-ng-if="claim.lkpHPRId != '679954'">
+														<input type="radio"
+															name="claim_hpr_{{$index}}" required
+															id="claim_former_hpr_{{$index}}"
+															data-ng-model="claim.lkpHPRId"
+															value="679954"
+															onchange="angular.element(document.getElementById('submission_acknowledge')).scope().toggleClaimRadio('lkpHPRId', $(this), value)"
+														 >
+														<a href="https://laws-lois.justice.gc.ca/fra/reglements/DORS-2015-17/20200318/p1tt3xt3.html" target="_blank">La version antérieur du RPD</a>
+													</label>
+													</div>
+													<div class="col-md-12" style="line-height:23px;">
+													<label data-ng-if="claim.lkpHPRId == '679955'">
+														<input type="radio"
+															name="claim_hpr_{{$index}}" required
+															id="claim_amendedHPR_{{$index}}"
+															data-ng-model="claim.lkpHPRId"
+															value="679955" checked
+															onchange="angular.element(document.getElementById('submission_acknowledge')).scope().toggleClaimRadio('lkpHPRId', $(this), value)"
+															>
+														<a href="https://laws-lois.justice.gc.ca/fra/reglements/DORS-2015-17/" target="_blank">Le RPD modifié</a>
+													</label>
+													<label data-ng-if="claim.lkpHPRId != '679955'">
+														<input type="radio"
+															name="claim_hpr_{{$index}}" required
+															id="claim_amendedHPR_{{$index}}"
+															data-ng-model="claim.lkpHPRId"
+															value="679955"
+															onchange="angular.element(document.getElementById('submission_acknowledge')).scope().toggleClaimRadio('lkpHPRId', $(this), value)"
+															>
+														<a href="https://laws-lois.justice.gc.ca/fra/reglements/DORS-2015-17/" target="_blank">Le RPD modifié</a>
+													</label>
+													</div>
+												</fieldset>
+											</div>
+										</div>
+									</div>
+								</div>
+							</div>
+
 							<!-- section 4 start for products section in section 3 -->
 							<div class="panel panel-primary">
 								<div class="panel-heading">
@@ -1261,6 +1320,20 @@
 												Veuillez énumérer tous les matériaux, substances, ingrédients, impuretés, solvants et additifs de stabilisation que comporte le produit.
 												</div>
 												<div class="col-md-12">&nbsp;</div>
+											</div>
+											<div class="row">
+												<div class="col-md-12">
+													<div class="form-group">
+														<label for="product_subtanceMixture_{{$parent.$index}}_{{$index}}" class="required">
+															<span class="field-name">Le produit est-il une substance ou un mélange</span> ?<strong class="required">(obligatoire)</strong></label>
+														<select class="form-control" id="product_subtanceMixture_{{$parent.$index}}_{{$index}}"
+															name="product_subtanceMixture_{{$parent.$index}}_{{$index}}" size="1"
+															data-ng-model="claim.product.substanceMixture" >
+															<option value="">Sélectionner</option>
+															<option data-ng-repeat="obj in lstPrdctSubstancesF" value="{{obj.id}}" data-ng-selected="obj.id==ingredient.substanceMixture">{{obj.name}}</option>
+														</select>
+													</div>
+												</div>
 											</div>
 											<div class="row">
 												<div class="panel panel-primary"
@@ -1896,7 +1969,7 @@
 		var defPreFooter = document.getElementById("def-preFooter");
 		defPreFooter.outerHTML = wet.builder.preFooter({
 			cdnEnv : "prod",
-			dateModified : '2025-12-03'
+			dateModified : '2026-01-16'
 		});
 	</script>
 
@@ -1952,6 +2025,7 @@
 	<script src="js/fileUpload/angular-file-upload.min.js"></script>
 	<script src="js/elastic/elastic.js"></script>
 	<script>
+		var year = 2025;
 		$(".wb-frmvld") .on( "wb-ready.wb-frmvld", function(event) {
 		});
 		$(document).ready(function(){
@@ -1974,6 +2048,15 @@
 				$.extend($.validator.messages, {
 				    max: $.validator.format( "Valeurs de limites inf&eacute;rieures de concentration non valides. La valeur nominale est utilis&eacute;e si la limite inf&eacute;rieure est vide. La somme des concentrations inf&eacute;rieures pour tous les ingr&eacute;dients saisis doit être <= {0}%." ),
 				    min: $.validator.format( "Valeurs de limites sup&eacute;rieures de concentration non valides. La valeur nominale est utilis&eacute;e si la limite sup&eacute;rieure est vide. La somme des concentrations sup&eacute;rieures pour tous les ingr&eacute;dients saisis doit être >= {0}%." )
+				});
+				$('[id="previousYear"]').each(function () {
+				    $(this).text(year-1);
+				});
+				$('[id="currentYear"]').each(function () {
+				    $(this).text(year);
+				});
+				$('[id="nextYear"]').each(function () {
+				    $(this).text(year+1);
 				});
 			}, 3000);
 		});

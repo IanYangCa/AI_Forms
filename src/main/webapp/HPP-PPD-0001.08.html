@@ -67,6 +67,18 @@
 	document.write(wet.builder.refTop({
 		cdnEnv : "prod"
 	}));
+	var feeTable = [
+		   {'type':'594896','value':[
+			   ['1 to 15', 2158.97, 2217.26, 1079.49, 1108.63],
+			   ['16 to 25', 479.78, 492.73, 239.89, 246.37],
+			   ['26 and above', 239.88, 246.36, 119.94, 123.18]
+		   ]},
+		   {'type':'594897','value':[
+			   ['1 to 15', 1727.18, 1773.81, 863.59, 886.91],
+			   ['16 to 25', 383.82, 394.18, 191.91, 197.09],
+			   ['26 and above', 191.91, 197.09, 95.96, 98.55]
+		   ]}
+	   ];
 </script>
 </head>
 
@@ -910,6 +922,64 @@
 								</div>
 								</div>
 
+							<div class="panel panel-primary">
+								<div class="panel-body">
+									<div class="row">
+										<div class="col-md-12">
+											<div class="form-group">
+					 							<fieldset class="chkbxrdio-grp">
+													<legend class="required"><span class="field-name ">The product SDS and/or label aligns with requirements of the: </span><strong class="required">(required)</strong></legend> 								
+													<div class="col-md-12" style="line-height:23px;">
+													<label data-ng-if="claim.lkpHPRId == '679954'">
+														<input type="radio"
+															name="claim_hpr_{{$index}}" required
+															id="claim_former_hpr_{{$index}}"
+															data-ng-model="claim.lkpHPRId"
+															value="679954"
+															onchange="angular.element(document.getElementById('submission_acknowledge')).scope().toggleClaimRadio('lkpHPRId', $(this), value)"
+															checked
+														 >
+														<a href="https://laws-lois.justice.gc.ca/eng/regulations/SOR-2015-17/20200318/P1TT3xt3.html" target="_blank">Former HPR</a> 
+													</label>
+													<label data-ng-if="claim.lkpHPRId != '679954'">
+														<input type="radio"
+															name="claim_hpr_{{$index}}" required
+															id="claim_former_hpr_{{$index}}"
+															data-ng-model="claim.lkpHPRId"
+															value="679954"
+															onchange="angular.element(document.getElementById('submission_acknowledge')).scope().toggleClaimRadio('lkpHPRId', $(this), value)"
+														 >
+														<a href="https://laws-lois.justice.gc.ca/eng/regulations/SOR-2015-17/20200318/P1TT3xt3.html" target="_blank">Former HPR</a>
+													</label>
+													</div>
+													<div class="col-md-12" style="line-height:23px;">
+													<label data-ng-if="claim.lkpHPRId == '679955'">
+														<input type="radio"
+															name="claim_hpr_{{$index}}" required
+															id="claim_amendedHPR_{{$index}}"
+															data-ng-model="claim.lkpHPRId"
+															value="679955" checked
+															onchange="angular.element(document.getElementById('submission_acknowledge')).scope().toggleClaimRadio('lkpHPRId', $(this), value)"
+															>
+														<a href="https://laws-lois.justice.gc.ca/eng/regulations/SOR-2015-17/" target="_blank">Amended HPR</a>
+													</label>
+													<label data-ng-if="claim.lkpHPRId != '679955'">
+														<input type="radio"
+															name="claim_hpr_{{$index}}" required
+															id="claim_amendedHPR_{{$index}}"
+															data-ng-model="claim.lkpHPRId"
+															value="679955"
+															onchange="angular.element(document.getElementById('submission_acknowledge')).scope().toggleClaimRadio('lkpHPRId', $(this), value)"
+															>
+														<a href="https://laws-lois.justice.gc.ca/eng/regulations/SOR-2015-17/" target="_blank">Amended HPR</a>
+													</label>
+													</div>
+												</fieldset>
+											</div>
+										</div>
+									</div>
+								</div>
+							</div>
 
 							<!-- section 4 start for products section in section 3 -->
 							<div class="panel panel-primary">
@@ -1253,6 +1323,21 @@
 												<div class="col-md-12">&nbsp;</div>
 											</div>
 											<div class="row">
+												<div class="col-md-12">
+													<div class="form-group">
+														<label for="product_subtanceMixture_{{$parent.$index}}_{{$index}}" class="required">
+															<span class="field-name"> Is the product a substance or a mixture</span> ? <strong class="required">(required)</strong> </label>
+														<select class="form-control" id="product_subtanceMixture_{{$parent.$index}}_{{$index}}"
+															name="product_subtanceMixture_{{$parent.$index}}_{{$index}}" size="1" required
+															data-ng-model="claim.product.substanceMixture" >
+															<option value="">Select</option>
+															<option data-ng-repeat="obj in lstPrdctSubstances" value="{{obj.id}}" data-ng-selected="obj.id==ingredient.substanceMixture">{{obj.name}}</option>
+														</select>
+													</div>
+												</div>
+											</div>
+											<div class="row"><br> </div>
+											<div class="row">
 												<div class="panel panel-primary"
 													data-ng-repeat="ingredient in claim.product.ingredients.ingredient track by $index"
 													data-on-finish-render-ingredients>
@@ -1420,6 +1505,21 @@
 																</div>
 															</div>
 														</div>
+														<div class="row">
+															<div class="col-md-12">
+																<div class="form-group" data-ng-if="claim.product.substanceMixture == 724001">
+																	<label for="ingredients_ingredient_subtanceMixture_{{$parent.$index}}_{{$index}}" class="required">
+																		<span class="field-name">Is the ingredient the substance or an impurity, stabilizing solvent or stabilizing additive ? </span> <strong class="required">(required)</strong></label>
+																	<select class="form-control" id="ingredients_ingredient_subtanceMixture_{{$parent.$index}}_{{$index}}"
+																		name="ingredients_ingredient_subtanceMixture_{{$parent.$index}}_{{$index}}" size="1" required
+																		data-ng-model="ingredient.substanceMixture" >
+																		<option value="">Select</option>
+																		<option data-ng-repeat="obj in lstIngrdntSubstances" value="{{obj.id}}" data-ng-selected="obj.id==ingredient.substanceMixture">{{obj.name}}</option>
+																	</select>
+																</div>
+															</div>
+														</div>
+														<div class="row"><br> </div>
 														<div class="row alert radar-alert-info">
 															<div class="col-md-9 pull-left" style="font-size:14px;line-height:18px;">
 																<ol style="list-style-type: disc;">
@@ -1592,7 +1692,7 @@
 				<p>Fees associated with claims for exemption under the HMIRA are
 					subject to an annual fee adjustment in accordance with the <i>Service
 					Fees Act (SFA)</i>. The fees below are valid for claims received until
-					March 31, 2026.</p>
+					March 31, <span id="nextYear"></span>.</p>
 				<div class="row" data-ng-if="! isMobile">
 					<h3>Summary of the Annual Adjusted Fees:</h3>
 					<table class="table table-bordered">
@@ -1608,10 +1708,10 @@
 									Number of Claims ( Filed at one time )
 								</th>
 								<th class="text-center" rowspan="2" scope="col" style="width:15%">
-									2024-2025 Fee Amount <br> (per claim)
+									<span id="previousYear"></span> - <span id="currentYear"></span> Fee Amount <br> (per claim)
 								</th>
 								<th class="text-center" rowspan="2" scope="col">
-									2025-2026 Adjusted Fee Amount <sup id="fn1-1-rf"><a class="fn-lnk" href="#fn1"><span
+									<span id="currentYear"></span> - <span id="nextYear"></span> Adjusted Fee Amount <sup id="fn1-1-rf"><a class="fn-lnk" href="#fn1"><span
 												class="wb-inv">Note</span>2</a></sup> <br> (per claim)
 								</th>
 								<th colspan="2" class="text-center" scope="colgroup">
@@ -1621,10 +1721,10 @@
 							</tr>
 							<tr class="bg-primary">
 								<th class="text-center" scope="col" style="width:15%">
-										2024-2025 Fee Amount <br> (per claim)
+									<span id="previousYear"></span> - <span id="currentYear"></span> Fee Amount <br> (per claim)
 								</th>
 								<th class="text-center" scope="col">
-									2025-2026 Adjusted
+									<span id="currentYear"></span> - <span id="nextYear"></span> Adjusted
 										Fee Amount <sup id="fn1-3-rf"><a class="fn-lnk" href="#fn1"><span
 												class="wb-inv">Note</span>2</a></sup> <br> (per claim)
 								</th>
@@ -1732,10 +1832,10 @@
 									Number of Claims ( Filed at one time )
 								</th>
 								<th class="text-center" scope="col" style="width:15%">
-									2024-2025 Fee Amount <br> (per claim)
+									<span id="previousYear"></span> - <span id="currentYear"></span> Fee Amount <br> (per claim)
 								</th>
 								<th class="text-center" scope="col">
-									2025-2026 Adjusted Fee Amount <sup id="fn1-1-rf"><a class="fn-lnk" href="#fn1"><span
+									<span id="currentYear"></span> - <span id="nextYear"></span> Adjusted Fee Amount <sup id="fn1-1-rf"><a class="fn-lnk" href="#fn1"><span
 												class="wb-inv">Note</span>2</a></sup> <br> (per claim)
 								</th>
 							</tr>
@@ -1809,10 +1909,10 @@
 							</tr>
 							<tr class="bg-primary">
 								<th class="text-center" scope="col" style="width:15%">
-										2024-2025 Fee Amount <br> (per claim)
+										<span id="previousYear"></span> - <span id="currentYear"></span> Fee Amount <br> (per claim)
 								</th>
 								<th class="text-center" scope="col">
-									2025-2026CPI Adjusted Fee Amount <sup id="fn1-3-rf"><a class="fn-lnk" href="#fn1">
+									<span id="currentYear"></span> - <span id="nextYear"></span> CPI Adjusted Fee Amount <sup id="fn1-3-rf"><a class="fn-lnk" href="#fn1">
 									<span class="wb-inv">Note</span>2</a></sup> <br> (per claim)
 								</th>
 							</tr>
@@ -1899,7 +1999,7 @@
 		var defPreFooter = document.getElementById("def-preFooter");
 		defPreFooter.outerHTML = wet.builder.preFooter({
 			cdnEnv : "prod",
-			dateModified : '2025-12-03'
+			dateModified : '2026-01-15'
 		});
 	</script> 
 
@@ -1957,8 +2057,9 @@
 	<script src="js/fileUpload/angular-file-upload.min.js"></script>
 	<script src="js/elastic/elastic.js"></script>
 	<script>
-		$(".wb-frmvld") .on( "wb-ready.wb-frmvld", function(event) {
-						});
+		var year = 2025;
+
+		$(".wb-frmvld") .on( "wb-ready.wb-frmvld", function(event) { });
 		$(document).ready(function(){
 			setTimeout(function() {
 				var language = $("html").attr("lang");
@@ -1979,6 +2080,16 @@
 				    max: $.validator.format( "Invalid lower limit concentration values. Nominal value is used if lower concentration is blank. The total lower concentration for all the entered ingredients must be <=100%." ),
 				    min: $.validator.format( "Invalid upper concentration values. Nominal value is used if upper concentration is blank. The total upper concentration for all the entered ingredients must be >=100%." )
 				});
+				$('[id="previousYear"]').each(function () {
+				    $(this).text(year-1);
+				});
+				$('[id="currentYear"]').each(function () {
+				    $(this).text(year);
+				});
+				$('[id="nextYear"]').each(function () {
+				    $(this).text(year+1);
+				});
+
 			}, 3000);
 		});
 
