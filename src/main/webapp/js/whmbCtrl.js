@@ -2144,9 +2144,7 @@ function validateClaimDocType(){
 						} else {
 							msgLst[check_val].val++;
 						}
-					} else if(['0','3','8'].includes(check_val)){
-						msgLstF[check_val].val++;
-					}
+					} 
 				} else {
 					if(['3','4','6',"7",'9','10'].includes(check_val) ){
 						if(msgLstF[msgLstF[check_val].rel].val >0){
@@ -2155,9 +2153,6 @@ function validateClaimDocType(){
 							msgLstF[check_val].val++;
 						}
 					} 
-					else if(['2','5','8'].includes(check_val)){
-						msgLstF[check_val].val++;
-					}
 				}
 				
 			} else {
