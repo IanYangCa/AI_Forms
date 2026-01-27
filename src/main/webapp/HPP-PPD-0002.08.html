@@ -1634,7 +1634,7 @@
 			<div id="product">
 				<h2>Frais - Section 4</h2>
 				<p>Les droits associés aux demandes de dérogation en vertu de la LCRMD sont assujettis à un rajustement annuel en vertu de la <i>Loi sur les frais de service</i>.
-					Les droits ci-dessous sont valables pour les demandes de d&eacute;rogation reçues jusqu'au 31 mars 2026.</p>
+					Les droits ci-dessous sont valables pour les demandes de d&eacute;rogation reçues jusqu'au 31 mars <span id="nextYear"></span>.</p>
 				<div class="row" data-ng-if="! isMobile">
 					<h3>R&eacute;sum&eacute; des frais rajust&eacute;s:</h3>
 					<table class="table table-bordered">
@@ -1647,38 +1647,38 @@
 							<tr class="bg-primary">
 								<th class="text-center" rowspan="2" scope="col" style="width:10%">Type de demande</th>
 								<th class="text-center" rowspan="2" scope="col" style="width:15%">Nombre de demandes ( d&eacute;pos&eacute;es en une fois )</th>
-								<th class="text-center" rowspan="2" scope="col" style="width:15%">Frais en<br>2024-2025<br/>(par demande)</th>
+								<th class="text-center" rowspan="2" scope="col" style="width:15%">Frais en<br><span id="previousYear"></span> - <span id="currentYear"></span><br/>(par demande)</th>
 								<th class="text-center" rowspan="2" scope="col">Rajustement<sup id="fn1-1-rf"><a class="fn-lnk" href="#fn1"><span
-												class="wb-inv">Note</span>2</a></sup><br>pour 2025-2026<br/>(par demande)
+												class="wb-inv">Note</span>2</a></sup><br>pour <span id="currentYear"></span> - <span id="nextYear"></span><br/>(par demande)
 								</th>
 								<th colspan="2" class="text-center" scope="colgroup">Petite entreprise<sup id="fn2-rf"><a class="fn-lnk" href="#fn2"><span class="wb-inv">Note</span>1</a></sup>
 								</th>
 							</tr>
 							<tr class="bg-primary">
 								<th class="text-center" scope="col" style="width:15%">
-										Frais en<br> 2024-2025<br/>(par demande)
+										Frais en<br> <span id="previousYear"></span> - <span id="currentYear"></span><br/>(par demande)
 									</th>
 								<th class="text-center" scope="col">Rajustement<sup id="fn1-3-rf"><a class="fn-lnk" href="#fn1"><span
-												class="wb-inv">Note</span>2</a></sup><br>pour 2025-2026<br/>(par demande)
+												class="wb-inv">Note</span>2</a></sup><br>pour <span id="currentYear"></span> - <span id="nextYear"></span><br/>(par demande)
 								</th>
 							</tr>
 						</thead>
 						<tbody>
 							<tr>
 								<th rowspan="3" class="text-center" scope="rowgroup">Originale</th>
-								<th class="text-center" scope="row">{{feeTableFr[0].value[0][0]}}</th>
-								<td data-ng-repeat="item in feeTableFr[0].value[0] " data-ng-class="{'h5': $index == 2 || $index==4, 'text-right': $index != 0}" data-ng-if="$index > 0">{{$index == 0 ? item : ( item | number: 2)+ ' $'}}</td>
+								<th class="text-center" scope="row">{{feeTable[0].value[0][0]}}</th>
+								<td data-ng-repeat="item in feeTable[0].value[0] " data-ng-class="{'h5': $index == 2 || $index==4, 'text-right': $index != 0}" data-ng-if="$index > 0">{{$index == 0 ? item : ( item | number: 2)+ ' $'}}</td>
 							</tr>
-							<tr data-ng-repeat="values in feeTableFr[0].value.slice(1, 3)">
+							<tr data-ng-repeat="values in feeTable[0].value.slice(1, 3)">
 								<th class="text-center" scope="row">{{values[0]}}</th>
 								<td data-ng-repeat="item in values" data-ng-class="{'h5': $index == 2 || $index==4, 'text-right': $index != 0}" data-ng-if="$index > 0">{{$index == 0 ? item :( item | number: 2)+ ' $'}}</td>
 							</tr>
 							<tr>
 								<th rowspan="3" class="text-center" scope="rowgroup">Renouvel&eacute;e</th>
-								<th class="text-center" scope="row">{{feeTableFr[1].value[0][0]}}</th>
-								<td data-ng-repeat="item in feeTableFr[1].value[0]"  data-ng-class="{'h5': $index == 2 || $index==4, 'text-right': $index != 0}" data-ng-if="$index > 0">{{$index == 0 ? item :( item | number: 2)+ ' $'}}</td>
+								<th class="text-center" scope="row">{{feeTable[1].value[0][0]}}</th>
+								<td data-ng-repeat="item in feeTable[1].value[0]"  data-ng-class="{'h5': $index == 2 || $index==4, 'text-right': $index != 0}" data-ng-if="$index > 0">{{$index == 0 ? item :( item | number: 2)+ ' $'}}</td>
 							</tr>
-							<tr data-ng-repeat="values in feeTableFr[1].value.slice(1, 3)">
+							<tr data-ng-repeat="values in feeTable[1].value.slice(1, 3)">
 								<th class="text-center" scope="row">{{values[0]}}</th>
 								<td data-ng-repeat="item in values" data-ng-class="{'h5': $index == 2 || $index==4, 'text-right': $index != 0}" data-ng-if="$index > 0">{{$index == 0 ? item :( item | number: 2)+ ' $'}}</td>
 							</tr>
@@ -1762,28 +1762,28 @@
 							<tr class="bg-primary">
 								<th class="text-center" scope="col" style="width:10%">Type de demande</th>
 								<th class="text-center" scope="col" style="width:15%">Nombre de demandes ( d&eacute;pos&eacute;es en une fois )</th>
-								<th class="text-center" scope="col" style="width:15%">Frais en<br> 2024-2025<br>(par demande)</th>
+								<th class="text-center" scope="col" style="width:15%">Frais en<br> <span id="previousYear"></span> - <span id="currentYear"></span><br>(par demande)</th>
 								<th class="text-center" scope="col">Rajustement<sup id="fn1-1-rf"><a class="fn-lnk" href="#fn1">
-									<span class="wb-inv">Note</span>2</a></sup> <br> pour 2025-2026(par demande)
+									<span class="wb-inv">Note</span>2</a></sup> <br> pour <span id="currentYear"></span> - <span id="nextYear"></span>(par demande)
 								</th>
 							</tr>
 						</thead>
 						<tbody>
 							<tr>
 								<th rowspan="3" class="text-center" scope="rowgroup">Originale</th>
-								<th class="text-center" scope="row">{{feeTableFr[0].value[0][0]}}</th>
-								<td data-ng-repeat="item in feeTableFr[0].value[0] " data-ng-class="{'h5': $index == 2 || $index==4, 'text-right': $index != 0}" data-ng-if="$index > 0 && $index < 3">{{$index == 0 ? item : ( item | number: 2)+ ' $'}}</td>
+								<th class="text-center" scope="row">{{feeTable[0].value[0][0]}}</th>
+								<td data-ng-repeat="item in feeTable[0].value[0] " data-ng-class="{'h5': $index == 2 || $index==4, 'text-right': $index != 0}" data-ng-if="$index > 0 && $index < 3">{{$index == 0 ? item : ( item | number: 2)+ ' $'}}</td>
 							</tr>
-							<tr data-ng-repeat="values in feeTableFr[0].value.slice(1, 3)">
+							<tr data-ng-repeat="values in feeTable[0].value.slice(1, 3)">
 								<th >{{values[0]}}</th>
 								<td data-ng-repeat="item in values" data-ng-class="{'h5': $index == 2 || $index==4, 'text-right': $index != 0}" data-ng-if="$index > 0 && $index < 3">{{$index == 0 ? item :( item | number: 2)+ ' $'}}</td>
 							</tr>
 							<tr>
 								<th rowspan="3" class="text-center" scope="rowgroup">Renouvel&eacute;e</th>
-								<th class="text-center" scope="row">{{feeTableFr[1].value[0][0]}}</th>
-								<td data-ng-repeat="item in feeTableFr[1].value[0]"  data-ng-class="{'h5': $index == 2 || $index==4, 'text-right': $index != 0}" data-ng-if="$index > 0 && $index < 3">{{$index == 0 ? item :( item | number: 2)+ ' $'}}</td>
+								<th class="text-center" scope="row">{{feeTable[1].value[0][0]}}</th>
+								<td data-ng-repeat="item in feeTable[1].value[0]"  data-ng-class="{'h5': $index == 2 || $index==4, 'text-right': $index != 0}" data-ng-if="$index > 0 && $index < 3">{{$index == 0 ? item :( item | number: 2)+ ' $'}}</td>
 							</tr>
-							<tr data-ng-repeat="values in feeTableFr[1].value.slice(1, 3)">
+							<tr data-ng-repeat="values in feeTable[1].value.slice(1, 3)">
 								<th class="text-center" scope="row">{{values[0]}}</th>
 								<td data-ng-repeat="item in values" data-ng-class="{'h5': $index == 2 || $index==4, 'text-right': $index != 0}" data-ng-if="$index > 0 && $index < 3">{{$index == 0 ? item :( item | number: 2)+ ' $'}}</td>
 							</tr>
@@ -1834,29 +1834,29 @@
 							</tr>
 							<tr class="bg-primary">
 								<th class="text-center" scope="col" style="width:15%">
-										Frais en<br> 2024-2025<br/>(par demande)
+										Frais en<br> <span id="previousYear"></span> - <span id="currentYear"></span><br/>(par demande)
 									</th>
 								<th class="text-center" scope="col">Rajustement<sup id="fn1-3-rf"><a class="fn-lnk" href="#fn1"><span
-												class="wb-inv">Note</span>2</a></sup><br>pour 2025-2026<br/>(par demande)
+												class="wb-inv">Note</span>2</a></sup><br>pour <span id="currentYear"></span> - <span id="nextYear"></span><br/>(par demande)
 								</th>
 							</tr>
 						</thead>
 						<tbody>
 							<tr>
 								<th rowspan="3" class="text-center" scope="rowgroup">Originale</th>
-								<th class="text-center" scope="row">{{feeTableFr[0].value[0][0]}}</th>
-								<td data-ng-repeat="item in feeTableFr[0].value[0] " data-ng-class="{'h5': $index == 2 || $index==4, 'text-right': $index != 0}" data-ng-if="$index > 2">{{$index == 0 ? item : ( item | number: 2)+ ' $'}}</td>
+								<th class="text-center" scope="row">{{feeTable[0].value[0][0]}}</th>
+								<td data-ng-repeat="item in feeTable[0].value[0] " data-ng-class="{'h5': $index == 2 || $index==4, 'text-right': $index != 0}" data-ng-if="$index > 2">{{$index == 0 ? item : ( item | number: 2)+ ' $'}}</td>
 							</tr>
-							<tr data-ng-repeat="values in feeTableFr[0].value.slice(1, 3)">
+							<tr data-ng-repeat="values in feeTable[0].value.slice(1, 3)">
 								<th class="text-center" scope="row">{{values[0]}}</th>
 								<td data-ng-repeat="item in values" data-ng-class="{'h5': $index == 2 || $index==4, 'text-right': $index != 0}" data-ng-if="$index > 2">{{$index == 0 ? item :( item | number: 2)+ ' $'}}</td>
 							</tr>
 							<tr>
 								<th rowspan="3" class="text-center" scope="rowgroup">Renouvel&eacute;e</th>
-								<th class="text-center" scope="row">{{feeTableFr[1].value[0][0]}}</th>
-								<td data-ng-repeat="item in feeTableFr[1].value[0]"  data-ng-class="{'h5': $index == 2 || $index==4, 'text-right': $index != 0}" data-ng-if="$index > 2">{{$index == 0 ? item :( item | number: 2)+ ' $'}}</td>
+								<th class="text-center" scope="row">{{feeTable[1].value[0][0]}}</th>
+								<td data-ng-repeat="item in feeTable[1].value[0]"  data-ng-class="{'h5': $index == 2 || $index==4, 'text-right': $index != 0}" data-ng-if="$index > 2">{{$index == 0 ? item :( item | number: 2)+ ' $'}}</td>
 							</tr>
-							<tr data-ng-repeat="values in feeTableFr[1].value.slice(1, 3)">
+							<tr data-ng-repeat="values in feeTable[1].value.slice(1, 3)">
 								<th class="text-center" scope="row">{{values[0]}}</th>
 								<td data-ng-repeat="item in values" data-ng-class="{'h5': $index == 2 || $index==4, 'text-right': $index != 0}" data-ng-if="$index > 2">{{$index == 0 ? item :( item | number: 2)+ ' $'}}</td>
 							</tr>
@@ -1922,7 +1922,7 @@
 		var defPreFooter = document.getElementById("def-preFooter");
 		defPreFooter.outerHTML = wet.builder.preFooter({
 			cdnEnv : "prod",
-			dateModified : '2026-01-16'
+			dateModified : '2026-03-31'
 		});
 	</script>
 
@@ -1978,7 +1978,7 @@
 	<script src="js/fileUpload/angular-file-upload.min.js"></script>
 	<script src="js/elastic/elastic.js"></script>
 	<script>
-		var year = 2025;
+		var year = 2026;
 		$(".wb-frmvld") .on( "wb-ready.wb-frmvld", function(event) {
 		});
 		$(document).ready(function(){
