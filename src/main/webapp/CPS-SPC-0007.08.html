@@ -1000,7 +1000,7 @@
 					</div>
             	 	<div class="row">
 				    	<div class="col-md-6 ">
-								<div class="form-group"><label for="ingredient_allergen_{{$index}}"><span class="field-name">Fragrance Allergen</span></label>
+								<div class="form-group"><label for="ingredient_allergen_{{$index}}"><span class="field-name">Fragrance allergen present above the <a href="https://www.canada.ca/en/health-canada/services/consumer-product-safety/reports-publications/industry-professionals/labelling-cosmetics.html#a8.3.8:~:text=order%20of%20predominance.-,8.3.8%20Disclosure%20of%20fragrance%20allergens,-Some%20fragrance%20ingredients" target="_blank">disclosure threshold</a></span></label>
 										<input type="checkbox" id="ingredient_allergen_{{$index}}" class="may_contain" name="ingredient_allergen_{{$index}}" 
 										data-ng-model="ingredient.allergen" data-ng-true-value="'1'" data-ng-false-value="'0'" data-ng-checked="ingredient.allergen == 1" data-ng-change="updateLowerUpperlimit()"
 										/>
