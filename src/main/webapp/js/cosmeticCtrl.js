@@ -1501,6 +1501,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 		var i = 0;
 		while (i < $scope.ingredients.ingredient.length) {
 			if($scope.ingredients.ingredient[i].allergen != '1' && $scope.ingredients.ingredient[i].allergen != 1){
+				i++;
 				continue;
 			}
 			var valueTmpMin="";
