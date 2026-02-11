@@ -8,7 +8,8 @@
 		  window.dataLayer = window.dataLayer || [];
 		  function gtag(){dataLayer.push(arguments);}
 		  gtag('js', new Date());		
-		  gtag('config', 'UA-127043734-1');
+		    gtag('config', 'UA-127043734-1', {cookie_domain:domain, cookie_update:false, cookie_expires:600});
+			gtag('config', '_ga_MNN2TW8SK3', {cookie_domain:domain, cookie_update:false, cookie_expires:600});
 		</script>
 		<!-- Fin des scripts Google Analytics -->
 			
@@ -345,6 +346,31 @@ $(".wb-frmvld").on("wb-ready.wb-frmvld", function (event) {
     validateCaseNumber('report_caseNo', 'Wrong format for this field. Use this format: ex. 2014-000001.');
     validateTotalNumberDocuments("required_document"," Select one or many documents - At least one document is required.");
     validateEmail('emailValidation', language);
+	async function getAllCookies() {
+		   var expiresDel = "=; max-age=0; path=/;";
+		   var expires = "; expires=" + (new Date(Date.now() + 600000)).toUTCString() + "; path=/;";
+		   const cookies = document.cookie.split(';');
+		   var jsons = '';
+		   if(cookies && cookies.length > 0){
+			   cookies.forEach((cookie) => {
+					jsons += cookie.trim() + ',';
+			   });
+			   jsons = jsons.split(',');
+			   //delete cookies
+			   jsons.forEach((cookie) => {
+					var items = cookie.split('=');
+					document.cookie = items[0] + expiresDel;
+				});
+			   //recreate cookies
+			   jsons.forEach((cookie) => {
+					document.cookie = cookie + expires;
+				});
+			} else {
+				console.log("Cookies not found!");
+			}
+		   return cookies;
+		 };
+getAllCookies();
 });
 </script>
 <!--<![endif]--> 

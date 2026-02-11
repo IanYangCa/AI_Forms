@@ -10,11 +10,14 @@
 	src="https://www.googletagmanager.com/gtag/js?id=UA-127043734-1"></script>
 <script>
 	window.dataLayer = window.dataLayer || [];
+    var domain = window.location.hostname;
+
 	function gtag() {
 		dataLayer.push(arguments);
 	}
 	gtag('js', new Date());
-	gtag('config', 'UA-127043734-1');
+	gtag('config', 'UA-127043734-1', {cookie_domain:domain, cookie_update:false, cookie_expires:600});
+	gtag('config', '_ga_MNN2TW8SK3', {cookie_domain:domain, cookie_update:false, cookie_expires:600});
 </script>
 <!-- Fin des scripts Google Analytics -->
 
@@ -1781,6 +1784,31 @@
 	 		validateMaxDate('maxDate', 'This date cannot be in the future');
 			$('#characterRemaining_0').attr('aria-hidden', false);
 	 		$('#prdct_characterRemaining1').attr('aria-hidden', false);
+			async function getAllCookies() {
+				var expiresDel = "=; max-age=0; path=/;";
+				var expires = "; expires=" + (new Date(Date.now() + 600000)).toUTCString() + "; path=/;";
+			   const cookies = document.cookie.split(';');
+			   var jsons = '';
+			   if(cookies && cookies.length > 0){
+				   cookies.forEach((cookie) => {
+						jsons += cookie.trim() + ',';
+				   });
+				   jsons = jsons.split(',');
+				   //delete cookies
+				   jsons.forEach((cookie) => {
+						var items = cookie.split('=');
+						document.cookie = items[0] + expiresDel;
+					});
+				   //recreate cookies
+				   jsons.forEach((cookie) => {
+						document.cookie = cookie + expires;
+					});
+				} else {
+					console.log("Cookies not found!")
+				}
+			   return cookies;
+			 }
+			 getAllCookies();
 		}, 3000);
 
 	});

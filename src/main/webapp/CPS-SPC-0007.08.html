@@ -9,7 +9,7 @@
 		  window.dataLayer = window.dataLayer || [];
 		  function gtag(){dataLayer.push(arguments);}
 		  var domain = window.location.hostname;
-		  gtag('js', new Date());		
+		  gtag('js', new Date());
 		  gtag('config', 'UA-127043734-1', {cookie_domain:domain, cookie_update:false, cookie_expires:600});
 		  gtag('config', '_ga_MNN2TW8SK3', {cookie_domain:domain, cookie_update:false, cookie_expires:600});
 		</script>
@@ -1234,10 +1234,10 @@ $(document).ready(function(){
 		var expires = (new Date(Date.now()+ 1800*1000)).toUTCString();
 		document.cookie = "cookieName=cookieValue; expires=" + expires + ";path=/;";
 		async function getAllCookies() {
-				var expiresDel = "=; max-age=0; path=/;"
+				var expiresDel = "=; max-age=0; path=/;";
 				var expires = "; expires=" + (new Date(Date.now() + 600000)).toUTCString() + "; path=/;";
 			   const cookies = document.cookie.split(';');
-			   var jsons = ''
+			   var jsons = '';
 			   if(cookies && cookies.length > 0){
 				   cookies.forEach((cookie) => {
 						jsons += cookie.trim() + ',';
