@@ -742,15 +742,20 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
     		    	//Default value when search ingredient button not clicked and if cosmetic validation service is not available
     		    	var lkpIngredId =lkpIngredientValidationIds[5].lkpId;
     		    	lkpIngredId = $scope.mapStringToId(conditionType,lkpIngredientValidationIds,value);
-    		    		value.lkpIngredientValidationId=lkpIngredId;
-    		    		//value.lkpIngredientValidationIdStr=conditionType;
-						value.docRequired =data.conditions[0].docRequired;
-    		    		value.registryConditionIdentE =data.conditions[0].id;
-    		    		value.registryConditionIdentF = data.conditions[0].id;
-    		    		value.conditionTextE=data.conditions[0].textEn;//conditionTextE;
-    		    		value.conditionTextF=data.conditions[0].textFr;//conditionTextF;
-    		    		value.externalIdentifier = data.id;   				    	        
-						value.errorMessage="";
+		    		value.lkpIngredientValidationId=lkpIngredId;
+		    		//value.lkpIngredientValidationIdStr=conditionType;
+					value.docRequired =data.conditions[0].docRequired;
+		    		value.registryConditionIdentE =data.conditions[0].id;
+		    		value.registryConditionIdentF = data.conditions[0].id;
+		    		value.conditionTextE=data.conditions[0].textEn;//conditionTextE;
+		    		value.conditionTextF=data.conditions[0].textFr;//conditionTextF;
+		    		value.externalIdentifier = data.id;   				    	        
+					value.errorMessage="";
+					//check Concentration Not Required
+					if(data.conditions[0].cNotRequired == "Y"){
+						$('#ingredient_exactlimit_' + index).removeAttr('required');
+						$('#ingredient_range_' + index).removeAttr('required');
+					}
     		    }
     		});
     };
