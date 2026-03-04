@@ -486,7 +486,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 		{"id":"629909", "name":"Demande d'informations générales"}
 	];
 	$scope.lstTestMethodChemistrys = [
-		{'id':'623901','name':'((C02.2.2) Determination of Total Lead in Surface Coating Materials in Consumer Products by Inductively Coupled Plasma Optical Emission Spectroscopy (ICP-OES)'},
+		{'id':'623901','name':'(C02.2.2) Determination of Total Lead in Surface Coating Materials in Consumer Products by Inductively Coupled Plasma Optical Emission Spectroscopy (ICP-OES)'},
 		{'id':'623902','name':'(C02.3.1) Determination of Total Lead and Cadmium in Plastic Consumer Products by Inductively Coupled Plasma Optical Emission Spectroscopy (ICP-OES)'},
 		{'id':'612862','name':'(C02.4.1) Determination of Total Lead and Cadmium in Metallic Consumer Products by Inductively Coupled Plasma Optical Emission Spectroscopy (ICP-OES)'},
 		{'id':'612867','name':'(C05) Determination of Total Metals in Cosmetic Samples by Closed-Vessel Microwave Digestion and ICP-MS Analysis'},
