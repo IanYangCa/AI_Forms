@@ -1465,6 +1465,20 @@
 																</div>
 															</div>
 														</div>
+														<div class="row">
+															<div class="col-md-12">
+																<div class="form-group" data-ng-if="claim.product.substanceMixture == 724002">
+																	<label for="ingredients_ingredient_subtanceMixture_{{$parent.$index}}_{{$index}}" class="required">
+																		<span class="field-name">L'ingrédient est-il la substance ou l'impureté  ? </span> <strong class="required">(obligatoire)</strong></label>
+																	<select class="form-control" id="ingredients_ingredient_subtanceMixture_{{$parent.$index}}_{{$index}}"
+																		name="ingredients_ingredient_subtanceMixture_{{$parent.$index}}_{{$index}}" size="1" required
+																		data-ng-model="ingredient.substanceMixture" >
+																		<option value="">Sélectionner</option>
+																		<option data-ng-repeat="obj in lstIngrdntSubstancesF" value="{{obj.id}}" data-ng-selected="obj.id==ingredient.substanceMixture">{{obj.name}}</option>
+																	</select>
+																</div>
+															</div>
+														</div>
 														<div class="row alert radar-alert-info">
 															<div class="col-md-9 pull-left" style="font-size:14px;line-height:18px;">
 																<ol style="list-style-type: disc;">
