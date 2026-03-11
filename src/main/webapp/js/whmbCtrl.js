@@ -1476,7 +1476,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 			];
 			$scope.lstIngrdntSubstancesF = [
 				{"id": "0", "name": "La substance"},
-				{"id": "1", "name": 'La substance, Une impureté, un solvant stabilisant, ou un additif stabilisant'}
+				{"id": "1", "name": 'Une impureté, un solvant stabilisant ou un additif stabilisant'}
 			];
 			$scope.agent = {};
 			$scope.claims = {};
@@ -1724,7 +1724,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 				{'section': 'form', 'fields': [{'name': 'instructions'}, {'name': 'assignCaseNo'}, {'name': 'submissionNo'},{'name':'formEnvironment'}]},
 				{'section': 'documents.document', 'fields': [{'name': 'fileDataUrl'},{'name':'fileSize'}]},
 				{'section': 'claims.claim', 'fields': [{'name': 'documentError'},{'name':'assignCaseNo'}]},
-				{'section': 'claims.claim.product', 'fields':[{'name': 'upperConcentration_errorMessage'},{'name':'lowerConcentration_errorMessage'},{'name':'industryProductIdentifier'}]},
+				{'section': 'claims.claim.product', 'fields':[{'name': 'upperConcentration_errorMessage'},{'name':'lowerConcentration_errorMessage'}]},
 				{'section': 'claims.claim.documents.document', 'fields': [{'name': 'fileDataUrl'},{'name':'fileSize'}]},
 				{'section': 'claims.claim.contacts.contact', 'fields': [{'name': 'lstCountry'}]}
 				];
