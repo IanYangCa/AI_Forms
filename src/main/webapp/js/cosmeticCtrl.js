@@ -1508,7 +1508,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 		var PRECISION = 1000000;
 		var i = 0;
 		while (i < $scope.ingredients.ingredient.length) {
-			if($scope.ingredients.ingredient[i].allergen != '1' && $scope.ingredients.ingredient[i].allergen != 1){
+			if($scope.ingredients.ingredient[i].allergen == '1' && $scope.ingredients.ingredient[i].allergen == 1){
 				i++;
 				continue;
 			}
