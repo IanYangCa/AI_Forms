@@ -1043,17 +1043,17 @@
 							    <div class="row">
 							        <div class="col-md-8 ">				    	    		
 									     <div class="form-group">
-									     <label for="ingredient_exactlimit_{{$index}}" class="required" data-ng-if="!isDiscontinueSale()">
+									     <label for="ingredient_exactlimit_{{$index}}" class="required" data-ng-if="!isDiscontinueSale() && ingredient.cNotRequired !='Y'">
 										     <span class="field-name">Concentration exacte % (nombre entre 0 et 100, format : 99 ou 99.999999)</span>
 										     <strong class="required">(obligatoire)</strong>
 										 </label>
-								     	<label for="ingredient_exactlimit_{{$index}}" data-ng-if="isDiscontinueSale()">
+								     	<label for="ingredient_exactlimit_{{$index}}" data-ng-if="isDiscontinueSale() || ingredient.cNotRequired =='Y'">
 								     		<span class="field-name">Concentration exacte % (nombre entre 0 et 100, format : 99 ou 99.999999)</span>
 							     		</label>
 										      <input class="form-control ingredLimit_validation limit_validation" type="text" id="ingredient_exactlimit_{{$index}}" 
 										      name="ingredient_exactlimit_{{$index}}" data-ng-model="ingredient.nominallimit"  
 										      data-ng-readonly="showHideLabel('exact', $index)" 
-										      data-ng-required="! showHideLabel('exact', $index) && !isDiscontinueSale()"
+										      data-ng-required="! showHideLabel('exact', $index) && !isDiscontinueSale() && ingredient.cNotRequired !='Y'"
 										      data-ng-change="updateLowerUpperlimit()" placeholder="Concentration exacte %" required size="30" onkeypress="return noEnter(event)"/>
 					   				     </div>
 					   				</div>
@@ -1069,17 +1069,17 @@
 			            	 	<div class="row">
 							   		<div class="col-md-6 ">  
 										 <div class="form-group" data-on-Model-Update="ngModelUpdate">
-											 <label for="ingredient_range_{{$index}}" class="required" data-ng-if="!isDiscontinueSale()">
+											 <label for="ingredient_range_{{$index}}" class="required" data-ng-if="!isDiscontinueSale() && ingredient.cNotRequired !='Y'">
 												 <span class="field-name">Code de plage</span>
 												 <strong class="required">(obligatoire)</strong>
 											 </label>
-											 <label for="ingredient_range_{{$index}}"  data-ng-if="isDiscontinueSale()">
+											 <label for="ingredient_range_{{$index}}"  data-ng-if="isDiscontinueSale() || ingredient.cNotRequired =='Y'">
 												 <span class="field-name">Code de plage</span>
 											 </label>
 			    							  <select class="form-control" id="ingredient_range_{{$index}}" name="ingredient_range_{{$index}}"
 			    							          data-ng-model="ingredient.range" data-ng-disabled="showHideLabel('range',$index)"
 			    							          data-ng-change="rangeChange(ingredient,ingredient.range)" 
-			    							          data-ng-required="(ingredient.nominallimit == null || ingredient.nominallimit == '') && !isDiscontinueSale()"
+			    							          data-ng-required="(ingredient.nominallimit == null || ingredient.nominallimit == '') && !isDiscontinueSale() && ingredient.cNotRequired !='Y'"
 			    							          data-ng-options="obj.id as obj.name for obj in lstRangeF"
 			    							          title="Code de plage : Si vous sélectionnez un code de plage de la liste, le niveau inférieur et le niveau supérieur seront automatiquement inscrits">
 			    							  	<option value="">Sélectionnez un code de plage</option>
@@ -1190,7 +1190,7 @@
 				var defPreFooter = document.getElementById("def-preFooter");
 				defPreFooter.outerHTML = wet.builder.preFooter({
 					cdnEnv: "prod",
-					dateModified: "2025-10-17"
+					dateModified: "2026-03-31"
 				});
 			</script>
 		</main>

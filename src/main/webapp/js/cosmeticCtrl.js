@@ -751,10 +751,13 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 		    		value.conditionTextF=data.conditions[0].textFr;//conditionTextF;
 		    		value.externalIdentifier = data.id;   				    	        
 					value.errorMessage="";
+					value.cNotRequired = data.conditions[0].cNotRequired;
 					//check Concentration Not Required
 					if(data.conditions[0].cNotRequired == "Y"){
 						$('#ingredient_exactlimit_' + index).removeAttr('required');
 						$('#ingredient_range_' + index).removeAttr('required');
+						$('#ingredient_lowerlimit_'+index).val('');
+						$('#ingredient_upperlimit_'+index).val('');
 					}
     		    }
     		});
