@@ -1043,11 +1043,11 @@
 							    <div class="row">
 							        <div class="col-md-8 ">				    	    		
 									     <div class="form-group">
-									     <label for="ingredient_exactlimit_{{$index}}" class="required" data-ng-if="!isDiscontinueSale() && ingredient.cNotRequired !='Y' && ingredient.allergen != 1">
+									     <label for="ingredient_exactlimit_{{$index}}" class="required" data-ng-if="!isDiscontinueSale() && ingredient.cNotRequired !='Y' && ingredient.allergen != 1 && (ingredient.range == null || ingredient.range == '')">
 										     <span class="field-name">Concentration exacte % (nombre entre 0 et 100, format : 99 ou 99.999999)</span>
 										     <strong class="required">(obligatoire)</strong>
 										 </label>
-								     	<label for="ingredient_exactlimit_{{$index}}" data-ng-if="isDiscontinueSale() || ingredient.cNotRequired =='Y' || ingredient.allergen == 1 ">
+								     	<label for="ingredient_exactlimit_{{$index}}" data-ng-if="isDiscontinueSale() || ingredient.cNotRequired =='Y' || ingredient.allergen == 1 || (ingredient.range != null && ingredient.range != '')">
 								     		<span class="field-name">Concentration exacte % (nombre entre 0 et 100, format : 99 ou 99.999999)</span>
 							     		</label>
 										      <input class="form-control ingredLimit_validation limit_validation" type="text" id="ingredient_exactlimit_{{$index}}" 
@@ -1069,11 +1069,11 @@
 			            	 	<div class="row">
 							   		<div class="col-md-6 ">  
 										 <div class="form-group" data-on-Model-Update="ngModelUpdate">
-											 <label for="ingredient_range_{{$index}}" class="required" data-ng-if="!isDiscontinueSale() && ingredient.cNotRequired !='Y' && ingredient.allergen != 1">
+											 <label for="ingredient_range_{{$index}}" class="required" data-ng-if="!isDiscontinueSale() && ingredient.cNotRequired !='Y' && ingredient.allergen != 1 && (ingredient.nominallimit == null || ingredient.nominallimit == '')">
 												 <span class="field-name">Code de plage</span>
 												 <strong class="required">(obligatoire)</strong>
 											 </label>
-											 <label for="ingredient_range_{{$index}}"  data-ng-if="isDiscontinueSale() || ingredient.cNotRequired =='Y' || ingredient.allergen == 1 ">
+											 <label for="ingredient_range_{{$index}}"  data-ng-if="isDiscontinueSale() || ingredient.cNotRequired =='Y' || ingredient.allergen == 1 || (ingredient.nominallimit != null && ingredient.nominallimit != '')">
 												 <span class="field-name">Code de plage</span>
 											 </label>
 			    							  <select class="form-control" id="ingredient_range_{{$index}}" name="ingredient_range_{{$index}}"

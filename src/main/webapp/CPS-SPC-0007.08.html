@@ -1013,16 +1013,16 @@
 						    <div class="row">
 						        <div class="col-md-8 ">				    	    		
 								     <div class="form-group">
-								     	<label for="ingredient_exactlimit_{{$index}}" class="required" data-ng-if="!isDiscontinueSale() && ingredient.cNotRequired !='Y' && ingredient.allergen != 1">
+								     	<label for="ingredient_exactlimit_{{$index}}" class="required" data-ng-if="!isDiscontinueSale() && ingredient.cNotRequired !='Y' && ingredient.allergen != 1 && (ingredient.range == null || ingredient.range == '')">
 								     		<span class="field-name">Exact Concentration % (number between 0 and 100, format: 99 or 99.999999)</span>
 								     		<strong class="required">(required)</strong>
 							     		</label>
-								     	<label for="ingredient_exactlimit_{{$index}}" data-ng-if="isDiscontinueSale() || ingredient.cNotRequired =='Y' || ingredient.allergen == 1 ">
+								     	<label for="ingredient_exactlimit_{{$index}}" data-ng-if="isDiscontinueSale() || ingredient.cNotRequired =='Y' || ingredient.allergen == 1 || (ingredient.range != null && ingredient.range != '')">
 								     		<span class="field-name">Exact Concentration % (number between 0 and 100, format: 99 or 99.999999)</span>
 							     		</label>
 									      <input class="form-control ingredLimit_validation limit_validation" type="text" id="ingredient_exactlimit_{{$index}}" 
 									      name="ingredient_exactlimit_{{$index}}" data-ng-model="ingredient.nominallimit" 
-									      data-ng-required="! showHideLabel('exact', $index) && !isDiscontinueSale() && ingredient.cNotRequired !='Y' && ingredient.allergen != 1" data-ng-readonly="showHideLabel('exact', $index) "
+									      data-ng-required="! showHideLabel('exact', $index) && !isDiscontinueSale() && ingredient.cNotRequired !='Y' && ingredient.allergen != 1" data-ng-readonly="showHideLabel('exact', $index)"
 									      data-ng-change="updateLowerUpperlimit()" placeholder="Exact Concentration %" />
 				   				     </div>
 				   				</div>
@@ -1038,11 +1038,11 @@
 		            	 	<div class="row">
 						   		<div class="col-md-6 ">  
 									 <div class="form-group" data-on-Model-Update="ngModelUpdate">
-									 	<label for="ingredient_range_{{$index}}" class="required" data-ng-if="!isDiscontinueSale() && ingredient.cNotRequired !='Y' && ingredient.allergen != 1">
+									 	<label for="ingredient_range_{{$index}}" class="required" data-ng-if="!isDiscontinueSale() && ingredient.cNotRequired !='Y' && ingredient.allergen != 1 && (ingredient.nominallimit == null || ingredient.nominallimit == '')">
 									 		<span class="field-name">Range Code</span>
 									 		<strong class="required">(required)</strong>
 								 		</label>
-									 	<label for="ingredient_range_{{$index}}" data-ng-if="isDiscontinueSale() || ingredient.cNotRequired =='Y' || ingredient.allergen == 1 ">
+									 	<label for="ingredient_range_{{$index}}" data-ng-if="isDiscontinueSale() || ingredient.cNotRequired =='Y' || ingredient.allergen == 1 || (ingredient.nominallimit != null && ingredient.nominallimit != '')">
 									 		<span class="field-name">Range Code</span>
 								 		</label>
 		    							  <select class="form-control" id="ingredient_range_{{$index}}" name="ingredientpoli_range_{{$index}}"
