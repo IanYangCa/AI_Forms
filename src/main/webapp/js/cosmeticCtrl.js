@@ -1511,14 +1511,16 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 		var PRECISION = 1000000;
 		var i = 0;
 		while (i < $scope.ingredients.ingredient.length) {
-			if($scope.ingredients.ingredient[i].allergen == '1' && $scope.ingredients.ingredient[i].allergen == 1){
-				i++;
-				continue;
-			}
+//			if($scope.ingredients.ingredient[i].allergen == '1' && $scope.ingredients.ingredient[i].allergen == 1){
+//				i++;
+//				continue;
+//			}
 			var valueTmpMin="";
 			var valueTmpMax="";
 			var exactVal = "";
-			if( $scope.ingredients.ingredient[i].mayContain != '1' && $scope.ingredients.ingredient[i].mayContain != 1 ){
+			if( $scope.ingredients.ingredient[i].mayContain != '1' && $scope.ingredients.ingredient[i].mayContain != 1 
+				&& $scope.ingredients.ingredient[i].allergen != '1' && $scope.ingredients.ingredient[i].allergen != 1
+			){
 				valueTmpMax=$scope.ingredients.ingredient[i].lowerlimit;
 			}
 			valueTmpMin=$scope.ingredients.ingredient[i].upperlimit;
