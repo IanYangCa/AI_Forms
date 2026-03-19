@@ -1053,7 +1053,7 @@
 										      <input class="form-control ingredLimit_validation limit_validation" type="text" id="ingredient_exactlimit_{{$index}}" 
 										      name="ingredient_exactlimit_{{$index}}" data-ng-model="ingredient.nominallimit"  
 										      data-ng-readonly="showHideLabel('exact', $index)" 
-										      data-ng-required="! showHideLabel('exact', $index) && !isDiscontinueSale() && ingredient.cNotRequired !='Y' && ingredient.allergen != 1"
+										      data-ng-required="! showHideLabel('exact', $index) && !isDiscontinueSale() && ingredient.cNotRequired !='Y'"
 										      data-ng-change="updateLowerUpperlimit()" placeholder="Concentration exacte %" required size="30" onkeypress="return noEnter(event)"/>
 					   				     </div>
 					   				</div>
@@ -1079,7 +1079,7 @@
 			    							  <select class="form-control" id="ingredient_range_{{$index}}" name="ingredient_range_{{$index}}"
 			    							          data-ng-model="ingredient.range" data-ng-disabled="showHideLabel('range',$index)"
 			    							          data-ng-change="rangeChange(ingredient,ingredient.range)" 
-			    							          data-ng-required="(ingredient.nominallimit == null || ingredient.nominallimit == '') && !isDiscontinueSale() && ingredient.cNotRequired !='Y' && ingredient.allergen != 1"
+			    							          data-ng-required="(ingredient.nominallimit == null || ingredient.nominallimit == '') && !isDiscontinueSale() && ingredient.cNotRequired !='Y'"
 			    							          data-ng-options="obj.id as obj.name for obj in lstRangeF"
 			    							          title="Code de plage : Si vous sélectionnez un code de plage de la liste, le niveau inférieur et le niveau supérieur seront automatiquement inscrits">
 			    							  	<option value="">Sélectionnez un code de plage</option>
