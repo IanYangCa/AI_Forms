@@ -260,7 +260,7 @@
 		                    Vous pouvez également utiliser ce champ pour identifier les produits cosmétiques emballés ensemble. 
 		                    Dans ce cas, vous devriez indiquer le nom et le numéro de cosmétique du ou des produits avec lesquels il est emballé.
 		                </p>
-		   				<div id="characterRemaining1"><small>Caractères restants : <span>{{750-product.productDescription.length}}</span></small></div>
+		   				<div id="characterRemaining1"><small>Caractères restants : <span>{{750-product.productDescription.length-specialCharacters(product.productDescription)}}</span></small></div>
 		    			<textarea class="form-control word-wrap hidden-print" data-msd-elastic id="product_productDescription" name="product_productDescription" data-ng-model="product.productDescription" 
 		    				       data-ng-trim="true" placeholder="Description du produit" rows="5" cols="150" maxlength="750"
 		    				       data-ng-change="copyText(product.productDescription, 'product_productDescription')">
@@ -276,7 +276,7 @@
        		<div class="row">
 	   			<div class="col-sm-10"> 
 	    			<div class="form-group"><label for="product_directionsOfUse"><span class="field-name">Mode d’emploi (tel qu’il apparaît sur l’étiquette)</span></label><br>
-		   				<div id="characterRemaining2"><small>Caractères restants : <span>{{2000-product.directionsOfUse.length}}</span></small></div>
+		   				<div id="characterRemaining2"><small>Caractères restants : <span>{{2000-product.directionsOfUse.length-specialCharacters(product.directionsOfUse)}}</span></small></div>
 		    			<textarea class="form-control word-wrap hidden-print" data-msd-elastic id="product_directionsOfUse" name="product_directionsOfUse" 
 		    				        data-ng-model="product.directionsOfUse" data-ng-trim="false" placeholder="Mode d’emploi"
 		    				         rows="5" cols="150" maxlength="2000" data-ng-change="copyText(product.directionsOfUse, 'product_directionsOfUse')">
@@ -292,7 +292,7 @@
        		<div class="row">
 	   			<div class="col-sm-10"> 
 	    			<div class="form-group"><label for="product_warningStatements"><span class="field-name">Mises en garde et précautions (telles qu’elles apparaissent sur l’étiquette) (Laissez le champ vide si cela ne s'applique pas)</span></label><br>
-		   				<div id="characterRemaining"><small>Caractères restants : <span>{{2000-product.warningStatements.length}}</span></small></div>
+		   				<div id="characterRemaining"><small>Caractères restants : <span>{{2000-product.warningStatements.length-specialCharacters(product.warningStatements)}}</span></small></div>
 		    			<textarea class="form-control word-wrap hidden-print" data-msd-elastic id="product_warningStatements" name="product_warningStatements" 
 		    				        data-ng-model="product.warningStatements" data-ng-trim="false" placeholder="Mises en garde et précautions "
 		    				         rows="5" cols="150" maxlength="2000" data-ng-change="copyText(product.warningStatements, 'product_warningStatements')">
@@ -1043,11 +1043,11 @@
 							    <div class="row">
 							        <div class="col-md-8 ">				    	    		
 									     <div class="form-group">
-									     <label for="ingredient_exactlimit_{{$index}}" class="required" data-ng-if="!isDiscontinueSale() && ingredient.cNotRequired !='Y' && ingredient.allergen != 1 && (ingredient.range == null || ingredient.range == '')">
+									     <label for="ingredient_exactlimit_{{$index}}" class="required" data-ng-if="!isDiscontinueSale() && ingredient.cNotRequired !='Y' && (ingredient.range == null || ingredient.range == '')">
 										     <span class="field-name">Concentration exacte % (nombre entre 0 et 100, format : 99 ou 99.999999)</span>
 										     <strong class="required">(obligatoire)</strong>
 										 </label>
-								     	<label for="ingredient_exactlimit_{{$index}}" data-ng-if="isDiscontinueSale() || ingredient.cNotRequired =='Y' || ingredient.allergen == 1 || (ingredient.range != null && ingredient.range != '')">
+								     	<label for="ingredient_exactlimit_{{$index}}" data-ng-if="isDiscontinueSale() || ingredient.cNotRequired =='Y' || (ingredient.range != null && ingredient.range != '')">
 								     		<span class="field-name">Concentration exacte % (nombre entre 0 et 100, format : 99 ou 99.999999)</span>
 							     		</label>
 										      <input class="form-control ingredLimit_validation limit_validation" type="text" id="ingredient_exactlimit_{{$index}}" 
@@ -1069,11 +1069,11 @@
 			            	 	<div class="row">
 							   		<div class="col-md-6 ">  
 										 <div class="form-group" data-on-Model-Update="ngModelUpdate">
-											 <label for="ingredient_range_{{$index}}" class="required" data-ng-if="!isDiscontinueSale() && ingredient.cNotRequired !='Y' && ingredient.allergen != 1 && (ingredient.nominallimit == null || ingredient.nominallimit == '')">
+											 <label for="ingredient_range_{{$index}}" class="required" data-ng-if="!isDiscontinueSale() && ingredient.cNotRequired !='Y' && (ingredient.nominallimit == null || ingredient.nominallimit == '')">
 												 <span class="field-name">Code de plage</span>
 												 <strong class="required">(obligatoire)</strong>
 											 </label>
-											 <label for="ingredient_range_{{$index}}"  data-ng-if="isDiscontinueSale() || ingredient.cNotRequired =='Y' || ingredient.allergen == 1 || (ingredient.nominallimit != null && ingredient.nominallimit != '')">
+											 <label for="ingredient_range_{{$index}}"  data-ng-if="isDiscontinueSale() || ingredient.cNotRequired =='Y' || (ingredient.nominallimit != null && ingredient.nominallimit != '')">
 												 <span class="field-name">Code de plage</span>
 											 </label>
 			    							  <select class="form-control" id="ingredient_range_{{$index}}" name="ingredient_range_{{$index}}"

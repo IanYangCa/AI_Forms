@@ -250,7 +250,7 @@
 		                    You may also use this field to identify cosmetic products that are packaged together. 
 		                    In that case, you should include the name and cosmetic number of the other product(s) in the package. 	
 		                </p>
-		   				<div id="characterRemaining1"><small>Characters remaining: <span>{{750-product.productDescription.length}}</span></small></div>
+		   				<div id="characterRemaining1"><small>Characters remaining: <span>{{750-product.productDescription.length-specialCharacters(product.productDescription)}}</span></small></div>
 		    			<textarea class="form-control word-wrap hidden-print" data-msd-elastic id="product_productDescription" name="product_productDescription" 
 		    				        data-ng-model="product.productDescription" data-ng-trim="false" placeholder="Product Description"
 		    				         rows="5" cols="150" maxlength="750" data-ng-change="copyText(product.productDescription, 'product_productDescription')">
@@ -266,7 +266,7 @@
        		<div class="row">
 	   			<div class="col-sm-10"> 
 	    			<div class="form-group"><label for="product_directionsOfUse"><span class="field-name">Directions of Use (as they appear on the label)</span></label><br>
-		   				<div id="characterRemaining2"><small>Characters remaining: <span>{{2000-product.directionsOfUse.length}}</span></small></div>
+		   				<div id="characterRemaining2"><small>Characters remaining: <span>{{2000-product.directionsOfUse.length-specialCharacters(product.directionsOfUse)}}</span></small></div>
 		    			<textarea class="form-control word-wrap hidden-print" data-msd-elastic id="product_directionsOfUse" name="product_directionsOfUse" 
 		    				        data-ng-model="product.directionsOfUse" data-ng-trim="false" placeholder="Directions of Use"
 		    				         rows="5" cols="150" maxlength="2000" data-ng-change="copyText(product.directionsOfUse, 'product_directionsOfUse')">
@@ -282,7 +282,7 @@
        		<div class="row">
 	   			<div class="col-sm-10"> 
 	    			<div class="form-group"><label for="product_warningStatements"><span class="field-name">Warning/Cautionary Statements (as they appear on the label) (Leave blank if not applicable)</span></label><br>
-		   				<div id="characterRemaining"><small>Characters remaining: <span>{{2000-product.warningStatements.length}}</span></small></div>
+		   				<div id="characterRemaining"><small>Characters remaining: <span>{{2000-product.warningStatements.length-specialCharacters(product.warningStatements)}}</span></small></div>
 		    			<textarea class="form-control word-wrap hidden-print" data-msd-elastic id="product_warningStatements" name="product_warningStatements" 
 		    				        data-ng-model="product.warningStatements" data-ng-trim="false" placeholder="Warning/Cautionary Statements"
 		    				         rows="5" cols="150" maxlength="2000" data-ng-change="copyText(product.warningStatements, 'product_warningStatements')">
@@ -1013,16 +1013,16 @@
 						    <div class="row">
 						        <div class="col-md-8 ">				    	    		
 								     <div class="form-group">
-								     	<label for="ingredient_exactlimit_{{$index}}" class="required" data-ng-if="!isDiscontinueSale() && ingredient.cNotRequired !='Y' && ingredient.allergen != 1 && (ingredient.range == null || ingredient.range == '')">
+								     	<label for="ingredient_exactlimit_{{$index}}" class="required" data-ng-if="!isDiscontinueSale() && ingredient.cNotRequired !='Y' && (ingredient.range == null || ingredient.range == '')">
 								     		<span class="field-name">Exact Concentration % (number between 0 and 100, format: 99 or 99.999999)</span>
 								     		<strong class="required">(required)</strong>
 							     		</label>
-								     	<label for="ingredient_exactlimit_{{$index}}" data-ng-if="isDiscontinueSale() || ingredient.cNotRequired =='Y' || ingredient.allergen == 1 || (ingredient.range != null && ingredient.range != '')">
+								     	<label for="ingredient_exactlimit_{{$index}}" data-ng-if="isDiscontinueSale() || ingredient.cNotRequired =='Y' || (ingredient.range != null && ingredient.range != '')">
 								     		<span class="field-name">Exact Concentration % (number between 0 and 100, format: 99 or 99.999999)</span>
 							     		</label>
 									      <input class="form-control ingredLimit_validation limit_validation" type="text" id="ingredient_exactlimit_{{$index}}" 
 									      name="ingredient_exactlimit_{{$index}}" data-ng-model="ingredient.nominallimit" 
-									      data-ng-required="! showHideLabel('exact', $index) && !isDiscontinueSale() && ingredient.cNotRequired !='Y' && ingredient.allergen != 1" data-ng-readonly="showHideLabel('exact', $index)"
+									      data-ng-required="! showHideLabel('exact', $index) && !isDiscontinueSale() && ingredient.cNotRequired !='Y' " data-ng-readonly="showHideLabel('exact', $index)"
 									      data-ng-change="updateLowerUpperlimit()" placeholder="Exact Concentration %" />
 				   				     </div>
 				   				</div>
@@ -1038,17 +1038,17 @@
 		            	 	<div class="row">
 						   		<div class="col-md-6 ">  
 									 <div class="form-group" data-on-Model-Update="ngModelUpdate">
-									 	<label for="ingredient_range_{{$index}}" class="required" data-ng-if="!isDiscontinueSale() && ingredient.cNotRequired !='Y' && ingredient.allergen != 1 && (ingredient.nominallimit == null || ingredient.nominallimit == '')">
+									 	<label for="ingredient_range_{{$index}}" class="required" data-ng-if="!isDiscontinueSale() && ingredient.cNotRequired !='Y' && (ingredient.nominallimit == null || ingredient.nominallimit == '')">
 									 		<span class="field-name">Range Code</span>
 									 		<strong class="required">(required)</strong>
 								 		</label>
-									 	<label for="ingredient_range_{{$index}}" data-ng-if="isDiscontinueSale() || ingredient.cNotRequired =='Y' || ingredient.allergen == 1 || (ingredient.nominallimit != null && ingredient.nominallimit != '')">
+									 	<label for="ingredient_range_{{$index}}" data-ng-if="isDiscontinueSale() || ingredient.cNotRequired =='Y' || (ingredient.nominallimit != null && ingredient.nominallimit != '')">
 									 		<span class="field-name">Range Code</span>
 								 		</label>
 		    							  <select class="form-control" id="ingredient_range_{{$index}}" name="ingredientpoli_range_{{$index}}"
 		    							          data-ng-model="ingredient.range" data-ng-disabled="showHideLabel('range',$index)"
 		    							          data-ng-change="rangeChange(ingredient,ingredient.range)" 
-		    							          data-ng-required="(ingredient.nominallimit == null || ingredient.nominallimit == '') && !isDiscontinueSale() && ingredient.allergen != 1"
+		    							          data-ng-required="(ingredient.nominallimit == null || ingredient.nominallimit == '') && !isDiscontinueSale() "
 		    							          title="Range Code: If you select a range code from the list, the lower and upper limits will be automatically populated">
 		    							  	<option value="">Select Range Code</option>
 		    							  	<option  data-ng-repeat="obj in lstRange" data-ng-value="obj.id" data-ng-selected="obj.id == ingredient.range">{{obj.name}}</option>
