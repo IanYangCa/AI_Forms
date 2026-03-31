@@ -759,8 +759,6 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 					if(data.conditions[0].cNotRequired == "Y"){
 						$('#ingredient_exactlimit_' + index).removeAttr('required');
 						$('#ingredient_range_' + index).removeAttr('required');
-						$('#ingredient_lowerlimit_'+index).val('');
-						$('#ingredient_upperlimit_'+index).val('');
 					}
     		    }
     		});
