@@ -1259,24 +1259,6 @@
 											<h3 class="panel-title">Composition</h3>
 										</div>
 										<div class="panel-body">
-											<div class="row">
-												<div class="col-md-12">Please list all materials, substances, ingredients, impurities, stabilizing additives and stabilizing solvents in the product.</div>
-												<div class="col-md-12">&nbsp;</div>
-											</div>
-											<div class="row">
-												<div class="col-md-12">
-													<div class="form-group">
-														<label for="product_subtanceMixture_{{$parent.$index}}_{{$index}}" class="required">
-															<span class="field-name"> Is the product a substance or a mixture</span> ? <strong class="required">(required)</strong> </label>
-														<select class="form-control" id="product_subtanceMixture_{{$parent.$index}}_{{$index}}"
-															name="product_subtanceMixture_{{$parent.$index}}_{{$index}}" size="1" required
-															data-ng-model="claim.product.substanceMixture" >
-															<option value="">Select</option>
-															<option data-ng-repeat="obj in lstPrdctSubstances" value="{{obj.id}}" data-ng-selected="obj.id==ingredient.substanceMixture">{{obj.name}}</option>
-														</select>
-													</div>
-												</div>
-											</div>
 											<div class="row"><br> </div>
 											<div class="row">
 												<div class="panel panel-primary"
@@ -1443,20 +1425,6 @@
 												                              <p id="ingredient_genericChemicalNameFr_txt_{{$parent.$index}}_{{$index}}" class="visible-print">{{ingredient.genericChemicalNameFr}}</p>                              
 												                         </div>
 												                     </div>
-																</div>
-															</div>
-														</div>
-														<div class="row">
-															<div class="col-md-12">
-																<div class="form-group" data-ng-if="claim.product.substanceMixture == 724001">
-																	<label for="ingredients_ingredient_subtanceMixture_{{$parent.$index}}_{{$index}}" class="required">
-																		<span class="field-name">Is the ingredient the substance or an impurity, stabilizing solvent or stabilizing additive ? </span> <strong class="required">(required)</strong></label>
-																	<select class="form-control" id="ingredients_ingredient_subtanceMixture_{{$parent.$index}}_{{$index}}"
-																		name="ingredients_ingredient_subtanceMixture_{{$parent.$index}}_{{$index}}" size="1" required
-																		data-ng-model="ingredient.substanceMixture" >
-																		<option value="">Select</option>
-																		<option data-ng-repeat="obj in lstIngrdntSubstances" value="{{obj.id}}" data-ng-selected="obj.id==ingredient.substanceMixture">{{obj.name}}</option>
-																	</select>
 																</div>
 															</div>
 														</div>
