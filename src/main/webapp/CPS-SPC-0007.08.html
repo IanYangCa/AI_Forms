@@ -1218,6 +1218,7 @@ $(document).ready(function(){
 	var minScoreThreshold = document.getElementById("min_score_threshold");
 	if(radar_environment_name == "PROD"){
 		minScoreThreshold.type="hidden";
+		form_environnement.type = "hidden";
 	}
 	setTimeout(function() {
 		$('#hcform').validate();
