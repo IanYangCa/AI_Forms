@@ -765,6 +765,26 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 				};
 			};
 			//----------------------------END OF IMPORT/EXPORT FUNCTIONS---------------------------------------------------------------------------
+		$scope.specialCharacters = function(text){
+			if(!text){
+				return 0;
+			}
+			var specialCharacters = {
+				'&':4,
+				'<':3,
+				'>':3,
+				"'":5,
+				'"':5,
+				'/':5
+			};
+			total = 0;
+			for (const [char, count] of Object.entries(specialCharacters)) {
+			    console.log(`Character: ${char}, Value: ${count}`);
+				number = text.split(char).length - 1;
+				total += number * count;
+			}
+			return total;
+		}
 }]);
 
 function validateWhereGotPrdctContactContext(errorMessage) {

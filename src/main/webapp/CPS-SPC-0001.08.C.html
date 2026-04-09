@@ -247,14 +247,14 @@
 											aria-multiline="true" rows="5" cols="150" maxlength="2000"  aria-describedby="characterRemaining_{{$index}}">
 	                                    </textarea>
 										<div id="characterRemaining_{{$index}}" aria-hidden="true">
-											<small id="incidentDescription_alert_{{$index}}" aria-hidden="true">You have <span>{{2000-person.incidentDescription.length}}</span> characters of 2000 left</small>
-											<div  data-ng-if="(2000-person.incidentDescription.length > 497 && 2000-person.incidentDescription.length <= 500)
-																|| (2000-person.incidentDescription.length > 297 && 2000-person.incidentDescription.length <= 300)
-																|| (2000-person.incidentDescription.length > 97 && 2000-person.incidentDescription.length <= 100)
-																|| (2000-person.incidentDescription.length < 10)">
-												<div role="alert" id="incidentDescription_alert_{{$index}}_alert1" class="sr-only">you have {{2000-person.incidentDescription.length}} characters of 2000 left</div>
+											<small id="incidentDescription_alert_{{$index}}" aria-hidden="true">You have <span>{{2000-person.incidentDescription.length-specialCharacters(person.incidentDescription)}}</span> characters of 2000 left</small>
+											<div  data-ng-if="(2000-person.incidentDescription.length-specialCharacters(person.incidentDescription) > 497 && 2000-person.incidentDescription.length-specialCharacters(person.incidentDescription) <= 500)
+																|| (2000-person.incidentDescription.length-specialCharacters(person.incidentDescription) > 297 && 2000-person.incidentDescription.length-specialCharacters(person.incidentDescription) <= 300)
+																|| (2000-person.incidentDescription.length-specialCharacters(person.incidentDescription) > 97 && 2000-person.incidentDescription.length-specialCharacters(person.incidentDescription) <= 100)
+																|| (2000-person.incidentDescription.length-specialCharacters(person.incidentDescription) < 10)">
+												<div role="alert" id="incidentDescription_alert_{{$index}}_alert1" class="sr-only">you have {{2000-person.incidentDescription.length-specialCharacters(person.incidentDescription)}} characters of 2000 left</div>
 											</div>
-											<div role="alert" id="incidentDescription_alert_{{$index}}_alert2" class="sr-only" data-ng-if="person.incidentDescription.length >= 2000">you have 0 characters of 2000 left</div>
+											<div role="alert" id="incidentDescription_alert_{{$index}}_alert2" class="sr-only" data-ng-if="person.incidentDescription.length-specialCharacters(person.incidentDescription) >= 2000">you have 0 characters of 2000 left</div>
 										</div>
 									</div>
 									<div class="panel panel-default visible-print">
