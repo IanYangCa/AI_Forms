@@ -543,6 +543,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 
 		$scope.lstNatureOfComplaint_Natural_Complaint_category= [
 			{"id": "542393", "name": "Advertising issue"},
+			{"id": "741017", "name": "Biocide"},
 			{"id": "681996", "name": "Labelling issue"},
 			{"id": "681983", "name": "Manufacturing practice/process issue"},
 			{"id": "681994", "name": "Market Authorization/Notification issue"},
@@ -558,6 +559,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 
 		$scope.lstNatureOfComplaint_Natural_Complaint_categoryF= [
 			{"id": "682497", "name": "Aucune Licence d'exploitation"},
+			{"id": "741017", "name": "Biocide"},
 			{"id": "681993", "name": "Problème d'altération"},
 			{"id": "681994", "name": "Problème d'autorisation de mise sur le marché/de notification"},
 			{"id": "681995", "name": "Problème d'emballage"},
