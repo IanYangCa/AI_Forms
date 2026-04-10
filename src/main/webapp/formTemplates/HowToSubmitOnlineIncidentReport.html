@@ -17,7 +17,7 @@
 						<div data-common-submit-online></div>
 		  		    </div>
 
-                   <div class="row" data-ng-if="formIdentifierVal != 'HCE-ESC'">
+                   <div class="row" data-ng-if="formIdentifierVal != 'HCE-ESC' && !formIdentifierVal.startsWith('CPS-SPC-0003') && !formIdentifierVal.startsWith('CPS-SPC-0004')">
                             <div class="col-md-4 pull-left">
                                 <div class="form-group">
                                         <label for="form_formIdentifierDisplay"><span class="field-name">{{formIdentifierLbl}}</span></label>
