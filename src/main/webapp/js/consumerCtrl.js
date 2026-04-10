@@ -773,7 +773,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 				'&':4,
 				'<':3,
 				'>':3,
-				"'":5,
+				"'":6,
 				'"':5,
 				'/':5
 			};
