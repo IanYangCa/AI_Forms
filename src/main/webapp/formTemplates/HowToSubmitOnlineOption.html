@@ -10,7 +10,7 @@
 	              <input class="form-control" type="text" id="form_assignCaseNo" name="form_assignCaseNo" data-ng-model="form.assignCaseNo" value="" readonly="readonly">
 	       </div>
 	  </div>
-	  <div class="col-md-9">
+	  <div class="col-md-9" data-ng-if=" formIdentifierVal != 'CPS-SPC-0003.08' && formIdentifierVal != 'CPS-SPC-0004.08'">
 	     <div class="form-group">
 	         <label for="form_submissionNo"><span class="field-name">{{submissionNumberTextBox}}</span></label>
 	          <input class="form-control" type="text" id="form_submissionNo" name="form_submissionNo" data-ng-model="form.submissionNo" value="" readonly="readonly">
