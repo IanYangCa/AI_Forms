@@ -78,9 +78,7 @@ formApp.directive('checkReporterType', function() {
 	    				else if(scope.submission.lkpCaseTypeId=="548762") // Heath Products (Unfonfirmed)
 	        			{
 	    					scope.submission.lkpCaseSubtypeId="548763";
-	        			} else if(scope.submission.lkpCaseTypeId=="741017") {
-							scope.submission.lkpCaseSubtypeId="741020";
-						}
+	        			}    			
 	    			}
 					//Check if the submitter is a Government Organization - Health Canada
 					else if(scope.submitter.lkpContactContextId=="538272")
@@ -116,9 +114,7 @@ formApp.directive('checkReporterType', function() {
 	        				else if(scope.submission.lkpCaseTypeId=="548762") // Heath Products (Unfonfirmed)
 	            			{
 	        					scope.submission.lkpCaseSubtypeId="682532";
-							} else if(scope.submission.lkpCaseTypeId=="741017") {
-								scope.submission.lkpCaseSubtypeId="741036";
-							}
+	            			}    				
 	    			}
 	        		else if(scope.submitter.lkpContactContextId=="538271") // trade
         			{
@@ -153,9 +149,7 @@ formApp.directive('checkReporterType', function() {
         				else if(scope.submission.lkpCaseTypeId=="548762") // Heath Products (Unfonfirmed)
             			{
         					scope.submission.lkpCaseSubtypeId="548764";
-						} else if(scope.submission.lkpCaseTypeId=="741017") {
-								scope.submission.lkpCaseSubtypeId="741022";
-						}
+            			}
 	    			}
 					//Check if the submitter is a Government Organization - Other
 					else if(scope.submitter.lkpContactContextId=="667951")
@@ -191,9 +185,7 @@ formApp.directive('checkReporterType', function() {
 	        				else if(scope.submission.lkpCaseTypeId=="548762") // Heath Products (Unfonfirmed)
 	            			{
 	        					scope.submission.lkpCaseSubtypeId="682531";
-							} else if(scope.submission.lkpCaseTypeId=="741017") {
-									scope.submission.lkpCaseSubtypeId="741035";
-							}
+	            			}    				
 	    				}
 						// Health Care Provider
 	        		else 
@@ -229,9 +221,7 @@ formApp.directive('checkReporterType', function() {
 	        				else if(scope.submission.lkpCaseTypeId=="548762") // Heath Products (Unfonfirmed)
 	            			{
 	        					scope.submission.lkpCaseSubtypeId="682530";
-							} else if(scope.submission.lkpCaseTypeId=="741017") {
-									scope.submission.lkpCaseSubtypeId="741021";
-							}
+	            			}
 	    			}
 	
 					
