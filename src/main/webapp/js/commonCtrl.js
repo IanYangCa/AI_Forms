@@ -1312,9 +1312,16 @@ angular.module('commonCtrl').directive('commonMessageDisplay', function() {
 	restrict: 'A',
 	controller: function($scope, commonCtrlLabels,commonCtrlMessages,commonCtrlArrays,commonCtrlDropDownListValues) 
 		{
-		$scope.formEnvironment =radar_environment_name; 
+		$scope.formEnvironment = radar_environment_name; 
 		//Hide the top corner yellow box only for production environment
-		document.getElementById('form_environnement').textContent;
+		if($scope.formEnvironment=="PROD")
+		{
+			document.getElementById('form_environnement').type = "hidden";
+		}
+		else
+		{
+			document.getElementById('form_environnement').type = "text";
+		}		
 	
 		//Change the language switching link to add prefix for the french version of the site 
 		//Only pages those pages with a language switching link pointing to a french form will have the prefix added.
