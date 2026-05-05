@@ -482,14 +482,14 @@ angular.module('commonCtrl').directive('setTextEnq', function (commonCtrlMessage
 			}
 			else if(language=="fr")
 			{
-				$scope.formTitle="Formulaire d'enquête";
-				$scope.submitTitleInsertVal="Comment soumettre votre formulaire d'enquête - Section 5";
+				$scope.formTitle="Formulaire d'requête";
+				$scope.submitTitleInsertVal="Comment soumettre votre formulaire d'requête - Section 5";
 				$scope.sectionNumber="- Section 5";
-				$scope.uploadSideBtnMsg="Formulaire d'enquête";
-				$scope.howToViewFormHeader="Consulter ou modifier un formulaire d'enquête";
+				$scope.uploadSideBtnMsg="Formulaire d'requête";
+				$scope.howToViewFormHeader="Consulter ou modifier un formulaire d'requête";
 				$scope.howToSaveFormHeader="Sauvegarder les renseignements de votre demande d'information";
-				$scope.saveViewMainTitle1="Comment sauvegarder votre formulaire d'enquête - Section 6";
-				$scope.saveViewMainTitle2="Comment consulter ou modifier un formulaire d'enquête - Section 7";
+				$scope.saveViewMainTitle1="Comment sauvegarder votre formulaire d'requête - Section 6";
+				$scope.saveViewMainTitle2="Comment consulter ou modifier un formulaire d'requête - Section 7";
 				$scope.howToViewFormMsg1='À partir d\'un formulaire vierge de la page Web (tapez F5 ou Actualiser pour vider le formulaire et rafraîchir la page).';
 				$scope.howToViewFormMsg7=' Assurez-vous que le formulaire en ligne soit vide (ne contienne pas de renseignements d\'un autre formulaire pour soumettre des documents additionnels) AVANT de télécharger les renseignements.';
 				$scope.howToViewFormMsg8=' Pour permettre à d\'autre de consulter ou modifier le contenu de votre formulaire pour soumettre des documents additionnels, ils doivent d\'abord trouver le formulaire en ligne sur le site Web de Santé Canada, puis le visionnez dans leur navigateur, et enfin télécharger le fichier que vous leur avez fait parvenir.';
@@ -4049,7 +4049,7 @@ var formList = {
 	'HCT-TSC-0001.08':{ 'compatibleForm':'HCT-TSC-0002.08', 'formName':'Transport Form for Submitting Additional Documents to Health Canada', 'lang':'en'}, 
 	'HCT-TSC-0002.08':{ 'compatibleForm':'HCT-TSC-0001.08', 'formName':'Formulaire pour soumettre des documents additionnels à Santé Canada', 'lang':'fr'}, 
 	'HCE-ESC-0001.08':{ 'compatibleForm':'HCE-ESC-0002.08', 'formName':'Enquiry Form', 'lang':'en'}, 
-	'HCE-ESC-0002.08':{ 'compatibleForm':'HCE-ESC-0001.08', 'formName':'Formulaire d\'enquête', 'lang':'fr'}, 
+	'HCE-ESC-0002.08':{ 'compatibleForm':'HCE-ESC-0001.08', 'formName':'Formulaire d\'requête', 'lang':'fr'}, 
 	'HPP-PPD-0001.08':{ 'compatibleForm':'HPP-PPD-0002.08', 'formName':'Claim for Exemption under the Hazardous Materials Information Review Act - Application Form', 'lang':'en'}, 
 	'HPP-PPD-0002.08':{ 'compatibleForm':'HPP-PPD-0001.08', 'formName':'Demande de dérogation en vertu de la Loi sur le contrôle des renseignements relatifs aux matières dangereuses - Formulaire de demande', 'lang':'fr'},
 	'MD-IM-0001.08':{ 'compatibleForm':'MD-IM-0002.08', 'formName':'Medical Device Incident Report Form', 'lang':'en'}, 
