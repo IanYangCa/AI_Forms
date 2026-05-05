@@ -78,7 +78,7 @@ formApp.directive('checkReporterType', function() {
 	    				else if(scope.submission.lkpCaseTypeId=="548762") // Heath Products (Unfonfirmed)
 	        			{
 	    					scope.submission.lkpCaseSubtypeId="548763";
-	        			} else if(scope.submission.lkpCaseTypeId=="741017") 
+	        			} else if(scope.submission.lkpCaseTypeId=="741017") {
 							scope.submission.lkpCaseSubtypeId="741020";
 						}
 	    			}
@@ -233,9 +233,7 @@ formApp.directive('checkReporterType', function() {
 									scope.submission.lkpCaseSubtypeId="741021";
 							}
 	    			}
-	
-					
-	    		}
+	}
 
 	    	});
 	    }
