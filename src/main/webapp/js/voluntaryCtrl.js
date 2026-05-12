@@ -645,16 +645,16 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 
 		
 		/* Drug Human/Animal - Referral 542393 : Advertising issue */
-			
 		$scope.lstNatureOfComplaint_Drug_542393_Referral= [
-			{"id": "705002", "name": "Advertising suggests unapproved recommended use"},
+			{"id": "542393", "name": "Advertising"},
 			{"id": "682452", "name": "Direct To Consumer Advertising in accordance with the Terms of Market Authorization (Prescription Drug)"},
 			{"id": "682451", "name": "Direct To Consumer Advertising outside the Terms of Market Authorization (Prescription Drug)"},
-			{"id": "682453", "name": "Non Schedule A.1 claim outside the Terms of Market Authorization (except licensed prescription drug)"},
-			{"id": "682450", "name": "Ongoing advertising non-compliance"},
-			{"id": "682454", "name": "Schedule A.1 claim for all products except licensed prescription drug"},
-			{"id": "682455", "name": "Use Of Health Canada/Government logos and branding/graphics"}
+			{"id": "682453", "name": "Non Schedule A.1 claim outside TMA except for Pr drug"},
+			{"id": "682450", "name": "Advertising non-compliance referred from MHPD for escalation"},
+			{"id": "682454", "name": "Schedule A.1 claim for all products except licensed Pr drug"},
+			{"id": "682455", "name": "Use of HC/Government imaging/Approved by Health Canada"}
 		];
+			
 
 		$scope.lstNatureOfComplaint_Drug_542393_ReferralF= [
 			{"id": "682454", "name": "Allégation de l'annexe A.1 pour tous les produits, à l'exception des médicaments sur ordonnance homologués"},
@@ -751,36 +751,36 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 			
 		$scope.lstNatureOfComplaint_HPC_681996_Referral= [
 			{"id": "682118", "name": "Absence of DIN/NPN/DIN-HM"},
-			{"id": "682117", "name": "Absence of information to allow for traceability (Lot#, Company contact information)"},
+			{"id": "682117", "name": "Absence of info to allow for traceability (lot, resp party)"},
 			{"id": "682114", "name": "Incorrect dose instruction (EN and/or FR)"},
-			{"id": "682116", "name": "Label claim (not Schedule A.1) outside TMA (including on any inserts)"},
+			{"id": "682116", "name": "Non Schedule A.1 claim outside TMA (including on inserts)"},
 			{"id": "682125", "name": "Label mix-up"},
 			{"id": "682123", "name": "Label only in FR or EN (includes label not in FR and EN)"},
-			{"id": "682121", "name": "Label readability issue (e.g. issues with font, color, print etc)"},
+			{"id": "682121", "name": "Technical labelling error"},
 			{"id": "682113", "name": "Missing risk statement (EN and/or FR)"},
-			{"id": "682124", "name": "Other labelling issue"},
-			{"id": "682122", "name": "Plain language labelling (PLL) issue"},
-			{"id": "682112", "name": "Priority allergen not declared in label"},
-			{"id": "682115", "name": "Schedule A.1 label claim (including on any inserts)"},
-			{"id": "682119", "name": "Unlabelled active ingredient (Drug/Natural Health Product)"},
-			{"id": "682120", "name": "Unlabelled excipient"}
+			{"id": "682124", "name": "Other labelling"},
+			{"id": "682122", "name": "Plain language labelling (PLL)"},
+			{"id": "682112", "name": "Priority allergen not labelled but part of MA"},
+			{"id": "682115", "name": "Schedule A.1 claim (including on inserts)"},
+			{"id": "682119", "name": "Unlabelled active (drug/NHP/Biocide) ingredient part of MA"},
+			{"id": "682120", "name": "Unlabelled excipient part of MA"}
 		];
 
 		$scope.lstNatureOfComplaint_HPC_681996_ReferralF= [
-			{"id": "682117", "name": "Absence d’information permettant la traçabilité (lot, coordonnées de l'entreprise)"},
-			{"id": "682118", "name": "Absence de DIN/NPN/DIN-HM"},
+			{"id": "682117", "name": "Absence du numéro de lot ou la date d'expiration"},
+			{"id": "682118", "name": "Absence de DIN/NPN/DIN-HM/BIN"},
 			{"id": "682113", "name": "Absence de l’énoncé des risques (en anglais ou en français)"},
-			{"id": "682116", "name": "Allégation non visée à l’annexe A.1 à l’extérieur de l’ATMM (y compris sur la notice du produit)"},
-			{"id": "682115", "name": "Allégation visée à l’annexe A.1 (y compris sur la notice du produit)"},
-			{"id": "682112", "name": "Allergène prioritaire non déclaré sur l'étiquette"},
-			{"id": "682124", "name": "Autre problème d'étiquetage"},
+			{"id": "682116", "name": "Allégation non visée à l’annexe A.1 à l’extérieur de l’ATMM (y compris sur les encarts)"},
+			{"id": "682115", "name": "Allégation visée à l’annexe A.1 (y compris sur les encarts)"},
+			{"id": "682112", "name": "Allergène prioritaire non étiqueté, mais faisant partie de l’AMM"},
+			{"id": "682124", "name": "Autres questions relatives à l’étiquetage"},
 			{"id": "682123", "name": "Étiquette seulement en français ou en anglais (comprend l’étiquette qui n’est ni en français ni en anglais)"},
-			{"id": "682120", "name": "Excipient non indiqué sur l'étiquette"},
-			{"id": "682119", "name": "Ingrédient actif non indiqué sur l'étiquette  (médicament/produit de santé naturel)"},
+			{"id": "682120", "name": "Excipient faisant partie de l’AMM absent de l’étiquette"},
+			{"id": "682119", "name": "Ingrédient actif (médicament/PSN/biocide) faisant partie de l’AMM absent de l’étiquette"},
 			{"id": "682114", "name": "Instruction posologique incorrecte (en anglais ou en français)"},
 			{"id": "682125", "name": "Mélange d’étiquettes"},
-			{"id": "682122", "name": "Problème d'étiquetage en langage clair (ELC)"},
-			{"id": "682121", "name": "Problème de lisibilité des étiquettes (par exemple, problèmes de police, de couleur, d'impression, etc.)"}
+			{"id": "682122", "name": "Étiquetage en langage clair (ELC)"},
+			{"id": "682121", "name": "Erreur technique d’étiquetage"}
 		];
 		
 		
@@ -791,15 +791,15 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 			
 		$scope.lstNatureOfComplaint_HPC_681996_Complaint= [
 			{"id": "682118", "name": "Absence of DIN/NPN/DIN-HM"},
-			{"id": "682117", "name": "Absence of information to allow for traceability (Lot#, Company contact information)"},
+			{"id": "682117", "name": "Absence of info to allow for traceability (lot, resp party)"},
 			{"id": "682114", "name": "Incorrect dose instruction (EN and/or FR)"},
 			{"id": "682125", "name": "Label mix-up"},
 			{"id": "682123", "name": "Label only in FR or EN (includes label not in FR and EN)"},
-			{"id": "682121", "name": "Label readability issue (e.g. issues with font, color, print etc)"},
-			{"id": "681996", "name": "Label suggests unapproved recommended use"},
+			{"id": "682121", "name": "Technical labelling error"},
 			{"id": "682113", "name": "Missing risk statement (EN and/or FR)"},
-			{"id": "682124", "name": "Other labelling issue"},
-			{"id": "682112", "name": "Priority allergen not declared in label"}
+			{"id": "682124", "name": "Other labelling"},
+			{"id": "682112", "name": "Priority allergen not labelled but part of MA"},
+			{"id": "681996", "name": "Labelling"},
 		];
 				
 		$scope.lstNatureOfComplaint_HPC_681996_ComplaintF= [
@@ -810,7 +810,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 			{"id": "682124", "name": "Autre problème d'étiquetage"},
 			{"id": "682123", "name": "Étiquette seulement en français ou en anglais (comprend l’étiquette qui n’est ni en français ni en anglais)"},
 			{"id": "682114", "name": "Instruction posologique incorrecte (en anglais ou en français)"},
-			{"id": "681996", "name": "L'étiquette suggère une utilisation recommendée non approuvée"},
+			{"id": "681996", "name": "Étiquetage"},
 			{"id": "682125", "name": "Mélange d’étiquettes"},
 			{"id": "682121", "name": "Problème de lisibilité des étiquettes (par exemple, problèmes de police, de couleur, d'impression, etc.)"}
 		];
@@ -834,6 +834,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 		/* Drug Human / Drug Animal - Referral 681994 : Market Authorization/Notification issue */
 			
 		$scope.lstNatureOfComplaint_Drug_681994_Referral= [
+			{"id": "741008", "name": "Issue with BIN"},
 			{"id": "682128", "name": "Issue with DIN"},
 			{"id": "682127", "name": "No market authorization for prescription drug"},
 			{"id": "682126", "name": "Product not authorized/notified"}
@@ -842,6 +843,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 		$scope.lstNatureOfComplaint_Drug_681994_ReferralF= [
 			{"id": "682126", "name": "Médicament en vente libre, produit de santé naturel ou produit de santé vétérinaire non autorisé/notifié"},
 			{"id": "682127", "name": "Médicament sur ordonnance non autorisé"},
+			{"id": "741008", "name": "Problème avec le BIN"},
 			{"id": "682128", "name": "Problème avec le DIN"}
 		];
 
@@ -930,21 +932,23 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 			
 		$scope.lstNatureOfComplaint_Drug_681995= [
 			{"id": "682150", "name": "Absence of security seal (over the counter drug)"},
+			{"id": "682151", "name": "Absence of security seal"},
 			{"id": "682152", "name": "Absent/Ineffective child resistant packaging"},
-			{"id": "682149", "name": "Breach of sterility due to packaging issue"},
 			{"id": "682154", "name": "Drug packaged in food/beverage packaging"},
-			{"id": "682153", "name": "Incorrect quantity/volume in package"},
-			{"id": "682155", "name": "Other packaging issue"}
+			{"id": "682149", "name": "Lack of sterility (related to packaging)"},
+			{"id": "682153", "name": "Incorrect quantity/volume"},
+			{"id": "682155", "name": "Other packaging"}
 		];
 
 
 		$scope.lstNatureOfComplaint_Drug_681995F= [
-			{"id": "682150", "name": "Absence de sceau de sécurité (médicament en vente libre)"},
+			{"id": "682151", "name": "Absence de sceau de sécurité"},
+			{"id": "682150", "name": "Absence de sceau de sécurité pour les médicaments en VL"},
 			{"id": "682152", "name": "Absence ou inefficacité de l’emballage protège-enfants"},
-			{"id": "682149", "name": "Atteinte à la stérilité due à un problème d'emballage"},
-			{"id": "682155", "name": "Autre problème d'emballage"},
-			{"id": "682154", "name": "Emballé dans des emballages pour aliments/boissons"},
-			{"id": "682153", "name": "Quantité/volume incorrect dans l'emballage"}
+			{"id": "682155", "name": "Autres emballages"},
+			{"id": "682154", "name": "Contenants pour boissons et aliments"},
+			{"id": "682149", "name": "Défaut de stérilité (lié à l’emballage)"},
+			{"id": "682153", "name": "Quantité/volume incorrect"}
 		];
 				
 
@@ -992,37 +996,43 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 		/* Drug Human / Drug Animal - Referral 542395 : Product quality issue */
 			
 		$scope.lstNatureOfComplaint_Drug_542395_Referral= [
+			{"id": "682475", "name": "Altered product aspect (odour, taste, size, colour etc.)"},
+			{"id": "542412", "name": "Contaminated"},
+			{"id": "682484", "name": "Counterfeit"},
 			{"id": "682482", "name": "Device malfunction in non-prescription (over the counter) drug, natural health product or notified veterinary product"},
 			{"id": "682481", "name": "Device malfunction in prescription drug (e.g. defective pre-filled syringe, inhaler etc)"},
+			{"id": "569853", "name": "Distribution of samples"},
+			{"id": "682485", "name": "Falsified info"},
 			{"id": "682471", "name": "Issue with method/validation procedures"},
 			{"id": "682476", "name": "Lack of efficacy"},
-			{"id": "682460", "name": "Liquid product contains particles"},
+			{"id": "682473", "name": "Lacking/Incomplete product specifications/testing"},
 			{"id": "682480", "name": "Missing/chipped/broken tablet (over the counter drug and natural health product not in original packaging and/or not time-release)"},
 			{"id": "682478", "name": "Missing/chipped/broken tablet (prescription drug in original packaging)"},
 			{"id": "682479", "name": "Missing/chipped/broken tablet (time release over the counter drug in original packaging)"},
-			{"id": "682469", "name": "Other product quality issue"},
+			{"id": "682460", "name": "Particulate matter in a solution"},
 			{"id": "682461", "name": "Product contains undeclared allergens"},
-			{"id": "682457", "name": "Product contains undeclared drug(s)"},
 			{"id": "542415", "name": "Product contains undeclared non-medicinal ingredient"},
-			{"id": "542412", "name": "Product is contaminated (e.g. microbiological, chemical, foreign matter, heavy metal and others)"},
-			{"id": "682465", "name": "Product is out of specification"},
-			{"id": "682473", "name": "Product specifications and/or testing is absent or incomplete"},
+			{"id": "682465", "name": "Out of spec (OOS)"},
+			{"id": "682469", "name": "Other product quality"},
 			{"id": "682474", "name": "Product stored outside of acceptable temperature"},
-			{"id": "682477", "name": "Product too effective"},
+			{"id": "741007", "name": 'Sale of Biocide with "Suspended" or "Revoked" status'},
+			{"id": "682487", "name": "Sale of expired product at retail (final point of sale)"},
+			{"id": "682488", "name": "Sale of expired product within distribution chain"},
 			{"id": "682483", "name": "Sampling non-responder"},
 			{"id": "682458", "name": "Sterile product is contaminated (e.g. microbiological)"},
-			{"id": "682475", "name": "Unusual product odour, taste, colour, size or other aspect"}
+			{"id": "682477", "name": "Too effective"},
+			{"id": "682457", "name": "Undeclared active (drug/NHP/biocide) ingredient"}
 		];
 
 		$scope.lstNatureOfComplaint_Drug_542395_ReferralF= [
-			{"id": "682469", "name": "Autre problème de qualité du produit"},
+			{"id": "682469", "name": "Autre qualité du produit"},
 			{"id": "682482", "name": "Dispositif défectueux avec un médicament en vente libre, un produit de santé naturel ou un produit de santé vétérinaire"},
 			{"id": "682481", "name": "Dispositif défectueux avec un médicament sur ordonnance (par exemple, seringue préremplie, inhalateur défectueux, etc.)"},
-			{"id": "682475", "name": "L'Odeur, goût, couleur, taille ou autres aspects inhabituels du produit"},
+			{"id": "682475", "name": "Aspect modifié du produit (odeur, goût, taille, couleur, etc.)"},
 			{"id": "682461", "name": "Le produit contient des allergènes non déclarés"},
-			{"id": "682457", "name": "Le produit contient des médicaments non déclarés"},
+			{"id": "682457", "name": "Ingrédient actif non déclaré (médicament/PSN/biocide)"},
 			{"id": "542415", "name": "Le produit contient un ingrédient non médicinal non déclaré"},
-			{"id": "682473", "name": "Les spécifications et/ou les méthodes d'analyses du produit sont absents ou incomplets"},
+			{"id": "682473", "name": "Les spécifications ou essais sur les produits sont manquants ou incomplets."},
 			{"id": "682476", "name": "Manque d’efficacité"},
 			{"id": "682479", "name": "Médicament en vente libre ébréché/brisé/manquant dans son emballage d'origine"},
 			{"id": "682480", "name": "Médicament en vente libre, produit de santé naturel ou produit de santé vétérinaire ébréché, brisé ou manquant, qui n'est pas dans son emballage d'origine et/ou qui n'est pas à libération prolongée."},
@@ -1031,10 +1041,11 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 			{"id": "682471", "name": "Problème avec la méthode ou les procédures de validation"},
 			{"id": "682458", "name": "Produit  stérile  contaminé (par exemple microbiologique)"},
 			{"id": "682474", "name": "Produit conservé en dehors de la température acceptable"},
-			{"id": "542412", "name": "Produit contaminé (par exemple microbiologique, chimique, corps étranger, métaux lourds et autres)"},
-			{"id": "682460", "name": "Produit en forme liquide contient des particules"},
-			{"id": "682465", "name": "Produit non conforme aux spécifications"},
-			{"id": "682477", "name": "Produit trop efficace"}
+			{"id": "542412", "name": "Contaminé"},
+			{"id": "682460", "name": "Particules fines dans une solution"},
+			{"id": "682465", "name": "Non conforme aux spécifications (NCS)"},
+			{"id": "682477", "name": "Trop efficace"}
+
 		];
 
 
@@ -1043,6 +1054,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 		/* Drug Human / Drug Animal - Complaint 542395 : Product quality issue */
 			
 		$scope.lstNatureOfComplaint_Drug_542395_Complaint= [
+			{"id": "682470", "name": "Deficiency in test method validation/procedure *(non-HC Lab)"},
 			{"id": "682470", "name": "Deficiency in testing methods/validation procedures"},
 			{"id": "682482", "name": "Device malfunction in non-prescription (over the counter) drug, natural health product or notified veterinary product"},
 			{"id": "682481", "name": "Device malfunction in prescription drug (e.g. defective pre-filled syringe, inhaler etc)"},
@@ -1056,16 +1068,18 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 			{"id": "542415", "name": "Product contains undeclared non-medicinal ingredient"},
 			{"id": "542412", "name": "Product is contaminated (e.g. microbiological, chemical, foreign matter, heavy metal and others)"},
 			{"id": "682465", "name": "Product is out of specification"},
-			{"id": "682473", "name": "Product specifications and/or testing is absent or incomplete"},
+			{"id": "682473", "name": "Lacking/Incomplete product specifications/testing"},
 			{"id": "682474", "name": "Product stored outside of acceptable temperature"},
 			{"id": "682477", "name": "Product too effective"},
 			{"id": "682458", "name": "Sterile product is contaminated (e.g. microbiological)"},
-			{"id": "682475", "name": "Unusual product odour, taste, colour, size or other aspect"}
+			{"id": "682475", "name": "Altered product aspect (odour, taste, size, colour etc.)"}
+			
 		];
 				
 		$scope.lstNatureOfComplaint_Drug_542395_ComplaintF= [
 			{"id": "682469", "name": "Autre problème de qualité du produit"},
 			{"id": "682470", "name": "Déficience dans la validation/ procédure de la méthode d’analyse"},
+			{"id": "682470", "name": "Déficience dans la validation/la procédure de la méthode d’essai *(autre que dans un laboratoire de Santé Canada)"},
 			{"id": "682482", "name": "Dispositif défectueux avec un médicament en vente libre, un produit de santé naturel ou un produit de santé vétérinaire"},
 			{"id": "682481", "name": "Dispositif défectueux avec un médicament sur ordonnance (par exemple, seringue préremplie, inhalateur défectueux, etc.)"},
 			{"id": "682475", "name": "L'Odeur, goût, couleur, taille ou autres aspects inhabituels du produit"},
@@ -1082,6 +1096,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 			{"id": "682460", "name": "Produit en forme liquide contient des particules"},
 			{"id": "682465", "name": "Produit non conforme aux spécifications"},
 			{"id": "682477", "name": "Produit trop efficace"}
+
 		];
 
 
@@ -1099,12 +1114,12 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 			{"id": "542415", "name": "Product contains undeclared non-medicinal ingredient"},
 			{"id": "542412", "name": "Product is contaminated (e.g. microbiological, chemical, foreign matter, heavy metal and others)"},
 			{"id": "682465", "name": "Product is out of specification"},
-			{"id": "682473", "name": "Product specifications and/or testing is absent or incomplete"},
+			{"id": "682473", "name": "Lacking/Incomplete product specifications/testing"},
 			{"id": "682474", "name": "Product stored outside of acceptable temperature"},
 			{"id": "682477", "name": "Product too effective"},
 			{"id": "682483", "name": "Sampling non-responder"},
 			{"id": "682458", "name": "Sterile product is contaminated (e.g. microbiological)"},
-			{"id": "682475", "name": "Unusual product odour, taste, colour, size or other aspect"}
+			{"id": "682475", "name": "Altered product aspect (odour, taste, size, colour etc.)"}
 		];
 				
 		$scope.lstNatureOfComplaint_HPC_542395_ReferralF= [
@@ -1142,11 +1157,11 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 			{"id": "542415", "name": "Product contains undeclared non-medicinal ingredient"},
 			{"id": "542412", "name": "Product is contaminated (e.g. microbiological, chemical, foreign matter, heavy metal and others)"},
 			{"id": "682465", "name": "Product is out of specification"},
-			{"id": "682473", "name": "Product specifications and/or testing is absent or incomplete"},
+			{"id": "682473", "name": "Lacking/Incomplete product specifications/testing"},
 			{"id": "682474", "name": "Product stored outside of acceptable temperature"},
 			{"id": "682477", "name": "Product too effective"},
 			{"id": "682458", "name": "Sterile product is contaminated (e.g. microbiological)"},
-			{"id": "682475", "name": "Unusual product odour, taste, colour, size or other aspect"}
+			{"id": "682475", "name": "Altered product aspect (odour, taste, size, colour etc.)"}
 		];
 				
 		$scope.lstNatureOfComplaint_HPC_542395_ComplaintF= [
@@ -1158,11 +1173,11 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 			{"id": "542415", "name": "Le produit contient un ingrédient non médicinal non déclaré"},
 			{"id": "682473", "name": "Les spécifications et/ou les méthodes d'analyses du produit sont absents ou incomplets"},
 			{"id": "682480", "name": "Médicament en vente libre, produit de santé naturel ou produit de santé vétérinaire ébréché, brisé ou manquant, qui n'est pas dans son emballage d'origine et/ou qui n'est pas à libération prolongée."},
-			{"id": "682458", "name": "Produit  stérile  contaminé (par exemple microbiologique)"},
+			{"id": "682460", "name": "Produit en forme liquide contient des particules"},
 			{"id": "682474", "name": "Produit conservé en dehors de la température acceptable"},
 			{"id": "542412", "name": "Produit contaminé (par exemple microbiologique, chimique, corps étranger, métaux lourds et autres)"},
-			{"id": "682460", "name": "Produit en forme liquide contient des particules"},
 			{"id": "682465", "name": "Produit non conforme aux spécifications"},
+			{"id": "682458", "name": "Produit stérile  contaminé (par exemple microbiologique)"},
 			{"id": "682477", "name": "Produit trop efficace"}
 		];
 				
@@ -1171,17 +1186,18 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 		/* Drug Human / Drug Animal - Referral 569852 : Sale/Distribution issue */
 			
 		$scope.lstNatureOfComplaint_Drug_569852_Referral= [
-			{"id": "682484", "name": "Counterfeit product"},
-			{"id": "569853", "name": "Distribution of samples (drug, natural health product or notified veterinary product)"},
-			{"id": "682485", "name": "Falsified information (e.g. report/data manipulation , document falsification)"},
+			{"id": "682484", "name": "Counterfeit"},
+			{"id": "569853", "name": "Distribution of samples"},
+			{"id": "682485", "name": "Falsified info"},
 			{"id": "682486", "name": "Restricted ingredients (C.01.036(1) - C.01.040.1)"},
+			{"id": "741007", "name": 'Sale of Biocide with "Suspended" or "Revoked" status'},
 			{"id": "682495", "name": 'Sale of drug with DPD status "approved" or "dormant"'},
 			{"id": "682494", "name": 'Sale of drug with DPD status "restricted access"'},
-			{"id": "682487", "name": "Sale of expired product at retail (store or online)"},
-			{"id": "682488", "name": "Sale of expired product by the manufacturer, distributor, supplier etc"},
-			{"id": "682489", "name": "Sale of prescription drug without prescription"},
-			{"id": "569852", "name": "Sale of recalled product"}
-		];
+			{"id": "682487", "name": "Sale of expired product at retail (final point of sale)"},
+			{"id": "682488", "name": "Sale of expired product within distribution chain"},
+			{"id": "682489", "name": "Sale of prescription drugs without prescription/not entitled"},
+			{"id": "569852", "name": "Sale/Distribution"}
+			];
 				
 		$scope.lstNatureOfComplaint_Drug_569852_ReferralF= [
 			{"id": "569853", "name": "Distribution d'échantillons (médicament, produit de santé naturel ou produit vétérinaire déclaré)"},
@@ -1305,11 +1321,11 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 		/* Drug Human / Drug Animal /Natural Health Product / Veterinary Health Products / Unknown - Referral / Complaint 681993 : Tampering issue */
 			
 		$scope.lstNatureOfComplaint_HPC_681993= [
-			{"id": "682513", "name": "Product has been tampered with"}
+			{"id": "682513", "name": "Tampering"}
 		];
 
 		$scope.lstNatureOfComplaint_HPC_681993F= [
-			{"id": "682513", "name": "Le produit a été altéré"}
+			{"id": "682513", "name": "Altération/Sabotage"}
 		];
 
 							
@@ -1319,6 +1335,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
     
      $scope.lstProductType= [     
         {"id": "543759", "name": "Blood and Blood Components"},  
+		{"id": "741017", "name": "Biocide"},
         {"id": "543760", "name": "Cells, Tissues and Organs"},
         {"id": "541051", "name": "Clinical Trial Health Product"},
         {"id": "536068", "name": "Drugs (Animal use)"},
@@ -1330,6 +1347,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
                                                                           
      $scope.lstProductTypeF= [
         {"id": "543759", "name": "Sang et les composants sanguins"},     
+		{"id": "741017", "name": "Biocide"},
 	    {"id": "543760", "name": "Cellules, tissus et organes"},
 	    {"id": "541051", "name": "Étude d'essais cliniques pour les produits de santé"},	     
         {"id": "536068", "name": "Médicaments (à usage animal)"},
