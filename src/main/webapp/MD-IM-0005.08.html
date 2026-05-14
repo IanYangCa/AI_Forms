@@ -461,6 +461,16 @@ Natural health products; Blood; Blood products; Semen; Tissue; Organs; Veterinar
 										</select>
 									</div>
 	
+									<!-- Clinical Trial Health Product : 741017  -->
+									<div data-ng-if="submission.lkpCaseTypeId==741017 ">
+										<select class="form-control" id="incident_lkpNatureOfComplaintId" name="incident_lkpNatureOfComplaintId" 
+											data-ng-model="incident.lkpNatureOfComplaintId" required>
+											<option value="">Select Nature of Complaint</option>
+											<option data-ng-repeat="obj in lstNatureOfComplaint_HPC_741017"
+												value="{{obj.id}}" data-ng-selected="obj.id == incident.lkpNatureOfComplaintId">{{obj.name}}</option>
+										</select>
+									</div>
+
 									<!--  Multi Level Nature of Complaints -->
 									
 									<!--  First Level -->

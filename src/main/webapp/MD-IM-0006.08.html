@@ -128,14 +128,14 @@ Produits de santé naturels; Sang; Produits sanguins; Semence; Tissus; Organes; 
 										name="submitter_lkpContactContextId" data-ng-show="submission.lkpCaseTypeId != 548762"
 										data-ng-model="submitter.lkpContactContextId" data-ng-change="resetAllNatureOfComplaint();"
 										data-check-reporter-type required>
-                    <option value="">Sélectionnez qui vous êtes</option>
+                    					<option value="">Sélectionnez qui vous êtes</option>
 										<option data-ng-repeat="reporterType in lstReporterTypesF" value="{{reporterType.id}}" data-ng-selected="{{reporterType.id==submitter.lkpContactContextId}}">{{reporterType.name}}</option>
 									</select>
 									<select class="form-control" id="submitter_lkpContactContextId"
 										name="submitter_lkpContactContextId" data-ng-show="submission.lkpCaseTypeId == 548762"
 										data-ng-model="submitter.lkpContactContextId" data-ng-change="resetAllNatureOfComplaint();"
 										data-check-reporter-type required>
-                    <option value="">Sélectionnez qui vous êtes</option>
+                    					<option value="">Sélectionnez qui vous êtes</option>
 										<option data-ng-repeat="reporterType in lstReporterUnknownTypesF" value="{{reporterType.id}}"data-ng-selected="{{reporterType.id==submitter.lkpContactContextId}}">{{reporterType.name}}</option>
 									</select>
 							</div>
@@ -477,6 +477,17 @@ Produits de santé naturels; Sang; Produits sanguins; Semence; Tissus; Organes; 
 												value="{{obj.id}}" data-ng-selected="obj.id == incident.lkpNatureOfComplaintId">{{obj.name}}</option>
 										</select>
 									</div>
+	
+									<!-- Clinical Trial Health Product : 741017  -->
+									<div data-ng-if="submission.lkpCaseTypeId==741017 ">
+										<select class="form-control" id="incident_lkpNatureOfComplaintId" name="incident_lkpNatureOfComplaintId" 
+											data-ng-model="incident.lkpNatureOfComplaintId" required>
+											<option value="">Sélectionnez la nature de la plainte</option>
+											<option data-ng-repeat="obj in lstNatureOfComplaint_HPC_741017F"
+												value="{{obj.id}}" data-ng-selected="obj.id == incident.lkpNatureOfComplaintId">{{obj.name}}</option>
+										</select>
+									</div>
+
 	
 									<!--  Multi Level Nature of Complaints -->
 									

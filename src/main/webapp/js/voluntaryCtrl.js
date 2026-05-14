@@ -551,7 +551,6 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 
 		$scope.lstNatureOfComplaint_Natural_Complaint_category= [
 			{"id": "542393", "name": "Advertising issue"},
-			{"id": "741017", "name": "Biocide"},
 			{"id": "681996", "name": "Labelling issue"},
 			{"id": "681983", "name": "Manufacturing practice/process issue"},
 			{"id": "681994", "name": "Market Authorization/Notification issue"},
@@ -567,7 +566,6 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 
 		$scope.lstNatureOfComplaint_Natural_Complaint_categoryF= [
 			{"id": "682497", "name": "Aucune Licence d'exploitation"},
-			{"id": "741017", "name": "Biocide"},
 			{"id": "681993", "name": "Problème d'altération"},
 			{"id": "681994", "name": "Problème d'autorisation de mise sur le marché/de notification"},
 			{"id": "681995", "name": "Problème d'emballage"},
@@ -1044,7 +1042,8 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 			{"id": "542412", "name": "Contaminé"},
 			{"id": "682460", "name": "Particules fines dans une solution"},
 			{"id": "682465", "name": "Non conforme aux spécifications (NCS)"},
-			{"id": "682477", "name": "Trop efficace"}
+			{"id": "682477", "name": "Trop efficace"},
+			{"id": "741007", "name": 'Vente de biocide ayant le statut « suspension » ou « révoqué »'}
 
 		];
 
@@ -1328,6 +1327,15 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 			{"id": "682513", "name": "Altération/Sabotage"}
 		];
 
+		$scope.lstNatureOfComplaint_HPC_741017= [
+			{"id": "741008", "name": "Issue with BIN"},
+			{"id": "741007", "name": 'Sale of Biocide with "Suspended" or "Revoked" status'}
+		];
+
+		$scope.lstNatureOfComplaint_HPC_741017F= [
+			{"id": "741008", "name": "Problème avec le BIN"},
+			{"id": "741007", "name": "Vente de biocide ayant le statut « suspension » ou « révoqué »"}
+		];
 							
 
 
