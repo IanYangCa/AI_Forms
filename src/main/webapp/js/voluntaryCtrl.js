@@ -1423,10 +1423,12 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 		];
 		//product type is biocide 741017, Product Quality 681994
 		$scope.lstNatureOfComplaint_Complaint_741017_681994 = [
-			{"id": "682126", "name": "Product not authorized/notified"}
+			{"id": "682126", "name": "Product not authorized/notified"},
+			{"id": "705000", "name": "Other"}
 		];
 		$scope.lstNatureOfComplaint_Complaint_741017_681994F = [
-			{"id": "682126", "name": "Médicament en vente libre, produit de santé naturel ou produit de santé vétérinaire non autorisé/notifié"}
+			{"id": "682126", "name": "Médicament en vente libre, produit de santé naturel ou produit de santé vétérinaire non autorisé/notifié"},
+			{"id": "705000", "name": "Autre"}
 		];
 		
 		//product type is biocide 741017, Product Quality 681995
