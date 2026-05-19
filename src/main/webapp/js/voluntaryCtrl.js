@@ -1449,7 +1449,6 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 			{"id": "682112", "name": "Priority allergen not declared in label"},
 			{"id": "682113", "name": "Missing risk statement (EN and/or FR)"},
 			{"id": "682114", "name": "Incorrect dose instruction (EN and/or FR)"},
-			{"id": "681996", "name": "Label suggests unapproved recommended use"},
 			{"id": "682115", "name": "Schedule A.1 label claim (including on any inserts)"},
 			{"id": "682116", "name": "Label claim (not Schedule A.1) outside TMA (including on any inserts)"},
 			{"id": "682117", "name": "Absence of information to allow for traceability (Lot#, Company contact information)"},
@@ -1466,7 +1465,6 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 			{"id": "682112", "name": "Allergène prioritaire non déclaré sur l'étiquette"},
 			{"id": "682113", "name": "Absence de l’énoncé des risques (en anglais ou en français)"},
 			{"id": "682114", "name": "Instruction posologique incorrecte (en anglais ou en français)"},
-			{"id": "681996", "name": "L'étiquette suggère une utilisation recommendée non approuvée"},
 			{"id": "682115", "name": "Allégation visée à l’annexe A.1 (y compris sur la notice du produit)"},
 			{"id": "682116", "name": "Allégation non visée à l’annexe A.1 à l’extérieur de l’ATMM (y compris sur la notice du produit)"},
 			{"id": "682117", "name": "Absence d’information permettant la traçabilité (lot, coordonnées de l'entreprise)"},
@@ -1480,7 +1478,32 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 			{"id": "682125", "name": "Mélange d’étiquettes"}
 		];
 
-		//product type is biocide 741017, Product Quality 542393
+		$scope.lstNatureOfComplaint_Complaint_741017_681996 = [
+			{"id": "682112", "name": "Priority allergen not declared in label"},
+			{"id": "682113", "name": "Missing risk statement (EN and/or FR)"},
+			{"id": "682114", "name": "Incorrect dose instruction (EN and/or FR)"},
+			{"id": "681996", "name": "Label suggests unapproved recommended use"},
+			{"id": "682117", "name": "Absence of information to allow for traceability (Lot#, Company contact information)"},
+			{"id": "682118", "name": "Absence of DIN/NPN/DIN-HM/BIN"},
+			{"id": "682121", "name": "Label readability issue (e.g. issues with font, color, print etc)"},
+			{"id": "682123", "name": "Label only in FR or EN (includes label not in FR and EN)"},
+			{"id": "682124", "name": "Other labelling issue"},
+			{"id": "682125", "name": "Label mix-up"}
+		];
+		$scope.lstNatureOfComplaint_Complaint_741017_681996F = [
+			{"id": "682112", "name": "Allergène prioritaire non déclaré sur l'étiquette"},
+			{"id": "682113", "name": "Absence de l’énoncé des risques (en anglais ou en français)"},
+			{"id": "682114", "name": "Instruction posologique incorrecte (en anglais ou en français)"},
+			{"id": "681996", "name": "L'étiquette suggère une utilisation recommendée non approuvée"},
+			{"id": "682117", "name": "Absence d’information permettant la traçabilité (lot, coordonnées de l'entreprise)"},
+			{"id": "682118", "name": "Absence de DIN/NPN/DIN-HM/BIN"},
+			{"id": "682121", "name": "Problème de lisibilité des étiquettes (par exemple, problèmes de police, de couleur, d'impression, etc.)"},
+			{"id": "682123", "name": "Étiquette seulement en français ou en anglais (comprend l’étiquette qui n’est ni en français ni en anglais)"},
+			{"id": "682124", "name": "Autre problème d'étiquetage"},
+			{"id": "682125", "name": "Mélange d’étiquettes"}
+		];
+
+				//product type is biocide 741017, Product Quality 542393
 		$scope.lstNatureOfComplaint_Referral_741017_542393 = [
 			{"id": "682450", "name": "Ongoing advertising non-compliance"},
 			{"id": "682453", "name": "Non Schedule A.1 claim outside the Terms of Market Authorization (except licensed prescription drug)"},
