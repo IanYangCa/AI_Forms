@@ -1383,7 +1383,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 		//product type is biocide 741017, Product Quality 569852
 		$scope.lstNatureOfComplaint_Referral_741017_569852 = [
 			{"id": "682484", "name": "Counterfeit product"},
-			{"id": "569853", "name": "Distribution of samples (drug, natural health product or notified veterinary product)"},
+			{"id": "569853", "name": "Distribution of samples (drug, natural health product, notified veterinary product or biocide)"},
 			{"id": "682485", "name": "Falsified information (e.g. report/data manipulation , document falsification)"},
 			{"id": "741007", "name": 'Sale of Biocide with "Suspended" or "Revoked" status'},
 			{"id": "682487", "name": "Sale of expired product at retail (store or online)"},
@@ -1392,7 +1392,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 		];
     
 		$scope.lstNatureOfComplaint_Referral_741017_569852F = [
-			{"id": "569853", "name": "Distribution d'échantillons (médicament, produit de santé naturel ou produit vétérinaire déclaré)"},
+			{"id": "569853", "name": "Distribution d'échantillons (médicament, produit de santé naturel, produit vétérinaire déclaré ou biocide)"},
 			{"id": "682484", "name": "Produit de Contrefaçon"},
 			{"id": "682485", "name": "Renseignements falsifiés (par exemple, rapport/manipulation de données, falsification de documents)"},
 			{"id": "741007", "name": "Vente de biocide ayant status « suspension » ou « révoqué »"},
