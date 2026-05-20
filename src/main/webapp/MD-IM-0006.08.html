@@ -975,11 +975,22 @@ Produits de santé naturels; Sang; Produits sanguins; Semence; Tissus; Organes; 
 									</div>	
 									
 									<!-- Biocide -->
-									<div data-ng-if="submission.lkpCaseTypeId==741017 && incident.lkpNatureOfComplaintParentId== 542393">
+									<div data-ng-if="submission.lkpCaseTypeId==741017 && incident.lkpNatureOfComplaintParentId== 542393
+									&& (submitter.lkpContactContextId == 538272 || submitter.lkpContactContextId == 667951) ">
 										<select class="form-control" id="incident_lkpNatureOfComplaintId" name="incident_lkpNatureOfComplaintId" 
 											data-ng-model="incident.lkpNatureOfComplaintId" required>
 											<option value="">Sélectionnez la nature de la plainte</option>
 											<option data-ng-repeat="obj in lstNatureOfComplaint_Referral_741017_542393F"
+												value="{{obj.id}}" data-ng-selected="incident.lkpNatureOfComplaintId == obj.id">{{obj.name}}</option>
+										</select>
+									</div>
+									<div data-ng-if="submission.lkpCaseTypeId==741017 && incident.lkpNatureOfComplaintParentId== 542393
+											&& (submitter.lkpContactContextId == 538270 || submitter.lkpContactContextId == 548667 || submitter.lkpContactContextId == 538271)
+									">
+										<select class="form-control" id="incident_lkpNatureOfComplaintId" name="incident_lkpNatureOfComplaintId" 
+											data-ng-model="incident.lkpNatureOfComplaintId" required>
+											<option value="">Sélectionnez la nature de la plainte</option>
+											<option data-ng-repeat="obj in lstNatureOfComplaint_Complaint_741017_542393F"
 												value="{{obj.id}}" data-ng-selected="incident.lkpNatureOfComplaintId == obj.id">{{obj.name}}</option>
 										</select>
 									</div>
@@ -989,7 +1000,7 @@ Produits de santé naturels; Sang; Produits sanguins; Semence; Tissus; Organes; 
 										">
 										<select class="form-control" id="incident_lkpNatureOfComplaintId" name="incident_lkpNatureOfComplaintId" 
 											data-ng-model="incident.lkpNatureOfComplaintId" required>
-											<option value="">Select Nature of Complaint</option>
+											<option value="">Sélectionnez la nature de la plainte</option>
 											<option data-ng-repeat="obj in lstNatureOfComplaint_Complaint_741017_542395F"
 												value="{{obj.id}}" data-ng-selected="incident.lkpNatureOfComplaintId == obj.id">{{obj.name}}</option>
 										</select>
@@ -998,7 +1009,7 @@ Produits de santé naturels; Sang; Produits sanguins; Semence; Tissus; Organes; 
 											&& (submitter.lkpContactContextId == 538272 || submitter.lkpContactContextId == 667951) ">
 										<select class="form-control" id="incident_lkpNatureOfComplaintId" name="incident_lkpNatureOfComplaintId" 
 											data-ng-model="incident.lkpNatureOfComplaintId" required>
-											<option value="">Select Nature of Complaint</option>
+											<option value="">Sélectionnez la nature de la plainte</option>
 											<option data-ng-repeat="obj in lstNatureOfComplaint_Referral_741017_542395F"
 												value="{{obj.id}}" data-ng-selected="incident.lkpNatureOfComplaintId == obj.id">{{obj.name}}</option>
 										</select>
@@ -1007,7 +1018,7 @@ Produits de santé naturels; Sang; Produits sanguins; Semence; Tissus; Organes; 
 									<div data-ng-if="submission.lkpCaseTypeId==741017 && incident.lkpNatureOfComplaintParentId== 568853">
 										<select class="form-control" id="incident_lkpNatureOfComplaintId" name="incident_lkpNatureOfComplaintId" 
 											data-ng-model="incident.lkpNatureOfComplaintId" required>
-											<option value="">Select Nature of Complaint</option>
+											<option value="">Sélectionnez la nature de la plainte</option>
 											<option data-ng-repeat="obj in lstNatureOfComplaint_Referral_741017_568853F"
 												value="{{obj.id}}" data-ng-selected="incident.lkpNatureOfComplaintId == obj.id">{{obj.name}}</option>
 										</select>
@@ -1016,7 +1027,7 @@ Produits de santé naturels; Sang; Produits sanguins; Semence; Tissus; Organes; 
 									<div data-ng-if="submission.lkpCaseTypeId==741017 && incident.lkpNatureOfComplaintParentId== 569852">
 										<select class="form-control" id="incident_lkpNatureOfComplaintId" name="incident_lkpNatureOfComplaintId" 
 											data-ng-model="incident.lkpNatureOfComplaintId" required>
-											<option value="">Select Nature of Complaint</option>
+											<option value="">Sélectionnez la nature de la plainte</option>
 											<option data-ng-repeat="obj in lstNatureOfComplaint_Referral_741017_569852F"
 												value="{{obj.id}}" data-ng-selected="incident.lkpNatureOfComplaintId == obj.id">{{obj.name}}</option>
 										</select>
@@ -1026,7 +1037,7 @@ Produits de santé naturels; Sang; Produits sanguins; Semence; Tissus; Organes; 
 											&& (submitter.lkpContactContextId == 538272 || submitter.lkpContactContextId == 667951) ">
 										<select class="form-control" id="incident_lkpNatureOfComplaintId" name="incident_lkpNatureOfComplaintId" 
 											data-ng-model="incident.lkpNatureOfComplaintId" required>
-											<option value="">Select Nature of Complaint</option>
+											<option value="">Sélectionnez la nature de la plainte</option>
 											<option data-ng-repeat="obj in lstNatureOfComplaint_Referral_741017_681994F"
 												value="{{obj.id}}" data-ng-selected="incident.lkpNatureOfComplaintId == obj.id">{{obj.name}}</option>
 										</select>
@@ -1036,7 +1047,7 @@ Produits de santé naturels; Sang; Produits sanguins; Semence; Tissus; Organes; 
 										&& (submitter.lkpContactContextId == 538270 || submitter.lkpContactContextId == 548667 || submitter.lkpContactContextId == 538271)">
 										<select class="form-control" id="incident_lkpNatureOfComplaintId" name="incident_lkpNatureOfComplaintId" 
 											data-ng-model="incident.lkpNatureOfComplaintId" required>
-											<option value="">Select Nature of Complaint</option>
+											<option value="">Sélectionnez la nature de la plainte</option>
 											<option data-ng-repeat="obj in lstNatureOfComplaint_Complaint_741017_681994F"
 												value="{{obj.id}}" data-ng-selected="incident.lkpNatureOfComplaintId == obj.id">{{obj.name}}</option>
 										</select>
@@ -1045,7 +1056,7 @@ Produits de santé naturels; Sang; Produits sanguins; Semence; Tissus; Organes; 
 									<div data-ng-if="submission.lkpCaseTypeId==741017 && incident.lkpNatureOfComplaintParentId== 681995">
 										<select class="form-control" id="incident_lkpNatureOfComplaintId" name="incident_lkpNatureOfComplaintId" 
 											data-ng-model="incident.lkpNatureOfComplaintId" required>
-											<option value="">Select Nature of Complaint</option>
+											<option value="">Sélectionnez la nature de la plainte</option>
 											<option data-ng-repeat="obj in lstNatureOfComplaint_Referral_741017_681995F"
 												value="{{obj.id}}" data-ng-selected="incident.lkpNatureOfComplaintId == obj.id">{{obj.name}}</option>
 										</select>
@@ -1055,7 +1066,7 @@ Produits de santé naturels; Sang; Produits sanguins; Semence; Tissus; Organes; 
 									&& (submitter.lkpContactContextId == 538272 || submitter.lkpContactContextId == 667951) ">
 										<select class="form-control" id="incident_lkpNatureOfComplaintId" name="incident_lkpNatureOfComplaintId" 
 											data-ng-model="incident.lkpNatureOfComplaintId" required>
-											<option value="">Select Nature of Complaint</option>
+											<option value="">Sélectionnez la nature de la plainte</option>
 											<option data-ng-repeat="obj in lstNatureOfComplaint_Referral_741017_681996F"
 												value="{{obj.id}}" data-ng-selected="incident.lkpNatureOfComplaintId == obj.id">{{obj.name}}</option>
 										</select>
@@ -1064,7 +1075,7 @@ Produits de santé naturels; Sang; Produits sanguins; Semence; Tissus; Organes; 
 									&& (submitter.lkpContactContextId == 538270 || submitter.lkpContactContextId == 548667 || submitter.lkpContactContextId == 538271)">">
 										<select class="form-control" id="incident_lkpNatureOfComplaintId" name="incident_lkpNatureOfComplaintId" 
 											data-ng-model="incident.lkpNatureOfComplaintId" required>
-											<option value="">Select Nature of Complaint</option>
+											<option value="">Sélectionnez la nature de la plainte</option>
 											<option data-ng-repeat="obj in lstNatureOfComplaint_Complaint_741017_681996F"
 												value="{{obj.id}}" data-ng-selected="incident.lkpNatureOfComplaintId == obj.id">{{obj.name}}</option>
 										</select>

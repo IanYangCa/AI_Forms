@@ -1335,7 +1335,6 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 
 		//product type is biocide 741017, Product Quality 542395
 		$scope.lstNatureOfComplaint_Referral_741017_542395 = [
-			{"id": "682476", "name": "Lack of efficacy"},
 			{"id": "682460", "name": "Liquid product contains particles"},
 			{"id": "682469", "name": "Other product quality issue"},
 			{"id": "682457", "name": "Product contains undeclared drug(s)"},
@@ -1351,7 +1350,6 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 			{"id": "682457", "name": "Le produit contient des médicaments non déclarés"},
 			{"id": "682473", "name": "Les spécifications et/ou les méthodes d'analyses du produit sont absents ou incomplets"},
 			{"id": "682475", "name": "L'Odeur, goût, couleur, taille ou autres aspects inhabituels du produit"},
-			{"id": "682476", "name": "Manque d’efficacité"},
 			{"id": "542412", "name": "Produit contaminé (par exemple microbiologique, chimique, corps étranger, métaux lourds et autres)"},
 			{"id": "682460", "name": "Produit en forme liquide contient des particules"},
 			{"id": "682465", "name": "Produit non conforme aux spécifications"},
@@ -1502,8 +1500,9 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 			{"id": "682121", "name": "Problème de lisibilité des étiquettes (par exemple, problèmes de police, de couleur, d'impression, etc.)"}
 		];
 
-				//product type is biocide 741017, Product Quality 542393
+		//product type is biocide 741017, Product Quality 542393
 		$scope.lstNatureOfComplaint_Referral_741017_542393 = [
+			{"id": "542393", "name": "Advertising issue"},
 			{"id": "682453", "name": "Non Schedule A.1 claim outside the Terms of Market Authorization (except licensed prescription drug)"},
 			{"id": "682450", "name": "Ongoing advertising non-compliance"},
 			{"id": "682454", "name": "Schedule A.1 claim for all products except licensed prescription drug"},
@@ -1513,9 +1512,18 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 			{"id": "682454", "name": "Allégation de l'annexe A.1 pour tous les produits, à l'exception des médicaments sur ordonnance homologués"},
 			{"id": "682453", "name": "Allégation non visée à l'annexe A.1 en dehors des conditions d'autorisation de mise sur le marché (à l'exception des médicaments sur ordonnance autorisés)"},
 			{"id": "682450", "name": "Non-conformité continue relié à la publicité"},
+			{"id": "542393", "name": "Problème de publicité"},
 			{"id": "682455", "name": "Utilisation des logos ou de l'image de marque/des graphiques de Santé Canada/du gouvernement"}
 		];
 
+		$scope.lstNatureOfComplaint_Complaint_741017_542393 = [
+			{"id": "542393", "name": "Advertising issue"},
+			{"id": "682455", "name": "Use Of Health Canada/Government logos and branding/graphics"}
+		];	
+		$scope.lstNatureOfComplaint_Complaint_741017_542393F = [
+			{"id": "542393", "name": "Problème de publicité"},
+			{"id": "682455", "name": "Utilisation des logos ou de l'image de marque/des graphiques de Santé Canada/du gouvernement"}
+		];
 		//product type is biocide 741017, Product Quality 568853
 		$scope.lstNatureOfComplaint_Referral_741017_568853 = [
 			{"id": "568854", "name": "Inaccurate Information"},
