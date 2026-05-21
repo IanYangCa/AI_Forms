@@ -1335,6 +1335,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 
 		//product type is biocide 741017, Product Quality 542395
 		$scope.lstNatureOfComplaint_Referral_741017_542395 = [
+			{"id": "682476", "name": "Lack of efficacy"},
 			{"id": "682460", "name": "Liquid product contains particles"},
 			{"id": "682469", "name": "Other product quality issue"},
 			{"id": "682457", "name": "Product contains undeclared drug(s)"},
@@ -1350,6 +1351,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 			{"id": "682457", "name": "Le produit contient des médicaments non déclarés"},
 			{"id": "682473", "name": "Les spécifications et/ou les méthodes d'analyses du produit sont absents ou incomplets"},
 			{"id": "682475", "name": "L'Odeur, goût, couleur, taille ou autres aspects inhabituels du produit"},
+			{"id": "682476", "name": "Manque d’efficacité"},
 			{"id": "542412", "name": "Produit contaminé (par exemple microbiologique, chimique, corps étranger, métaux lourds et autres)"},
 			{"id": "682460", "name": "Produit en forme liquide contient des particules"},
 			{"id": "682465", "name": "Produit non conforme aux spécifications"},
@@ -1373,7 +1375,6 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 			{"id": "682457", "name": "Le produit contient des médicaments non déclarés"},
 			{"id": "682473", "name": "Les spécifications et/ou les méthodes d'analyses du produit sont absents ou incomplets"},
 			{"id": "682475", "name": "L'Odeur, goût, couleur, taille ou autres aspects inhabituels du produit"},
-			{"id": "682476", "name": "Manque d’efficacité"},
 			{"id": "542412", "name": "Produit contaminé (par exemple microbiologique, chimique, corps étranger, métaux lourds et autres)"},
 			{"id": "682460", "name": "Produit en forme liquide contient des particules"},
 			{"id": "682465", "name": "Produit non conforme aux spécifications"},
@@ -1515,11 +1516,9 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 		];
 
 		$scope.lstNatureOfComplaint_Complaint_741017_542393 = [
-			{"id": "542393", "name": "Advertising issue"},
 			{"id": "682455", "name": "Use Of Health Canada/Government logos and branding/graphics"}
 		];	
 		$scope.lstNatureOfComplaint_Complaint_741017_542393F = [
-			{"id": "542393", "name": "Problème de publicité"},
 			{"id": "682455", "name": "Utilisation des logos ou de l'image de marque/des graphiques de Santé Canada/du gouvernement"}
 		];
 		//product type is biocide 741017, Product Quality 568853
