@@ -1503,6 +1503,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 
 		//product type is biocide 741017, Product Quality 542393
 		$scope.lstNatureOfComplaint_Referral_741017_542393 = [
+			{"id": "542393", "name": "Advertising suggests unapproved recommended use"},
 			{"id": "682453", "name": "Non Schedule A.1 claim outside the Terms of Market Authorization (except licensed prescription drug)"},
 			{"id": "682450", "name": "Ongoing advertising non-compliance"},
 			{"id": "682454", "name": "Schedule A.1 claim for all products except licensed prescription drug"},
@@ -1511,6 +1512,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 		$scope.lstNatureOfComplaint_Referral_741017_542393F = [
 			{"id": "682454", "name": "Allégation de l'annexe A.1 pour tous les produits, à l'exception des médicaments sur ordonnance homologués"},
 			{"id": "682453", "name": "Allégation non visée à l'annexe A.1 en dehors des conditions d'autorisation de mise sur le marché (à l'exception des médicaments sur ordonnance autorisés)"},
+			{"id": "542393", "name": "La publicité suggère une utilisation  recommandée non approuvée"},
 			{"id": "682450", "name": "Non-conformité continue relié à la publicité"},
 			{"id": "682455", "name": "Utilisation des logos ou de l'image de marque/des graphiques de Santé Canada/du gouvernement"}
 		];
