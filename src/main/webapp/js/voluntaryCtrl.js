@@ -1518,9 +1518,11 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 		];
 
 		$scope.lstNatureOfComplaint_Complaint_741017_542393 = [
+			{"id": "542393", "name": "Advertising suggests unapproved recommended use"},
 			{"id": "682455", "name": "Use Of Health Canada/Government logos and branding/graphics"}
 		];	
 		$scope.lstNatureOfComplaint_Complaint_741017_542393F = [
+			{"id": "542393", "name": "La publicité suggère une utilisation  recommandée non approuvée"},
 			{"id": "682455", "name": "Utilisation des logos ou de l'image de marque/des graphiques de Santé Canada/du gouvernement"}
 		];
 		//product type is biocide 741017, Product Quality 568853
