@@ -652,7 +652,6 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 			{"id": "682454", "name": "Schedule A.1 claim for all products except licensed prescription drug"},
 			{"id": "682455", "name": "Use Of Health Canada/Government logos and branding/graphics"}
 		];
-			
 
 		$scope.lstNatureOfComplaint_Drug_542393_ReferralF= [
 			{"id": "682454", "name": "Allégation de l'annexe A.1 pour tous les produits, à l'exception des médicaments sur ordonnance homologués"},
