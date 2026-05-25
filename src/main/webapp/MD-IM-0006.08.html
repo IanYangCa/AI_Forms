@@ -189,7 +189,7 @@ Produits de santé naturels; Sang; Produits sanguins; Semence; Tissus; Organes; 
 								<textarea
 									class="form-control word-wrap hidden-print emailValidation"
 									data-msd-elastic id="submitter_email" name="submitter_email"
-									data-ng-model="submitter.email" required
+									data-ng-model="submitter.email"
 									placeholder="courriel@exemple.com" rows="1" cols="60"
 									maxlength="50"
 									data-ng-change="copyText(submitter.email, 'submitter_email')">
@@ -1573,7 +1573,7 @@ Produits de santé naturels; Sang; Produits sanguins; Semence; Tissus; Organes; 
 												<label for="manufacturer_email_{{$index}}"><span
 													class="field-name">Courriel</span><br></label>
 												<textarea
-													class="form-control word-wrap hidden-print emailValidation"
+													class="form-control word-wrap hidden-print"
 													data-msd-elastic id="manufacturer_email_{{$index}}"
 													name="manufacturer_email_{{$index}}"
 													data-ng-model="device.manufacturer.email"
