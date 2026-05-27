@@ -1569,7 +1569,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 		};
 		total = 0;
 		for (const [char, count] of Object.entries(specialCharacters)) {
-		    console.log(`Character: ${char}, Value: ${count}`);
+//		    console.log(`Character: ${char}, Value: ${count}`);
 			number = text.split(char).length - 1;
 			total += number * count;
 		}

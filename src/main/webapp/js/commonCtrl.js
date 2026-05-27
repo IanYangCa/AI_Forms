@@ -3415,7 +3415,7 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 										}
 									});
 								}catch(e){
-									console.log("idList: " + idList);
+//									console.log("idList: " + idList);
 									$(idList).each(function() {
 										if (outerThis.id == this) {
 											outerThis.isSelected = true;
